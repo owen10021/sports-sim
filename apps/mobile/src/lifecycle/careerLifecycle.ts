@@ -26,8 +26,6 @@ export interface CareerLifecycleDeps {
   readonly ruleset: LeagueRulesetManifest;
   readonly seed: WorldSeedManifest;
   readonly idSource: IdSource;
-  /** Who the UI acts as when it submits commands. */
-  readonly actor: ActorRef;
 }
 
 export type CareerStatus = 'closed' | 'empty' | 'ready' | 'degraded' | 'failed';
@@ -48,9 +46,11 @@ export interface CareerView {
   readonly lastSaveError: string | null;
 }
 
-export type AdvanceResult =
+export type SubmitResult =
   | { readonly ok: true; readonly saved: boolean; readonly saveError?: string }
   | { readonly ok: false; readonly rejection: Rejection };
+
+export type AdvanceResult = SubmitResult;
 
 /**
  * Coordinates the WorldKernel with durable storage for an app that can be backgrounded or
@@ -147,8 +147,11 @@ export class CareerLifecycle {
     this.#status = 'ready';
   }
 
-  /** Submit an AdvanceDays command to the kernel, then persist its committed result. */
-  async advance(days: number): Promise<AdvanceResult> {
+  /** Submit one authoritative command to the kernel, then persist its committed result. */
+  async submit<C extends CommandEnvelope['command']>(
+    actor: ActorRef,
+    command: C,
+  ): Promise<SubmitResult> {
     const kernel = this.#kernel;
     if (kernel === null || this.#status !== 'ready')
       throw new Error('No writable career is loaded');
@@ -157,9 +160,9 @@ export class CareerLifecycle {
         `cmd-${String(kernel.knownCommandIds.length + 1).padStart(6, '0')}`,
       ),
       expectedRevision: kernel.world.revision,
-      actor: this.#deps.actor,
-      command: { type: 'AdvanceDays', days },
-    } as unknown as CommandEnvelope;
+      actor,
+      command,
+    } as CommandEnvelope;
     const result = kernel.execute(envelope);
     if (!result.ok) return { ok: false, rejection: result.rejection };
     this.#pending.push({
@@ -177,6 +180,11 @@ export class CareerLifecycle {
         saveError: this.#lastSaveError ?? String(error),
       };
     }
+  }
+
+  /** Convenience wrapper; authoritative actor identity is still supplied per submission. */
+  advance(days: number, actor: ActorRef): Promise<AdvanceResult> {
+    return this.submit(actor, { type: 'AdvanceDays', days });
   }
 
   /** Persist everything the kernel has committed. Single-flight; safe to call repeatedly. */

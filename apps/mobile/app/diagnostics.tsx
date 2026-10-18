@@ -3,8 +3,6 @@ import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   summarizeContract,
-  verifySavedCareer,
-  verifySavedReplay,
   type DiagnosticLine,
 } from '../src/diagnostics/careerDiagnostics';
 import {
@@ -31,7 +29,7 @@ const tone = (line: DiagnosticLine | null) =>
 const text = (line: DiagnosticLine | null) => line?.text ?? 'not run';
 
 export default function Diagnostics() {
-  const { view, lifecycle } = useCareer();
+  const { view, verifySavedState } = useCareer();
   const [save, setSave] = useState<DiagnosticLine | null>(null);
   const [replay, setReplay] = useState<DiagnosticLine | null>(null);
   const [sqlite, setSqlite] = useState<DiagnosticLine | null>(null);
@@ -57,11 +55,11 @@ export default function Diagnostics() {
   const [running, setRunning] = useState(false);
 
   const verify = useCallback(async () => {
-    if (lifecycle === null) return;
-    await lifecycle.flush().catch(() => undefined);
-    setSave(await verifySavedCareer(lifecycle));
-    setReplay(await verifySavedReplay(lifecycle));
-  }, [lifecycle]);
+    const result = await verifySavedState();
+    if (result === null) return;
+    setSave(result.save);
+    setReplay(result.replay);
+  }, [verifySavedState]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- verify() is async; state is set after awaiting storage, not synchronously.

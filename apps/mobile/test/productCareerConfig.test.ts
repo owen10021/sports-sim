@@ -1,0 +1,82 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  createWorld,
+  holdsRoleAt,
+  rulesetRefOf,
+  SYNTHETIC_PACKAGE_E_RULESET,
+  worldId,
+} from '@sport-sim/sim-core';
+import {
+  PACKAGE_F_CAREER_RULESET,
+  PACKAGE_F_CAREER_SEED,
+  PACKAGE_F_PLAYABLE_FRANCHISES,
+  PACKAGE_F_PRODUCT_DATABASE,
+} from '../src/product/productCareerConfig';
+
+describe('Package F product career configuration', () => {
+  it('uses a product database namespace separate from the accepted diagnostics database', () => {
+    expect(PACKAGE_F_PRODUCT_DATABASE).toBe('sport-sim-product.db');
+    expect(PACKAGE_F_PRODUCT_DATABASE).not.toBe('sport-sim.db');
+  });
+
+  it('exposes exactly the two Package E football-complete acceptance franchises', () => {
+    expect(PACKAGE_F_PLAYABLE_FRANCHISES).toEqual([
+      {
+        organizationId: 'org-northfield',
+        gmPersonId: 'person-nf-gm',
+        displayName: 'Northfield',
+      },
+      {
+        organizationId: 'org-southport',
+        gmPersonId: 'person-sp-gm',
+        displayName: 'Southport',
+      },
+    ]);
+  });
+
+  it('maps every playable franchise to an active seeded general-manager role', () => {
+    const world = createWorld(PACKAGE_F_CAREER_SEED, PACKAGE_F_CAREER_RULESET, {
+      newWorldId: () => worldId('world-package-f-config-test'),
+    });
+
+    for (const franchise of PACKAGE_F_PLAYABLE_FRANCHISES) {
+      expect(
+        holdsRoleAt(
+          world.people,
+          franchise.organizationId,
+          franchise.gmPersonId,
+          world.simDate,
+        ),
+      ).toBe(true);
+      expect(
+        world.people.roleEpisodes.some(
+          (episode) =>
+            episode.organizationId === franchise.organizationId &&
+            episode.personId === franchise.gmPersonId &&
+            episode.role === 'general_manager' &&
+            episode.startDate <= world.simDate &&
+            (episode.endDate === null || world.simDate <= episode.endDate),
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('pins the normal product career to the Package E seed/ruleset contract', () => {
+    expect(PACKAGE_F_CAREER_RULESET).toBe(SYNTHETIC_PACKAGE_E_RULESET);
+    expect(PACKAGE_F_CAREER_SEED.ruleset).toEqual(
+      rulesetRefOf(SYNTHETIC_PACKAGE_E_RULESET),
+    );
+    expect(PACKAGE_F_CAREER_SEED.seedId).toBe('synthetic-package-e-world');
+  });
+
+  it('does not expose CareerLifecycle or its raw kernel through the normal React context', () => {
+    const provider = readFileSync(
+      join(__dirname, '..', 'src', 'lifecycle', 'CareerProvider.tsx'),
+      'utf8',
+    );
+    expect(provider).not.toMatch(/readonly\s+lifecycle\s*:/);
+    expect(provider).not.toMatch(/lifecycle:\s*lifeRef\.current/);
+  });
+});

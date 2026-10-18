@@ -12,13 +12,14 @@ import {
 } from '../src/diagnostics/careerDiagnostics';
 import { CareerLifecycle } from '../src/lifecycle/careerLifecycle';
 
+const TEST_ACTOR = { kind: 'human_gm', id: entityId('gm-1') } as const;
+
 const lifecycle = () =>
   new CareerLifecycle({
     store: new MemoryCareerStore(),
     ruleset: SYNTHETIC_RULESET,
     seed: SYNTHETIC_SEED,
     idSource: { newWorldId: () => worldId('world-diagnostics-1') },
-    actor: { kind: 'human_gm', id: entityId('gm-1') },
   });
 
 describe('saved-career diagnostics', () => {
@@ -38,7 +39,7 @@ describe('saved-career diagnostics', () => {
     const life = lifecycle();
     await life.open();
     await life.createCareer();
-    await life.advance(3);
+    await life.advance(3, TEST_ACTOR);
     const replay = await verifySavedReplay(life);
     expect(replay.ok).toBe(true);
     expect(replay.text).toMatch(/^Replay matches stored state/);
