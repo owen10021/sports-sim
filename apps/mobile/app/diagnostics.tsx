@@ -17,7 +17,7 @@ import {
   type PackageDDiagnostics,
   type PackageEDiagnostics,
 } from '../src/diagnostics/goldenDiagnostics';
-import { useCareer } from '../src/lifecycle/CareerProvider';
+import { useProduct } from '../src/product/ProductProvider';
 import {
   runRecoveryContractOnDevice,
   runSqliteContractOnDevice,
@@ -29,7 +29,7 @@ const tone = (line: DiagnosticLine | null) =>
 const text = (line: DiagnosticLine | null) => line?.text ?? 'not run';
 
 export default function Diagnostics() {
-  const { view, verifySavedState } = useCareer();
+  const { view, verifySavedState } = useProduct();
   const [save, setSave] = useState<DiagnosticLine | null>(null);
   const [replay, setReplay] = useState<DiagnosticLine | null>(null);
   const [sqlite, setSqlite] = useState<DiagnosticLine | null>(null);

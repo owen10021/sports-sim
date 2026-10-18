@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -72,11 +72,22 @@ describe('Package F product career configuration', () => {
   });
 
   it('does not expose CareerLifecycle or its raw kernel through the normal React context', () => {
+    // Task 3 replaced the diagnostic CareerProvider with ProductProvider; the same boundary
+    // now applies to it, and the legacy provider must not come back as a second owner.
+    expect(
+      existsSync(
+        join(__dirname, '..', 'src', 'lifecycle', 'CareerProvider.tsx'),
+      ),
+    ).toBe(false);
     const provider = readFileSync(
-      join(__dirname, '..', 'src', 'lifecycle', 'CareerProvider.tsx'),
+      join(__dirname, '..', 'src', 'product', 'ProductProvider.tsx'),
       'utf8',
     );
+    const api = /export interface ProductApi \{([\s\S]*?)\n\}/.exec(provider);
+    expect(api).not.toBeNull();
+    expect(api![1]).not.toMatch(/\b(lifecycle|kernel|world)\b\s*[?:(]/i);
     expect(provider).not.toMatch(/readonly\s+lifecycle\s*:/);
-    expect(provider).not.toMatch(/lifecycle:\s*lifeRef\.current/);
+    expect(provider).not.toMatch(/\bFootballWorld\b|\bWorldKernel\b/);
+    expect(provider).not.toMatch(/\.kernel\b/);
   });
 });

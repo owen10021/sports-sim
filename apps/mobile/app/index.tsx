@@ -1,13 +1,14 @@
 import { Link } from 'expo-router';
 import { ScrollView, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useCareer } from '../src/lifecycle/CareerProvider';
+import { PACKAGE_F_PLAYABLE_FRANCHISES } from '../src/product/productCareerConfig';
+import { useProduct } from '../src/product/ProductProvider';
 import { Button, Card, Row, colors } from '../src/ui';
 
 export default function Home() {
-  const career = useCareer();
-  const { view } = career;
-  const writable = view?.status === 'ready';
+  const product = useProduct();
+  const { view, setup } = product;
+  const writable = setup.phase === 'ready';
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: colors.bg }}
@@ -15,12 +16,14 @@ export default function Home() {
     >
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         <Card title="Synthetic career">
-          {!career.ready ? (
+          {!product.ready ? (
             <Text style={{ color: colors.dim }}>Opening storage...</Text>
-          ) : view?.status === 'empty' ? (
+          ) : setup.phase === 'franchise_required' ? (
             <Text style={{ color: colors.dim }}>
-              No career yet. Create a synthetic one to begin.
+              No career yet. Choose a franchise to begin.
             </Text>
+          ) : setup.phase === 'repair' ? (
+            <Row label="Setup repair" value={setup.reason} tone="bad" />
           ) : (
             <>
               <Row
@@ -36,35 +39,44 @@ export default function Home() {
               />
             </>
           )}
-          {career.error !== null && (
-            <Row label="Error" value={career.error} tone="bad" />
+          {product.error !== null && (
+            <Row label="Error" value={product.error.message} tone="bad" />
           )}
         </Card>
-        {view?.status === 'empty' && (
+        {setup.phase === 'franchise_required' &&
+          PACKAGE_F_PLAYABLE_FRANCHISES.map((franchise) => (
+            <Button
+              key={franchise.organizationId}
+              label={`Start career as ${franchise.displayName}`}
+              disabled={product.busy}
+              onPress={() => void product.create(franchise)}
+            />
+          ))}
+        {setup.phase === 'career_required' && (
           <Button
-            label="Create synthetic career"
-            disabled={career.busy}
-            onPress={() => void career.create()}
+            label="Create career"
+            disabled={product.busy}
+            onPress={() => void product.create()}
           />
         )}
         {writable && (
           <>
             <Button
               label="Advance 1 day"
-              disabled={career.busy}
-              onPress={() => void career.advance(1)}
+              disabled={product.busy}
+              onPress={() => void product.advance(1)}
             />
             <Button
               label="Advance 7 days"
-              disabled={career.busy}
-              onPress={() => void career.advance(7)}
+              disabled={product.busy}
+              onPress={() => void product.advance(7)}
             />
           </>
         )}
         <Button
           label="Reload from storage"
-          disabled={career.busy || !career.ready}
-          onPress={() => void career.reload()}
+          disabled={product.busy || !product.ready}
+          onPress={() => void product.reload()}
         />
         <Link href="/diagnostics" asChild>
           <Button label="Diagnostics" onPress={() => undefined} />

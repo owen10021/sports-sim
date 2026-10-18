@@ -4,8 +4,21 @@ import {
   loadCareer,
   verifyCareerReplay,
   type ContractResult,
+  type LeagueRulesetManifest,
+  type WorldSeedManifest,
 } from '@sport-sim/sim-core';
 import type { CareerLifecycle } from '../lifecycle/careerLifecycle';
+
+/** The ruleset and seed a saved career must verify against. Defaults to the synthetic pair. */
+export interface VerifyConfig {
+  readonly ruleset: LeagueRulesetManifest;
+  readonly seed: WorldSeedManifest;
+}
+
+const SYNTHETIC_CONFIG: VerifyConfig = {
+  ruleset: SYNTHETIC_RULESET,
+  seed: SYNTHETIC_SEED,
+};
 
 export interface DiagnosticLine {
   readonly ok: boolean;
@@ -15,11 +28,12 @@ export interface DiagnosticLine {
 /** Re-verifies the saved career from storage WITHOUT repairing anything. */
 export const verifySavedCareer = async (
   life: CareerLifecycle,
+  config: VerifyConfig = SYNTHETIC_CONFIG,
 ): Promise<DiagnosticLine> => {
   try {
     const outcome = await loadCareer(life.store, {
-      ruleset: SYNTHETIC_RULESET,
-      seed: SYNTHETIC_SEED,
+      ruleset: config.ruleset,
+      seed: config.seed,
     });
     switch (outcome.status) {
       case 'empty':
@@ -53,18 +67,19 @@ export const verifySavedCareer = async (
 /** Replays the whole stored history through the production kernel and compares results. */
 export const verifySavedReplay = async (
   life: CareerLifecycle,
+  config: VerifyConfig = SYNTHETIC_CONFIG,
 ): Promise<DiagnosticLine> => {
   try {
     // Same emptiness test as verifySavedCareer: a store with nothing saved has no history to
     // replay. Anything else (including corruption) still goes through the replay check.
     const outcome = await loadCareer(life.store, {
-      ruleset: SYNTHETIC_RULESET,
-      seed: SYNTHETIC_SEED,
+      ruleset: config.ruleset,
+      seed: config.seed,
     });
     if (outcome.status === 'empty') {
       return { ok: true, text: 'Nothing to replay yet' };
     }
-    const result = await verifyCareerReplay(life.store, SYNTHETIC_RULESET);
+    const result = await verifyCareerReplay(life.store, config.ruleset);
     return result.ok
       ? {
           ok: true,

@@ -1,13 +1,13 @@
 import { Stack } from 'expo-router';
-import { CareerProvider } from '../src/lifecycle/CareerProvider';
+import { ProductProvider } from '../src/product/ProductProvider';
 
 export default function RootLayout() {
   return (
-    <CareerProvider>
+    <ProductProvider>
       <Stack>
         <Stack.Screen name="index" options={{ title: 'Sport Sim' }} />
         <Stack.Screen name="diagnostics" options={{ title: 'Diagnostics' }} />
       </Stack>
-    </CareerProvider>
+    </ProductProvider>
   );
 }
