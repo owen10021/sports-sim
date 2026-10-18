@@ -1,10 +1,12 @@
-import type {
-  ActorRef,
-  CommandEnvelope,
-  EntityId,
-  FootballWorld,
-  LeagueRulesetManifest,
-  WorldSeedManifest,
+import {
+  nextMeaningfulBoundary,
+  type ActorRef,
+  type CommandEnvelope,
+  type EntityId,
+  type FootballWorld,
+  type LeagueRulesetManifest,
+  type PackageFProgressionBoundary,
+  type WorldSeedManifest,
 } from '@sport-sim/sim-core';
 import {
   verifySavedCareer,
@@ -55,6 +57,11 @@ export interface ProductSessionDeps {
   readonly preferences: ProductPreferencesService;
   readonly ruleset: LeagueRulesetManifest;
   readonly seed: WorldSeedManifest;
+  /**
+   * How Continue finds its legal stopping point. Defaults to the sim-core read model; it
+   * exists so tests can stand in a waiting decision without simulating a whole season.
+   */
+  readonly nextBoundary?: typeof nextMeaningfulBoundary;
 }
 
 /**
@@ -72,6 +79,7 @@ export class ProductSession {
   readonly #lifecycle: CareerLifecycle;
   readonly #preferences: ProductPreferencesService;
   readonly #config: { ruleset: LeagueRulesetManifest; seed: WorldSeedManifest };
+  readonly #nextBoundary: typeof nextMeaningfulBoundary;
   readonly #listeners = new Set<() => void>();
   #storedError: string | null = null;
   #tail: Promise<unknown> = Promise.resolve();
@@ -81,6 +89,7 @@ export class ProductSession {
     this.#lifecycle = deps.lifecycle;
     this.#preferences = deps.preferences;
     this.#config = { ruleset: deps.ruleset, seed: deps.seed };
+    this.#nextBoundary = deps.nextBoundary ?? nextMeaningfulBoundary;
     this.#snapshot = this.#compute();
   }
 
@@ -150,22 +159,50 @@ export class ProductSession {
   submit<C extends CommandEnvelope['command']>(
     command: C,
   ): Promise<ProductCommandResult> {
-    return this.#serial(async () => {
-      const setup = this.#snapshot.setup;
-      if (setup.phase !== 'ready')
-        throw setupError(`submit while setup phase is ${setup.phase}`);
-      const actor: ActorRef = {
-        kind: 'human_gm',
-        id: setup.preferences.gmPersonId,
-      };
-      const result = await this.#lifecycle.submit(actor, command);
-      if (!result.ok) throw fromRejection(result.rejection);
-      return { saved: result.saved };
-    });
+    return this.#serial(() => this.#submitNow(command));
   }
 
   advance(days: number): Promise<ProductCommandResult> {
     return this.submit({ type: 'AdvanceDays', days });
+  }
+
+  /**
+   * Where Continue may legally go next, or null until setup is ready. A pure description:
+   * it neither advances time nor changes anything.
+   */
+  boundary(): PackageFProgressionBoundary | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      this.#nextBoundary(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /**
+   * Continue: advance exactly as far as the next meaningful boundary allows, as one ordinary
+   * AdvanceDays command through the kernel (no second simulation path). Refuses while a
+   * decision is waiting. The boundary is recomputed inside the serialized turn, so a stale
+   * button press can never move time past something that appeared since it was drawn.
+   */
+  continueToBoundary(): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`continue while setup phase is ${setup.phase}`);
+      const boundary = this.project((world, viewer) =>
+        this.#nextBoundary(world, viewer, this.#config.ruleset),
+      );
+      if (boundary.maxAdvanceDays < 1)
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'DECISION_WAITING',
+          message: 'A decision needs you before time can move.',
+          diagnostic: `continue blocked by ${boundary.kind}: ${boundary.blockingIds.join(', ')}`,
+        });
+      return this.#submitNow({
+        type: 'AdvanceDays',
+        days: boundary.maxAdvanceDays,
+      });
+    });
   }
 
   /** Persist anything the kernel already committed. Never creates commands. */
@@ -203,6 +240,22 @@ export class ProductSession {
       save: await verifySavedCareer(this.#lifecycle, this.#config),
       replay: await verifySavedReplay(this.#lifecycle, this.#config),
     };
+  }
+
+  /** Submit as the chosen GM. Callers must already hold the serial turn. */
+  async #submitNow<C extends CommandEnvelope['command']>(
+    command: C,
+  ): Promise<ProductCommandResult> {
+    const setup = this.#snapshot.setup;
+    if (setup.phase !== 'ready')
+      throw setupError(`submit while setup phase is ${setup.phase}`);
+    const actor: ActorRef = {
+      kind: 'human_gm',
+      id: setup.preferences.gmPersonId,
+    };
+    const result = await this.#lifecycle.submit(actor, command);
+    if (!result.ok) throw fromRejection(result.rejection);
+    return { saved: result.saved };
   }
 
   async #loadPreferences(): Promise<void> {

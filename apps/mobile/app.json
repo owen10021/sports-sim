@@ -5,7 +5,7 @@
     "version": "0.0.1",
     "scheme": "sportsim",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "platforms": ["ios"],
     "plugins": ["expo-router", "expo-sqlite", "expo-status-bar"],
     "ios": {

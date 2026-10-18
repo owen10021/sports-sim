@@ -1,4 +1,7 @@
-import type { CommandEnvelope } from '@sport-sim/sim-core';
+import type {
+  CommandEnvelope,
+  PackageFProgressionBoundary,
+} from '@sport-sim/sim-core';
 import {
   createContext,
   useCallback,
@@ -52,7 +55,11 @@ export interface ProductApi {
   selectFranchise(franchise: PlayableFranchise): Promise<void>;
   updatePreferences(patch: ProductPreferencesPatch): Promise<void>;
   create(franchise?: PlayableFranchise): Promise<void>;
+  /** Where Continue may legally go next; null until setup is ready. Read-only. */
+  readonly boundary: PackageFProgressionBoundary | null;
   advance(days: number): Promise<ProductCommandResult | undefined>;
+  /** Advance to the next meaningful boundary as one ordinary command. */
+  continueToBoundary(): Promise<ProductCommandResult | undefined>;
   submit<C extends CommandEnvelope['command']>(
     command: C,
   ): Promise<ProductCommandResult | undefined>;
@@ -72,6 +79,17 @@ export const useProduct = (): ProductApi => {
   if (api === null)
     throw new Error('useProduct must be used inside <ProductProvider>');
   return api;
+};
+
+/** A boundary that cannot be read just leaves Continue unavailable; setup repair covers the cause. */
+const boundaryOf = (
+  session: ProductSession,
+): PackageFProgressionBoundary | null => {
+  try {
+    return session.boundary();
+  } catch {
+    return null;
+  }
 };
 
 const openSession = async (): Promise<ProductSession> => {
@@ -121,11 +139,13 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       preferences: null,
       view: null,
       error: openError,
+      boundary: null,
       clearError: () => undefined,
       selectFranchise: async () => undefined,
       updatePreferences: async () => undefined,
       create: async () => undefined,
       advance: async () => undefined,
+      continueToBoundary: async () => undefined,
       submit: async () => undefined,
       reload: async () => undefined,
       verifySavedState: async () => null,
@@ -189,6 +209,7 @@ function OpenProduct({
       preferences: snapshot.preferences,
       view: snapshot.view,
       error,
+      boundary: boundaryOf(session),
       clearError: () => setError(null),
       selectFranchise: async (franchise) => {
         await run(() => session.selectFranchise(franchise));
@@ -210,6 +231,7 @@ function OpenProduct({
         });
       },
       advance: (days) => run(() => session.advance(days)),
+      continueToBoundary: () => run(() => session.continueToBoundary()),
       submit: (command) => run(() => session.submit(command)),
       reload: async () => {
         await run(() => session.reload());
