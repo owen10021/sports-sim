@@ -1,4 +1,4 @@
-import type { ActorRef } from '@sport-sim/sim-core';
+import type { ActorRef, FootballWorld } from '@sport-sim/sim-core';
 import {
   createContext,
   useCallback,
@@ -25,9 +25,22 @@ import {
   PACKAGE_F_PRODUCT_DATABASE,
   type PlayableFranchise,
 } from '../product/productCareerConfig';
+import {
+  ProductPreferencesService,
+  evaluateSetup,
+  type ProductPreferencesPatch,
+  type ProductPreferencesV1,
+  type SetupState,
+} from '../preferences/productPreferences';
+import { SqliteProductPreferencesStore } from '../preferences/sqliteProductPreferencesStore';
 import { CareerLifecycle, type CareerView } from './careerLifecycle';
 
 export interface CareerApi {
+  /** Franchise / onboarding gate. Fails closed to `repair`; never switches organizations. */
+  readonly setup: SetupState;
+  readonly preferences: ProductPreferencesV1 | null;
+  selectFranchise(franchise: PlayableFranchise): Promise<void>;
+  updatePreferences(patch: ProductPreferencesPatch): Promise<void>;
   readonly ready: boolean;
   readonly busy: boolean;
   readonly error: string | null;
@@ -53,8 +66,20 @@ export const useCareer = (): CareerApi => {
 /** Owns the single CareerLifecycle for the app and forwards AppState changes to it. */
 export function CareerProvider({ children }: { children: ReactNode }) {
   const lifeRef = useRef<CareerLifecycle | null>(null);
+  const prefsRef = useRef<ProductPreferencesService | null>(null);
+  const [preferences, setPreferences] = useState<ProductPreferencesV1 | null>(
+    null,
+  );
+  const [storedError, setStoredError] = useState<string | null>(null);
   const [view, setView] = useState<CareerView | null>(null);
+  const [world, setWorld] = useState<FootballWorld | null>(null);
   const [busy, setBusy] = useState(false);
+
+  /** Publish the lifecycle's current view and loaded world together, outside render. */
+  const publish = useCallback((life: CareerLifecycle) => {
+    setView(life.view());
+    setWorld(life.kernel?.world ?? null);
+  }, []);
   const [error, setError] = useState<string | null>(null);
 
   const guarded = useCallback(
@@ -68,11 +93,11 @@ export function CareerProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally {
-        setView(life.view());
+        publish(life);
         setBusy(false);
       }
     },
-    [],
+    [publish],
   );
 
   useEffect(() => {
@@ -87,9 +112,22 @@ export function CareerProvider({ children }: { children: ReactNode }) {
           idSource: platformIdSource,
         });
         await life.open();
+        const prefs = new ProductPreferencesService(
+          new SqliteProductPreferencesStore(db),
+        );
+        let loadedPreferences: ProductPreferencesV1 | null = null;
+        let loadError: string | null = null;
+        try {
+          loadedPreferences = await prefs.load();
+        } catch (e) {
+          loadError = e instanceof Error ? e.message : String(e);
+        }
         if (cancelled) return;
         lifeRef.current = life;
-        setView(life.view());
+        prefsRef.current = prefs;
+        setPreferences(loadedPreferences);
+        setStoredError(loadError);
+        publish(life);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
@@ -102,17 +140,52 @@ export function CareerProvider({ children }: { children: ReactNode }) {
         state === 'inactive' ||
         state === 'background'
       ) {
-        void life.handleLifecycle(state).then(() => setView(life.view()));
+        void life.handleLifecycle(state).then(() => publish(life));
       }
     });
     return () => {
       cancelled = true;
       subscription.remove();
     };
+  }, [publish]);
+
+  const setup = useMemo<SetupState>(
+    () =>
+      evaluateSetup({
+        preferences,
+        storedError,
+        career: view === null ? null : { status: view.status, world },
+      }),
+    [preferences, storedError, view, world],
+  );
+
+  const selectFranchise = useCallback(async (franchise: PlayableFranchise) => {
+    const prefs = prefsRef.current;
+    if (prefs === null) throw new Error('Product settings are not ready');
+    const life = lifeRef.current;
+    const current = life?.view();
+    const next = await prefs.selectFranchise(franchise, {
+      status: current?.status ?? 'closed',
+      world: life?.kernel?.world ?? null,
+    });
+    setPreferences(next);
   }, []);
+
+  const updatePreferences = useCallback(
+    async (patch: ProductPreferencesPatch) => {
+      const prefs = prefsRef.current;
+      if (prefs === null) throw new Error('Product settings are not ready');
+      setPreferences(await prefs.update(patch));
+    },
+    [],
+  );
 
   const api = useMemo<CareerApi>(
     () => ({
+      setup,
+      preferences,
+      selectFranchise,
+      updatePreferences,
       ready: view !== null,
       busy,
       error,
@@ -129,6 +202,20 @@ export function CareerProvider({ children }: { children: ReactNode }) {
           if (!configured)
             throw new Error(
               'Select a Package F franchise before creating a product career',
+            );
+          const prefs = prefsRef.current;
+          if (prefs === null) throw new Error('Product settings are not ready');
+          const stored = prefs.current;
+          if (
+            stored === null ||
+            stored.organizationId !== franchise.organizationId ||
+            stored.gmPersonId !== franchise.gmPersonId
+          )
+            setPreferences(
+              await prefs.selectFranchise(franchise, {
+                status: life.view().status,
+                world: life.kernel?.world ?? null,
+              }),
             );
           await life.createCareer();
         }),
@@ -162,7 +249,16 @@ export function CareerProvider({ children }: { children: ReactNode }) {
       },
       reload: () => guarded(async (life) => void (await life.open())),
     }),
-    [view, busy, error, guarded],
+    [
+      setup,
+      preferences,
+      selectFranchise,
+      updatePreferences,
+      view,
+      busy,
+      error,
+      guarded,
+    ],
   );
 
   return (
