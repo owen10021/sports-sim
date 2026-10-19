@@ -12,6 +12,9 @@ import type {
   PackageFTradeWorkspaceView,
   PackageFContractWorkspaceView,
   PackageFFreeAgencyBoardView,
+  PackageFScoutingView,
+  PackageFWarRoomView,
+  PackageFDraftHistoryView,
   RosterStatusAction,
   TradePackageV1,
 } from '@sport-sim/sim-core';
@@ -104,6 +107,12 @@ export interface ProductApi {
   ): PackageFTradeWorkspaceView | null;
   contractWorkspace(playerId: string): PackageFContractWorkspaceView | null;
   freeAgencyBoard(): PackageFFreeAgencyBoardView | null;
+  scoutingView(): PackageFScoutingView | null;
+  warRoom(): PackageFWarRoomView | null;
+  draftHistory(season: number): PackageFDraftHistoryView | null;
+  makeDraftSelection(
+    playerId: string,
+  ): Promise<ProductCommandResult | undefined>;
   marketInquiry(
     contactedOrganizationId: string,
     asset: AcquisitionAssetRef,
@@ -225,6 +234,10 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       tradeWorkspace: () => null,
       contractWorkspace: () => null,
       freeAgencyBoard: () => null,
+      scoutingView: () => null,
+      warRoom: () => null,
+      draftHistory: () => null,
+      makeDraftSelection: async () => undefined,
       marketInquiry: async () => undefined,
       postTradeOffer: async () => undefined,
       submitContractOffer: async () => undefined,
@@ -323,6 +336,11 @@ function OpenProduct({
       contractWorkspace: (playerId) =>
         safely(() => session.contractWorkspace(playerId)),
       freeAgencyBoard: () => safely(() => session.freeAgencyBoard()),
+      scoutingView: () => safely(() => session.scoutingView()),
+      warRoom: () => safely(() => session.warRoom()),
+      draftHistory: (season) => safely(() => session.draftHistory(season)),
+      makeDraftSelection: (playerId) =>
+        run(() => session.makeDraftSelection(playerId)),
       marketInquiry: (contactedOrganizationId, asset, direction) =>
         run(() =>
           session.marketInquiry(contactedOrganizationId, asset, direction),

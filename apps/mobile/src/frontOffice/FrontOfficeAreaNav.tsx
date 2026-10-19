@@ -1,11 +1,13 @@
 import { router, usePathname, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
+import { Txt } from '../design/components/Txt';
 import { useTeamTheme } from '../design/theme';
 import { tokens } from '../design/tokens';
-import { Txt } from '../design/components/Txt';
 
 const AREAS = [
   { label: 'Overview', href: '/(tabs)/front-office' },
+  { label: 'Scouting', href: '/(tabs)/front-office/scouting' },
+  { label: 'Draft', href: '/(tabs)/front-office/draft' },
   { label: 'Trade', href: '/(tabs)/front-office/trade' },
   { label: 'Contracts', href: '/(tabs)/front-office/contracts' },
   { label: 'Free Agency', href: '/(tabs)/front-office/free-agency' },

@@ -42,6 +42,8 @@ export default function FrontOfficeRoute() {
   const product = useProduct();
   const trade = product.tradeWorkspace(null);
   const freeAgency = product.freeAgencyBoard();
+  const scouting = product.scoutingView();
+  const warRoom = product.warRoom();
   const cap = trade?.own.capBySeason[0] ?? null;
   const activeOffers =
     freeAgency?.ownOffers.filter((offer) =>
@@ -92,11 +94,33 @@ export default function FrontOfficeRoute() {
                 }
               </Txt>
               <Txt>Live contract offers: {activeOffers}</Txt>
+              <Txt>
+                Open scouting questions:{' '}
+                {scouting?.questions.filter(
+                  (question) => question.status === 'open',
+                ).length ?? 0}
+              </Txt>
+              <Txt>
+                Draft board:{' '}
+                {warRoom?.currentBoardRevisionId === null || warRoom === null
+                  ? 'No current revision'
+                  : `${warRoom.boardTiers.length} tiers`}
+              </Txt>
             </View>
           </>
         )}
 
         <SectionHeader title="Workspaces" />
+        <Destination
+          title="Scouting"
+          detail="Set the questions, review assignments, and live with incomplete information."
+          href="/(tabs)/front-office/scouting"
+        />
+        <Destination
+          title="Draft War Room"
+          detail="Keep the clock, board, staff disagreement, roster context and capital together."
+          href="/(tabs)/front-office/draft"
+        />
         <Destination
           title="Trade Center"
           detail="Build two-sided packages, compare impact, and use real market communication."

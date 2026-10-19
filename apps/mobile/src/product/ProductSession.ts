@@ -8,9 +8,14 @@ import {
   buildPackageFTradeWorkspace,
   buildPackageFContractWorkspace,
   buildPackageFFreeAgencyBoard,
+  buildPackageFScoutingView,
+  buildPackageFWarRoomView,
+  buildPackageFDraftHistory,
   comparePackageFPlayers,
   contractOfferProposalTerms,
   createPackageFPlayerContext,
+  DRAFT_SELECTION_TERMS_TYPE,
+  draftSelectionTerms,
   entityId,
   agentFor,
   nextMeaningfulBoundary,
@@ -32,6 +37,9 @@ import {
   type PackageFTradeWorkspaceView,
   type PackageFContractWorkspaceView,
   type PackageFFreeAgencyBoardView,
+  type PackageFScoutingView,
+  type PackageFWarRoomView,
+  type PackageFDraftHistoryView,
   type ContractTermsV1,
   type RoleCommitment,
   type RosterStatus,
@@ -370,6 +378,30 @@ export class ProductSession {
     );
   }
 
+  /** Organization-scoped scouting work and boards; no latent prospect truth. */
+  scoutingView(): PackageFScoutingView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFScoutingView(world, viewer),
+    );
+  }
+
+  /** Current War Room context from accepted draft/scouting/front-office state. */
+  warRoom(): PackageFWarRoomView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFWarRoomView(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** One season's immutable organizational draft history. */
+  draftHistory(season: number): PackageFDraftHistoryView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFDraftHistory(world, viewer, season),
+    );
+  }
+
   /** One real market inquiry through the accepted Package C command path. */
   marketInquiry(
     contactedOrganizationId: string,
@@ -594,6 +626,88 @@ export class ProductSession {
         beliefIds: [],
         evidenceClaimIds: [],
         rationale: { source: 'front_office_ui', confirmed: true },
+      });
+    });
+  }
+
+  /** Make the current draft selection through the existing proposal + commit path. */
+  makeDraftSelection(playerId: string): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(
+          `makeDraftSelection while setup phase is ${setup.phase}`,
+        );
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('makeDraftSelection without a loaded kernel');
+      const viewer: ProductViewer = {
+        organizationId: setup.preferences.organizationId,
+        actorPersonId: setup.preferences.gmPersonId,
+      };
+      const warRoom = buildPackageFWarRoomView(
+        kernel.world,
+        viewer,
+        this.#config.ruleset,
+      );
+      const sessionId = warRoom.session?.sessionId ?? null;
+      const pick = warRoom.currentPick;
+      if (sessionId === null || pick === null)
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'DRAFT_NOT_OPEN',
+          message: 'There is no draft pick waiting right now.',
+          diagnostic: 'war room has no open draft session/current pick',
+        });
+      if (pick.organizationId !== setup.preferences.organizationId)
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'NOT_ON_CLOCK',
+          message: 'Your club is not on the clock.',
+          diagnostic: `current pick ${pick.pickId} belongs to ${pick.organizationId}`,
+        });
+      const before = new Set(
+        kernel.world.decisions.proposals.map((proposal) => proposal.id),
+      );
+      await this.#submitNow({
+        type: 'SubmitProposal',
+        organizationId: setup.preferences.organizationId,
+        actingPersonId: setup.preferences.gmPersonId,
+        category: 'acquisition',
+        subjects: [{ kind: 'entity', id: entityId(playerId) }],
+        termsType: DRAFT_SELECTION_TERMS_TYPE,
+        terms: draftSelectionTerms({
+          sessionId,
+          pickId: pick.pickId,
+          playerId: entityId(playerId),
+        }),
+        requiredApproverPersonIds: [],
+        expiresAt: null,
+        contingencies: {},
+      });
+      const proposal = kernel.world.decisions.proposals.find(
+        (candidate) =>
+          !before.has(candidate.id) &&
+          candidate.organizationId === setup.preferences.organizationId &&
+          candidate.authorPersonId === setup.preferences.gmPersonId &&
+          candidate.termsType === DRAFT_SELECTION_TERMS_TYPE,
+      );
+      if (proposal === undefined)
+        throw setupError('draft selection proposal was not recorded');
+      if (proposal.state !== 'authorized')
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'APPROVAL_REQUIRED',
+          message: 'This draft pick needs approval before it can be made.',
+          diagnostic: `draft proposal ${proposal.id} is ${proposal.state}`,
+        });
+      return this.#submitNow({
+        type: 'MakeDraftSelection',
+        actingPersonId: setup.preferences.gmPersonId,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+        boardRevisionId: warRoom.currentBoardRevisionId,
+        rationale: { source: 'war_room_ui', confirmed: true },
       });
     });
   }
