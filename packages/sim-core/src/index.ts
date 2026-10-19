@@ -125,3 +125,4 @@ export * from './packageFProgression';
 export * from './packageFDirectory';
 export * from './packageFPlayerView';
 export * from './packageFTeamView';
+export * from './packageFFrontOfficeView';
