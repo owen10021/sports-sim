@@ -374,13 +374,66 @@ export interface FootballCausalLink {
   readonly recordedAt: string;
 }
 
-export interface FootballState {
+export type GameSessionStatus =
+  'in_progress' | 'awaiting_intervention' | 'finalizing';
+
+/** Persisted continuation state for one authoritative live game. */
+export interface GameSession {
+  readonly id: RecordId;
+  readonly fixtureId: RecordId;
+  readonly gameId: RecordId;
+  readonly homeOrganizationId: EntityId;
+  readonly awayOrganizationId: EntityId;
+  readonly status: GameSessionStatus;
+  readonly gameState: GameState;
+  readonly gamePlanSnapshotIds: readonly [RecordId, RecordId];
+  readonly designationIds: readonly RecordId[];
+  readonly rngDrawStart: number;
+  readonly rngDraws: number;
+  readonly segmentCount: number;
+  readonly directiveIds: readonly RecordId[];
+  readonly pendingInterventionId: RecordId | null;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export type GameInterventionStatus = 'pending' | 'resolved';
+
+/** Durable record that a live football boundary created a legitimate organization decision. */
+export interface GameIntervention {
+  readonly id: RecordId;
+  readonly sessionId: RecordId;
+  readonly fixtureId: RecordId;
+  readonly sourcePlayId: RecordId | null;
+  readonly organizationId: EntityId;
+  readonly category: string;
+  readonly triggerKind: string;
+  readonly situationFacts: CanonicalValue;
+  readonly sourceRecordIds: readonly RecordId[];
+  readonly requiredRights: readonly string[];
+  readonly legalActionKeys: readonly string[];
+  readonly defaultPolicyRef: RecordId | null;
+  readonly status: GameInterventionStatus;
+  readonly resolutionReceiptId: RecordId | null;
+  readonly resolvedActionKey: string | null;
+  readonly createdAt: string;
+  readonly resolvedAt: string | null;
+}
+
+/** Exact Package E football state (world model 5), retained for lossless migration. */
+export interface PackageEFootballState {
   readonly fixtures: readonly FootballFixture[];
   readonly designations: readonly GameDayDesignation[];
   readonly gamePlans: readonly GamePlanExecutionSnapshot[];
   readonly games: readonly FootballGameRecord[];
   readonly plays: readonly ResolvedPlayFact[];
   readonly causalLinks: readonly FootballCausalLink[];
+}
+
+/** Current Package G football state (world model 6). */
+export interface FootballState extends PackageEFootballState {
+  readonly gameSessions: readonly GameSession[];
+  readonly gameInterventions: readonly GameIntervention[];
 }
 
 /**
@@ -402,11 +455,17 @@ export const seededFootballState = (
   })),
 });
 
-export const emptyFootballState = (): FootballState => ({
+export const emptyPackageEFootballState = (): PackageEFootballState => ({
   fixtures: [],
   designations: [],
   gamePlans: [],
   games: [],
   plays: [],
   causalLinks: [],
+});
+
+export const emptyFootballState = (): FootballState => ({
+  ...emptyPackageEFootballState(),
+  gameSessions: [],
+  gameInterventions: [],
 });

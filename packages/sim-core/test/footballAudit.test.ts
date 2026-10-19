@@ -277,4 +277,65 @@ describe('football world audit', () => {
     expect(found).toContain('LATENT_TRUTH_IN_ORG_EVIDENCE');
     expect(found).toContain('PRIVATE_CALL_LEAKAGE');
   });
+  it('finds duplicate or orphaned live-game session and intervention identity', () => {
+    const base = finalWorld();
+    const game = base.football.games[0]!;
+    const fixture = base.football.fixtures.find(
+      (f) => f.id === game.fixtureId,
+    )!;
+    const session = {
+      id: recordId('audit-live-session'),
+      fixtureId: fixture.id,
+      gameId: game.id,
+      homeOrganizationId: fixture.homeOrganizationId,
+      awayOrganizationId: fixture.awayOrganizationId,
+      status: 'finalizing' as const,
+      gameState: {} as never,
+      gamePlanSnapshotIds: game.gamePlanSnapshotIds,
+      designationIds: [],
+      rngDrawStart: game.rngDrawStart,
+      rngDraws: game.rngDrawStart + game.rngDrawCount,
+      segmentCount: 1,
+      directiveIds: [],
+      pendingInterventionId: null,
+      createdAt: game.playedAt,
+      updatedAt: game.playedAt,
+    };
+    const duplicateSession: FootballWorld = {
+      ...base,
+      football: {
+        ...base.football,
+        gameSessions: [session, session],
+      },
+    };
+    expect(codes(duplicateSession)).toContain('DUPLICATE_FOOTBALL_TRUTH');
+
+    const intervention = {
+      id: recordId('audit-live-intervention'),
+      sessionId: recordId('audit-missing-session'),
+      fixtureId: fixture.id,
+      sourcePlayId: null,
+      organizationId: fixture.homeOrganizationId,
+      category: 'workload_usage',
+      triggerKind: 'audit',
+      situationFacts: {},
+      sourceRecordIds: [],
+      requiredRights: ['execute'],
+      legalActionKeys: ['protect'],
+      defaultPolicyRef: null,
+      status: 'pending' as const,
+      resolutionReceiptId: null,
+      resolvedActionKey: null,
+      createdAt: game.playedAt,
+      resolvedAt: null,
+    };
+    const orphanIntervention: FootballWorld = {
+      ...base,
+      football: {
+        ...base.football,
+        gameInterventions: [intervention],
+      },
+    };
+    expect(codes(orphanIntervention)).toContain('INVALID_LIVE_GAME_STATE');
+  });
 });

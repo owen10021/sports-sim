@@ -2,3 +2,4 @@ da67913b6d2cbeea39424120129930cbb2fa4e9a673a3df7e45b6e8f51d44683  package-a-worl
 68a6bbc87cecc252a6695be284bf0ba0796a3d383388c561d3f5dd5352b86d84  package-b-world-v2-snapshot.json
 1cd132df373ccabdf5093079fed48d35ed1854807729edf1c505dffcad44aafe  package-c-world-v3-snapshot.json
 8c7a96f497a097736def54cd9c8de117ce0ebc5571559095e4845f88208809df  package-d-world-v4-snapshot.json
+5a66d68905756d7b621b7d164881f4c143b4f6472a0bc6c4033785f982a870b3  package-e-world-v5-snapshot.json

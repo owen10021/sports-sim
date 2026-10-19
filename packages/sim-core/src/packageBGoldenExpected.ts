@@ -16,7 +16,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
   "revision": 20,
   "eventCount": 33,
   "rngDraws": 3,
-  "fingerprint": "e38048d01a6acc7a1ff3fe4fb492a1bcf384fce956b4ef6b23c97cb796dd0993",
+  "fingerprint": "ed42c0a509d5e76c9dbddd4b64f650c66547127385881806705cb82561ee05f3",
   "eventChainHead": "934b6d86fe79af00c6de40da67e64e1b4bdb7039701c7c45af1598a61ed4f9d0",
   "keyRecordIds": {
     "publicClaim": "rec-000001",
@@ -43,7 +43,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 1,
       "rngDraws": 0,
-      "fingerprint": "1ee2baaeb77ad20fba247f2be9bd60d25eb7856be47f7bc7dec8c4c7ff5c77f8",
+      "fingerprint": "9c7fcb262ea89d6fc6abc09aae9fec5184a811044dd8325ce9f3cf9bdbb82c76",
       "chainHead": "97bb1ecc29b5d8e2d4521f1d52f7fa2bfe454a79b34046c670cc423949ef8b2f"
     },
     {
@@ -51,7 +51,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 2,
       "rngDraws": 0,
-      "fingerprint": "ba6b19157c5363f20042fc482c181882401a1a987a23232af08a1436059f4c07",
+      "fingerprint": "3662d13c7153aa17710ef858d3e3c802863d8cc5c798e742f555e85ab1376b0d",
       "chainHead": "53e568ef5d2bdc3efb9a7373767c73c11657878369478973e429958e5276e239"
     },
     {
@@ -59,7 +59,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 3,
       "rngDraws": 0,
-      "fingerprint": "869ddd2892fb6bdae720a2025beb0c8cf54252b6934467c4244918250be9e1e7",
+      "fingerprint": "9c1916db1c818ffcfe2f498367466cceb6a9f720dc1b3150a5580aef8c2bee1a",
       "chainHead": "e1842ca2e28aa550dbcc7253473a50a4b84c8054e76482781a815f28254ab3b1"
     },
     {
@@ -67,7 +67,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 4,
       "rngDraws": 0,
-      "fingerprint": "7a1472b9b726dfcc02a92caa6f042398b45b94bf5dc96ef4a061570f7a1aaffc",
+      "fingerprint": "b62f7b270a9bc799f2ffea7193eabac3b9efb6e3a3ad6cfc1a2fef07daf6cf03",
       "chainHead": "165cb07ccbf67b82d6c38e1db0f40bfb91d053e5e1e4d11657ececbdbfc6a8dd"
     },
     {
@@ -75,7 +75,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 5,
       "rngDraws": 0,
-      "fingerprint": "6d3ba3d70fb1f77270650112141642fd01139f814fbe12b64babad825c99ad80",
+      "fingerprint": "2865e5256feb53fedfeb6e8101b0af8ee92492110386605b3be092a7efe171ed",
       "chainHead": "5ee8562d5fc41ba2880407b0e728bdc6b52727e7593162736dc53eb983ac6d34"
     },
     {
@@ -83,7 +83,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 6,
       "rngDraws": 0,
-      "fingerprint": "e0590784b780fc6db9b31a646e93fb1f13d4be499f7e1e53a354dc6e6bf983f6",
+      "fingerprint": "a9bc0520f43d70df0870871a2716508eef12bfef13477b363b942f4a2e8015e2",
       "chainHead": "a6690dc885dd3e29c8a2abfc44594431a8be1374502e64f11162a9b1b32fa6b8"
     },
     {
@@ -91,7 +91,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 7,
       "rngDraws": 0,
-      "fingerprint": "29a4795d10a9c780780235ce3fa4162d50830859e843d4703ae4d51d4eaa23e2",
+      "fingerprint": "db0b49593190c88cca7d8ba94c9652c5d799d8609e2903bb3269db8262b520df",
       "chainHead": "006ba7d20d2213a7a212fb7bd03142c617bbdb262322e767d5ee6a9dfe98a3af"
     },
     {
@@ -99,7 +99,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 8,
       "rngDraws": 0,
-      "fingerprint": "bbe7ed535034bbdaa10b5938f123dd420f533fab71af43046ea40cf9395e18e4",
+      "fingerprint": "90d1833bf7f0babca7b3b4719c5cde1ed07bd1faf2d338d4abcae0355a7fbafd",
       "chainHead": "814d6c646e9753eeaa8f5453d94b399154a0dbc607c63a2ab8dd0f8ce8c8cd02"
     },
     {
@@ -107,7 +107,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 9,
       "rngDraws": 0,
-      "fingerprint": "ab9f9c7206acaea0b6ef8d5743959fd31da486380a76c4b39cf60e078ab0d204",
+      "fingerprint": "dd6e9a29309e3560c158e128bb7ead95b19aab64c8af6064ca50d375941e6305",
       "chainHead": "22121ea0a057436a34dbe73104d2abeb2dd4dce4c8412f8ae34709442e2fead6"
     },
     {
@@ -115,7 +115,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 10,
       "rngDraws": 0,
-      "fingerprint": "ab8197f4377b0622b583226493e5da4e807796d7d1b32ade59ca5d3112cfaf83",
+      "fingerprint": "aeab941e0aca3a871a9a0564aa3e311e339ff5549c2f89fa96767ba19400be2e",
       "chainHead": "9f0d40c6678e86eed18f0dbb0fa67c674184739dfc5c2497e4302ee960e64730"
     },
     {
@@ -123,7 +123,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 11,
       "rngDraws": 3,
-      "fingerprint": "819a76c471e3d270b7e085aac0017de29ff55becf762a541e4836f08a4820985",
+      "fingerprint": "24558f1cbb1371dd09576f5457f977bfe74ddd06da77107a0f7edada02eafaf4",
       "chainHead": "ab120e1df67107793881fb32b951c0325073c93b9d72030a9bc805733a2c4844"
     },
     {
@@ -131,7 +131,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "DUPLICATE_COMMAND",
       "revision": 11,
       "rngDraws": 3,
-      "fingerprint": "819a76c471e3d270b7e085aac0017de29ff55becf762a541e4836f08a4820985",
+      "fingerprint": "24558f1cbb1371dd09576f5457f977bfe74ddd06da77107a0f7edada02eafaf4",
       "chainHead": "ab120e1df67107793881fb32b951c0325073c93b9d72030a9bc805733a2c4844"
     },
     {
@@ -139,7 +139,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "STALE_REVISION",
       "revision": 11,
       "rngDraws": 3,
-      "fingerprint": "819a76c471e3d270b7e085aac0017de29ff55becf762a541e4836f08a4820985",
+      "fingerprint": "24558f1cbb1371dd09576f5457f977bfe74ddd06da77107a0f7edada02eafaf4",
       "chainHead": "ab120e1df67107793881fb32b951c0325073c93b9d72030a9bc805733a2c4844"
     },
     {
@@ -147,7 +147,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 12,
       "rngDraws": 3,
-      "fingerprint": "81730e010dd81fe0e5cab97475f6a001b329c96416984889d2b0acf96e0b0df1",
+      "fingerprint": "9c92f53cd0d4b117f46851f9475c3a0ffba2cd6460ac0443d42fd35cb22c9abb",
       "chainHead": "37b8c703ac94ba87ffc82c731f8b6b46d3a3b7534799aa3c8da28b56a65ee558"
     },
     {
@@ -155,7 +155,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 13,
       "rngDraws": 3,
-      "fingerprint": "2df21e9745966b26777532c380c7406ac081041b7cabc95417ac5d493501d9c2",
+      "fingerprint": "213a0b82c224e77101dd273912dd5963672394c01f86805612a0aa30397a75af",
       "chainHead": "c4f88ce8da78ea8e6eea161e021f40dfebe2b8c12534177ea82a29811369f66f"
     },
     {
@@ -163,7 +163,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 14,
       "rngDraws": 3,
-      "fingerprint": "85857757e687f8175ee62c7d4fb8f816f633861d5133ba92f70d99bffc19a65b",
+      "fingerprint": "2320ee6ee6380ece0406bd4e83fd8aa9503219b6fb1288c9b6e3f649b023a2df",
       "chainHead": "baca23d11d96e92a6bc8b16e408bf346e175430faf59ceba1d44a93e8dd22994"
     },
     {
@@ -171,7 +171,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 15,
       "rngDraws": 3,
-      "fingerprint": "ca748917caefb4282c728aa2eaef4b1fc69d42173c47c17ce65d70e864f999cc",
+      "fingerprint": "0d32d0d08af1a7bff1bd21c1679f1d78d75636ac342a28de345cfe9152cdeaff",
       "chainHead": "141769d6b372c6ea08dc5d0c3ff91ae60b63016466b203e5589bee632ec4c4ed"
     },
     {
@@ -179,7 +179,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 16,
       "rngDraws": 3,
-      "fingerprint": "60a3544348711a259195a9fd77e2b8c72cbadff8f2019f93d220e79f949c6e58",
+      "fingerprint": "fa768af7236661b21e628bad2b1bfa8dea5b96069e8132b19d3f0a416bcae808",
       "chainHead": "0066c05c8fce685c147c4f13aa1ff3bd966b2a53dc203d125927b14a905951d5"
     },
     {
@@ -187,7 +187,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "INVALID_PAYLOAD",
       "revision": 16,
       "rngDraws": 3,
-      "fingerprint": "60a3544348711a259195a9fd77e2b8c72cbadff8f2019f93d220e79f949c6e58",
+      "fingerprint": "fa768af7236661b21e628bad2b1bfa8dea5b96069e8132b19d3f0a416bcae808",
       "chainHead": "0066c05c8fce685c147c4f13aa1ff3bd966b2a53dc203d125927b14a905951d5"
     },
     {
@@ -195,7 +195,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 17,
       "rngDraws": 3,
-      "fingerprint": "8eeaa8c5440fb291cd7ad65ad589eb0aa709b8f112474a3321e3997743a88a31",
+      "fingerprint": "dc5ce91fda53fa0e3da510342413322d3850df0d1a5afd8ef123188a63f5a37a",
       "chainHead": "e1e4dce5658c436a8dbeb63a35b396da3343fe33949b107203e5c6ef192884d3"
     },
     {
@@ -203,7 +203,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 18,
       "rngDraws": 3,
-      "fingerprint": "d5512781c1b915437741615d299d951c803eed5ff7b471f9904f8d41f2d9f7f7",
+      "fingerprint": "26d92d128b5c4c7e3af5dbad1911358a71da4e894142d7b987c03b49077e61eb",
       "chainHead": "b23341a80625da1ba24e0fdad422023d559b61161f265e529e9dbaf748900ff2"
     },
     {
@@ -211,7 +211,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 19,
       "rngDraws": 3,
-      "fingerprint": "1d4ff5d252379736620b197a43dd3167ae9ad62a3b1a9a4fedc4132209c0e7b2",
+      "fingerprint": "6c0f29ec7741d0f4b7254e32501a8bbc0958fc19d50724ed4f30c986a2115020",
       "chainHead": "8538c862a79ba3c99b6f0421bcc59d05ff83cceb8a51b6272d57096a6b9d8838"
     },
     {
@@ -219,7 +219,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "committed",
       "revision": 20,
       "rngDraws": 3,
-      "fingerprint": "e38048d01a6acc7a1ff3fe4fb492a1bcf384fce956b4ef6b23c97cb796dd0993",
+      "fingerprint": "ed42c0a509d5e76c9dbddd4b64f650c66547127385881806705cb82561ee05f3",
       "chainHead": "934b6d86fe79af00c6de40da67e64e1b4bdb7039701c7c45af1598a61ed4f9d0"
     },
     {
@@ -227,7 +227,7 @@ export const PACKAGE_B_EXPECTED: PackageBResult = {
       "outcome": "INSUFFICIENT_AUTHORITY",
       "revision": 20,
       "rngDraws": 3,
-      "fingerprint": "e38048d01a6acc7a1ff3fe4fb492a1bcf384fce956b4ef6b23c97cb796dd0993",
+      "fingerprint": "ed42c0a509d5e76c9dbddd4b64f650c66547127385881806705cb82561ee05f3",
       "chainHead": "934b6d86fe79af00c6de40da67e64e1b4bdb7039701c7c45af1598a61ed4f9d0"
     }
   ]

@@ -1,21 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
-  DOMAIN_STATE_KEYS,
-  PACKAGE_C_DOMAIN_STATE_KEYS,
-  PACKAGE_D_DOMAIN_STATE_KEYS,
   PACKAGE_E_DOMAIN_STATE_KEYS,
-  WORLD_MODEL_VERSION,
   InvalidWorldModelError,
   UnsupportedWorldModelVersionError,
   createWorld,
   fingerprintLegacyPackageDWorld,
+  fingerprintLegacyPackageEWorld,
   fingerprintWorld,
   isLegacyPackageDWorld,
+  isLegacyPackageEWorld,
   migrateLegacyPackageDWorld,
+  migrateLegacyPackageDWorldToModel5,
+  migrateLegacyPackageEWorld,
   requireCurrentWorld,
   worldModelProblems,
   type FootballWorld,
   type LegacyPackageDWorld,
+  type LegacyPackageEWorld,
 } from '../src/index';
 import { fixedIdSource, makeRuleset, makeSeed } from './helpers';
 
@@ -39,24 +40,13 @@ const asModel4 = (w: FootballWorld): LegacyPackageDWorld => {
   return copy as LegacyPackageDWorld;
 };
 
-describe('current world model (v5)', () => {
-  it('declares model 5 and appends exactly the football domain', () => {
-    const w = build();
-    expect(WORLD_MODEL_VERSION).toBe(5);
-    expect(w.worldModelVersion).toBe(5);
-    expect(Object.keys(DOMAIN_STATE_KEYS)).toEqual([
-      ...Object.keys(PACKAGE_C_DOMAIN_STATE_KEYS),
-      ...Object.keys(PACKAGE_D_DOMAIN_STATE_KEYS),
-      ...Object.keys(PACKAGE_E_DOMAIN_STATE_KEYS),
-    ]);
+describe('legacy Package E world model (v5)', () => {
+  it('retains exactly the six Package E football collections', () => {
     expect(PACKAGE_E_DOMAIN_STATE_KEYS.football).toEqual(E_COLLECTIONS);
-    expect(DOMAIN_STATE_KEYS.football).toEqual(E_COLLECTIONS);
-  });
-
-  it('creates empty deeply frozen football state and fingerprints with current semantics', () => {
-    const a = build();
-    const b = build();
-    expect(a.football).toEqual({
+    const legacy = migrateLegacyPackageDWorldToModel5(asModel4(build()));
+    expect(legacy.worldModelVersion).toBe(5);
+    expect(Object.keys(legacy.football)).toEqual(E_COLLECTIONS);
+    expect(legacy.football).toEqual({
       fixtures: [],
       designations: [],
       gamePlans: [],
@@ -64,63 +54,54 @@ describe('current world model (v5)', () => {
       plays: [],
       causalLinks: [],
     });
-    expect(Object.isFrozen(a.football)).toBe(true);
-    for (const key of E_COLLECTIONS)
-      expect(Object.isFrozen(a.football[key])).toBe(true);
-    expect(worldModelProblems(a)).toEqual([]);
-    expect(fingerprintWorld(a)).toBe(fingerprintWorld(b));
-    expect(fingerprintLegacyPackageDWorld(asModel4(a))).not.toBe(
-      fingerprintWorld(a),
+  });
+
+  it('recognizes genuine model 5 as legacy E with frozen v5 fingerprint semantics', () => {
+    const model4 = asModel4(build());
+    const legacy = migrateLegacyPackageDWorldToModel5(model4);
+    expect(isLegacyPackageDWorld(model4)).toBe(true);
+    expect(isLegacyPackageEWorld(legacy)).toBe(true);
+    expect(fingerprintLegacyPackageDWorld(model4)).not.toBe(
+      fingerprintLegacyPackageEWorld(legacy),
+    );
+    expect(fingerprintLegacyPackageEWorld(legacy)).toBe(
+      fingerprintLegacyPackageEWorld(legacy),
     );
   });
 
-  it('recognizes model 4 only as legacy D and migrates by adding empty football only', () => {
-    const current = build();
-    const legacy = asModel4(current);
-    expect(isLegacyPackageDWorld(legacy)).toBe(true);
+  it('chains model 4 through exact model 5 before current model 6', () => {
+    const model4 = asModel4(build());
+    const model5 = migrateLegacyPackageDWorldToModel5(model4);
+    const direct = migrateLegacyPackageDWorld(model4);
+    const chained = migrateLegacyPackageEWorld(model5);
+    expect(direct).toEqual(chained);
+    expect(direct.worldModelVersion).toBe(6);
+    expect(direct.football.gameSessions).toEqual([]);
+    expect(direct.football.gameInterventions).toEqual([]);
+  });
+
+  it('treats model 5 as legacy at the load boundary rather than current', () => {
+    const legacy = migrateLegacyPackageDWorldToModel5(asModel4(build()));
     expect(worldModelProblems(legacy).length).toBeGreaterThan(0);
-    const migrated = migrateLegacyPackageDWorld(legacy);
-    expect(migrated.worldModelVersion).toBe(5);
-    expect(migrated.football).toEqual({
-      fixtures: [],
-      designations: [],
-      gamePlans: [],
-      games: [],
-      plays: [],
-      causalLinks: [],
-    });
-    const migratedSansE = clone(migrated);
-    delete migratedSansE.football;
-    migratedSansE.worldModelVersion = 4;
-    expect(migratedSansE).toEqual(clone(legacy));
-    expect(migrated.rng).toEqual(legacy.rng);
-    expect(migrated.revision).toBe(legacy.revision);
-    expect(migrated.nextIds).toEqual(legacy.nextIds);
-  });
-
-  it('migration is deterministic, event-free by construction, and requireCurrentWorld uses it', () => {
-    const legacy = asModel4(build());
-    expect(migrateLegacyPackageDWorld(legacy)).toEqual(
-      migrateLegacyPackageDWorld(legacy),
-    );
-    expect(requireCurrentWorld(legacy)).toEqual(
-      migrateLegacyPackageDWorld(legacy),
+    const current = requireCurrentWorld(legacy);
+    expect(current.worldModelVersion).toBe(6);
+    expect(fingerprintWorld(current)).not.toBe(
+      fingerprintLegacyPackageEWorld(legacy),
     );
   });
 
-  it('fails closed on incomplete model 4, malformed football, and future model 6', () => {
-    const legacy = clone(asModel4(build()));
-    delete legacy.medical;
-    expect(isLegacyPackageDWorld(legacy)).toBe(false);
-    expect(() => requireCurrentWorld(legacy)).toThrow(InvalidWorldModelError);
-
-    const current = clone(build());
-    current.football.plays = {};
-    expect(worldModelProblems(current).length).toBeGreaterThan(0);
-    expect(() => requireCurrentWorld(current)).toThrow(InvalidWorldModelError);
+  it('fails closed on malformed model 5 and future model 7', () => {
+    const malformed = clone(
+      migrateLegacyPackageDWorldToModel5(asModel4(build())),
+    ) as LegacyPackageEWorld & { football: Record<string, unknown> };
+    (malformed.football as Record<string, unknown>).gameSessions = [];
+    expect(isLegacyPackageEWorld(malformed)).toBe(false);
+    expect(() => requireCurrentWorld(malformed)).toThrow(
+      InvalidWorldModelError,
+    );
 
     const future = clone(build());
-    future.worldModelVersion = 6;
+    future.worldModelVersion = 7;
     expect(() => requireCurrentWorld(future)).toThrow(
       UnsupportedWorldModelVersionError,
     );

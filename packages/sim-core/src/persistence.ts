@@ -13,11 +13,13 @@ import {
   fingerprintLegacyPackageBWorld,
   fingerprintLegacyPackageCWorld,
   fingerprintLegacyPackageDWorld,
+  fingerprintLegacyPackageEWorld,
   futureWorldModelVersion,
   isLegacyPackageAWorld,
   isLegacyPackageBWorld,
   isLegacyPackageCWorld,
   isLegacyPackageDWorld,
+  isLegacyPackageEWorld,
   worldModelProblems,
   type StoredWorld,
 } from './worldModel';
@@ -210,8 +212,11 @@ export const verifySnapshot = (value: unknown): SnapshotVerification => {
   const legacyB = isLegacyPackageBWorld(world);
   const legacyC = isLegacyPackageCWorld(world);
   const legacyD = isLegacyPackageDWorld(world);
+  const legacyE = isLegacyPackageEWorld(world);
   const modelProblems =
-    legacyA || legacyB || legacyC || legacyD ? [] : worldModelProblems(world);
+    legacyA || legacyB || legacyC || legacyD || legacyE
+      ? []
+      : worldModelProblems(world);
   if (modelProblems.length > 0) {
     return {
       ok: false,
@@ -241,7 +246,9 @@ export const verifySnapshot = (value: unknown): SnapshotVerification => {
           ? fingerprintLegacyPackageCWorld(world)
           : legacyD
             ? fingerprintLegacyPackageDWorld(world)
-            : fingerprintWorld(world as FootballWorld);
+            : legacyE
+              ? fingerprintLegacyPackageEWorld(world)
+              : fingerprintWorld(world as FootballWorld);
     if (fingerprint !== s.worldFingerprint)
       reasons.push('worldFingerprint mismatch');
   } catch (e) {

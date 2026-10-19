@@ -21,7 +21,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
     draws: 82,
   },
   fingerprint:
-    'e9cdfe38f624711fc4f5cb8395124f70101a17daa1eb90024270fb22e7eb03a9',
+    '8ed1175dfda98bf308b6bfa9c736c5187c32ddd51cb87c6be32300abeda73274',
   eventChainHead:
     'e692b2516edefdaf1475e212cfe90b0d671d0cd77353fbba476afc443215e483',
   auditErrorFindings: {
@@ -131,7 +131,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 1,
       rngDraws: 0,
       fingerprint:
-        'f954cd8aa7c01561fab28716a1f71eb97053d013d69efb61f4278c4fed93f1d1',
+        '4e8f8f4272d56e2f64e0adfda37473a2bd5001b88e76dd5daf045ae168399107',
       chainHead:
         'cb7b6b57fdbf8601ec83ffe42ebded39941dd8740ecd88f4e7339486ab4de030',
       stateUnchanged: false,
@@ -143,7 +143,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 2,
       rngDraws: 0,
       fingerprint:
-        '12bf258633e81d25a47a67c2855ca5a74eb1107cb85eb2722b0c9ce2a1019cc3',
+        '8709bdb848665a1c9488871de78bc3e6f6ebc2a1d303e0bec45ebc29a2ebf489',
       chainHead:
         'af6bf1f5747fb7b77725ddaee6292637a32591decacf91cf6ab385171380a543',
       stateUnchanged: false,
@@ -155,7 +155,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 3,
       rngDraws: 0,
       fingerprint:
-        '90b92c1be9d0c98e3eed9e11e11c73766539ff75e0670a0a094f016cb7f33378',
+        '5a56b3b43e83f094c359752386d19b2c33115f4df41117d5b0a4982f5b17699b',
       chainHead:
         'de0de5c63691d7805a0d7ff882b22ad5e648affd29f514f9abd511b59b7e6f19',
       stateUnchanged: false,
@@ -167,7 +167,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 3,
       rngDraws: 0,
       fingerprint:
-        '90b92c1be9d0c98e3eed9e11e11c73766539ff75e0670a0a094f016cb7f33378',
+        '5a56b3b43e83f094c359752386d19b2c33115f4df41117d5b0a4982f5b17699b',
       chainHead:
         'de0de5c63691d7805a0d7ff882b22ad5e648affd29f514f9abd511b59b7e6f19',
       stateUnchanged: true,
@@ -179,7 +179,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 4,
       rngDraws: 0,
       fingerprint:
-        '1344ea648dd644df4e78b6826a82bd78c94ccfdb748b9c25cfab02b1a5e6d5d7',
+        '714bb6535cc8297949c121699b90ce45f44a751bffd5db3c139932d69fc7bd3e',
       chainHead:
         '1e106aee8aa310b7aa99992608ad90af9dd17789727fd1042455cdb7f185762b',
       stateUnchanged: false,
@@ -191,7 +191,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 5,
       rngDraws: 0,
       fingerprint:
-        '21d40c61e0868c6d5718373a81826697aa2cb49c157ce9041902f37591817597',
+        'b3a21335600e324984c960a1bbed8e6d598eb899d9b4628d36cdf5641f3d53c1',
       chainHead:
         '492aa78c1949c49d46e3f80ee55ed1b90024bed3386beb6bbab7f148218575f6',
       stateUnchanged: false,
@@ -203,7 +203,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 6,
       rngDraws: 0,
       fingerprint:
-        '80e14b011ee5e55d2073b6a895c84cd202d975aea3503ab95ea1a5fc459336f6',
+        'dbe66fa865c17b38e9c1a502e46e211f1411304880250044a052f0e51e016547',
       chainHead:
         'd4ab302ded821d0bc7bf5e47148ccc28fa7f6a973fea4c6eab904b6364f5c2d4',
       stateUnchanged: false,
@@ -215,7 +215,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 7,
       rngDraws: 0,
       fingerprint:
-        '076bf4bceec9929c1c471f6ecfa4cf20a00eae1d92d66809ef1f2398e42cc1d2',
+        'b5a49edede0768d1d26cf82a1977746b4cd53c8b183cb21ce0a39c9a8f27d9ba',
       chainHead:
         '39eb093e7729da28dd33cb2ab8d866f1642ae00cebbc0600e04a5be6ffa3b168',
       stateUnchanged: false,
@@ -227,7 +227,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 8,
       rngDraws: 0,
       fingerprint:
-        '8393aadc9bf8842992de24a418857d284b5d59977b455647f644200ddc366b45',
+        '5bd9dffce75fa9e735b4b3c61382725085c02351feb3329271bd53f70b02efaf',
       chainHead:
         '4fabdf7c67bb76cf6eba3f682c6c390870ba823561fe7b02916200674244fc36',
       stateUnchanged: false,
@@ -239,7 +239,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 9,
       rngDraws: 0,
       fingerprint:
-        '51797250e0b804bd3311b37c45bcc396e66be572dbd4c5fabadd0910670954fa',
+        'dbe129665efba524ecb4ebcef34d968bf12ff03121f4fa39347ca4b73d8fc827',
       chainHead:
         'daa5e05d542017dbd7b7663e61e43fdcb8dee804e0dc66db8038f54f6bf43ec3',
       stateUnchanged: false,
@@ -251,7 +251,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 10,
       rngDraws: 0,
       fingerprint:
-        '3290b3213f0bcb8f2e2707a98b60ab0b0e88077b90502ef5a915533898ff7d1b',
+        '0f884f119df465df1c1214015c49a02e4f018bbfe0450c547e0d4035bcde308d',
       chainHead:
         '09034a1aa2a4e86e9f79c3c924d4753b68acc03644d3d6ee566c8e0af1750345',
       stateUnchanged: false,
@@ -263,7 +263,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 11,
       rngDraws: 0,
       fingerprint:
-        'e49e8008f307b7417d10e65dced3ce91c1e4d91b249e87c52046736da2f6bae2',
+        '838bd37be271bbf31079b5927d5615a0e80663a599ad979843615d57a897f395',
       chainHead:
         '479e0b979a4b8e430c504598e11538b6bd3eae28b8aad8ba3b48c8ecd8db1d7d',
       stateUnchanged: false,
@@ -275,7 +275,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 12,
       rngDraws: 0,
       fingerprint:
-        '7c91be676555441d8721f5b93bddfd1a04b173474d2a6cd65bf5000b698b7f25',
+        'f4c14a55f37917acd67eaa833684076c1a7876e260ce19e02416568d0739aa6e',
       chainHead:
         'f809c293932810b5ab4de8b1f9e3126cc607aabdc8440768b06481f3d2dad01c',
       stateUnchanged: false,
@@ -287,7 +287,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 13,
       rngDraws: 0,
       fingerprint:
-        'd29e1b5f79c4f4e8232ef2781c335730955550e06b9997050db688c8d9dd2469',
+        '8bcbf8633f98e9da6497079f8ef49aea840fbd5309bf2cc8406fc345968a4a4d',
       chainHead:
         '9155f8703dad1808933a2fc6e74cb34c57105dc5e7d92223d48da5474af2b530',
       stateUnchanged: false,
@@ -299,7 +299,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 14,
       rngDraws: 0,
       fingerprint:
-        '61e86c004a6b19ff4cf85418d7f8a0e730e095e473294d586a0e9fd2ac1ecc79',
+        '5da9d11d834e6ce6fc95ac692affc81912cd002f0c085cf748996127f3d849d5',
       chainHead:
         '6857609a881848c1774cf163feeb1b669c687cf9bc47a775e0ce59748478bd27',
       stateUnchanged: false,
@@ -311,7 +311,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 15,
       rngDraws: 0,
       fingerprint:
-        'a1d4994903ec06493ede8451109e87c7982ac135f9a188892cca6d1ebbe2b159',
+        '2a917db63cbd51a4116b170f3f8dd58c4a173277fff0a36ac4836ae60442a216',
       chainHead:
         '2e7a07ecbeca1fc7e108fd7e083f50396b8cd703d8fa327cf127e077951acc6f',
       stateUnchanged: false,
@@ -323,7 +323,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 16,
       rngDraws: 0,
       fingerprint:
-        'b58ccd0aea61082a31c81734d43a8e3ef682937cdd0b73c740a27ad8e7ecd233',
+        'f30d63e0810be9b79a2b00d8791f08599f70500299b447d6e1392a8ad572bd5f',
       chainHead:
         'f7d4e5440039493b93466a95cf2d3711f89119e8c5c3d02961bc3527f4fbeb81',
       stateUnchanged: false,
@@ -335,7 +335,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 17,
       rngDraws: 16,
       fingerprint:
-        'd7f8e9848a8ce28bae953076943b72e6019426f7d8062ee3c2acc60d367f6a3d',
+        '36e7738db94d442647a55d3b9ca8e49df5746fd1a9d583c178e3715902135d50',
       chainHead:
         '0e03aceb8cf2751e036e0c4bb28e66d0f929c868c39d960d1989483bdcc9a535',
       stateUnchanged: false,
@@ -347,7 +347,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 18,
       rngDraws: 18,
       fingerprint:
-        '161247dbce24c7ba8f6247cf24495ab1a4ea2756bfea04aeb1172f5b79fd7672',
+        '2e02d0437eadc5cb3fa772cc8fd55def7911f737a40f79a13bc5b9d979a1d0e8',
       chainHead:
         '1213f97afbb2a4ebbab2c2ba288af0e449b4d23bbe50e0d8193d95cf929ac804',
       stateUnchanged: false,
@@ -359,7 +359,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 19,
       rngDraws: 34,
       fingerprint:
-        'd4a0591f8e5a309402f3be003c3fa1e1237118891e6f8010f5fc1b90a191ffa6',
+        '96215d71dedff5cd97cce01b00ddee85bae35736554aebdfcfde93f51a8e2d07',
       chainHead:
         '5f5e1ab5af064aeafab7b40e27895134919f45bbbeea0c9c397773f738e985d7',
       stateUnchanged: false,
@@ -371,7 +371,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 20,
       rngDraws: 36,
       fingerprint:
-        '6f6296c2b8eae809512c1d66d7fff1849c74c5e01dc142ebdaec6f0af194b46e',
+        'f7a85ed6515e3c7cbe93262032ea073ea058cec9dac493bde4eb35e29098c3ec',
       chainHead:
         'f3c27112deff6c668c442372d9fcf9b7ee4c99d0f9bd49c2716401f2d6e7e0e8',
       stateUnchanged: false,
@@ -383,7 +383,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 21,
       rngDraws: 36,
       fingerprint:
-        '9efcec4095679d4c8d0c1580d97b1391cac96062253413a5956f285ad333d32e',
+        'e4941f62b1bb17c2a2c069fac1a64428822932e331475f04d4fd7a56bc0725c2',
       chainHead:
         '99c42c82bb498375d8153254704424fe77762522c21a8e2e0e208c61e994b9f0',
       stateUnchanged: false,
@@ -395,7 +395,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 22,
       rngDraws: 36,
       fingerprint:
-        '72f8d39e69b2448d19bad69a46600a931937e0c0c96894d6b9b68f3356954d84',
+        '8b7718fb4a7ac6d3ffcb88b901aa0c679d73fb12b7f0cce4c33a97539ff35939',
       chainHead:
         'd13cb7e21de041db79985c9a811438e08c65b2174bc0a15db0a2beeb8490a1e5',
       stateUnchanged: false,
@@ -407,7 +407,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 23,
       rngDraws: 36,
       fingerprint:
-        '7e44fe0180b33f9d4ddb8eb23e7ec991ea01f52ae0f6b53637da878c6d1a8a0f',
+        'd520bee17bf0b5d4b5fbcf8b536e79d60b5dd315d2ad1f7554914bedeff93bb0',
       chainHead:
         '98f8af96f3f5fd212fa54811d4e94cfcdfc5abb3f6b0aaf083d5833618ad1fc4',
       stateUnchanged: false,
@@ -419,7 +419,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 24,
       rngDraws: 36,
       fingerprint:
-        'a0592d7ecc7b46e78bbac0bb72f533a4632a1cce604bc3df17fb14dbae7198b9',
+        '17418ea0e7a08a4512413adb3ea0c0aa0cbf99551f8eafe39d69460aabe3c375',
       chainHead:
         '664667528d8059c203f2a3e5a03efa92d6f3cdcfc2327500738ef79bc4ed37a6',
       stateUnchanged: false,
@@ -431,7 +431,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 25,
       rngDraws: 36,
       fingerprint:
-        '45656eda61db46d8a161c554bb5a794328115144023f5e744c040ddbccee0e31',
+        '518b897356d2ca9769550df5e7e166c1c513394064a014ab220ef875edb4895b',
       chainHead:
         'b6b7538efee01fbbcd09979ed1044a3d04a12125a43f008117261d00d2ec50ef',
       stateUnchanged: false,
@@ -443,7 +443,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 26,
       rngDraws: 36,
       fingerprint:
-        '9a86dada9826437ebcd0f47e0ff57ec802c363ec361e7ba57b7dee6e4cc53219',
+        '698f7ea952d82aa55fdd2b95b5e0a73f138db04e9db59c48f5eee8481824734d',
       chainHead:
         '7c383ae42a721efe48aff0f2433595659e1e300a2732dc0a729f41badd4663fb',
       stateUnchanged: false,
@@ -455,7 +455,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 27,
       rngDraws: 36,
       fingerprint:
-        '654e461bbde19f62c9f8d6911ccf9c791921c79b72b44d80fd6fe9bfc964f2fd',
+        '470d57b831d24f678483062f87613f02bef3fa923d54ab4ffabc2a9256f48d26',
       chainHead:
         '3f400b278bdab523e62e0eedc055686c3dbae220ef8d613b5dcf758cdab84ef8',
       stateUnchanged: false,
@@ -467,7 +467,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 28,
       rngDraws: 36,
       fingerprint:
-        'abedc54c6ae1b1bc7df51f6818ead3b7a34dba7d5311e8c5f3ce777a36c074bd',
+        '10515a043ba714917c0a22f5efc486ee9e2a66d42bcc48914dfd2f180be2e7ab',
       chainHead:
         '48c836184420f155673a58f792b1920dd49ec775e2c7a50c4db0b982eedf71d4',
       stateUnchanged: false,
@@ -479,7 +479,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 29,
       rngDraws: 36,
       fingerprint:
-        '23548a05ebeb1165960bd54aac4a04b7b1422b442795933e83f6b4e026d6c467',
+        '611eb139e4c208f357689a4765021e59d43733f88efa46eea0c0af73e5f8269f',
       chainHead:
         '8f3bf69c5728f3eb9615059c0b5d2bd488f433725fce2c42110bd944b274371a',
       stateUnchanged: false,
@@ -491,7 +491,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 30,
       rngDraws: 36,
       fingerprint:
-        'd9e265fba03a15a42f07a4eadd89c4167410c882e2f5ac7fc7ff00fcf9ca4607',
+        '8619ab35c704bab4824b2169fa1b609f4287a773187a26a7a3434b4bab347ff0',
       chainHead:
         '2ccb1e41697524e026c3e68c906f725ba085a8b7dcf836961e6cbed12297ffa6',
       stateUnchanged: false,
@@ -503,7 +503,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 31,
       rngDraws: 36,
       fingerprint:
-        'e721341e5216d1bb8978892c72966038a923966d1acddd817038d517c2b71d78',
+        '96146a3f57dc6574b9e4aba243f32416a92dae31630a2faf1aa9cc29d7d19f84',
       chainHead:
         'eda59a779808e33f20dd93cf490e2082ed80d4823061ef2f76eb2488c171767d',
       stateUnchanged: false,
@@ -515,7 +515,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 32,
       rngDraws: 36,
       fingerprint:
-        '298448c3c82ddb958bc01fabdd83598b4d46b4f1bfbdb7a81585502774027a70',
+        'a9bde81ec619d71f47329a6a9b96c6008298b284ec9eda801d226240ba3e418a',
       chainHead:
         '5a5cd88e48fb74c87f241bfd78aa485854ac94f406f70ae941ec6535382b78bd',
       stateUnchanged: false,
@@ -527,7 +527,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 33,
       rngDraws: 53,
       fingerprint:
-        'd544b2879cd69fbef268abe6291f41f0c589717e754174f6bd29e3044b78c4d7',
+        'fc72a06efc0c75aeae32cd4e0a99619064c49abb721ba1a7d14b9e26803b9d81',
       chainHead:
         'f50905a2c2cd5d40ee776093b2637a61529565dcd0ae2416ec847eb46cb86d44',
       stateUnchanged: false,
@@ -539,7 +539,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 34,
       rngDraws: 53,
       fingerprint:
-        '91be4628771c5e7436301f55edceb2442abf104e025a6929860991afa521c597',
+        'fe0bc2777e8256a2aa9cc422718a2775f3557848d1d9f9110714ce21857348cb',
       chainHead:
         '9813146a4bec7c4a112b3125e5a08504f99139a95c5ddc0e38637dd5ee62b7bf',
       stateUnchanged: false,
@@ -551,7 +551,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 35,
       rngDraws: 53,
       fingerprint:
-        '8ebe89672f77e7ac4bf2a06a6ac40fac5b1e7fd30389832844515326629e64f4',
+        '3cc70e0f376d73b63dec0b8b9295f661e1bb0d1a31e8bb5991407c374a028015',
       chainHead:
         '2e1a494d9818145a21d5dec9106ee44e3dde1217b40a03f1664c9549b8532a64',
       stateUnchanged: false,
@@ -563,7 +563,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 36,
       rngDraws: 53,
       fingerprint:
-        'f917a70d882afcc7e9ebd95a259b933a77ee1c8ac65c9ee1637b712f4fac14f2',
+        '87a57d953cee66acc931b9bee9d726d54fae5b7b41547225cf3b722abbf788dd',
       chainHead:
         'eb392ac7f72bd016917b96dabd5bc4b88df292dab888a75e2c4ac96463a30534',
       stateUnchanged: false,
@@ -575,7 +575,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 37,
       rngDraws: 70,
       fingerprint:
-        'e4faddcfb45d6e33447daf558ba982e63015d7da94ba053668f23875778f9381',
+        '8706ad302c7640c0ddd5410a7b1bfa2c540ba223bb20d9fbb03c0f3089bfe2de',
       chainHead:
         'bfa34f87994fb549242e04d9b756899308d45ac34256b0b9b141e58c4d2312a5',
       stateUnchanged: false,
@@ -587,7 +587,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 38,
       rngDraws: 70,
       fingerprint:
-        '6eeb5408679c983d314d40cb50633049fa3abe32070e19f06dc7961314004356',
+        '2e7a4c91544c2034899231d64faf5b3d62fe3ca4b6c366fffee14dbf6116f0e9',
       chainHead:
         'f426f1a019753891c83055335e3b5116a02291a9f3250e38ee737ca4556c2ce0',
       stateUnchanged: false,
@@ -599,7 +599,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 39,
       rngDraws: 70,
       fingerprint:
-        '4eca7780c08bf8f505d8aed9121f81aa5538c330a1166700f3a54c031e70e0e1',
+        'fcad7cc081c10b5842599e70606740e3ec93752dd72c5e1885f34a9456973df0',
       chainHead:
         '0377f442cbd2953b8e231378dffb858b9938039f5260db6284405c191fa4831b',
       stateUnchanged: false,
@@ -611,7 +611,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 40,
       rngDraws: 70,
       fingerprint:
-        '6c898d914f3f4eadd344fee60dd8d384f19e3ec450f542480ab98534982a283c',
+        'cecdc9ceddec960f6ccdc663ea48c8275bfd7ee9e6d9ec11218afb17cc47d24f',
       chainHead:
         'ff12fafe34524e088c5cc76b2268992acf0da91282b35012d09bc250c6f34821',
       stateUnchanged: false,
@@ -623,7 +623,7 @@ export const PACKAGE_D_EXPECTED: PackageDResult = {
       revision: 41,
       rngDraws: 82,
       fingerprint:
-        'e9cdfe38f624711fc4f5cb8395124f70101a17daa1eb90024270fb22e7eb03a9',
+        '8ed1175dfda98bf308b6bfa9c736c5187c32ddd51cb87c6be32300abeda73274',
       chainHead:
         'e692b2516edefdaf1475e212cfe90b0d671d0cd77353fbba476afc443215e483',
       stateUnchanged: false,

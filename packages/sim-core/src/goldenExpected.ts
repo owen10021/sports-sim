@@ -18,7 +18,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
     6,
     7
   ],
-  "fingerprint": "2ad83a4ad28561ea78cae3d0d98c12df226d225aecac3bb5a981dd27d968fec0",
+  "fingerprint": "6ae8450f219d1971672941e59702b9fa1b04653214115357f2cedab46333e291",
   "eventChainHead": "d9c18cb91bcfe9f09afe2cbd58f154ceaea9cb65f7c0606c3c5a8e9729ff897a",
   "steps": [
     {
@@ -26,7 +26,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "committed",
       "revision": 1,
       "rngDraws": 1,
-      "fingerprint": "8e2f12415f87d13bf8c66a9f58c378167318c63a883a424659a39ffbf473e6cd",
+      "fingerprint": "090550462c1b932a88003edd44dbf40c316909f103c374cf69ad059844760621",
       "chainHead": "88527b7579aff9d4dead44d04099536268aacbbbf42a1d0fd256964f5d6078d1"
     },
     {
@@ -34,7 +34,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "committed",
       "revision": 2,
       "rngDraws": 7,
-      "fingerprint": "41afcda39f522f145ac2b509c49e2651d2395556bfead5a2ca6971ce58d7e538",
+      "fingerprint": "e110248612ce1f0a3a928eba2d677f448a4fb6fd959b073d046d3956e235ab00",
       "chainHead": "34b10c517f54ed5415408f6e8da4f6df175c529add900ec78c659e1836099a77"
     },
     {
@@ -42,7 +42,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "DUPLICATE_COMMAND",
       "revision": 2,
       "rngDraws": 7,
-      "fingerprint": "41afcda39f522f145ac2b509c49e2651d2395556bfead5a2ca6971ce58d7e538",
+      "fingerprint": "e110248612ce1f0a3a928eba2d677f448a4fb6fd959b073d046d3956e235ab00",
       "chainHead": "34b10c517f54ed5415408f6e8da4f6df175c529add900ec78c659e1836099a77"
     },
     {
@@ -50,7 +50,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "STALE_REVISION",
       "revision": 2,
       "rngDraws": 7,
-      "fingerprint": "41afcda39f522f145ac2b509c49e2651d2395556bfead5a2ca6971ce58d7e538",
+      "fingerprint": "e110248612ce1f0a3a928eba2d677f448a4fb6fd959b073d046d3956e235ab00",
       "chainHead": "34b10c517f54ed5415408f6e8da4f6df175c529add900ec78c659e1836099a77"
     },
     {
@@ -58,7 +58,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "INVALID_PAYLOAD",
       "revision": 2,
       "rngDraws": 7,
-      "fingerprint": "41afcda39f522f145ac2b509c49e2651d2395556bfead5a2ca6971ce58d7e538",
+      "fingerprint": "e110248612ce1f0a3a928eba2d677f448a4fb6fd959b073d046d3956e235ab00",
       "chainHead": "34b10c517f54ed5415408f6e8da4f6df175c529add900ec78c659e1836099a77"
     },
     {
@@ -66,7 +66,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "UNAUTHORIZED_ACTOR",
       "revision": 2,
       "rngDraws": 7,
-      "fingerprint": "41afcda39f522f145ac2b509c49e2651d2395556bfead5a2ca6971ce58d7e538",
+      "fingerprint": "e110248612ce1f0a3a928eba2d677f448a4fb6fd959b073d046d3956e235ab00",
       "chainHead": "34b10c517f54ed5415408f6e8da4f6df175c529add900ec78c659e1836099a77"
     },
     {
@@ -74,7 +74,7 @@ export const GOLDEN_EXPECTED: GoldenResult = {
       "outcome": "committed",
       "revision": 3,
       "rngDraws": 14,
-      "fingerprint": "2ad83a4ad28561ea78cae3d0d98c12df226d225aecac3bb5a981dd27d968fec0",
+      "fingerprint": "6ae8450f219d1971672941e59702b9fa1b04653214115357f2cedab46333e291",
       "chainHead": "d9c18cb91bcfe9f09afe2cbd58f154ceaea9cb65f7c0606c3c5a8e9729ff897a"
     }
   ]

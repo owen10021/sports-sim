@@ -9,7 +9,7 @@ import {
 } from './gameCast';
 import { reconcileFinalGame } from './footballStats';
 import { requireFootballRules } from './footballRules';
-import type { EntityId, RecordId } from './ids';
+import { isValidId, type EntityId, type RecordId } from './ids';
 import { currentRosterMembership } from './roster';
 import type { LeagueRulesetManifest } from './ruleset';
 import type { FootballWorld } from './world';
@@ -20,6 +20,7 @@ export const FOOTBALL_FINDING_CODES = [
   'PLAY_WITHOUT_GAME',
   'DUPLICATE_GAME_RESOLUTION',
   'DUPLICATE_FOOTBALL_TRUTH',
+  'INVALID_LIVE_GAME_STATE',
   'ILLEGAL_PARTICIPANT',
   'UNDESIGNATED_PARTICIPANT',
   'USAGE_EXCEEDS_MEDICAL_CLEARANCE',
@@ -503,6 +504,8 @@ export const auditFootballWorld = (
       world.football.games,
       world.football.plays,
       world.football.causalLinks,
+      world.football.gameSessions,
+      world.football.gameInterventions,
     ];
   for (const collection of duplicateCollections)
     for (const id of duplicateIds(collection))
@@ -511,6 +514,63 @@ export const auditFootballWorld = (
         'football collection contains a duplicate record id',
         [id],
       );
+
+  for (const session of world.football.gameSessions) {
+    const fixture = world.football.fixtures.find(
+      (candidate) => candidate.id === session.fixtureId,
+    );
+    const pending =
+      session.pendingInterventionId === null
+        ? null
+        : world.football.gameInterventions.find(
+            (candidate) => candidate.id === session.pendingInterventionId,
+          );
+    if (
+      !isValidId(session.id) ||
+      !isValidId(session.fixtureId) ||
+      !isValidId(session.gameId) ||
+      fixture === undefined ||
+      (fixture !== undefined &&
+        (session.homeOrganizationId !== fixture.homeOrganizationId ||
+          session.awayOrganizationId !== fixture.awayOrganizationId)) ||
+      (session.pendingInterventionId !== null &&
+        (pending === null ||
+          pending === undefined ||
+          pending.sessionId !== session.id))
+    )
+      add(
+        'INVALID_LIVE_GAME_STATE',
+        'live game session identity or pending intervention reference is invalid',
+        [session.id, session.fixtureId],
+      );
+  }
+
+  for (const intervention of world.football.gameInterventions) {
+    const session = world.football.gameSessions.find(
+      (candidate) => candidate.id === intervention.sessionId,
+    );
+    const fixture = world.football.fixtures.find(
+      (candidate) => candidate.id === intervention.fixtureId,
+    );
+    if (
+      !isValidId(intervention.id) ||
+      !isValidId(intervention.sessionId) ||
+      !isValidId(intervention.fixtureId) ||
+      !isValidId(intervention.organizationId) ||
+      session === undefined ||
+      fixture === undefined ||
+      (session !== undefined && intervention.fixtureId !== session.fixtureId) ||
+      (fixture !== undefined &&
+        intervention.organizationId !== fixture.homeOrganizationId &&
+        intervention.organizationId !== fixture.awayOrganizationId)
+    )
+      add(
+        'INVALID_LIVE_GAME_STATE',
+        'live game intervention identity does not match a valid session/fixture participant',
+        [intervention.id, intervention.sessionId],
+        intervention.organizationId,
+      );
+  }
 
   for (const link of world.football.causalLinks) {
     const play = world.football.plays.find(

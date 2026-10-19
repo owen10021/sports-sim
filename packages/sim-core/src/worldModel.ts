@@ -5,7 +5,11 @@ import { emptyAuthorityState, type AuthorityState } from './authority';
 import { emptyContractsState, type ContractsState } from './contracts';
 import { emptyDevelopmentState, type DevelopmentState } from './development';
 import { emptyMedicalState, type MedicalState } from './medical';
-import { emptyFootballState } from './football';
+import {
+  emptyFootballState,
+  emptyPackageEFootballState,
+  type PackageEFootballState,
+} from './football';
 import { emptyDecisionsState, type DecisionsState } from './decisions';
 import { emptyDraftState, type DraftState } from './draft';
 import { emptyInformationState, type InformationState } from './information';
@@ -33,9 +37,9 @@ import { SCHEMA_VERSION } from './provenance';
  * Version of the AUTHORITATIVE WORLD REPRESENTATION. It is independent of the
  * manifest/persistence `SCHEMA_VERSION`: schema 1 snapshots can carry a world model 1
  * (Package A, no marker field), world model 2 (Package B), world model 3 (Package C) or
- * world model 4 (Package D) or world model 5 (Package E).
+ * world model 4 (Package D), world model 5 (Package E), or world model 6 (Package G).
  */
-export const WORLD_MODEL_VERSION = 5 as const;
+export const WORLD_MODEL_VERSION = 6 as const;
 
 /** The authoritative Package B collections (world model 2), in canonical order. */
 export const PACKAGE_B_DOMAIN_STATE_KEYS = {
@@ -107,11 +111,20 @@ export const PACKAGE_E_DOMAIN_STATE_KEYS = {
   ],
 } as const;
 
-/** The authoritative collections of the current model: Package B's, C's, D's, then E's. */
+/** Package G extends the football domain in world model 6. */
+export const PACKAGE_G_DOMAIN_STATE_KEYS = {
+  football: [
+    ...PACKAGE_E_DOMAIN_STATE_KEYS.football,
+    'gameSessions',
+    'gameInterventions',
+  ],
+} as const;
+
+/** The authoritative collections of the current model. */
 export const DOMAIN_STATE_KEYS = {
   ...PACKAGE_C_DOMAIN_STATE_KEYS,
   ...PACKAGE_D_DOMAIN_STATE_KEYS,
-  ...PACKAGE_E_DOMAIN_STATE_KEYS,
+  ...PACKAGE_G_DOMAIN_STATE_KEYS,
 } as const;
 
 type DomainKeys = Readonly<Record<string, readonly string[]>>;
@@ -125,6 +138,9 @@ const PACKAGE_C_DOMAIN_NAMES = Object.keys(
 ) as readonly string[];
 const PACKAGE_D_DOMAIN_NAMES = Object.keys(
   PACKAGE_D_DOMAIN_STATE_KEYS,
+) as readonly string[];
+const PACKAGE_E_DOMAIN_NAMES = Object.keys(
+  PACKAGE_E_DOMAIN_STATE_KEYS,
 ) as readonly string[];
 
 /** Package A world (model 1): exactly these fields, no `worldModelVersion`. */
@@ -215,13 +231,43 @@ export interface LegacyPackageDWorld {
   readonly medical: MedicalState;
 }
 
-/** A world exactly as stored: Package A/B/C/D legacy or current. */
+/** Package E world (model 5): Package B/C/D plus the six Package E football collections. */
+export interface LegacyPackageEWorld {
+  readonly schemaVersion: typeof SCHEMA_VERSION;
+  readonly worldModelVersion: 5;
+  readonly worldId: WorldId;
+  readonly ruleset: RulesetRef;
+  readonly seed: SeedRef;
+  readonly simDate: string;
+  readonly revision: FootballWorld['revision'];
+  readonly rng: RngState;
+  readonly nextIds: { readonly event: number; readonly record: number };
+  readonly entities: readonly Entity[];
+  readonly people: PeopleState;
+  readonly organizations: OrganizationsState;
+  readonly authority: AuthorityState;
+  readonly information: InformationState;
+  readonly relationships: RelationshipsState;
+  readonly plans: PlansState;
+  readonly decisions: DecisionsState;
+  readonly roster: RosterState;
+  readonly contracts: ContractsState;
+  readonly market: MarketState;
+  readonly scouting: ScoutingState;
+  readonly draft: DraftState;
+  readonly development: DevelopmentState;
+  readonly medical: MedicalState;
+  readonly football: PackageEFootballState;
+}
+
+/** A world exactly as stored: Package A/B/C/D/E legacy or current. */
 export type StoredWorld =
   | FootballWorld
   | LegacyPackageAWorld
   | LegacyPackageBWorld
   | LegacyPackageCWorld
-  | LegacyPackageDWorld;
+  | LegacyPackageDWorld
+  | LegacyPackageEWorld;
 
 const LEGACY_KEYS: readonly string[] = [
   'schemaVersion',
@@ -264,6 +310,13 @@ const LEGACY_D_KEYS: readonly string[] = [
   ...PACKAGE_D_DOMAIN_NAMES,
 ];
 
+const LEGACY_E_KEYS: readonly string[] = [
+  ...MODEL_KEYS,
+  ...PACKAGE_C_DOMAIN_NAMES,
+  ...PACKAGE_D_DOMAIN_NAMES,
+  ...PACKAGE_E_DOMAIN_NAMES,
+];
+
 const CURRENT_KEYS: readonly string[] = [...MODEL_KEYS, ...DOMAIN_NAMES];
 
 /** A world model newer than this build understands. We never guess; we fail explicitly. */
@@ -271,7 +324,7 @@ export class UnsupportedWorldModelVersionError extends Error {
   readonly found: unknown;
   constructor(what: string, found: unknown) {
     super(
-      `Unsupported ${what} world model version ${String(found)}; this build supports only world model ${WORLD_MODEL_VERSION} (and migrates Package A world model 1, Package B world model 2, Package C world model 3 and Package D world model 4)`,
+      `Unsupported ${what} world model version ${String(found)}; this build supports only world model ${WORLD_MODEL_VERSION} (and migrates Package A world model 1, Package B world model 2, Package C world model 3 Package D world model 4 and Package E world model 5)`,
     );
     this.name = 'UnsupportedWorldModelVersionError';
     this.found = found;
@@ -398,6 +451,18 @@ export const isLegacyPackageDWorld = (
   shapeProblems(value, 4, LEGACY_D_KEYS, {
     ...PACKAGE_C_DOMAIN_STATE_KEYS,
     ...PACKAGE_D_DOMAIN_STATE_KEYS,
+  }).length === 0;
+
+/** Genuine Package E world: model marker 5 and exactly the six E football collections. */
+export const isLegacyPackageEWorld = (
+  value: unknown,
+): value is LegacyPackageEWorld =>
+  isPlain(value) &&
+  value.worldModelVersion === 5 &&
+  shapeProblems(value, 5, LEGACY_E_KEYS, {
+    ...PACKAGE_C_DOMAIN_STATE_KEYS,
+    ...PACKAGE_D_DOMAIN_STATE_KEYS,
+    ...PACKAGE_E_DOMAIN_STATE_KEYS,
   }).length === 0;
 
 /** Everything wrong with `value` as a current-model world (empty when it is valid). */
@@ -536,10 +601,10 @@ export const migrateLegacyPackageCWorldToModel4 = (
   });
 };
 
-/** Package D (model 4) -> Package E (model 5): add only empty football state. */
-export const migrateLegacyPackageDWorld = (
+/** Package D (model 4) -> Package E (model 5): add only empty Package E football state. */
+export const migrateLegacyPackageDWorldToModel5 = (
   world: LegacyPackageDWorld,
-): FootballWorld => {
+): LegacyPackageEWorld => {
   if (!isLegacyPackageDWorld(world))
     throw new InvalidWorldModelError([
       'only a genuine Package D world model 4 can be migrated',
@@ -547,10 +612,36 @@ export const migrateLegacyPackageDWorld = (
   const w = JSON.parse(canonicalString(world)) as LegacyPackageDWorld;
   return deepFreeze({
     ...w,
-    worldModelVersion: WORLD_MODEL_VERSION,
-    football: emptyFootballState(),
+    worldModelVersion: 5 as const,
+    football: emptyPackageEFootballState(),
   });
 };
+
+/** Package E (model 5) -> Package G (model 6): add only empty live-game collections. */
+export const migrateLegacyPackageEWorld = (
+  world: LegacyPackageEWorld,
+): FootballWorld => {
+  if (!isLegacyPackageEWorld(world))
+    throw new InvalidWorldModelError([
+      'only a genuine Package E world model 5 can be migrated',
+    ]);
+  const w = JSON.parse(canonicalString(world)) as LegacyPackageEWorld;
+  return deepFreeze({
+    ...w,
+    worldModelVersion: WORLD_MODEL_VERSION,
+    football: {
+      ...w.football,
+      gameSessions: [],
+      gameInterventions: [],
+    },
+  });
+};
+
+/** Package D world -> current model, chaining D -> E -> G explicitly. */
+export const migrateLegacyPackageDWorld = (
+  world: LegacyPackageDWorld,
+): FootballWorld =>
+  migrateLegacyPackageEWorld(migrateLegacyPackageDWorldToModel5(world));
 
 /** Package C world -> current model, chaining C -> D -> E explicitly. */
 export const migrateLegacyPackageCWorld = (
@@ -580,6 +671,7 @@ export const requireCurrentWorld = (value: unknown): FootballWorld => {
   if (isLegacyPackageBWorld(value)) return migrateLegacyPackageBWorld(value);
   if (isLegacyPackageCWorld(value)) return migrateLegacyPackageCWorld(value);
   if (isLegacyPackageDWorld(value)) return migrateLegacyPackageDWorld(value);
+  if (isLegacyPackageEWorld(value)) return migrateLegacyPackageEWorld(value);
   return assertCurrentWorld(value);
 };
 
@@ -606,3 +698,9 @@ export const fingerprintLegacyPackageDWorld = (
   world: LegacyPackageDWorld,
 ): string =>
   hashCanonical({ domain: 'sport-sim/world-fingerprint', version: 4, world });
+
+/** Fingerprint with Package E (world model 5) semantics. Kept byte-identical to Package E. */
+export const fingerprintLegacyPackageEWorld = (
+  world: LegacyPackageEWorld,
+): string =>
+  hashCanonical({ domain: 'sport-sim/world-fingerprint', version: 5, world });

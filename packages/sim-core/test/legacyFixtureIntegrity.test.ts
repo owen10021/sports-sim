@@ -101,3 +101,62 @@ describe('frozen Package D v4 fixture', () => {
     expect(sums).toContain(`${sha}  package-d-world-v4-snapshot.json`);
   });
 });
+
+describe('frozen Package E v5 fixture', () => {
+  it('matches its recorded bytes, identity, SHA-256 and checked-in manifest', () => {
+    const p = join(
+      root,
+      'fixtures',
+      'legacy',
+      'package-e-world-v5-snapshot.json',
+    );
+    const bytes = readFileSync(p);
+    expect(bytes.length).toBe(4947994);
+    const sha = createHash('sha256').update(bytes).digest('hex');
+    expect(sha).toBe(
+      '5a66d68905756d7b621b7d164881f4c143b4f6472a0bc6c4033785f982a870b3',
+    );
+    const fixture = JSON.parse(bytes.toString('utf8')) as {
+      generatedFromCommit: string;
+      goldenExpected: {
+        fingerprint: string;
+        eventChainHead: string;
+        rngDraws: number;
+        revision: number;
+        eventCount: number;
+      };
+      snapshot: {
+        worldFingerprint: string;
+        chainHead: string;
+        revision: number;
+        eventCount: number;
+        world: { worldModelVersion: number; rng: { draws: number } };
+      };
+    };
+    expect(fixture.generatedFromCommit).toBe(
+      '5b6a080560b9165df8b6714257b58d0a1fc3ab84',
+    );
+    expect(fixture.snapshot.world.worldModelVersion).toBe(5);
+    expect(fixture.snapshot.worldFingerprint).toBe(
+      '563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a',
+    );
+    expect(fixture.snapshot.chainHead).toBe(
+      'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
+    );
+    expect(fixture.snapshot.revision).toBe(17);
+    expect(fixture.snapshot.eventCount).toBe(344);
+    expect(fixture.snapshot.world.rng.draws).toBe(5452);
+    expect(fixture.goldenExpected).toEqual({
+      fingerprint: fixture.snapshot.worldFingerprint,
+      eventChainHead: fixture.snapshot.chainHead,
+      rngDraws: 5452,
+      revision: 17,
+      eventCount: 344,
+    });
+    const sums = readFileSync(
+      join(root, 'fixtures', 'legacy', 'SHA256SUMS.txt'),
+      'utf8',
+    );
+    expect(sums).toContain(`${sha}  package-e-world-v5-snapshot.json`);
+  });
+});

@@ -55,3 +55,12 @@ commits of the `package-d-golden-v1` scenario, with the accepted Package D golde
   `30406fda343b9d8f4c25d560b12033a8bb27eb11de58cb8d5ce14989a2da3849`,
   chain head `e692b2516edefdaf1475e212cfe90b0d671d0cd77353fbba476afc443215e483`,
   revision 41, event count 125, RNG draws 82.
+
+## package-e-world-v5-snapshot.json
+
+A genuine Package E career final snapshot (world model v5), frozen immediately before the Package G world-model change.
+
+- Generated on 2026-10-19 from committed pre-G state `5b6a080560b9165df8b6714257b58d0a1fc3ab84`.
+- Size 4947994 bytes (compact canonical JSON), SHA-256 `5a66d68905756d7b621b7d164881f4c143b4f6472a0bc6c4033785f982a870b3` (see `SHA256SUMS.txt`; pinned by migration/integrity tests).
+- It must NEVER be regenerated with newer code.
+- Accepted Package E identity: fingerprint `563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a`, chain head `b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7`, revision 17, event count 344, RNG draws 5452.

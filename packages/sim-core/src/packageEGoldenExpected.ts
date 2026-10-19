@@ -21,7 +21,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
     draws: 5452,
   },
   fingerprint:
-    '563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a',
+    'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
   eventChainHead:
     'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
   game: {
@@ -102,7 +102,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 1,
       rngDraws: 0,
       fingerprint:
-        '0f308426f685fa0f8d66a5d0f09a66773a95652f3b429be2192ceeeb4112ef87',
+        '397e8e6e42904b32fbab3c04bd6d2219aaac1eb32c1433dc04f29494f5b6bfd0',
       chainHead:
         '68e340b60dd0822f93762e693101014cd0bb202d77fb29acc290d32b3f45c1ce',
       stateUnchanged: false,
@@ -114,7 +114,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 2,
       rngDraws: 0,
       fingerprint:
-        'a3c0acdc6f23e01b00c36a76ed4f5e007f596c37e9d81952c45720f18993752f',
+        '5531fd1ada5ebcba7fd4e6f6ccac8a73d83f2c0d21ddee4075fd69124de58153',
       chainHead:
         'f4973c98286297f5d97f15498d6ca99209a64308bdb14ff06de1a4fd7ed2d7ed',
       stateUnchanged: false,
@@ -126,7 +126,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 3,
       rngDraws: 0,
       fingerprint:
-        'e0ccac585d025be5bd02e32f1dd33c5550ef1f7d72777e408a2b8de532a6c412',
+        '92680623b1b88dfc1dff286dd3778fb6aed1de8581cca63f32194cbfedf9c179',
       chainHead:
         '15aee2339cee076da9b0f4adc2f09d7fe999fef022664f0c4b6e8184cc1c0b49',
       stateUnchanged: false,
@@ -138,7 +138,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 4,
       rngDraws: 0,
       fingerprint:
-        '92cb058f60cc03d6707cb6c9c8dbf81097c67c20190a07f05dccdcecd42a52b4',
+        '917bc0dedbe0b2a0cc3d46a709fa553cef64d2eac26ab3ebba959c6542d0a328',
       chainHead:
         '119650a58e12092adf0e175a25374f047ba1bd6028a03ba6a12bf43bfe7a49c5',
       stateUnchanged: false,
@@ -150,7 +150,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 5,
       rngDraws: 0,
       fingerprint:
-        '12f8f3c46a16de5a676fa5dfe60e463fea068e689d5e1a0b22c3d95baf227f84',
+        '5119907b109510338992445ecfa6bc82e56ada004ffaebc1744017abca97585c',
       chainHead:
         '6e7bbfe47d54d9470b2f2c53f765c0580e2697f4554ff49ebc87136b6098df77',
       stateUnchanged: false,
@@ -162,7 +162,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 6,
       rngDraws: 0,
       fingerprint:
-        'e8d9c71505fc7e3d4df462d02ed5f2e575709be5e9df023c54ab4b5e9144e0a5',
+        '203eee6f0b44b2b60913fe4dff00323e51ce8c2cf44ff6066ce6262cf2e944aa',
       chainHead:
         'cd0ea50f1ebade415a1b784ca22f88159265e6181a496a4e92442e6584fa43e8',
       stateUnchanged: false,
@@ -174,7 +174,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 7,
       rngDraws: 0,
       fingerprint:
-        '7873e111f675b3083b35ef54a0d0a1c8890d0d461c37b9089c0b5d87726ec710',
+        'cbaaa7feac08320532f550fb13eab9593d9ab0c43241fe9919fc549589a30f09',
       chainHead:
         '67528484c3f3463531841d3f9aa057fc9751333e6f1ce63af9f3f85630d20484',
       stateUnchanged: false,
@@ -186,7 +186,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 8,
       rngDraws: 0,
       fingerprint:
-        '594f0ee9a7a7bcca3ea8a225f313ad3d8e473959ab00c62df2d4f5a928c99e40',
+        '05731f8e9f91f1b3ff637e102558362f3786649c93a4ee7337826d851476b033',
       chainHead:
         'd75159595baf04ee529ec2f53b5c9bc344c7514601771ed4dbade6797956c828',
       stateUnchanged: false,
@@ -198,7 +198,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 9,
       rngDraws: 0,
       fingerprint:
-        '7b2344d9f5d99f465c909f37c92f5a6b268908a92f1730ee051d9ea8d7723d41',
+        '22f4db2a054c6f95bad100e019c47c1e1f6dc965e17e6e92a730b750b325e165',
       chainHead:
         '08952e2e399266c44c382980c9889a0c2fc316399b2c9967260b31a8ccf39928',
       stateUnchanged: false,
@@ -210,7 +210,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 10,
       rngDraws: 0,
       fingerprint:
-        '2a3e773175095a8d2e0a8ba2812c0b9cb9ade6f3eb7e5dbbbdb3649c809e8c09',
+        '40873e21420b58e0a23741c93d411260673c6f7ef78a3c0916cb3aa9148a5295',
       chainHead:
         'd397762ba484277b5c4d2ff14e2ea86e2dcb881b999b77e17d4fa1ca21419803',
       stateUnchanged: false,
@@ -222,7 +222,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 11,
       rngDraws: 0,
       fingerprint:
-        '724ad493ac2ecd1baf15aaceeaf329d03c91ca17bfc088e5b2bb96eb4a2112e6',
+        '1358acf6fb0585d63e1870e4274351f271cbe4aaeb15567d5ca13a8865405318',
       chainHead:
         '0dfac3b46dc4ba6e609ef6282240966db175cf46ea42a93469098e424f973164',
       stateUnchanged: false,
@@ -234,7 +234,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 12,
       rngDraws: 0,
       fingerprint:
-        'e63ebb78130c232696cbaca4f7b02ecb53d5b0991b324918be1e86699616edc0',
+        'c486a0842c14b74b92deb8b34125e16bd9c4d8b7528b2bc21c59c06f9eb3b683',
       chainHead:
         'cbc4905115b89ed0e92bbdf3f208906a6980edcc793a5594ae951ba3c6922c0b',
       stateUnchanged: false,
@@ -246,7 +246,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 13,
       rngDraws: 0,
       fingerprint:
-        '0a7c68826c04fe3961ff926f9ebcd59886efea116d78d3180af4bd6ccafb68d5',
+        'c6397bf3e544ad928077b3816ae23881e13f7d6871cfaf103d89db1d99f63bd2',
       chainHead:
         '5983a7f58fce5815c2396d83d8f0e542d555337f1c6599f8202582565d219c61',
       stateUnchanged: false,
@@ -258,7 +258,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 14,
       rngDraws: 0,
       fingerprint:
-        'ae8445ef63adc73cecab1e203b7451cc382953d47b6c164233c776a186fff50a',
+        '6ebf1f07f7be2b398c10cb488cf0da90536f1427e0e9ab00830f1439ceb552da',
       chainHead:
         'b203c59788eb0fe036354426f0ac4f3f448ccc2a0a3822862a7d3a373ac0d21f',
       stateUnchanged: false,
@@ -270,7 +270,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 15,
       rngDraws: 0,
       fingerprint:
-        'f22ce6c387272ea44742b1d711fa74f88cf1284c61832d81fd7898560915cc09',
+        '70b91c712adea29f557daf0daeeca0c6508725f31ff1168fc158cf499f96daff',
       chainHead:
         '9b4f6738851d04db46cb7f5c2a1b8ef8248581468e51b26072e4f1490613e97a',
       stateUnchanged: false,
@@ -282,7 +282,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 16,
       rngDraws: 2,
       fingerprint:
-        'cba154128a3cf2433722437962a295f6bf277c4fa95576669a10aa70cdc9ea3c',
+        '5ac078acf731dfd0bd5d2d0b41ad512ff592a7ecbc227784d2908ed5c11f60c1',
       chainHead:
         '590fd3acc8a1ff52661fb4f062f10a2a3bbadff91f216c1980747e0cccdf769d',
       stateUnchanged: false,
@@ -294,7 +294,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 16,
       rngDraws: 2,
       fingerprint:
-        'cba154128a3cf2433722437962a295f6bf277c4fa95576669a10aa70cdc9ea3c',
+        '5ac078acf731dfd0bd5d2d0b41ad512ff592a7ecbc227784d2908ed5c11f60c1',
       chainHead:
         '590fd3acc8a1ff52661fb4f062f10a2a3bbadff91f216c1980747e0cccdf769d',
       stateUnchanged: true,
@@ -306,7 +306,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 17,
       rngDraws: 5452,
       fingerprint:
-        '563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a',
+        'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
       chainHead:
         'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
       stateUnchanged: false,
@@ -318,7 +318,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 17,
       rngDraws: 5452,
       fingerprint:
-        '563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a',
+        'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
       chainHead:
         'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
       stateUnchanged: true,

@@ -1,0 +1,1004 @@
+{
+  "scenario": "package-c-golden-v4",
+  "worldId": "world-package-c-1",
+  "finalSimDate": "2027-04-25",
+  "revision": 100,
+  "eventCount": 199,
+  "rngDraws": 69,
+  "fingerprint": "ff1e7fc1c6c38ed60211762ee86e7d0585c4b37bf67d56f2726f51eef9a545e3",
+  "eventChainHead": "3f847dec6c81e179bb285617a9d8ae9eadf7c5e7e6bea2dd0edf2f61e2424e76",
+  "organizations": [
+    {
+      "organizationId": "org-northfield",
+      "committed2027": 860000,
+      "committed2028": 595000,
+      "active": 2,
+      "reserve": 1,
+      "practiceSquad": 1,
+      "picksOwned": 6
+    },
+    {
+      "organizationId": "org-southport",
+      "committed2027": 1205000,
+      "committed2028": 900000,
+      "active": 4,
+      "reserve": 1,
+      "practiceSquad": 2,
+      "picksOwned": 5
+    },
+    {
+      "organizationId": "org-eastbrook",
+      "committed2027": 1180000,
+      "committed2028": 1190000,
+      "active": 6,
+      "reserve": 0,
+      "practiceSquad": 0,
+      "picksOwned": 7
+    },
+    {
+      "organizationId": "org-westlake",
+      "committed2027": 1470000,
+      "committed2028": 920000,
+      "active": 5,
+      "reserve": 1,
+      "practiceSquad": 0,
+      "picksOwned": 6
+    }
+  ],
+  "capCheckpoints": {
+    "nf2027BeforeRelease": 1150000,
+    "nf2028BeforeRelease": 595000,
+    "nf2027AfterRelease": 1150000,
+    "nf2028AfterRelease": 595000,
+    "wl-fa01SigningBefore2028": 800000,
+    "wl-fa01SigningAfter2028": 920000,
+    "eb-fa02SigningBefore2028": 1005000,
+    "eb-fa02SigningAfter2028": 1115000,
+    "eb-ext02SigningBefore2028": 1115000,
+    "eb-ext02SigningAfter2028": 1095000,
+    "sp-ps04SigningBefore2028": 800000,
+    "sp-ps04SigningAfter2028": 800000
+  },
+  "assetOwnership": {
+    "pick-2027-r1-s1": "org-westlake:used",
+    "pick-2027-r1-s2": "org-eastbrook:used",
+    "pick-2027-r1-s3": "org-southport:used",
+    "pick-2027-r1-s4": "org-eastbrook:used",
+    "pick-2027-r2-s1": "org-northfield:used",
+    "pick-2027-r2-s2": "org-northfield:used",
+    "pick-2027-r2-s3": "org-southport:used",
+    "pick-2027-r2-s4": "org-northfield:used",
+    "pick-2027-r3-s1": "org-westlake:used",
+    "pick-2027-r3-s2": "org-westlake:used",
+    "pick-2027-r3-s3": "org-southport:used",
+    "pick-2027-r3-s4": "org-northfield:used",
+    "player-pr-01": "org-eastbrook:contract",
+    "player-pr-02": "org-southport:contract",
+    "player-pr-03": "unattached",
+    "player-pr-04": "org-northfield:draft",
+    "player-pr-05": "org-southport:draft",
+    "player-pr-06": "org-westlake:draft",
+    "player-pr-07": "org-westlake:draft",
+    "player-pr-08": "org-northfield:draft",
+    "player-pr-09": "org-southport:draft",
+    "player-pr-10": "org-northfield:draft",
+    "player-pr-11": "org-northfield:draft",
+    "player-pr-12": "org-eastbrook:draft",
+    "player-pr-13": "org-southport:draft",
+    "player-pr-14": "org-westlake:draft"
+  },
+  "auditErrorFindings": 0,
+  "keyRecordIds": {
+    "nfPlanProposal": "rec-000001",
+    "spPlanProposal": "rec-000004",
+    "ebPlanProposal": "rec-000007",
+    "wlPlanProposal": "rec-000010",
+    "nfClaimA": "rec-000013",
+    "nfClaimB": "rec-000014",
+    "ebClaimA": "rec-000015",
+    "ebClaimB": "rec-000016",
+    "nfQuestion": "rec-000017",
+    "nfAssignment": "rec-000018",
+    "ebQuestion": "rec-000019",
+    "ebAssignment": "rec-000020",
+    "nfReport": "rec-000022",
+    "nfBelief": "rec-000021",
+    "ebReport": "rec-000024",
+    "ebBelief": "rec-000023",
+    "nfBoardProposal": "rec-000025",
+    "nfBoard1": "rec-000026",
+    "ebBoardProposal": "rec-000028",
+    "ebBoard1": "rec-000029",
+    "nfBoardProposal2": "rec-000031",
+    "nfBoard2": "rec-000032",
+    "ebNoteClaim": "rec-000034",
+    "ebAvoidBelief": "rec-000035",
+    "shopEb": "rec-000036",
+    "shopWl": "rec-000038",
+    "dumpProposalA": "rec-000040",
+    "dumpOffer": "rec-000041",
+    "dumpDisposition": "reject",
+    "swapProposalA": "rec-000043",
+    "swapOffer": "rec-000044",
+    "swapProposalB": "rec-000045",
+    "swapPreviewA": "{\"preview\":{\"organizationId\":\"org-northfield\",\"capDeltaBySeason\":[{\"season\":2027,\"delta\":65000},{\"season\":2028,\"delta\":-205000}],\"activeSlotsBefore\":3,\"activeSlotsAfter\":2,\"reserveSlotsBefore\":1,\"reserveSlotsAfter\":2,\"practiceSquadSlotsBefore\":1,\"practiceSquadSlotsAfter\":1,\"incomingAssets\":[\"player_rights:player-eb-04:right-player-eb-04\"],\"outgoingAssets\":[\"player_rights:player-nf-01:right-player-nf-01\"],\"draftPickIdsGained\":[],\"draftPickIdsLost\":[],\"reservationIdsAffected\":[]},\"cap\":[1085000,800000,0,0],\"slots\":3}",
+    "swapPreviewB": "{\"preview\":{\"organizationId\":\"org-eastbrook\",\"capDeltaBySeason\":[{\"season\":2027,\"delta\":-65000},{\"season\":2028,\"delta\":205000}],\"activeSlotsBefore\":3,\"activeSlotsAfter\":4,\"reserveSlotsBefore\":1,\"reserveSlotsAfter\":0,\"practiceSquadSlotsBefore\":0,\"practiceSquadSlotsAfter\":0,\"incomingAssets\":[\"player_rights:player-nf-01:right-player-nf-01\"],\"outgoingAssets\":[\"player_rights:player-eb-04:right-player-eb-04\"],\"draftPickIdsGained\":[],\"draftPickIdsLost\":[],\"reservationIdsAffected\":[]},\"cap\":[1060000,800000,0,0],\"slots\":3}",
+    "releaseProposal": "rec-000056",
+    "waiver": "rec-000057",
+    "waiverWinner": "org-westlake",
+    "eb-fa01ContractProposal": "rec-000068",
+    "eb-fa01Offer": "rec-000069",
+    "eb-fa02ContractProposal": "rec-000071",
+    "eb-fa02Offer": "rec-000072",
+    "wl-fa01ContractProposal": "rec-000074",
+    "wl-fa01Offer": "rec-000075",
+    "status:eb-fa01": "rejected",
+    "status:eb-fa02": "accepted_pending_commit",
+    "status:wl-fa01": "accepted_pending_commit",
+    "eb-ext02ContractProposal": "rec-000088",
+    "eb-ext02Offer": "rec-000089",
+    "sp-ps04ContractProposal": "rec-000091",
+    "sp-ps04Offer": "rec-000092",
+    "draftSession": "rec-000104",
+    "picktradeProposalA": "rec-000105",
+    "picktradeOffer": "rec-000106",
+    "picktradeProposalB": "rec-000107",
+    "picktradePreviewA": "{\"preview\":{\"organizationId\":\"org-northfield\",\"capDeltaBySeason\":[],\"activeSlotsBefore\":2,\"activeSlotsAfter\":2,\"reserveSlotsBefore\":1,\"reserveSlotsAfter\":1,\"practiceSquadSlotsBefore\":1,\"practiceSquadSlotsAfter\":1,\"incomingAssets\":[\"draft_pick:pick-2027-r2-s2\"],\"outgoingAssets\":[\"draft_pick:pick-2027-r1-s4\"],\"draftPickIdsGained\":[\"pick-2027-r2-s2\"],\"draftPickIdsLost\":[\"pick-2027-r1-s4\"],\"reservationIdsAffected\":[]},\"cap\":[860000,595000,0,0],\"slots\":2}",
+    "picktradePreviewB": "{\"preview\":{\"organizationId\":\"org-eastbrook\",\"capDeltaBySeason\":[],\"activeSlotsBefore\":5,\"activeSlotsAfter\":5,\"reserveSlotsBefore\":0,\"reserveSlotsAfter\":0,\"practiceSquadSlotsBefore\":0,\"practiceSquadSlotsAfter\":0,\"incomingAssets\":[\"draft_pick:pick-2027-r1-s4\"],\"outgoingAssets\":[\"draft_pick:pick-2027-r2-s2\"],\"draftPickIdsGained\":[\"pick-2027-r1-s4\"],\"draftPickIdsLost\":[\"pick-2027-r2-s2\"],\"reservationIdsAffected\":[]},\"cap\":[1095000,1095000,200000,200000],\"slots\":5}",
+    "draftProposal01": "rec-000110",
+    "selection01": "rec-000111",
+    "draftProposal02": "rec-000114",
+    "selection02": "rec-000115",
+    "draftProposal03": "rec-000118",
+    "selection03": "rec-000119",
+    "draftProposal04": "rec-000122",
+    "selection04": "rec-000123",
+    "draftProposal05": "rec-000126",
+    "selection05": "rec-000127",
+    "draftProposal06": "rec-000130",
+    "selection06": "rec-000131",
+    "draftProposal07": "rec-000134",
+    "selection07": "rec-000135",
+    "draftProposal08": "rec-000138",
+    "selection08": "rec-000139",
+    "draftProposal09": "rec-000142",
+    "selection09": "rec-000143",
+    "draftProposal10": "rec-000146",
+    "selection10": "rec-000147",
+    "draftProposal11": "rec-000150",
+    "selection11": "rec-000151",
+    "draftProposal12": "rec-000154",
+    "selection12": "rec-000155",
+    "rookieContractProposal": "rec-000158",
+    "rookieOffer": "rec-000159",
+    "udfaPlayer": "player-pr-02",
+    "udfaContractProposal": "rec-000161",
+    "udfaOffer": "rec-000162"
+  },
+  "steps": [
+    {
+      "label": "plan-propose-nf",
+      "outcome": "committed",
+      "revision": 1,
+      "rngDraws": 0,
+      "fingerprint": "bddbb51e0bf7c02cc150d292e7966fddb78bfb39303d9d23efca5c21cb2c7e37",
+      "chainHead": "5acf62248c5e509920f45c8b00839360616b71ad1c489d426b31353a928eea5b"
+    },
+    {
+      "label": "plan-commit-nf",
+      "outcome": "committed",
+      "revision": 2,
+      "rngDraws": 0,
+      "fingerprint": "603e85e31fed4a81e699048467a8014025a6c6bdab06cb1a7215b74e0815d85d",
+      "chainHead": "e1dc88c72469e19b27577111574e7f514b55895f7cc1a867da050eb89f0a8e02"
+    },
+    {
+      "label": "plan-propose-sp",
+      "outcome": "committed",
+      "revision": 3,
+      "rngDraws": 0,
+      "fingerprint": "fc64754c66cbac4e316ee2ab727a65b9b2047cdab1c8be14a755e73515605e2c",
+      "chainHead": "39412fc8f071cd679df48dc9465afee6f8cb105aeebaa60be3891e3cf1c7cf7d"
+    },
+    {
+      "label": "plan-commit-sp",
+      "outcome": "committed",
+      "revision": 4,
+      "rngDraws": 0,
+      "fingerprint": "8bd02f5c2f5ad5aa3f561825b7395f54442bfeaeae23a7c642c3081718fc693d",
+      "chainHead": "4c4cbacbcdccee0282007d5a58b3716a01003f5c8eb850445033558abb1ae89f"
+    },
+    {
+      "label": "plan-propose-eb",
+      "outcome": "committed",
+      "revision": 5,
+      "rngDraws": 0,
+      "fingerprint": "00a7e08416612ea3164eec6e176f467a8bff67f45c3cd8e2b73e329bc19253ca",
+      "chainHead": "8b5956d9c60b1b645247f251de4c4ac1c356188a52bb00b52f680c90f93b29e4"
+    },
+    {
+      "label": "plan-commit-eb",
+      "outcome": "committed",
+      "revision": 6,
+      "rngDraws": 0,
+      "fingerprint": "f19a3116c3ec5cc38fb0c71544fedc7e09ce517cdd42150aa9aa5588866b7cdf",
+      "chainHead": "0b700bdbb5ff0d873da3da16e040bec3486e932c1919dbb177877e8db1848d2c"
+    },
+    {
+      "label": "plan-propose-wl",
+      "outcome": "committed",
+      "revision": 7,
+      "rngDraws": 0,
+      "fingerprint": "e44889bf6198ecb29f6d9d41099f99b55b73fffbb5c9fe908ccb2c01dee7b2d9",
+      "chainHead": "71a1886f68d07c2c81815cceea3661943348805391391f91ce6cbef872a69375"
+    },
+    {
+      "label": "plan-commit-wl",
+      "outcome": "committed",
+      "revision": 8,
+      "rngDraws": 0,
+      "fingerprint": "b6d85943f96767508e1dd6b3a3af63c1b5b0fb534d3ef8ba4d258b150b75c288",
+      "chainHead": "178676649172936eb54a7f04ce756891954a200a89bb95cbf85cea26c928c45b"
+    },
+    {
+      "label": "nf-observe-processing",
+      "outcome": "committed",
+      "revision": 9,
+      "rngDraws": 0,
+      "fingerprint": "fac31329a75c8c4e26cb5cc5ba172129190e32d2cd1de41c45ac5bc349267b0b",
+      "chainHead": "304518d2cd76ddeed1c68cb2cf0cd57fd82e06cc4d5321dfca6cfbb38f3454e3"
+    },
+    {
+      "label": "nf-observe-coverage",
+      "outcome": "committed",
+      "revision": 10,
+      "rngDraws": 0,
+      "fingerprint": "168e12e6d14fa73f158ba72db8e136bba9c927ad250b467193c2740263471042",
+      "chainHead": "814d1778ebf7222df4b03f257da6d6e3d6d3c8108a3e2f51295973804079d5f5"
+    },
+    {
+      "label": "eb-observe-burst",
+      "outcome": "committed",
+      "revision": 11,
+      "rngDraws": 0,
+      "fingerprint": "22cdbf3a98403db6921eab97f805ff170ab24691bd6d787a29c765691b04686a",
+      "chainHead": "33156ebce6c21ed7f2d3d6cff77ed0426403c80510f04ebb0d235ef96ea1520a"
+    },
+    {
+      "label": "eb-observe-route",
+      "outcome": "committed",
+      "revision": 12,
+      "rngDraws": 0,
+      "fingerprint": "f36f8d5eee20bb7229e3d6a1fc88e25ebea1a9f7c12d2541ee7f456b9e38ec76",
+      "chainHead": "288477f61180822fed67f99ab75c2d518b36fbeaae2197137042d10fb667e8e7"
+    },
+    {
+      "label": "nf-ask",
+      "outcome": "committed",
+      "revision": 13,
+      "rngDraws": 0,
+      "fingerprint": "77e72e5ce1ef767427344f934aa2b06c45cef6a62a24562d52942f56aca7ea41",
+      "chainHead": "2f7daa7cf56c55ecd98018d3ee65ced728e10b09400606ca5aaa46791b35eea6"
+    },
+    {
+      "label": "nf-assign",
+      "outcome": "committed",
+      "revision": 14,
+      "rngDraws": 0,
+      "fingerprint": "a0c25cd54898a930d0963c11ce4c3c7230dbc0bfdf04e7eb2999a381413f4982",
+      "chainHead": "a6ea23d849476c3db1bf49335cbf337d60fcb5774c7e68e02f6eb37b1485a4fb"
+    },
+    {
+      "label": "eb-ask",
+      "outcome": "committed",
+      "revision": 15,
+      "rngDraws": 0,
+      "fingerprint": "8375ab8f8a03780d8f43e82a865fbab1f0cc2bbea9bc036ec291eec9d6f7fcd2",
+      "chainHead": "333cbaaaf4dbee71a5e0bc7504c904444e9426bfff24e07b636ef53d7cf16c31"
+    },
+    {
+      "label": "eb-assign",
+      "outcome": "committed",
+      "revision": 16,
+      "rngDraws": 0,
+      "fingerprint": "b438dd5980eb1be8039f554e9e87152e5a0e6886e23996c1db3113c4b2725721",
+      "chainHead": "033760854723a564c210c5b6f27a71aba88afdd8ac05f10957e05c7585acf1ac"
+    },
+    {
+      "label": "advance-scouting-day",
+      "outcome": "committed",
+      "revision": 17,
+      "rngDraws": 1,
+      "fingerprint": "2255be45ae55df6017e7f453df853f3ec62dadff0028c829ff8698b6ac2e9f2b",
+      "chainHead": "5723a4abf415de7fa51578d235154750a158f6bfb0087eef7c543b0dbc8e469a"
+    },
+    {
+      "label": "nf-resolve",
+      "outcome": "committed",
+      "revision": 18,
+      "rngDraws": 1,
+      "fingerprint": "9b6d9f8d34fdb545617f31670e312e8a53f6b7ad5b7cd7729087d2cb44c06402",
+      "chainHead": "e807b93099bf27d5e9f4d781380f5f5f6509a55be18ae5224f70c1ef9b06dd65"
+    },
+    {
+      "label": "eb-resolve",
+      "outcome": "committed",
+      "revision": 19,
+      "rngDraws": 1,
+      "fingerprint": "1407469044934a04f9fac287b6686ac1c67353a39ced898f2b4264a8e6e732a3",
+      "chainHead": "5cebb9402a06ed65926383ddf771056025d7ee9e56a79ef8e795db131f558f74"
+    },
+    {
+      "label": "nf-board-propose",
+      "outcome": "committed",
+      "revision": 20,
+      "rngDraws": 1,
+      "fingerprint": "d3e1d45afc136d4007761c1ddc9e76f318e167ea9bc25c4574d0c41c47078748",
+      "chainHead": "21b15f64e89abe34bd531d94a897055d5e07762e84777c7175ba57e579a01733"
+    },
+    {
+      "label": "nf-board-commit",
+      "outcome": "committed",
+      "revision": 21,
+      "rngDraws": 1,
+      "fingerprint": "3be3ea057d200abcaa829cd18d20941a930faa9ffd149e2b976cc4dd9fe11fdb",
+      "chainHead": "f795307f4f5c103911abc8f6529ce21b3f1627a2a86b2f2150df58f402fc5507"
+    },
+    {
+      "label": "eb-board-propose",
+      "outcome": "committed",
+      "revision": 22,
+      "rngDraws": 1,
+      "fingerprint": "1ed57968c69428d3ed7467a28a3e4c431da754a7aba9541dd63ff4eed0dd8b41",
+      "chainHead": "c624833b0f9eff1c9f291b627b6e9d933d9ff5ddf7f17a5fc49f54163e1628f8"
+    },
+    {
+      "label": "eb-board-commit",
+      "outcome": "committed",
+      "revision": 23,
+      "rngDraws": 1,
+      "fingerprint": "308ea4576baa2fd41fdc387652a1307223427b89e2a5bfc0f868322974256caf",
+      "chainHead": "5f507705f10fd3eebd528837395a8d187a4fd3ae3eafe0fbed9c9f6b24e61573"
+    },
+    {
+      "label": "nf-board-need-propose",
+      "outcome": "committed",
+      "revision": 24,
+      "rngDraws": 1,
+      "fingerprint": "676ca938d5f4b47241cf2975aa77266b4d3e38615a6bedfb0f51e349c2ca1b61",
+      "chainHead": "817462651b102f3698ddd09f6af7af9d87fe31536719726411e228d623db6b96"
+    },
+    {
+      "label": "nf-board-need-commit",
+      "outcome": "committed",
+      "revision": 25,
+      "rngDraws": 1,
+      "fingerprint": "1bc1c93daac3ee92b581ddde022c564e67c4873df476d3e6f79f788da145d858",
+      "chainHead": "69578ada4a0611c794d6b22e9e1ea118ea165ccd7cae005507accc370043813c"
+    },
+    {
+      "label": "eb-note-nf02",
+      "outcome": "committed",
+      "revision": 26,
+      "rngDraws": 1,
+      "fingerprint": "26b190cbf98e96943e296b4a4103e007e75d663d3bb523aefdad9e421a6e891b",
+      "chainHead": "c36f715376d5d534ff327370cacf70be558428e85a5a9a84f2fedf895d4d6356"
+    },
+    {
+      "label": "eb-avoid-nf02",
+      "outcome": "committed",
+      "revision": 27,
+      "rngDraws": 1,
+      "fingerprint": "4f35be0e87808a1c23642be3c9cd4f6d877ca347b7e6315a641ef1de86c2b023",
+      "chainHead": "37fdb3eeca7c5418652e26f1e1eda639469768269327a041e661e67f2559d02c"
+    },
+    {
+      "label": "nf-shop-nf01-eb",
+      "outcome": "committed",
+      "revision": 28,
+      "rngDraws": 1,
+      "fingerprint": "e7761a0ee598a6d5001717bb9346ecd2c4f387f9ec8ca1832fb6b056eb764801",
+      "chainHead": "4e2d7982e3814a75133f90cfed2e917998b87fb5d0a92f17a1ce84b21292425c"
+    },
+    {
+      "label": "nf-shop-nf01-wl",
+      "outcome": "committed",
+      "revision": 29,
+      "rngDraws": 1,
+      "fingerprint": "d7e73eb4b87d99e256c724155fee1d9106d2990377d4d677698be945469cf3c3",
+      "chainHead": "671b1f197c5b23c466a7bc864525804455738de2cdb836bd7cd117396d049ed1"
+    },
+    {
+      "label": "dump-propose-a",
+      "outcome": "committed",
+      "revision": 30,
+      "rngDraws": 1,
+      "fingerprint": "960fde71bc3f9ee44e16bb77b883c265ce732f39032011367bb9d80b87ef4210",
+      "chainHead": "f5e81a65bb825f2b0a0a427b3627cae59a9289a6a538c59e736766b62efc36f8"
+    },
+    {
+      "label": "dump-post",
+      "outcome": "committed",
+      "revision": 31,
+      "rngDraws": 1,
+      "fingerprint": "75fa07f548bf5e4e9dc581c1cc91b8ae6a60edba93dba335ca9309a63908ea7a",
+      "chainHead": "b05fbceadde3327673d180518fbb739e1d628d73102ca68b50e807bb39b069c1"
+    },
+    {
+      "label": "dump-ask",
+      "outcome": "committed",
+      "revision": 32,
+      "rngDraws": 1,
+      "fingerprint": "01d69fc731521e4dd0516ed9b9e3eb7e4e826b815e5b8ec9b1006a6794051cb6",
+      "chainHead": "d977ba7d294d4030e1d604f23f861d8d806cedf114121947440e8cff8c6ad9da"
+    },
+    {
+      "label": "swap-propose-a",
+      "outcome": "committed",
+      "revision": 33,
+      "rngDraws": 1,
+      "fingerprint": "c88b44671e7f310b31c271f1b74e089ed6b85ec58b43020366bfddd71a69b1a1",
+      "chainHead": "fbd981f304954acb2bcfd2cd761c7533d83da1ec425c2b0c61b49cf63520612f"
+    },
+    {
+      "label": "swap-post",
+      "outcome": "committed",
+      "revision": 34,
+      "rngDraws": 1,
+      "fingerprint": "9eedcc9cd401a565f880dc50c31d618de6d39cc9a42e5b71a5ee9afbc37d2db0",
+      "chainHead": "e69396f1ff78fbb5e8e53559f8bcf766dc97065b4fcc131135bf3458331af059"
+    },
+    {
+      "label": "swap-propose-b",
+      "outcome": "committed",
+      "revision": 35,
+      "rngDraws": 1,
+      "fingerprint": "677ca0ab5030dd5053e42de26c6c8f2f411c0b92959b5a70106e42b90a187af4",
+      "chainHead": "dfe983381e83ab1b647e8b33331061870da59729686907358a9114532fe16d4b"
+    },
+    {
+      "label": "swap-answer",
+      "outcome": "committed",
+      "revision": 36,
+      "rngDraws": 1,
+      "fingerprint": "b09db3a793a2a651bf5bd915b74fd158a4c2d6f570b65659e5cff3fb7d854501",
+      "chainHead": "f664193074f1b5ad08da6df666734dcc47d20e25119ed9e290f500b1b3dfd731"
+    },
+    {
+      "label": "swap-commit",
+      "outcome": "committed",
+      "revision": 37,
+      "rngDraws": 1,
+      "fingerprint": "5365c86e7aafb8888e753efece1fe1e3f84ceeebf7714b99c6d66b60227da9be",
+      "chainHead": "56ffcc689264eb2c7ca3b9d726ea39929d1cf7ecd6fc53176761e15f378ac52b"
+    },
+    {
+      "label": "nf-release-propose",
+      "outcome": "committed",
+      "revision": 38,
+      "rngDraws": 1,
+      "fingerprint": "4f7e0b071d2bf44536a6cecc0cd3fd9fac7b38a723f6d5f37b5996a8074f6902",
+      "chainHead": "cbcc754de0fffa2a9c7384170857970284d47075bcf061a091c9c029f052010d"
+    },
+    {
+      "label": "nf-release-commit",
+      "outcome": "committed",
+      "revision": 39,
+      "rngDraws": 1,
+      "fingerprint": "a231885a694c69981327c2e2064781591be720f1beab66eea038b44d0dc87910",
+      "chainHead": "3fb4807add9a2d080ad620836848b09ebf71c0f8f1ad47b5d204546fcfccdb78"
+    },
+    {
+      "label": "waiver-claim-so",
+      "outcome": "committed",
+      "revision": 40,
+      "rngDraws": 1,
+      "fingerprint": "5db0765934b32ef93130d23c9d59f7e96cb2183008d273ce5fb8140663830590",
+      "chainHead": "9cad39c02b2b8695ff203b6de5eeb48d8b0c81ae747f989e9eaf62277b036149"
+    },
+    {
+      "label": "waiver-claim-ea",
+      "outcome": "committed",
+      "revision": 41,
+      "rngDraws": 1,
+      "fingerprint": "3fbe373690d8aee349ce3155a2fe06e65398fdb4226359c1aa9171ec628f8d61",
+      "chainHead": "f2d7d4cf7914e2a112e6888997f82c26c3bb3818bd9968960efbd9ca008dd349"
+    },
+    {
+      "label": "waiver-claim-we",
+      "outcome": "committed",
+      "revision": 42,
+      "rngDraws": 1,
+      "fingerprint": "957c69799b9c8a13e63133ca80c6b9253c1987756380342143db79df395fdb50",
+      "chainHead": "0d3ffbbd2067120c5bec0cb30934e1e08b1f2f64ecd904a59fd236221379b827"
+    },
+    {
+      "label": "advance-waiver-day",
+      "outcome": "committed",
+      "revision": 43,
+      "rngDraws": 2,
+      "fingerprint": "c5c7e3dc2706af56d1f5bb2d06bce5ab1d936c4e9ffdc5754582bfc86a89678a",
+      "chainHead": "3b4c960b80cacf7badc0f1cedd199af7635c6faad1c4fc9a3af5ed50da602035"
+    },
+    {
+      "label": "resolve-waivers",
+      "outcome": "committed",
+      "revision": 44,
+      "rngDraws": 2,
+      "fingerprint": "4fd9a511c6cf66807e3af9805c2628e4e47e6cac968a8792d8f4f6d4ce093842",
+      "chainHead": "995101e8d037af042bbe0856b35d6efdd423a5af39dafc5c5c78059439613c54"
+    },
+    {
+      "label": "advance-to-free-agency",
+      "outcome": "committed",
+      "revision": 45,
+      "rngDraws": 23,
+      "fingerprint": "5ebfd268cf6e79d875e0c8eb7853d41bd9f9d8889efe58db2400a12ed2588902",
+      "chainHead": "485cf2da2eacef3274ec18ed6fc73e663b7e4dfe941114a44347ccab91b0232e"
+    },
+    {
+      "label": "eb-fa01-contract-propose",
+      "outcome": "committed",
+      "revision": 46,
+      "rngDraws": 23,
+      "fingerprint": "b7e398d00bc66192b9bcd10b66155dfcfccf391c130ad11552583dfd3c20d65f",
+      "chainHead": "616b62f08a9cbf92811e150e134e75df35fdef85a6a59007f1844f30e5c54088"
+    },
+    {
+      "label": "eb-fa01-offer",
+      "outcome": "committed",
+      "revision": 47,
+      "rngDraws": 23,
+      "fingerprint": "914dc4b3397ce6340666ae542bdb0bd5e7adffbd136241aade43361db35225e9",
+      "chainHead": "2beaff6456306b25c82922e3c3f6e418a4fe6c6556bffcfaa8e92d45c540b1dc"
+    },
+    {
+      "label": "eb-fa02-contract-propose",
+      "outcome": "committed",
+      "revision": 48,
+      "rngDraws": 23,
+      "fingerprint": "17f1eab75fffb5571988928d3183a8eae90d8ae970c5f72ba743f99f62c32b6e",
+      "chainHead": "2976efa45b3082adb00e865709f25dff895e899d75be04504db253a685e82f22"
+    },
+    {
+      "label": "eb-fa02-offer",
+      "outcome": "committed",
+      "revision": 49,
+      "rngDraws": 23,
+      "fingerprint": "1c3fc2878f147038e3a033dbc5d0f9833653ce6e52ccf2dfeeb2f2490f734b26",
+      "chainHead": "08394ccefc05a236851a896126eee6f048f0d4b5f4718060326f347672434bca"
+    },
+    {
+      "label": "wl-fa01-contract-propose",
+      "outcome": "committed",
+      "revision": 50,
+      "rngDraws": 23,
+      "fingerprint": "4646522a3e78dc1d9a5c6c4aa8f7a3f3a9d3dd05a3ccd52893b8dd7b49916bbc",
+      "chainHead": "49a8bff8eb03e5cf9fd4fb9bc7a5ebbf9315a994e7f46de641ce864f69d5cb7f"
+    },
+    {
+      "label": "wl-fa01-offer",
+      "outcome": "committed",
+      "revision": 51,
+      "rngDraws": 23,
+      "fingerprint": "522c5388939944514f221f799ff73b8cfaa2018e42c73470778c26bf7cc84465",
+      "chainHead": "d7ce2fef2fdc652c56c37485066a2d9769e3c2b23c88757840dcd8d83b9981f1"
+    },
+    {
+      "label": "resolve-free-agency-1",
+      "outcome": "committed",
+      "revision": 52,
+      "rngDraws": 23,
+      "fingerprint": "b04f68bcbf44ad4b0a117038aee809913c8028583d08389dd4bcd905e0881eda",
+      "chainHead": "780f12fab6f9701734c9b4153d555d4659ae60c1108be0942e25191109a46ab4"
+    },
+    {
+      "label": "wl-fa01-sign",
+      "outcome": "committed",
+      "revision": 53,
+      "rngDraws": 23,
+      "fingerprint": "55a3ef8728bdcf1b42f090a01f5b3927b1215df4ca109fda245db048eae08d5e",
+      "chainHead": "4ed6ca0fdfdbdf0174e52cacab588fd43be46e1951a448280002b85d7afddfea"
+    },
+    {
+      "label": "eb-fa02-sign",
+      "outcome": "committed",
+      "revision": 54,
+      "rngDraws": 23,
+      "fingerprint": "5388485ba60177f0725a6f027408e9615def9fb5ccc137d3782fc8e8fbcf464a",
+      "chainHead": "2e9a844bc71489deaa51b06cd4b036407e5b408984b07f0b5855fd66961e2e8e"
+    },
+    {
+      "label": "eb-ext02-contract-propose",
+      "outcome": "committed",
+      "revision": 55,
+      "rngDraws": 23,
+      "fingerprint": "5a56630aae417a3192969a2e6239da515f50c32e9dfadb33d0bc60f57028be5c",
+      "chainHead": "5906cdfaf961f4da685af825f3fc11d8291b1404440fe351954a0c728d5ea5ee"
+    },
+    {
+      "label": "eb-ext02-offer",
+      "outcome": "committed",
+      "revision": 56,
+      "rngDraws": 23,
+      "fingerprint": "8675c6f50bf76fe79e4a5790692c1dba9abc69b6d8b57d6a766fbc1dd27577ee",
+      "chainHead": "a5008742c257a26dd26e39812eae752e2e2b26a82cd848053c6c1c7ca04ffc4f"
+    },
+    {
+      "label": "sp-ps04-contract-propose",
+      "outcome": "committed",
+      "revision": 57,
+      "rngDraws": 23,
+      "fingerprint": "ec21c7cc828c6e9bc6709c15d8a0e08db538f0e3d15a29644c44d9a4db87da62",
+      "chainHead": "062e97f6f53f35a6f85be5e9ef1ea7333a8a21936bb9aeaf1086e3977e13a06c"
+    },
+    {
+      "label": "sp-ps04-offer",
+      "outcome": "committed",
+      "revision": 58,
+      "rngDraws": 23,
+      "fingerprint": "79a304944e1eae036581e18f6a3fbbeb38374d93fe29c963f74274b2fb341ab1",
+      "chainHead": "a583a9c7342176eb1f41dd901851f0cc2a01805fbc2492df77f3c79efc4f1d0e"
+    },
+    {
+      "label": "resolve-free-agency-2",
+      "outcome": "committed",
+      "revision": 59,
+      "rngDraws": 23,
+      "fingerprint": "ccb06d4a4940cb9fcf5b35522df6c75f128b6d8e022badf5e2fded624589422f",
+      "chainHead": "d5cadab3190516fa3429f2a00cffaf207b21be0ffdc14e4edd87530784998826"
+    },
+    {
+      "label": "eb-ext02-sign",
+      "outcome": "committed",
+      "revision": 60,
+      "rngDraws": 23,
+      "fingerprint": "cb36a43c0369d361d791d510d101191c5a2a3f748ab4e6bc5fdf42d48e3241ff",
+      "chainHead": "4e09368ce14e4c5dd1ae2854993fa6e9e49a1de5ed4870014b2b0ce1741ce44e"
+    },
+    {
+      "label": "sp-ps04-sign",
+      "outcome": "committed",
+      "revision": 61,
+      "rngDraws": 23,
+      "fingerprint": "0cf9388eecab33fe1e1ba8c0ee5f40a0f53ce9f90e530fffec2764195f245a2a",
+      "chainHead": "5b29be260ab9168a5f5265fab4dac9e64415654fbd4448c42de01ec6cfabd947"
+    },
+    {
+      "label": "advance-toward-draft",
+      "outcome": "committed",
+      "revision": 62,
+      "rngDraws": 53,
+      "fingerprint": "74c64fede909e607d2e12198d261f9e347589114f89af8ff703adc114334311f",
+      "chainHead": "5c2b6692184ffd6ffca98f375cb649293e621041e897d6ce7e23b18e3d896764"
+    },
+    {
+      "label": "advance-to-draft-day",
+      "outcome": "committed",
+      "revision": 63,
+      "rngDraws": 69,
+      "fingerprint": "445e59532d230b15ade175f04f2d42d02ffe016d963646045693830544e190af",
+      "chainHead": "88ca2d629c49f2e5602ce5ba7b7e8895c620cec6c85fb6c711ae2040b84db2a9"
+    },
+    {
+      "label": "open-draft",
+      "outcome": "committed",
+      "revision": 64,
+      "rngDraws": 69,
+      "fingerprint": "3db723d3a9ae178d00ea0158fadbba6004e1cd27cb38e6fa4f789ef282fac46e",
+      "chainHead": "7826f4e42174418a2183ff9a1431e9e26c2698ec7f144a1f8c82350638ddc202"
+    },
+    {
+      "label": "picktrade-propose-a",
+      "outcome": "committed",
+      "revision": 65,
+      "rngDraws": 69,
+      "fingerprint": "dfebc5cbf9f02134792070870900f30f5824d15ae479f2eee8e2f7c65f2f7c27",
+      "chainHead": "52218a1485f92db9d4b8a0037d4873250abbc68a566b140e7eaf5fe5aab1fb70"
+    },
+    {
+      "label": "picktrade-post",
+      "outcome": "committed",
+      "revision": 66,
+      "rngDraws": 69,
+      "fingerprint": "0f5cb4a1ee5bc568ca0870e89ef7feaab9003407387fa70a6a569af95c5fd24f",
+      "chainHead": "81de647d80f9790d65aa158a3e269f35902f62fb9f0044f9f41deb19480e3af7"
+    },
+    {
+      "label": "picktrade-propose-b",
+      "outcome": "committed",
+      "revision": 67,
+      "rngDraws": 69,
+      "fingerprint": "7a6fc8e7b5fa29175612cbc1429ce05b4453e32d5d4770cc2b0652344fc154ee",
+      "chainHead": "71959863ad837e9d19f96504d091a3000c18bf7b44c0a7939f1fbd3313e90abb"
+    },
+    {
+      "label": "picktrade-answer",
+      "outcome": "committed",
+      "revision": 68,
+      "rngDraws": 69,
+      "fingerprint": "8850962456c21952f81897001997d7882e1b6b3928fc64b146b9a4a041286531",
+      "chainHead": "83956ccd90ef0871347c9077574104fcfc6953ab33cd653f5838a1392e53f506"
+    },
+    {
+      "label": "picktrade-commit",
+      "outcome": "committed",
+      "revision": 69,
+      "rngDraws": 69,
+      "fingerprint": "508b43c5d7c2f81b2b802baa40104fb3933693666494232d44c0e6fa4b0a8a48",
+      "chainHead": "be64ad7c250b1a41b80c5065f5c0332fe5bd2c5816d6ec4115ef1583b404dac1"
+    },
+    {
+      "label": "draft-01-propose",
+      "outcome": "committed",
+      "revision": 70,
+      "rngDraws": 69,
+      "fingerprint": "db4cec7e6fd7b7a1f695b22fa6801ef8b7b5fe3ce62d9ecb3e75dfd243ffa917",
+      "chainHead": "5cd1e73994cf994f4ee4a135e27f7b77d10473bff22464136a75afa7f6b122cc"
+    },
+    {
+      "label": "draft-01-select",
+      "outcome": "committed",
+      "revision": 71,
+      "rngDraws": 69,
+      "fingerprint": "dea7c7b48610542fb788d64e21f1480cee578291b291f5914afdf0da0c9e1f7a",
+      "chainHead": "bd583d57cc6a98cb1fa60555a09f9bd6b6132c0f2d5b308562d8aa8b826e0437"
+    },
+    {
+      "label": "draft-02-propose",
+      "outcome": "committed",
+      "revision": 72,
+      "rngDraws": 69,
+      "fingerprint": "2d3c75a27d809cb2d9ba2149800ff919e3ab4c586ffbd80e966fe1ef8b5b6f01",
+      "chainHead": "3229c3c5dd631440848db76094c29d1d48977ccb453281f9dd02401a6cf8b95b"
+    },
+    {
+      "label": "draft-02-select",
+      "outcome": "committed",
+      "revision": 73,
+      "rngDraws": 69,
+      "fingerprint": "8c693f52538c1b6e40fb1cbf9c0bba499510a52ffc6daa8062fd87f98564a822",
+      "chainHead": "bb94327a04674efe658f31e430a7cc1207a5379bc20874b80ec7a4067872c6d3"
+    },
+    {
+      "label": "draft-03-propose",
+      "outcome": "committed",
+      "revision": 74,
+      "rngDraws": 69,
+      "fingerprint": "731b2eafe3b1b6318091ecf0aea5f80893ba2e3477fd69bdc2420fc355b17561",
+      "chainHead": "1353d945ca69bf7ff96b89a45f7fd6266c9c34c2f7b99680a9c10babdb9ab15b"
+    },
+    {
+      "label": "draft-03-select",
+      "outcome": "committed",
+      "revision": 75,
+      "rngDraws": 69,
+      "fingerprint": "435489245505731b470a5b043e31a2aa622db1e4a691769606c996aa8b6b95cc",
+      "chainHead": "a3654dd5baf67e7824702ab612ccb9649d7194ab7dbc5612187a6e36a1547f84"
+    },
+    {
+      "label": "draft-04-propose",
+      "outcome": "committed",
+      "revision": 76,
+      "rngDraws": 69,
+      "fingerprint": "f0ae29c86ff1740c3afecfd52d05145d7d9c7b9bec200f6a17aae3a44dc49c4f",
+      "chainHead": "b2bb35bfb4774de7ab76e5f9ca317fe6d437a684bcdcb653d9d7d489a89c4a60"
+    },
+    {
+      "label": "draft-04-select",
+      "outcome": "committed",
+      "revision": 77,
+      "rngDraws": 69,
+      "fingerprint": "a6cc5a3b325a63cd000b1d409b89b96d19e1ab6266443d26d32ab6b4d0cfbdee",
+      "chainHead": "7293efbb58d3d495b4e960915072da866b26c2cea00445147338718ea629c8c9"
+    },
+    {
+      "label": "draft-05-propose",
+      "outcome": "committed",
+      "revision": 78,
+      "rngDraws": 69,
+      "fingerprint": "48070ac4221b9231a11ccd309fda029b3a7f4cd84a549abb509ea8a69d19e810",
+      "chainHead": "b1cfd6cab92e9a8cdc71a9c40e136155b2b22a395eb5d68dceb4e3c69ad98cd6"
+    },
+    {
+      "label": "draft-05-select",
+      "outcome": "committed",
+      "revision": 79,
+      "rngDraws": 69,
+      "fingerprint": "fe097eb1dbaf68b05bfd1d7265b56cb8d2c126f8771da4d8934ea0e064124879",
+      "chainHead": "fd687e585d6e2c5ef8a7f7d8b349c71e09e750642cc2c3a2b8282ce6b1723def"
+    },
+    {
+      "label": "draft-06-propose",
+      "outcome": "committed",
+      "revision": 80,
+      "rngDraws": 69,
+      "fingerprint": "c6801bc79840d5692c2429a00207d90cd3b7c224d8c222c56d3efb80cd999276",
+      "chainHead": "b15788c08e3b218dcf0551fd19ffee67d0afb14a0a08e985904fa47df9b3b56f"
+    },
+    {
+      "label": "draft-06-select",
+      "outcome": "committed",
+      "revision": 81,
+      "rngDraws": 69,
+      "fingerprint": "001360b5f9fd9c266ed1674640809d52d8d27ef873723c4a6233448c3ee00019",
+      "chainHead": "e13b5135c794f84978956faa5141747eb1b20651cce461b2a88df14c57312fd6"
+    },
+    {
+      "label": "draft-07-propose",
+      "outcome": "committed",
+      "revision": 82,
+      "rngDraws": 69,
+      "fingerprint": "7e14100bd570b9b10842b6026b91838b5b33506906889b63b26814fe0b0287f8",
+      "chainHead": "4241a27b2f9b46b39913cfa24a3e1e27f144b620f335238ab45bdbb44756a92a"
+    },
+    {
+      "label": "draft-07-select",
+      "outcome": "committed",
+      "revision": 83,
+      "rngDraws": 69,
+      "fingerprint": "593a3e07f4929ba7aa651e5eba5789206c7df191ab5d94442d6434675514eef5",
+      "chainHead": "4eb2111182a51e6d275dfd636dc5b3f7759146a25d9a3c0a94d19a9fcb5f2dab"
+    },
+    {
+      "label": "draft-08-propose",
+      "outcome": "committed",
+      "revision": 84,
+      "rngDraws": 69,
+      "fingerprint": "ac6ae10278332335f9a7f6aa05d857473937ccdbb61ccdc42ab2a00fe5d8ab47",
+      "chainHead": "4a00fe1517f626b5d1ff61875fbb94d665680c37996c305043c913d913f85e0d"
+    },
+    {
+      "label": "draft-08-select",
+      "outcome": "committed",
+      "revision": 85,
+      "rngDraws": 69,
+      "fingerprint": "946e3bb618fe9244198284bddc7d51b7efd5a3bc4d8c79f430fad93268b14455",
+      "chainHead": "b6077566206ebd161d04edc61166aa4e8305f1a872aba88ce8cbd85eb7a7491f"
+    },
+    {
+      "label": "draft-09-propose",
+      "outcome": "committed",
+      "revision": 86,
+      "rngDraws": 69,
+      "fingerprint": "ef3fdc677f9c0ebf5f44b1883df4eb86b7cd38f3384f257d521cfbb95f21cb54",
+      "chainHead": "ad050306598562aa3f8f0520fdc63ac0f9df9ae8fc1bb37dc97edd62d839fa02"
+    },
+    {
+      "label": "draft-09-select",
+      "outcome": "committed",
+      "revision": 87,
+      "rngDraws": 69,
+      "fingerprint": "a9d3adb5417133ee1c5125e5cc7f49f8106a193662d8d3525a72b55add4ace47",
+      "chainHead": "359e733cb18d8eade6a7f341bc72612e3325a7ca94b51416733c5d8ffda2e549"
+    },
+    {
+      "label": "draft-10-propose",
+      "outcome": "committed",
+      "revision": 88,
+      "rngDraws": 69,
+      "fingerprint": "ba790c4a85cbe5ba347cdd87a4aa1ae2d5053cb74cefe2b71f4bc4e34e7673b2",
+      "chainHead": "f6289e650e8251f821d62dd62df98d3eab51f7ddcd9b3cc564e290f64bcaa8b7"
+    },
+    {
+      "label": "draft-10-select",
+      "outcome": "committed",
+      "revision": 89,
+      "rngDraws": 69,
+      "fingerprint": "f7888f5910233ae3573892f3ac991eee7edcd4fc209d6a53cfb3de2514ff0b4d",
+      "chainHead": "70b9500f8ca4dde5033ae3ce41055e5cb26a58f2b006cd65af28acc2484a1c2f"
+    },
+    {
+      "label": "draft-11-propose",
+      "outcome": "committed",
+      "revision": 90,
+      "rngDraws": 69,
+      "fingerprint": "c49ea05c62dd86517e0b71312390658e5b89989d27c4d12e8591a107c4e62fb1",
+      "chainHead": "481ece60201b0b9c19c7d4f7d6aa737bb5cd760a9006b1d62cd1146339dff78d"
+    },
+    {
+      "label": "draft-11-select",
+      "outcome": "committed",
+      "revision": 91,
+      "rngDraws": 69,
+      "fingerprint": "c1e12ddf85b2883dbd65bf4fb71e8169181865e51a1e0f8346eb83b818f7319c",
+      "chainHead": "ef114c86b12d142df87201a5b67e67c3521afbdb04af4d3cfd1cd98ee5e063d6"
+    },
+    {
+      "label": "draft-12-propose",
+      "outcome": "committed",
+      "revision": 92,
+      "rngDraws": 69,
+      "fingerprint": "d11e4f86c45ef83b6d79552f3215b4821cab9c285e113597881b8013e4768797",
+      "chainHead": "ec2d9a2b1ac76be5f93b20ab4b034cf945382fa9d7366131fedf414bfa2a28ef"
+    },
+    {
+      "label": "draft-12-select",
+      "outcome": "committed",
+      "revision": 93,
+      "rngDraws": 69,
+      "fingerprint": "a955648879ad5fd9e42a22886ab6b9b1dc63d4febe72fb0754b6914672c6946a",
+      "chainHead": "b40f3639d2158302cb26475d393897b0d623b58d95d5b37ef38f40675765698f"
+    },
+    {
+      "label": "rookie-contract-propose",
+      "outcome": "committed",
+      "revision": 94,
+      "rngDraws": 69,
+      "fingerprint": "325268aa19326321bf36b072c09d82e647137309384507df77a7b71943e5ae52",
+      "chainHead": "de687bd23d6f7c36071d4b0172da8a9ea0e4a8e4f66454d90400499fcf4cea2c"
+    },
+    {
+      "label": "rookie-offer",
+      "outcome": "committed",
+      "revision": 95,
+      "rngDraws": 69,
+      "fingerprint": "4102767d1276a766869084a6218be68366338cd2319baaf0af70fbc2f9777ee4",
+      "chainHead": "2e0975691700b6645cbc321abd8cdf67c63b825debb7d54744ba194fff50b7c7"
+    },
+    {
+      "label": "udfa-contract-propose",
+      "outcome": "committed",
+      "revision": 96,
+      "rngDraws": 69,
+      "fingerprint": "9cf4f161c61912d799d3d32b913294378a4f2942d471f231a35ae5dd9a635689",
+      "chainHead": "ac5bdc2667861ae450e063023e64220c96cc823f4c62e02c363f28fe52a73616"
+    },
+    {
+      "label": "udfa-offer",
+      "outcome": "committed",
+      "revision": 97,
+      "rngDraws": 69,
+      "fingerprint": "8fef1b7e5df411671646ae7a3231f6d7dea9e21fd50745de63a27b3938714582",
+      "chainHead": "4f4357d142ca1e36b2b0fe81971d06193034ad4f1afa14a77ef49087f28c0f82"
+    },
+    {
+      "label": "resolve-free-agency-3",
+      "outcome": "committed",
+      "revision": 98,
+      "rngDraws": 69,
+      "fingerprint": "be754b081d4c5ae0a926ee712c9c934331e848a1665f924100691375a94d9273",
+      "chainHead": "99a159310565ce07e28d85634e2c768398a2520b55b008a9b15560a7b743e209"
+    },
+    {
+      "label": "rookie-sign",
+      "outcome": "committed",
+      "revision": 99,
+      "rngDraws": 69,
+      "fingerprint": "7e070e0f348ac8b75977f8679f04a8a8579dbdeadf29446c4255243f6bb536f8",
+      "chainHead": "c301b888ea09eed59b457d7d4b0eae98214fd145f614e2a49266b040d65c0a5e"
+    },
+    {
+      "label": "udfa-sign",
+      "outcome": "committed",
+      "revision": 100,
+      "rngDraws": 69,
+      "fingerprint": "ff1e7fc1c6c38ed60211762ee86e7d0585c4b37bf67d56f2726f51eef9a545e3",
+      "chainHead": "3f847dec6c81e179bb285617a9d8ae9eadf7c5e7e6bea2dd0edf2f61e2424e76"
+    },
+    {
+      "label": "replay-udfa-sign",
+      "outcome": "INVALID_PAYLOAD",
+      "revision": 100,
+      "rngDraws": 69,
+      "fingerprint": "ff1e7fc1c6c38ed60211762ee86e7d0585c4b37bf67d56f2726f51eef9a545e3",
+      "chainHead": "3f847dec6c81e179bb285617a9d8ae9eadf7c5e7e6bea2dd0edf2f61e2424e76"
+    },
+    {
+      "label": "late-selection-after-draft",
+      "outcome": "INVALID_PAYLOAD",
+      "revision": 100,
+      "rngDraws": 69,
+      "fingerprint": "ff1e7fc1c6c38ed60211762ee86e7d0585c4b37bf67d56f2726f51eef9a545e3",
+      "chainHead": "3f847dec6c81e179bb285617a9d8ae9eadf7c5e7e6bea2dd0edf2f61e2424e76"
+    },
+    {
+      "label": "stale-revision-advance",
+      "outcome": "STALE_REVISION",
+      "revision": 100,
+      "rngDraws": 69,
+      "fingerprint": "ff1e7fc1c6c38ed60211762ee86e7d0585c4b37bf67d56f2726f51eef9a545e3",
+      "chainHead": "3f847dec6c81e179bb285617a9d8ae9eadf7c5e7e6bea2dd0edf2f61e2424e76"
+    }
+  ]
+}

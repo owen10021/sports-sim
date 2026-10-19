@@ -170,13 +170,13 @@ export const createWorld = (
 
 /**
  * SHA-256 over the canonical bytes of the ENTIRE current-model authoritative world
- * (domain-separated; version 5 = world model 5). Package A worlds use
+ * (domain-separated; version 6 = world model 6). Package A worlds use
  * `fingerprintLegacyPackageAWorld` (version 1), Package B worlds
  * `fingerprintLegacyPackageBWorld` (version 2) and Package C worlds
  * `fingerprintLegacyPackageCWorld` (version 3); all are migrated before comparison.
  */
 export const fingerprintWorld = (world: FootballWorld): string =>
-  hashCanonical({ domain: 'sport-sim/world-fingerprint', version: 5, world });
+  hashCanonical({ domain: 'sport-sim/world-fingerprint', version: 6, world });
 
 /**
  * Fingerprint of a stored world in the CURRENT model: a Package A, B or C world is migrated

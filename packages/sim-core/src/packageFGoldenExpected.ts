@@ -14,7 +14,7 @@ export const PACKAGE_F_EXPECTED: PackageFScenarioResult = {
     eventCount: 344,
     rngDraws: 5452,
     fingerprint:
-      '563a593956a1416cb563b84082ce2fb03693ac1a684834c29b16508f3d2bd19a',
+      'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
     eventChainHead:
       'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
     game: {

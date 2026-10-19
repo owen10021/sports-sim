@@ -1,0 +1,292 @@
+{
+  "scenario": "package-e-golden-v2",
+  "worldId": "world-package-e-golden-v1",
+  "finalSimDate": "2027-09-12",
+  "revision": 17,
+  "eventCount": 344,
+  "rngDraws": 5452,
+  "rngState": {
+    "algorithm": "xoshiro128ss-v1",
+    "s0": 1780057106,
+    "s1": 1601908654,
+    "s2": 2429168802,
+    "s3": 3919184808,
+    "draws": 5452
+  },
+  "fingerprint": "e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038",
+  "eventChainHead": "b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7",
+  "game": {
+    "id": "rec-000696",
+    "fixtureId": "fixture-2027-w01-southport-at-northfield",
+    "homeScore": 7,
+    "awayScore": 33,
+    "playCount": 150,
+    "ledgerHash": "960e6688b497790c2ddb6cd5f77fa95d5eac74b3865c71e0d89e322accb2b152"
+  },
+  "auditErrorFindings": {
+    "football": 0,
+    "development": 0,
+    "acquisition": 0
+  },
+  "evidence": {
+    "gamePlanSnapshotIds": [
+      "rec-000069",
+      "rec-000129"
+    ],
+    "activeDesignationOrganizations": [
+      "org-northfield",
+      "org-southport"
+    ],
+    "authorityReceiptIds": [
+      "rec-000003",
+      "rec-000006",
+      "rec-000010",
+      "rec-000067",
+      "rec-000070",
+      "rec-000127",
+      "rec-000130"
+    ],
+    "advanceReachedGameDate": true,
+    "crossingRejectedAtomically": true,
+    "duplicateResolutionRejectedAtomically": true,
+    "playCategories": [
+      "extra_point",
+      "field_goal",
+      "kickoff",
+      "pass",
+      "punt",
+      "run"
+    ],
+    "allPlaysHaveTwoCommittedCalls": true,
+    "reconciliationClean": true,
+    "limitedUsage": {
+      "playerId": "player-nf-e01",
+      "capUnits": 12,
+      "workloadUnits": 11,
+      "backupPlayerId": "player-nf-e02",
+      "backupWorkloadUnits": 69
+    },
+    "footballUsageCheckpointCount": 150,
+    "capabilitiesUnchangedByGameResolution": true,
+    "footballInjuryEpisodeIds": [
+      "rec-002194",
+      "rec-002714"
+    ],
+    "postInjuryParticipationCount": 66,
+    "footballObservationClaimIds": [
+      "rec-009183",
+      "rec-009184"
+    ],
+    "sundayProofLinkCount": 300,
+    "presentationEquivalent": true,
+    "noTeamStrengthOrControlOracle": true
+  },
+  "keyRecordIds": {
+    "nfStrategyProposal": "rec-000001",
+    "nfStrategyPlan": "rec-000002",
+    "spStrategyProposal": "rec-000004",
+    "spStrategyPlan": "rec-000005",
+    "pregameMedicalEpisode": "rec-000007",
+    "pregameClearanceProposal": "rec-000008",
+    "pregameClearance": "rec-000009",
+    "nfActivationProposal": "rec-000011",
+    "nfGamePlanProposal": "rec-000068",
+    "nfGamePlan": "rec-000069",
+    "spActivationProposal": "rec-000071",
+    "spGamePlanProposal": "rec-000128",
+    "spGamePlan": "rec-000129",
+    "gameId": "rec-000696"
+  },
+  "steps": [
+    {
+      "label": "nf-strategy-proposal",
+      "outcome": "committed",
+      "revision": 1,
+      "rngDraws": 0,
+      "fingerprint": "397e8e6e42904b32fbab3c04bd6d2219aaac1eb32c1433dc04f29494f5b6bfd0",
+      "chainHead": "68e340b60dd0822f93762e693101014cd0bb202d77fb29acc290d32b3f45c1ce",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "nf-strategy-commit",
+      "outcome": "committed",
+      "revision": 2,
+      "rngDraws": 0,
+      "fingerprint": "5531fd1ada5ebcba7fd4e6f6ccac8a73d83f2c0d21ddee4075fd69124de58153",
+      "chainHead": "f4973c98286297f5d97f15498d6ca99209a64308bdb14ff06de1a4fd7ed2d7ed",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-strategy-proposal",
+      "outcome": "committed",
+      "revision": 3,
+      "rngDraws": 0,
+      "fingerprint": "92680623b1b88dfc1dff286dd3778fb6aed1de8581cca63f32194cbfedf9c179",
+      "chainHead": "15aee2339cee076da9b0f4adc2f09d7fe999fef022664f0c4b6e8184cc1c0b49",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-strategy-commit",
+      "outcome": "committed",
+      "revision": 4,
+      "rngDraws": 0,
+      "fingerprint": "917bc0dedbe0b2a0cc3d46a709fa553cef64d2eac26ab3ebba959c6542d0a328",
+      "chainHead": "119650a58e12092adf0e175a25374f047ba1bd6028a03ba6a12bf43bfe7a49c5",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "pregame-medical-episode",
+      "outcome": "committed",
+      "revision": 5,
+      "rngDraws": 0,
+      "fingerprint": "5119907b109510338992445ecfa6bc82e56ada004ffaebc1744017abca97585c",
+      "chainHead": "6e7bbfe47d54d9470b2f2c53f765c0580e2697f4554ff49ebc87136b6098df77",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "pregame-clearance-proposal",
+      "outcome": "committed",
+      "revision": 6,
+      "rngDraws": 0,
+      "fingerprint": "203eee6f0b44b2b60913fe4dff00323e51ce8c2cf44ff6066ce6262cf2e944aa",
+      "chainHead": "cd0ea50f1ebade415a1b784ca22f88159265e6181a496a4e92442e6584fa43e8",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "pregame-clearance-commit",
+      "outcome": "committed",
+      "revision": 7,
+      "rngDraws": 0,
+      "fingerprint": "cbaaa7feac08320532f550fb13eab9593d9ab0c43241fe9919fc549589a30f09",
+      "chainHead": "67528484c3f3463531841d3f9aa057fc9751333e6f1ce63af9f3f85630d20484",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "nf-activation-proposal",
+      "outcome": "committed",
+      "revision": 8,
+      "rngDraws": 0,
+      "fingerprint": "05731f8e9f91f1b3ff637e102558362f3786649c93a4ee7337826d851476b033",
+      "chainHead": "d75159595baf04ee529ec2f53b5c9bc344c7514601771ed4dbade6797956c828",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "nf-activation-commit",
+      "outcome": "committed",
+      "revision": 9,
+      "rngDraws": 0,
+      "fingerprint": "22f4db2a054c6f95bad100e019c47c1e1f6dc965e17e6e92a730b750b325e165",
+      "chainHead": "08952e2e399266c44c382980c9889a0c2fc316399b2c9967260b31a8ccf39928",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "nf-game-plan-proposal",
+      "outcome": "committed",
+      "revision": 10,
+      "rngDraws": 0,
+      "fingerprint": "40873e21420b58e0a23741c93d411260673c6f7ef78a3c0916cb3aa9148a5295",
+      "chainHead": "d397762ba484277b5c4d2ff14e2ea86e2dcb881b999b77e17d4fa1ca21419803",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "nf-game-plan-commit",
+      "outcome": "committed",
+      "revision": 11,
+      "rngDraws": 0,
+      "fingerprint": "1358acf6fb0585d63e1870e4274351f271cbe4aaeb15567d5ca13a8865405318",
+      "chainHead": "0dfac3b46dc4ba6e609ef6282240966db175cf46ea42a93469098e424f973164",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-activation-proposal",
+      "outcome": "committed",
+      "revision": 12,
+      "rngDraws": 0,
+      "fingerprint": "c486a0842c14b74b92deb8b34125e16bd9c4d8b7528b2bc21c59c06f9eb3b683",
+      "chainHead": "cbc4905115b89ed0e92bbdf3f208906a6980edcc793a5594ae951ba3c6922c0b",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-activation-commit",
+      "outcome": "committed",
+      "revision": 13,
+      "rngDraws": 0,
+      "fingerprint": "c6397bf3e544ad928077b3816ae23881e13f7d6871cfaf103d89db1d99f63bd2",
+      "chainHead": "5983a7f58fce5815c2396d83d8f0e542d555337f1c6599f8202582565d219c61",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-game-plan-proposal",
+      "outcome": "committed",
+      "revision": 14,
+      "rngDraws": 0,
+      "fingerprint": "6ebf1f07f7be2b398c10cb488cf0da90536f1427e0e9ab00830f1439ceb552da",
+      "chainHead": "b203c59788eb0fe036354426f0ac4f3f448ccc2a0a3822862a7d3a373ac0d21f",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "sp-game-plan-commit",
+      "outcome": "committed",
+      "revision": 15,
+      "rngDraws": 0,
+      "fingerprint": "70b91c712adea29f557daf0daeeca0c6508725f31ff1168fc158cf499f96daff",
+      "chainHead": "9b4f6738851d04db46cb7f5c2a1b8ef8248581468e51b26072e4f1490613e97a",
+      "stateUnchanged": false,
+      "rngUnchanged": true
+    },
+    {
+      "label": "advance-to-game-day",
+      "outcome": "committed",
+      "revision": 16,
+      "rngDraws": 2,
+      "fingerprint": "5ac078acf731dfd0bd5d2d0b41ad512ff592a7ecbc227784d2908ed5c11f60c1",
+      "chainHead": "590fd3acc8a1ff52661fb4f062f10a2a3bbadff91f216c1980747e0cccdf769d",
+      "stateUnchanged": false,
+      "rngUnchanged": false
+    },
+    {
+      "label": "reject-crossing-unresolved-game",
+      "outcome": "INVALID_PAYLOAD",
+      "revision": 16,
+      "rngDraws": 2,
+      "fingerprint": "5ac078acf731dfd0bd5d2d0b41ad512ff592a7ecbc227784d2908ed5c11f60c1",
+      "chainHead": "590fd3acc8a1ff52661fb4f062f10a2a3bbadff91f216c1980747e0cccdf769d",
+      "stateUnchanged": true,
+      "rngUnchanged": true
+    },
+    {
+      "label": "resolve-scheduled-game",
+      "outcome": "committed",
+      "revision": 17,
+      "rngDraws": 5452,
+      "fingerprint": "e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038",
+      "chainHead": "b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7",
+      "stateUnchanged": false,
+      "rngUnchanged": false
+    },
+    {
+      "label": "reject-duplicate-game-resolution",
+      "outcome": "INVALID_PAYLOAD",
+      "revision": 17,
+      "rngDraws": 5452,
+      "fingerprint": "e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038",
+      "chainHead": "b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7",
+      "stateUnchanged": true,
+      "rngUnchanged": true
+    }
+  ]
+}

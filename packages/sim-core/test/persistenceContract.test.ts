@@ -69,3 +69,38 @@ describe('legacy Package C (world model 3) snapshots in a store', () => {
     expect(verdict.ok).toBe(false);
   });
 });
+
+describe('legacy Package E (world model 5) snapshots in a store', () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      join(
+        __dirname,
+        '..',
+        '..',
+        '..',
+        'fixtures',
+        'legacy',
+        'package-e-world-v5-snapshot.json',
+      ),
+      'utf8',
+    ),
+  ) as { snapshot: CareerSnapshot };
+
+  it('verifies and reloads a stored model-5 snapshot under its own fingerprint', async () => {
+    const store = MemoryCareerStore.fromState({
+      snapshots: [fixture.snapshot],
+      activeRevision: fixture.snapshot.revision,
+      commands: [],
+      events: [],
+      recovery: [],
+    });
+    await store.initialize();
+    expect(verifySnapshot(fixture.snapshot)).toEqual({ ok: true });
+    const latest = await store.loadLatest();
+    expect(latest).not.toBeNull();
+    expect(latest!.worldFingerprint).toBe(fixture.snapshot.worldFingerprint);
+    expect(
+      (latest!.world as { worldModelVersion?: number }).worldModelVersion,
+    ).toBe(5);
+  });
+});

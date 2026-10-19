@@ -82,10 +82,10 @@ describe('frozen Package D v4 career', () => {
     );
   });
 
-  it('migrates model 4 to model 5 by adding only empty football and preserving identity', () => {
+  it('migrates model 4 through model 5 to current model 6 while preserving identity', () => {
     const before = modelFour(finalSnapshot());
     const migrated = migrateLegacyPackageDWorld(before);
-    expect(migrated.worldModelVersion).toBe(5);
+    expect(migrated.worldModelVersion).toBe(6);
     expect(migrated.football).toEqual({
       fixtures: [],
       designations: [],
@@ -93,6 +93,8 @@ describe('frozen Package D v4 career', () => {
       games: [],
       plays: [],
       causalLinks: [],
+      gameSessions: [],
+      gameInterventions: [],
     });
     expect(migrated.worldId).toBe(before.worldId);
     expect(migrated.simDate).toBe(before.simDate);
@@ -114,7 +116,7 @@ describe('frozen Package D v4 career', () => {
       eventCount: final.eventCount,
       knownCommandIds: final.knownCommandIds,
     });
-    expect(kernel.world.worldModelVersion).toBe(5);
+    expect(kernel.world.worldModelVersion).toBe(6);
     expect(kernel.chainHead).toBe(ACCEPTED_D_CHAIN_HEAD);
     expect(kernel.eventCount).toBe(125);
     expect(kernel.world.rng.draws).toBe(82);
@@ -129,7 +131,7 @@ describe('frozen Package D v4 career', () => {
     });
     expect(loaded.status).toBe('loaded');
     if (loaded.status !== 'loaded') return;
-    expect(loaded.kernel.world.worldModelVersion).toBe(5);
+    expect(loaded.kernel.world.worldModelVersion).toBe(6);
     expect(loaded.kernel.chainHead).toBe(ACCEPTED_D_CHAIN_HEAD);
     const replay = await verifyCareerReplay(store, SYNTHETIC_PACKAGE_D_RULESET);
     expect(replay.ok).toBe(true);

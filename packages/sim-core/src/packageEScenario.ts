@@ -6,7 +6,7 @@ import { rulesetRefOf, sealRuleset } from './ruleset';
 import { sealSeed, type WorldSeedBody } from './seed';
 import { SYNTHETIC_PACKAGE_E_RULESET } from './syntheticFixtures';
 
-export const PACKAGE_E_SCENARIO_ID = 'package-e-golden-v1';
+export const PACKAGE_E_SCENARIO_ID = 'package-e-golden-v2';
 export const PACKAGE_E_WORLD_ID = 'world-package-e-golden-v1';
 export const PACKAGE_E_PREGAME = '2027-09-10';
 export const PACKAGE_E_GAME_DAY = '2027-09-12';
