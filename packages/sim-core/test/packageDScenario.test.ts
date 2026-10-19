@@ -33,7 +33,7 @@ describe('Package D integrated scenario RED gate', () => {
           '..',
           'fixtures',
           'golden',
-          'package-d-golden-v2.json',
+          'package-d-golden-v3.json',
         ),
         'utf8',
       ),

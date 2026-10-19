@@ -9,6 +9,7 @@ import {
   PACKAGE_B_DOMAIN_STATE_KEYS,
   PACKAGE_B_EXPECTED,
   SYNTHETIC_RULESET,
+  WORLD_MODEL_VERSION,
   WorldKernel,
   canonicalString,
   commandId,
@@ -134,7 +135,7 @@ describe('Package B accepted history is preserved, not overwritten', () => {
   });
 
   it('gives the current-model Package B golden a new scenario id and fingerprint, same audit chain', () => {
-    expect(PACKAGE_B_EXPECTED.scenario).toBe('package-b-golden-v4');
+    expect(PACKAGE_B_EXPECTED.scenario).toBe('package-b-golden-v5');
     expect(PACKAGE_B_EXPECTED.fingerprint).not.toBe(ACCEPTED_B_FINGERPRINT);
     expect(PACKAGE_B_EXPECTED.eventChainHead).toBe(ACCEPTED_B_CHAIN_HEAD);
     expect(PACKAGE_B_EXPECTED.rngDraws).toBe(fixture.goldenExpected.rngDraws);
@@ -149,7 +150,7 @@ describe('migrateLegacyPackageBWorld on the real Package B bytes', () => {
     const migrated = migrateLegacyPackageBWorld(legacy);
     expect(canonicalString(legacy)).toBe(before);
     expect(worldModelProblems(migrated)).toEqual([]);
-    expect(migrated.worldModelVersion).toBe(5);
+    expect(migrated.worldModelVersion).toBe(WORLD_MODEL_VERSION);
     expect(migrated.worldId).toBe(legacy.worldId);
     expect(migrated.simDate).toBe(legacy.simDate);
     expect(migrated.revision).toBe(legacy.revision);
@@ -208,7 +209,7 @@ describe('resume, load, replay and save all migrate through the same boundary', 
   it('WorldKernel.resume migrates without RNG draws, events or identity change', () => {
     const fin = finalSnapshot();
     const kernel = resume();
-    expect(kernel.world.worldModelVersion).toBe(5);
+    expect(kernel.world.worldModelVersion).toBe(WORLD_MODEL_VERSION);
     expect(kernel.world.worldId).toBe(fin.worldId);
     expect(kernel.world.revision).toBe(fin.revision);
     expect(kernel.world.rng).toEqual(modelTwo(fin).rng);
@@ -265,7 +266,7 @@ describe('resume, load, replay and save all migrate through the same boundary', 
     });
     expect(loaded.status).toBe('loaded');
     if (loaded.status !== 'loaded') return;
-    expect(loaded.kernel.world.worldModelVersion).toBe(5);
+    expect(loaded.kernel.world.worldModelVersion).toBe(WORLD_MODEL_VERSION);
     expect(loaded.kernel.chainHead).toBe(ACCEPTED_B_CHAIN_HEAD);
     const replay = await verifyCareerReplay(store, SYNTHETIC_RULESET);
     expect(replay.ok).toBe(true);
@@ -305,7 +306,7 @@ describe('resume, load, replay and save all migrate through the same boundary', 
     const latest = await store.loadLatest();
     expect(
       (latest!.world as { worldModelVersion?: number }).worldModelVersion,
-    ).toBe(5);
+    ).toBe(WORLD_MODEL_VERSION);
     const again = await loadCareer(store, {
       ruleset: SYNTHETIC_RULESET,
       seed: ORG_SUBSTRATE_SEED,
@@ -331,7 +332,10 @@ describe('resume, load, replay and save all migrate through the same boundary', 
 
   it('refuses a future world model in a stored snapshot', () => {
     const fin = finalSnapshot();
-    const future = { ...fin, world: { ...fin.world, worldModelVersion: 6 } };
+    const future = {
+      ...fin,
+      world: { ...fin.world, worldModelVersion: WORLD_MODEL_VERSION + 1 },
+    };
     expect(() => verifySnapshot(future)).toThrow();
     expect(() =>
       WorldKernel.resume({

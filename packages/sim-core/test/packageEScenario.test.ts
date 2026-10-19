@@ -33,7 +33,7 @@ describe('Package E integrated authoritative football scenario RED gate', () => 
           '..',
           'fixtures',
           'golden',
-          'package-e-golden-v1.json',
+          'package-e-golden-v2.json',
         ),
         'utf8',
       ),

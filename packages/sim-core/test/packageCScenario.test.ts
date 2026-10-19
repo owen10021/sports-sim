@@ -41,7 +41,7 @@ describe('Package C golden scenario', () => {
           '..',
           'fixtures',
           'golden',
-          'package-c-golden-v3.json',
+          'package-c-golden-v4.json',
         ),
         'utf8',
       ),

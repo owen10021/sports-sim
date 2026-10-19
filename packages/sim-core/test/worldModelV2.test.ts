@@ -37,9 +37,9 @@ const asLegacy = (w: FootballWorld): Record<string, unknown> => {
 
 describe('current world model (v3, Package B domains)', () => {
   it('declares world model version 3, independent of the persistence schema version', () => {
-    expect(WORLD_MODEL_VERSION).toBe(5);
+    expect(WORLD_MODEL_VERSION).toBe(6);
     const w = build();
-    expect(w.worldModelVersion).toBe(5);
+    expect(w.worldModelVersion).toBe(WORLD_MODEL_VERSION);
     expect(w.schemaVersion).toBe(1);
   });
 
@@ -129,7 +129,7 @@ describe('world model validation (fail closed)', () => {
 
   it('refuses a future world model version instead of guessing', () => {
     const w = JSON.parse(JSON.stringify(build())) as Record<string, unknown>;
-    w.worldModelVersion = 6;
+    w.worldModelVersion = WORLD_MODEL_VERSION + 1;
     expect(() => requireCurrentWorld(w)).toThrow(
       UnsupportedWorldModelVersionError,
     );
@@ -141,7 +141,7 @@ describe('world model validation (fail closed)', () => {
       }
       return null;
     })();
-    expect(err?.found).toBe(6);
+    expect(err?.found).toBe(WORLD_MODEL_VERSION + 1);
   });
 
   it('keeps legacy and current detection mutually exclusive', () => {
@@ -167,7 +167,7 @@ describe('kernel and snapshot boundaries', () => {
     ).toThrow(InvalidWorldModelError);
     const future = {
       ...build(),
-      worldModelVersion: 6,
+      worldModelVersion: WORLD_MODEL_VERSION + 1,
     } as unknown as FootballWorld;
     expect(() => WorldKernel.fromGenesis(future, ruleset)).toThrow(
       UnsupportedWorldModelVersionError,
@@ -184,7 +184,10 @@ describe('kernel and snapshot boundaries', () => {
     });
     expect(verifySnapshot(snap)).toEqual({ ok: true });
     expect(snap.worldFingerprint).toBe(fingerprintWorld(w));
-    const future = { ...snap, world: { ...snap.world, worldModelVersion: 6 } };
+    const future = {
+      ...snap,
+      world: { ...snap.world, worldModelVersion: WORLD_MODEL_VERSION + 1 },
+    };
     expect(() => verifySnapshot(future)).toThrow(
       UnsupportedWorldModelVersionError,
     );
