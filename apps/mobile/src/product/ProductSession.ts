@@ -20,12 +20,15 @@ import {
   buildPackageFRecordsView,
   buildPackageFSeasonHistory,
   buildPackageFRivalryHistory,
+  buildPackageFGameDayView,
+  buildPackageFPostgameView,
   comparePackageFPlayers,
   contractOfferProposalTerms,
   createPackageFPlayerContext,
   DRAFT_SELECTION_TERMS_TYPE,
   draftSelectionTerms,
   entityId,
+  recordId,
   agentFor,
   nextMeaningfulBoundary,
   tradePackageTerms,
@@ -58,6 +61,8 @@ import {
   type PackageFRecordsView,
   type PackageFSeasonHistoryView,
   type PackageFRivalryHistoryView,
+  type PackageFGameDayView,
+  type PackageFPostgameView,
   type ContractTermsV1,
   type RoleCommitment,
   type RosterStatus,
@@ -490,6 +495,61 @@ export class ProductSession {
         entityId(organizationBId),
       ),
     );
+  }
+
+  /** Pre-kickoff legality, advice and authority for one scheduled fixture. */
+  gameDay(fixtureId: string): PackageFGameDayView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFGameDayView(
+        world,
+        viewer,
+        recordId(fixtureId),
+        this.#config.ruleset,
+      ),
+    );
+  }
+
+  /** The one retained game for this fixture, if it has already resolved. */
+  postgameForFixture(fixtureId: string): PackageFPostgameView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) => {
+      const game = world.football.games.find(
+        (candidate) => candidate.fixtureId === fixtureId,
+      );
+      return game === undefined
+        ? null
+        : buildPackageFPostgameView(world, viewer, game.id);
+    });
+  }
+
+  /**
+   * Resolve exactly one due scheduled game through the accepted Package E command path.
+   * Presentation methods never call this; a retained result makes a second resolution fail
+   * before another command is submitted.
+   */
+  resolveDueGame(fixtureId: string): Promise<ProductCommandResult> {
+    return this.#serial(() => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`resolveDueGame while setup phase is ${setup.phase}`);
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('resolveDueGame without a loaded kernel');
+      if (
+        kernel.world.football.games.some((game) => game.fixtureId === fixtureId)
+      )
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'GAME_ALREADY_RESOLVED',
+          message: 'This game has already been played.',
+          diagnostic: `fixture ${fixtureId} already has a retained game`,
+        });
+      return this.#submitNow({
+        type: 'ResolveScheduledGame',
+        fixtureId: recordId(fixtureId),
+      });
+    });
   }
 
   /** One real market inquiry through the accepted Package C command path. */

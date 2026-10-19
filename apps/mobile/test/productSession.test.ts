@@ -3,6 +3,9 @@ import {
   MemoryCareerStore,
   fingerprintWorld,
   moneyAmount,
+  PACKAGE_E_SCENARIO_RULESET,
+  PACKAGE_E_SCENARIO_SEED,
+  runPackageEThroughStore,
   worldId,
   type CareerSnapshot,
   type CareerStore,
@@ -546,4 +549,66 @@ describe('ProductSession front-office negotiation paths', () => {
       /reasons|preference/i,
     );
   }, 20_000);
+});
+
+describe('ProductSession game-day path', () => {
+  const fixtureId = 'fixture-2027-w01-southport-at-northfield';
+
+  it('reads Game Day purely and lets the kernel refuse an early resolution without creating a result', async () => {
+    const { session } = await readySession(NORTHFIELD);
+    const revision = session.getSnapshot().view?.revision;
+    const gameDay = session.gameDay(fixtureId);
+    expect(gameDay?.opponent.fixtureId).toBe(fixtureId);
+    expect(session.getSnapshot().view?.revision).toBe(revision);
+    expect(session.postgameForFixture(fixtureId)).toBeNull();
+
+    const error = await caught(() => session.resolveDueGame(fixtureId));
+    expect(error).toBeInstanceOf(ProductCommandError);
+    expect(session.postgameForFixture(fixtureId)).toBeNull();
+    expect(session.getSnapshot().view?.revision).toBe(revision);
+  });
+
+  it('reopens a resolved game from durable state and refuses to simulate it twice', async () => {
+    const db = new NodeSqliteDatabase();
+    const preferences = new ProductPreferencesService(
+      new SqliteProductPreferencesStore(db),
+    );
+    await preferences.load();
+    await preferences.selectFranchise(NORTHFIELD, {
+      status: 'empty',
+      world: null,
+    });
+
+    const stored = await runPackageEThroughStore(new SqliteCareerStore(db));
+    expect(stored.loadStatus).toBe('loaded');
+    expect(stored.reloadedGameIdentity?.fixtureId).toBe(fixtureId);
+
+    const reopened = new ProductSession({
+      lifecycle: new CareerLifecycle({
+        store: new SqliteCareerStore(db),
+        ruleset: PACKAGE_E_SCENARIO_RULESET,
+        seed: PACKAGE_E_SCENARIO_SEED,
+        idSource: { newWorldId: () => worldId('world-session-reopen-test') },
+      }),
+      preferences: new ProductPreferencesService(
+        new SqliteProductPreferencesStore(db),
+      ),
+      ruleset: PACKAGE_E_SCENARIO_RULESET,
+      seed: PACKAGE_E_SCENARIO_SEED,
+    });
+    await reopened.open();
+    const final = reopened.postgameForFixture(fixtureId);
+    expect(final?.fastSim.fixtureId).toBe(fixtureId);
+    const resolvedRevision = reopened.getSnapshot().view?.revision;
+
+    const duplicate = await caught(() => reopened.resolveDueGame(fixtureId));
+    expect(duplicate).toBeInstanceOf(ProductCommandError);
+    expect((duplicate as ProductCommandError).code).toBe(
+      'GAME_ALREADY_RESOLVED',
+    );
+    expect(reopened.getSnapshot().view?.revision).toBe(resolvedRevision);
+    expect(reopened.postgameForFixture(fixtureId)?.fastSim).toEqual(
+      final?.fastSim,
+    );
+  }, 60_000);
 });

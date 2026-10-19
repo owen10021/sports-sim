@@ -132,6 +132,10 @@ export function CommandScreen() {
   const fullFirstDay =
     preferences !== null &&
     teachingDepth(preferences.guidanceMode, 'core', 0) === 'full';
+  const dueFixtureId =
+    boundary?.kind === 'fixture' && boundary.maxAdvanceDays === 0
+      ? (boundary.blockingIds[0] ?? null)
+      : null;
 
   return (
     <Screen
@@ -204,12 +208,29 @@ export function CommandScreen() {
       )}
 
       <SectionHeader title="Needs you" />
-      {center.calm && center.calmMessage !== null ? (
+      {dueFixtureId !== null && (
+        <DecisionRow
+          title="Game day is here"
+          detail="Review blockers and advice, choose how to watch, then resolve the one authoritative game."
+          status="Ready"
+          tone="info"
+          actionLabel="Open Game Day"
+          onPress={() => router.push(`/game/${dueFixtureId}` as Href)}
+        />
+      )}
+      {center.calm && center.calmMessage !== null && dueFixtureId === null ? (
         <View style={{ paddingVertical: tokens.space.sm }}>
           <StatusLine tone="good" label={center.calmMessage} />
         </View>
       ) : (
-        <Rows rows={center.needsYou} empty="Nothing is waiting on you." />
+        <Rows
+          rows={center.needsYou}
+          empty={
+            dueFixtureId === null
+              ? 'Nothing is waiting on you.'
+              : 'No other decision is waiting.'
+          }
+        />
       )}
 
       <SectionHeader title="What changed" />

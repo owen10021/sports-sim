@@ -24,6 +24,8 @@ import type {
   PackageFRecordsView,
   PackageFSeasonHistoryView,
   PackageFRivalryHistoryView,
+  PackageFGameDayView,
+  PackageFPostgameView,
   RosterStatusAction,
   TradePackageV1,
 } from '@sport-sim/sim-core';
@@ -134,6 +136,9 @@ export interface ProductApi {
     organizationAId: string,
     organizationBId: string,
   ): PackageFRivalryHistoryView | null;
+  gameDay(fixtureId: string): PackageFGameDayView | null;
+  postgameForFixture(fixtureId: string): PackageFPostgameView | null;
+  resolveDueGame(fixtureId: string): Promise<ProductCommandResult | undefined>;
   makeDraftSelection(
     playerId: string,
   ): Promise<ProductCommandResult | undefined>;
@@ -270,6 +275,9 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       recordsView: () => null,
       seasonHistory: () => null,
       rivalryHistory: () => null,
+      gameDay: () => null,
+      postgameForFixture: () => null,
+      resolveDueGame: async () => undefined,
       makeDraftSelection: async () => undefined,
       marketInquiry: async () => undefined,
       postTradeOffer: async () => undefined,
@@ -383,6 +391,11 @@ function OpenProduct({
       seasonHistory: (season) => safely(() => session.seasonHistory(season)),
       rivalryHistory: (organizationAId, organizationBId) =>
         safely(() => session.rivalryHistory(organizationAId, organizationBId)),
+      gameDay: (fixtureId) => safely(() => session.gameDay(fixtureId)),
+      postgameForFixture: (fixtureId) =>
+        safely(() => session.postgameForFixture(fixtureId)),
+      resolveDueGame: (fixtureId) =>
+        run(() => session.resolveDueGame(fixtureId)),
       makeDraftSelection: (playerId) =>
         run(() => session.makeDraftSelection(playerId)),
       marketInquiry: (contactedOrganizationId, asset, direction) =>
