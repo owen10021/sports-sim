@@ -131,3 +131,6 @@ export * from './packageFStaffView';
 export * from './packageFLeagueView';
 export * from './packageFGameDayView';
 export * from './packageFPostgameView';
+export * from './packageFScenario';
+export * from './packageFScenarioRun';
+export * from './packageFGoldenExpected';

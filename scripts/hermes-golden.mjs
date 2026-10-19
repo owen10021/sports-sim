@@ -1,4 +1,4 @@
-// Package A-E Hermes cross-runtime gate.
+// Package A-F Hermes cross-runtime gate.
 //
 // Clean installs always compile the exact scenario bundle with the platform hermesc shipped
 // by `hermes-compiler`. HERMES_CLI / an explicit positional path selects the execution VM;
@@ -43,11 +43,16 @@ const SCENARIOS = {
     name: 'package-e-golden',
     lowerClasses: true,
   },
+  'package-f': {
+    entry: 'entryPackageF.ts',
+    name: 'package-f-golden',
+    lowerClasses: true,
+  },
 };
 const chosen = SCENARIOS[scenario];
 if (!chosen) {
   console.error(
-    'usage: node scripts/hermes-golden.mjs [path-to-hermes-runtime] [--scenario package-a|package-b|package-c|package-d|package-e] (or set HERMES_CLI)',
+    'usage: node scripts/hermes-golden.mjs [path-to-hermes-runtime] [--scenario package-a|package-b|package-c|package-d|package-e|package-f] (or set HERMES_CLI)',
   );
   process.exit(2);
 }
