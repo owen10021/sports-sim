@@ -123,3 +123,5 @@ export * from './packageFCommon';
 export * from './packageFCommandCenter';
 export * from './packageFProgression';
 export * from './packageFDirectory';
+export * from './packageFPlayerView';
+export * from './packageFTeamView';

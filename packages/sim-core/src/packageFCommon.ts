@@ -106,3 +106,15 @@ export const packageFAction = (
 
 export const compareText = (a: string, b: string): number =>
   a < b ? -1 : a > b ? 1 : 0;
+
+/**
+ * The public registry name of an entity. Names are public league facts; a view carries ids
+ * plus this name so the UI never has to show a raw identifier.
+ */
+export const publicEntityName = (
+  world: Pick<FootballWorld, 'entities'>,
+  id: EntityId,
+): string => {
+  const entity = world.entities.find((e) => e.id === id);
+  return entity === undefined ? 'Unknown' : entity.name;
+};
