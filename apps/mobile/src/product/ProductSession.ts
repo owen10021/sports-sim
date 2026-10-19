@@ -2,6 +2,12 @@ import {
   buildCommandCenterView,
   buildOrganizationDirectory,
   buildReturningBriefing,
+  buildPackageFRosterView,
+  buildPackageFPlayerProfile,
+  buildPackageFPlayerProfileFrom,
+  comparePackageFPlayers,
+  createPackageFPlayerContext,
+  entityId,
   nextMeaningfulBoundary,
   type ActorRef,
   type CommandEnvelope,
@@ -12,6 +18,10 @@ import {
   type PackageFOrganizationDirectory,
   type PackageFProgressionBoundary,
   type PackageFReturningBriefing,
+  type PackageFRosterView,
+  type PackageFPlayerProfile,
+  type PackageFPlayerComparison,
+  type PackageFProfileEntry,
   type WorldSeedManifest,
 } from '@sport-sim/sim-core';
 import {
@@ -238,6 +248,70 @@ export class ProductSession {
     return this.project((world, viewer) =>
       buildOrganizationDirectory(world, viewer),
     );
+  }
+
+  /** Knowledge-safe roster for the chosen club. */
+  roster(): PackageFRosterView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFRosterView(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** The one canonical player profile, regardless of which Team surface opened it. */
+  playerProfile(
+    playerId: string,
+    entry: PackageFProfileEntry = 'roster',
+  ): PackageFPlayerProfile | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFPlayerProfile(
+        world,
+        viewer,
+        entityId(playerId),
+        { entry },
+        this.#config.ruleset,
+      ),
+    );
+  }
+
+  /** Side-by-side facts only; the read model deliberately has no winner or composite score. */
+  comparePlayers(
+    leftId: string,
+    rightId: string,
+  ): PackageFPlayerComparison | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      comparePackageFPlayers(
+        world,
+        viewer,
+        this.#config.ruleset,
+        entityId(leftId),
+        entityId(rightId),
+      ),
+    );
+  }
+
+  /** Efficient canonical profiles for the user's current roster; one knowledge context per read. */
+  teamProfiles(
+    entry: PackageFProfileEntry = 'roster',
+  ): readonly PackageFPlayerProfile[] {
+    if (this.#snapshot.setup.phase !== 'ready') return [];
+    return this.project((world, viewer) => {
+      const roster = buildPackageFRosterView(
+        world,
+        viewer,
+        this.#config.ruleset,
+      );
+      const context = createPackageFPlayerContext(
+        world,
+        viewer,
+        this.#config.ruleset,
+      );
+      return roster.rows.map((row) =>
+        buildPackageFPlayerProfileFrom(context, row.playerId, { entry }),
+      );
+    });
   }
 
   /** Persist anything the kernel already committed. Never creates commands. */

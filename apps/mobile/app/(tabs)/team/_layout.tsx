@@ -1,1 +1,5 @@
-export { TabStack as default } from '../../../src/navigation/TabStack';
+import { TabStack } from '../../../src/navigation/TabStack';
+
+export default function TeamLayout() {
+  return <TabStack />;
+}

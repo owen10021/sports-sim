@@ -4,6 +4,10 @@ import type {
   PackageFOrganizationDirectory,
   PackageFProgressionBoundary,
   PackageFReturningBriefing,
+  PackageFRosterView,
+  PackageFPlayerProfile,
+  PackageFPlayerComparison,
+  PackageFProfileEntry,
 } from '@sport-sim/sim-core';
 import {
   createContext,
@@ -77,6 +81,17 @@ export interface ProductApi {
   readonly briefing: PackageFReturningBriefing | null;
   /** Club names from the public registry; null until ready. */
   readonly directory: PackageFOrganizationDirectory | null;
+  /** Knowledge-safe team roster; null until ready. */
+  readonly roster: PackageFRosterView | null;
+  playerProfile(
+    playerId: string,
+    entry?: PackageFProfileEntry,
+  ): PackageFPlayerProfile | null;
+  comparePlayers(
+    leftId: string,
+    rightId: string,
+  ): PackageFPlayerComparison | null;
+  teamProfiles(entry?: PackageFProfileEntry): readonly PackageFPlayerProfile[];
   /** Counts returns to the foreground, so a screen can offer the briefing again. */
   readonly resumeToken: number;
   advance(days: number): Promise<ProductCommandResult | undefined>;
@@ -166,6 +181,10 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       commandCenter: null,
       briefing: null,
       directory: null,
+      roster: null,
+      playerProfile: () => null,
+      comparePlayers: () => null,
+      teamProfiles: () => [],
       resumeToken: 0,
       clearError: () => undefined,
       selectFranchise: async () => undefined,
@@ -246,6 +265,12 @@ function OpenProduct({
       commandCenter: safely(() => session.commandCenter()),
       briefing: safely(() => session.returningBriefing()),
       directory: safely(() => session.organizationDirectory()),
+      roster: safely(() => session.roster()),
+      playerProfile: (playerId, entry) =>
+        safely(() => session.playerProfile(playerId, entry)),
+      comparePlayers: (leftId, rightId) =>
+        safely(() => session.comparePlayers(leftId, rightId)),
+      teamProfiles: (entry) => safely(() => session.teamProfiles(entry)) ?? [],
       resumeToken,
       clearError: () => setError(null),
       selectFranchise: async (franchise) => {

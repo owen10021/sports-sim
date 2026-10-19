@@ -266,12 +266,43 @@ describe('ProductSession.project (the only world access)', () => {
     );
   });
 
+  it('exposes Team read models through the session without changing authoritative state', async () => {
+    const { session } = await readySession(NORTHFIELD);
+    const before = session.project((world) => fingerprintWorld(world));
+    const roster = session.roster();
+    expect(roster).not.toBeNull();
+    expect(roster!.rows.length).toBeGreaterThan(1);
+
+    const first = roster!.rows[0]!;
+    const second = roster!.rows[1]!;
+    const profile = session.playerProfile(first.playerId, 'roster');
+    expect(profile?.snapshot.playerId).toBe(first.playerId);
+    expect(profile?.snapshot.name).toBe(first.name);
+
+    const team = session.teamProfiles('roster');
+    expect(team).toHaveLength(roster!.rows.length);
+    expect(team.map((row) => row.snapshot.playerId)).toEqual(
+      roster!.rows.map((row) => row.playerId),
+    );
+
+    const comparison = session.comparePlayers(first.playerId, second.playerId);
+    expect(comparison?.left.snapshot.playerId).toBe(first.playerId);
+    expect(comparison?.right.snapshot.playerId).toBe(second.playerId);
+    expect(Object.keys(comparison ?? {})).not.toContain('winner');
+    expect(Object.keys(comparison ?? {})).not.toContain('score');
+    expect(session.project((world) => fingerprintWorld(world))).toBe(before);
+  });
+
   it('fails closed with a setup error until the product is ready', async () => {
     const session = sessionOn(new NodeSqliteDatabase());
     await session.open();
     expect(() => session.project((world) => world.simDate)).toThrow(
       ProductCommandError,
     );
+    expect(session.roster()).toBeNull();
+    expect(session.playerProfile('player-nf-01')).toBeNull();
+    expect(session.comparePlayers('player-nf-01', 'player-nf-02')).toBeNull();
+    expect(session.teamProfiles()).toEqual([]);
   });
 });
 
