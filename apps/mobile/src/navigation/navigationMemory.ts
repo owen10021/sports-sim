@@ -32,6 +32,8 @@ export interface SaveOptions {
 
 export interface RestoreOptions {
   readonly currentRevision?: number;
+  /** Fail closed when a remembered stable id/filter no longer exists in the current view. */
+  readonly validate?: (state: SurfaceState) => boolean;
 }
 
 const SEPARATOR = '\u001f';
@@ -120,6 +122,18 @@ export class NavigationMemory {
     ) {
       this.#entries.delete(key);
       return null;
+    }
+    if (options.validate !== undefined) {
+      let valid = false;
+      try {
+        valid = options.validate(copy(entry.state));
+      } catch {
+        valid = false;
+      }
+      if (!valid) {
+        this.#entries.delete(key);
+        return null;
+      }
     }
     this.#entries.delete(key);
     this.#entries.set(key, entry);

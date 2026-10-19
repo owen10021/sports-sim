@@ -1,7 +1,8 @@
 import { Pressable, View } from 'react-native';
+import { commandDecisionAccessibilityLabel } from '../../accessibility/semanticLabels';
 import { useTeamTheme } from '../theme';
 import { tokens } from '../tokens';
-import { TONE_SPOKEN, toneColor, type Tone } from '../tone';
+import { toneColor, type Tone } from '../tone';
 import { StatusLine } from './StatusLine';
 import { Txt } from './Txt';
 
@@ -32,13 +33,12 @@ export function DecisionRow({
 }: DecisionRowProps) {
   const theme = useTeamTheme();
   const pressable = onPress !== undefined && !disabled;
-  const spoken = [
-    status ? `${TONE_SPOKEN[tone]}${status}` : '',
+  const spoken = commandDecisionAccessibilityLabel({
     title,
-    detail ?? '',
-  ]
-    .filter((part) => part.length > 0)
-    .join('. ');
+    detail,
+    status,
+    tone,
+  });
 
   const body = (
     <View style={{ flexDirection: 'row', minHeight: tokens.touch.min }}>

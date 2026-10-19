@@ -263,7 +263,7 @@ export default function TeamRosterRoute() {
         <View style={{ gap: tokens.space.xs }}>
           <SectionHeader
             title="Compare"
-            detail={`${comparison.left.snapshot.name} Â· ${comparison.right.snapshot.name}`}
+            detail={`${comparison.left.snapshot.name} · ${comparison.right.snapshot.name}`}
           />
           {comparison.rows.map((row) => (
             <View
@@ -356,7 +356,7 @@ export default function TeamRosterRoute() {
                   <View style={{ flex: 1 }}>
                     <Txt variant="bodyStrong">{item.name}</Txt>
                     <Txt variant="footnote" tone="dim">
-                      {item.primaryRole} Â· age {item.ageYears} Â·{' '}
+                      {item.primaryRole} · age {item.ageYears} ·{' '}
                       {label(item.rosterStatus)}
                     </Txt>
                   </View>

@@ -1,5 +1,6 @@
 import { router, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
+import { medicalAccessibilityLabel } from '../../../src/accessibility/semanticLabels';
 import { EvidenceRow } from '../../../src/design/components/EvidenceRow';
 import { Screen } from '../../../src/design/components/Screen';
 import { SectionHeader } from '../../../src/design/components/SectionHeader';
@@ -63,11 +64,34 @@ export default function HealthRoute() {
           const recommendation = episode?.recommendations[0] ?? null;
           const clearance = episode?.clearance ?? null;
           const usage = profile.health?.recentUsage[0] ?? null;
+          const observationLabel = episode?.conditionKey
+            ? humanizeTeamValue(episode.conditionKey)
+            : 'No named concern';
+          const recommendationLabel =
+            recommendation === null
+              ? 'No current recommendation'
+              : humanizeTeamValue(recommendation.participation);
+          const clearanceLabel =
+            clearance === null
+              ? 'No recorded clearance'
+              : humanizeTeamValue(clearance.participation);
+          const usageLabel =
+            usage === null
+              ? 'No resolved-game usage'
+              : `${usage.plays} plays, ${usage.workloadUnits} workload units`;
           return (
             <Pressable
               key={profile.snapshot.playerId}
               accessibilityRole="button"
-              accessibilityLabel={`${profile.snapshot.name}. ${profile.snapshot.primaryRole}. ${availability.label}.`}
+              accessibilityLabel={medicalAccessibilityLabel({
+                name: profile.snapshot.name,
+                role: profile.snapshot.primaryRole,
+                availability: availability.label,
+                observation: observationLabel,
+                recommendation: recommendationLabel,
+                clearance: clearanceLabel,
+                usage: usageLabel,
+              })}
               accessibilityHint="Opens the canonical player profile"
               onPress={() => openPlayer(profile.snapshot.playerId)}
               style={({ pressed }) => ({

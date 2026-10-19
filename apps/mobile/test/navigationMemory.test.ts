@@ -80,6 +80,28 @@ describe('NavigationMemory', () => {
     expect(memory.restore(key, { currentRevision: 99 })).not.toBeNull();
   });
 
+  it('restores view state only when referenced stable ids still validate', () => {
+    const memory = new NavigationMemory();
+    const key = navigationKey('player-detail', 'player-7');
+    memory.save(
+      key,
+      state({ filters: { playerId: 'player-7', position: 'QB' } }),
+    );
+    expect(
+      memory.restore(key, {
+        validate: (saved) => saved.filters.playerId === 'player-7',
+      }),
+    ).toEqual(state({ filters: { playerId: 'player-7', position: 'QB' } }));
+  });
+
+  it('drops navigation memory when a referenced stable id is stale', () => {
+    const memory = new NavigationMemory();
+    const key = navigationKey('player-detail', 'player-7');
+    memory.save(key, state({ filters: { playerId: 'player-7' } }));
+    expect(memory.restore(key, { validate: () => false })).toBeNull();
+    expect(memory.restore(key, { validate: () => true })).toBeNull();
+  });
+
   it('is bounded: the least recently used entry is evicted first', () => {
     const memory = new NavigationMemory({ capacity: 3 });
     const keys = ['a', 'b', 'c', 'd'].map((id) => navigationKey('s', id));

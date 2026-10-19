@@ -4,6 +4,7 @@ import type {
   PackageFPlayerProfile,
   PackageFRosterRow,
 } from '@sport-sim/sim-core';
+import { rosterAccessibilityLabel } from '../accessibility/semanticLabels';
 import type { Tone } from '../design/tone';
 
 export interface AvailabilityPresentation {
@@ -47,24 +48,16 @@ const words = (value: string): string =>
   value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 
 export function rosterRowAccessibilityLabel(row: PackageFRosterRow): string {
-  const availability = availabilityPresentation(row.availability).label;
-  const staff =
-    row.staffViews.conflictingTopicCount > 0
-      ? `${row.staffViews.conflictingTopicCount} conflicting staff ${row.staffViews.conflictingTopicCount === 1 ? 'view' : 'views'}`
-      : `${row.staffViews.currentCount} current staff ${row.staffViews.currentCount === 1 ? 'view' : 'views'}`;
-  const attention =
-    row.attention.length === 0
-      ? 'No special attention flagged'
-      : `Attention: ${row.attention.map(words).join(', ')}`;
-  return [
-    row.name,
-    row.primaryRole,
-    `age ${row.ageYears}`,
-    words(row.rosterStatus),
-    availability,
-    staff,
-    attention,
-  ].join('. ');
+  return rosterAccessibilityLabel({
+    name: row.name,
+    role: row.primaryRole,
+    ageYears: row.ageYears,
+    rosterStatus: row.rosterStatus,
+    availability: availabilityPresentation(row.availability).label,
+    currentStaffViews: row.staffViews.currentCount,
+    conflictingStaffViews: row.staffViews.conflictingTopicCount,
+    attention: row.attention,
+  });
 }
 
 export interface SnapshotLine {
