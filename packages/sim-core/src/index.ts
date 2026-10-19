@@ -126,3 +126,4 @@ export * from './packageFDirectory';
 export * from './packageFPlayerView';
 export * from './packageFTeamView';
 export * from './packageFFrontOfficeView';
+export * from './packageFWarRoomView';
