@@ -1,11 +1,17 @@
 import {
+  buildCommandCenterView,
+  buildOrganizationDirectory,
+  buildReturningBriefing,
   nextMeaningfulBoundary,
   type ActorRef,
   type CommandEnvelope,
   type EntityId,
   type FootballWorld,
   type LeagueRulesetManifest,
+  type PackageFCommandCenterView,
+  type PackageFOrganizationDirectory,
   type PackageFProgressionBoundary,
+  type PackageFReturningBriefing,
   type WorldSeedManifest,
 } from '@sport-sim/sim-core';
 import {
@@ -21,6 +27,8 @@ import type {
 import {
   ProductPreferencesError,
   evaluateSetup,
+  type GameCastMode,
+  type GuidanceMode,
   type ProductPreferencesPatch,
   type ProductPreferencesService,
   type ProductPreferencesV1,
@@ -35,6 +43,12 @@ import {
 } from './productErrors';
 
 /** The club and person every Package F read and command is for. */
+/** Presentation choices from Advanced Setup. Non-authoritative; both optional. */
+export interface StartCareerOptions {
+  readonly gameCastMode?: GameCastMode;
+  readonly reduceMotionOverride?: boolean | null;
+}
+
 export interface ProductViewer {
   readonly organizationId: EntityId;
   readonly actorPersonId: EntityId;
@@ -116,45 +130,42 @@ export class ProductSession {
   }
 
   selectFranchise(franchise: PlayableFranchise): Promise<void> {
-    return this.#serial(async () => {
-      try {
-        await this.#preferences.selectFranchise(franchise, {
-          status: this.#lifecycle.view().status,
-          world: this.#lifecycle.kernel?.world ?? null,
-        });
-      } catch (error) {
-        throw this.#preferenceError(error);
-      }
-    });
+    return this.#serial(() => this.#selectFranchiseNow(franchise));
   }
 
   updatePreferences(patch: ProductPreferencesPatch): Promise<void> {
-    return this.#serial(async () => {
-      try {
-        await this.#preferences.update(patch);
-      } catch (error) {
-        throw this.#preferenceError(error);
-      }
-    });
+    return this.#serial(() => this.#updatePreferencesNow(patch));
   }
 
   /** Create the career once a franchise is chosen. Never overwrites an existing career. */
   createCareer(): Promise<void> {
-    return this.#serial(async () => {
-      const setup = this.#snapshot.setup;
-      if (setup.phase !== 'career_required')
-        throw setup.phase === 'ready'
-          ? new ProductCommandError({
-              category: 'not_ready',
-              code: 'CAREER_EXISTS',
-              message: 'A career already exists.',
-              diagnostic: 'createCareer called while setup phase is ready',
-            })
-          : setupError(`createCareer while setup phase is ${setup.phase}`);
-      await this.#lifecycle.createCareer();
-    });
+    return this.#serial(() => this.#createCareerNow());
   }
 
+  /**
+   * First-launch setup as one turn: choose the club, record the guidance mode and create
+   * the career. Submits no command. A Veteran skips the first-day introduction.
+   */
+  startCareer(
+    franchise: PlayableFranchise,
+    guidanceMode: GuidanceMode,
+    options: StartCareerOptions = {},
+  ): Promise<void> {
+    return this.#serial(async () => {
+      await this.#selectFranchiseNow(franchise);
+      await this.#updatePreferencesNow({
+        guidanceMode,
+        onboardingComplete: guidanceMode === 'veteran',
+        ...(options.gameCastMode === undefined
+          ? {}
+          : { gameCastMode: options.gameCastMode }),
+        ...(options.reduceMotionOverride === undefined
+          ? {}
+          : { reduceMotionOverride: options.reduceMotionOverride }),
+      });
+      await this.#createCareerNow();
+    });
+  }
   /** Submit one authoritative command as the chosen GM. */
   submit<C extends CommandEnvelope['command']>(
     command: C,
@@ -183,7 +194,7 @@ export class ProductSession {
    * decision is waiting. The boundary is recomputed inside the serialized turn, so a stale
    * button press can never move time past something that appeared since it was drawn.
    */
-  continueToBoundary(): Promise<ProductCommandResult> {
+  continue(): Promise<ProductCommandResult> {
     return this.#serial(async () => {
       const setup = this.#snapshot.setup;
       if (setup.phase !== 'ready')
@@ -203,6 +214,30 @@ export class ProductSession {
         days: boundary.maxAdvanceDays,
       });
     });
+  }
+
+  /** The Command Center for the chosen club, or null until setup is ready. Read-only. */
+  commandCenter(): PackageFCommandCenterView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildCommandCenterView(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** Where the save stands, for a returning player. No time passes. */
+  returningBriefing(): PackageFReturningBriefing | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildReturningBriefing(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** Club names from the public registry, for resolving ids in views. */
+  organizationDirectory(): PackageFOrganizationDirectory | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildOrganizationDirectory(world, viewer),
+    );
   }
 
   /** Persist anything the kernel already committed. Never creates commands. */
@@ -240,6 +275,40 @@ export class ProductSession {
       save: await verifySavedCareer(this.#lifecycle, this.#config),
       replay: await verifySavedReplay(this.#lifecycle, this.#config),
     };
+  }
+
+  async #selectFranchiseNow(franchise: PlayableFranchise): Promise<void> {
+    try {
+      await this.#preferences.selectFranchise(franchise, {
+        status: this.#lifecycle.view().status,
+        world: this.#lifecycle.kernel?.world ?? null,
+      });
+    } catch (error) {
+      throw this.#preferenceError(error);
+    }
+  }
+
+  async #updatePreferencesNow(patch: ProductPreferencesPatch): Promise<void> {
+    try {
+      await this.#preferences.update(patch);
+    } catch (error) {
+      throw this.#preferenceError(error);
+    }
+  }
+
+  async #createCareerNow(): Promise<void> {
+    // Recomputed (not the published snapshot) so a choice made earlier in this same turn counts.
+    const setup = this.#compute().setup;
+    if (setup.phase !== 'career_required')
+      throw setup.phase === 'ready'
+        ? new ProductCommandError({
+            category: 'not_ready',
+            code: 'CAREER_EXISTS',
+            message: 'A career already exists.',
+            diagnostic: 'createCareer called while setup phase is ready',
+          })
+        : setupError(`createCareer while setup phase is ${setup.phase}`);
+    await this.#lifecycle.createCareer();
   }
 
   /** Submit as the chosen GM. Callers must already hold the serial turn. */

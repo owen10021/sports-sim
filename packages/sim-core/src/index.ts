@@ -122,3 +122,4 @@ export * from './packageEGoldenExpected';
 export * from './packageFCommon';
 export * from './packageFCommandCenter';
 export * from './packageFProgression';
+export * from './packageFDirectory';

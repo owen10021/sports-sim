@@ -17,6 +17,14 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
+            name="help"
+            options={{
+              title: 'GM Academy',
+              headerStyle: { backgroundColor: tokens.color.base },
+              headerTintColor: tokens.color.text,
+            }}
+          />
+          <Stack.Screen
             name="diagnostics"
             options={{
               title: 'Developer tools',

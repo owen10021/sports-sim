@@ -1,6 +1,9 @@
 import type {
   CommandEnvelope,
+  PackageFCommandCenterView,
+  PackageFOrganizationDirectory,
   PackageFProgressionBoundary,
+  PackageFReturningBriefing,
 } from '@sport-sim/sim-core';
 import {
   createContext,
@@ -12,7 +15,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { AppState } from 'react-native';
+import { AppState, type AppStateStatus } from 'react-native';
 import type { DiagnosticLine } from '../diagnostics/careerDiagnostics';
 import { CareerLifecycle, type CareerView } from '../lifecycle/careerLifecycle';
 import { ExpoSqliteDatabase } from '../persistence/expoSqliteDatabase';
@@ -20,6 +23,7 @@ import { SqliteCareerStore } from '../persistence/sqliteCareerStore';
 import { platformIdSource } from '../platform/idSource';
 import {
   ProductPreferencesService,
+  type GuidanceMode,
   type ProductPreferencesPatch,
   type ProductPreferencesV1,
   type SetupState,
@@ -36,7 +40,11 @@ import {
   toProductError,
   type ProductErrorView,
 } from './productErrors';
-import { ProductSession, type ProductCommandResult } from './ProductSession';
+import {
+  ProductSession,
+  type ProductCommandResult,
+  type StartCareerOptions,
+} from './ProductSession';
 
 /**
  * Everything a screen may use. No lifecycle, no kernel, no world: later tasks add typed,
@@ -55,11 +63,25 @@ export interface ProductApi {
   selectFranchise(franchise: PlayableFranchise): Promise<void>;
   updatePreferences(patch: ProductPreferencesPatch): Promise<void>;
   create(franchise?: PlayableFranchise): Promise<void>;
+  /** First-launch setup: choose the club, record guidance, create the career. No command. */
+  startCareer(
+    franchise: PlayableFranchise,
+    guidanceMode: GuidanceMode,
+    options?: StartCareerOptions,
+  ): Promise<void>;
   /** Where Continue may legally go next; null until setup is ready. Read-only. */
   readonly boundary: PackageFProgressionBoundary | null;
+  /** The Command Center for the chosen club; null until setup is ready. Read-only. */
+  readonly commandCenter: PackageFCommandCenterView | null;
+  /** Where the save stands, for a returning player; null until ready. Read-only. */
+  readonly briefing: PackageFReturningBriefing | null;
+  /** Club names from the public registry; null until ready. */
+  readonly directory: PackageFOrganizationDirectory | null;
+  /** Counts returns to the foreground, so a screen can offer the briefing again. */
+  readonly resumeToken: number;
   advance(days: number): Promise<ProductCommandResult | undefined>;
   /** Advance to the next meaningful boundary as one ordinary command. */
-  continueToBoundary(): Promise<ProductCommandResult | undefined>;
+  continue(): Promise<ProductCommandResult | undefined>;
   submit<C extends CommandEnvelope['command']>(
     command: C,
   ): Promise<ProductCommandResult | undefined>;
@@ -81,12 +103,13 @@ export const useProduct = (): ProductApi => {
   return api;
 };
 
-/** A boundary that cannot be read just leaves Continue unavailable; setup repair covers the cause. */
-const boundaryOf = (
-  session: ProductSession,
-): PackageFProgressionBoundary | null => {
+/**
+ * A read that cannot be produced just leaves that surface unavailable (Continue disabled,
+ * section empty); setup repair covers the cause. Reads never throw into render.
+ */
+const safely = <T,>(read: () => T | null): T | null => {
   try {
-    return session.boundary();
+    return read();
   } catch {
     return null;
   }
@@ -140,12 +163,17 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       view: null,
       error: openError,
       boundary: null,
+      commandCenter: null,
+      briefing: null,
+      directory: null,
+      resumeToken: 0,
       clearError: () => undefined,
       selectFranchise: async () => undefined,
       updatePreferences: async () => undefined,
       create: async () => undefined,
+      startCareer: async () => undefined,
       advance: async () => undefined,
-      continueToBoundary: async () => undefined,
+      continue: async () => undefined,
       submit: async () => undefined,
       reload: async () => undefined,
       verifySavedState: async () => null,
@@ -176,9 +204,14 @@ function OpenProduct({
   );
   const [busyCount, setBusyCount] = useState(0);
   const [error, setError] = useState<ProductErrorView | null>(null);
+  const [resumeToken, setResumeToken] = useState(0);
 
   useEffect(() => {
+    let previous: AppStateStatus = AppState.currentState;
     const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active' && previous !== 'active')
+        setResumeToken((n) => n + 1);
+      previous = state;
       if (state === 'active' || state === 'inactive' || state === 'background')
         void session.handleLifecycle(state).catch(() => undefined);
     });
@@ -209,7 +242,11 @@ function OpenProduct({
       preferences: snapshot.preferences,
       view: snapshot.view,
       error,
-      boundary: boundaryOf(session),
+      boundary: safely(() => session.boundary()),
+      commandCenter: safely(() => session.commandCenter()),
+      briefing: safely(() => session.returningBriefing()),
+      directory: safely(() => session.organizationDirectory()),
+      resumeToken,
       clearError: () => setError(null),
       selectFranchise: async (franchise) => {
         await run(() => session.selectFranchise(franchise));
@@ -230,8 +267,11 @@ function OpenProduct({
           await session.createCareer();
         });
       },
+      startCareer: async (franchise, guidanceMode, options) => {
+        await run(() => session.startCareer(franchise, guidanceMode, options));
+      },
       advance: (days) => run(() => session.advance(days)),
-      continueToBoundary: () => run(() => session.continueToBoundary()),
+      continue: () => run(() => session.continue()),
       submit: (command) => run(() => session.submit(command)),
       reload: async () => {
         await run(() => session.reload());
@@ -239,7 +279,7 @@ function OpenProduct({
       verifySavedState: async () =>
         (await run(() => session.verifySavedState())) ?? null,
     }),
-    [snapshot, busyCount, error, run, session],
+    [snapshot, busyCount, error, resumeToken, run, session],
   );
 
   return (

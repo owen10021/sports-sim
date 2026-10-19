@@ -51,10 +51,17 @@ describe('four-tab shell', () => {
     expect(layout).not.toMatch(/organizationId|franchise|displayName/i);
   });
 
-  it('opens on the Command tab', () => {
+  it('opens through the launch gate and lands on the Command tab', () => {
     const index = read(join(APP, 'index.tsx'));
-    expect(index).toContain('Redirect');
+    expect(index).toContain('WelcomeFlow');
     expect(index).toContain("'/command'");
+    const gate = read(join(SRC, 'onboarding', 'WelcomeFlow.tsx'));
+    expect(gate).toContain('<Redirect href={home}');
+  });
+
+  it('registers the GM Academy as a reachable route', () => {
+    expect(read(join(APP, 'help.tsx'))).toContain('HelpScreen');
+    expect(read(join(APP, '_layout.tsx'))).toContain('name="help"');
   });
 
   it('keeps developer tools out of the production tab bar', () => {
@@ -62,9 +69,9 @@ describe('four-tab shell', () => {
     const command = read(join(SRC, 'screens', 'CommandScreen.tsx'));
     // The only way in is a development-only row.
     expect(command).toMatch(/__DEV__\s*&&/);
-    expect(command.indexOf('/diagnostics')).toBeGreaterThan(
-      command.indexOf('__DEV__'),
-    );
+    const entry = 'router.push(DIAGNOSTICS)';
+    expect(command.split(entry)).toHaveLength(2);
+    expect(command.indexOf(entry)).toBeGreaterThan(command.indexOf('__DEV__'));
   });
 });
 
@@ -72,6 +79,7 @@ describe('production surfaces use the design system, not the diagnostic grammar'
   const production = [
     ...files(APP).filter((f) => !f.endsWith('diagnostics.tsx')),
     ...files(join(SRC, 'screens')),
+    ...files(join(SRC, 'onboarding')),
     ...files(join(SRC, 'design')),
   ];
 

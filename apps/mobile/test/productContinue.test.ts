@@ -76,7 +76,7 @@ describe('ProductSession Continue boundary', () => {
     const session = sessionOn(db);
     await session.open();
     expect(session.boundary()).toBeNull();
-    const error = await caught(() => session.continueToBoundary());
+    const error = await caught(() => session.continue());
     expect(error).toBeInstanceOf(ProductCommandError);
     expect((error as ProductCommandError).category).toBe('setup');
   });
@@ -88,7 +88,7 @@ describe('ProductSession Continue boundary', () => {
     const before = session.getSnapshot().view!;
     const commitsBefore = await commitCount(db);
 
-    const result = await session.continueToBoundary();
+    const result = await session.continue();
 
     const after = session.getSnapshot().view!;
     expect(result.saved).toBe(true);
@@ -102,7 +102,7 @@ describe('ProductSession Continue boundary', () => {
     const a = await readySession();
     const b = await readySession();
     const days = a.session.boundary()!.maxAdvanceDays;
-    await a.session.continueToBoundary();
+    await a.session.continue();
     await b.session.advance(days);
     expect(a.session.getSnapshot().view!.fingerprint).toBe(
       b.session.getSnapshot().view!.fingerprint,
@@ -115,7 +115,7 @@ describe('ProductSession Continue boundary', () => {
     const dateBefore = session.getSnapshot().view!.simDate;
     const commitsBefore = await commitCount(db);
 
-    const error = await caught(() => session.continueToBoundary());
+    const error = await caught(() => session.continue());
 
     expect(error).toBeInstanceOf(ProductCommandError);
     expect((error as ProductCommandError).category).toBe('not_ready');
@@ -141,7 +141,7 @@ describe('ProductSession Continue boundary', () => {
     // ...then a decision appeared before the press landed.
     decisionAppeared = true;
 
-    const error = await caught(() => session.continueToBoundary());
+    const error = await caught(() => session.continue());
 
     expect((error as ProductCommandError).code).toBe('DECISION_WAITING');
     expect(session.getSnapshot().view!.simDate).toBe(dateBefore);
