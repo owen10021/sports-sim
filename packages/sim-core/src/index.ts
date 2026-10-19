@@ -129,3 +129,5 @@ export * from './packageFFrontOfficeView';
 export * from './packageFWarRoomView';
 export * from './packageFStaffView';
 export * from './packageFLeagueView';
+export * from './packageFGameDayView';
+export * from './packageFPostgameView';
