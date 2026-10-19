@@ -137,6 +137,16 @@ export default function FrontOfficeRoute() {
           href="/(tabs)/front-office/free-agency"
         />
         <Destination
+          title="Staff"
+          detail="See current roles, attributed beliefs, relationship dimensions and staff history."
+          href="/(tabs)/front-office/staff"
+        />
+        <Destination
+          title="Organization Map"
+          detail="See who can propose, advise, approve, veto, execute and communicate in each decision area."
+          href="/(tabs)/front-office/organization"
+        />
+        <Destination
           title="Roster Moves"
           detail="See release and status consequences before anything destructive is submitted."
           href="/(tabs)/front-office/roster-moves"

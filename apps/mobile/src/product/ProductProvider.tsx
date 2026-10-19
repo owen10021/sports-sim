@@ -15,6 +15,15 @@ import type {
   PackageFScoutingView,
   PackageFWarRoomView,
   PackageFDraftHistoryView,
+  PackageFStaffRoomView,
+  PackageFOrganizationMapView,
+  PackageFStaffHistoryView,
+  PackageFLeagueWeekView,
+  PackageFHistoryIndexView,
+  PackageFTransactionHistoryView,
+  PackageFRecordsView,
+  PackageFSeasonHistoryView,
+  PackageFRivalryHistoryView,
   RosterStatusAction,
   TradePackageV1,
 } from '@sport-sim/sim-core';
@@ -110,6 +119,21 @@ export interface ProductApi {
   scoutingView(): PackageFScoutingView | null;
   warRoom(): PackageFWarRoomView | null;
   draftHistory(season: number): PackageFDraftHistoryView | null;
+  staffRoom(): PackageFStaffRoomView | null;
+  organizationMap(): PackageFOrganizationMapView | null;
+  staffHistory(): PackageFStaffHistoryView | null;
+  leagueWeek(): PackageFLeagueWeekView | null;
+  historyIndex(): PackageFHistoryIndexView | null;
+  transactionHistory(
+    offset: number,
+    limit?: number,
+  ): PackageFTransactionHistoryView | null;
+  recordsView(): PackageFRecordsView | null;
+  seasonHistory(season: number): PackageFSeasonHistoryView | null;
+  rivalryHistory(
+    organizationAId: string,
+    organizationBId: string,
+  ): PackageFRivalryHistoryView | null;
   makeDraftSelection(
     playerId: string,
   ): Promise<ProductCommandResult | undefined>;
@@ -237,6 +261,15 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       scoutingView: () => null,
       warRoom: () => null,
       draftHistory: () => null,
+      staffRoom: () => null,
+      organizationMap: () => null,
+      staffHistory: () => null,
+      leagueWeek: () => null,
+      historyIndex: () => null,
+      transactionHistory: () => null,
+      recordsView: () => null,
+      seasonHistory: () => null,
+      rivalryHistory: () => null,
       makeDraftSelection: async () => undefined,
       marketInquiry: async () => undefined,
       postTradeOffer: async () => undefined,
@@ -339,6 +372,17 @@ function OpenProduct({
       scoutingView: () => safely(() => session.scoutingView()),
       warRoom: () => safely(() => session.warRoom()),
       draftHistory: (season) => safely(() => session.draftHistory(season)),
+      staffRoom: () => safely(() => session.staffRoom()),
+      organizationMap: () => safely(() => session.organizationMap()),
+      staffHistory: () => safely(() => session.staffHistory()),
+      leagueWeek: () => safely(() => session.leagueWeek()),
+      historyIndex: () => safely(() => session.historyIndex()),
+      transactionHistory: (offset, limit) =>
+        safely(() => session.transactionHistory(offset, limit)),
+      recordsView: () => safely(() => session.recordsView()),
+      seasonHistory: (season) => safely(() => session.seasonHistory(season)),
+      rivalryHistory: (organizationAId, organizationBId) =>
+        safely(() => session.rivalryHistory(organizationAId, organizationBId)),
       makeDraftSelection: (playerId) =>
         run(() => session.makeDraftSelection(playerId)),
       marketInquiry: (contactedOrganizationId, asset, direction) =>

@@ -11,6 +11,8 @@ const AREAS = [
   { label: 'Trade', href: '/(tabs)/front-office/trade' },
   { label: 'Contracts', href: '/(tabs)/front-office/contracts' },
   { label: 'Free Agency', href: '/(tabs)/front-office/free-agency' },
+  { label: 'Staff', href: '/(tabs)/front-office/staff' },
+  { label: 'Organization', href: '/(tabs)/front-office/organization' },
   { label: 'Roster Moves', href: '/(tabs)/front-office/roster-moves' },
 ] as const;
 

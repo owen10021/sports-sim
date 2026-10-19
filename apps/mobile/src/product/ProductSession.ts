@@ -11,6 +11,15 @@ import {
   buildPackageFScoutingView,
   buildPackageFWarRoomView,
   buildPackageFDraftHistory,
+  buildPackageFStaffRoom,
+  buildPackageFOrganizationMap,
+  buildPackageFStaffHistory,
+  buildPackageFLeagueWeek,
+  buildPackageFHistoryIndex,
+  buildPackageFTransactionHistory,
+  buildPackageFRecordsView,
+  buildPackageFSeasonHistory,
+  buildPackageFRivalryHistory,
   comparePackageFPlayers,
   contractOfferProposalTerms,
   createPackageFPlayerContext,
@@ -40,6 +49,15 @@ import {
   type PackageFScoutingView,
   type PackageFWarRoomView,
   type PackageFDraftHistoryView,
+  type PackageFStaffRoomView,
+  type PackageFOrganizationMapView,
+  type PackageFStaffHistoryView,
+  type PackageFLeagueWeekView,
+  type PackageFHistoryIndexView,
+  type PackageFTransactionHistoryView,
+  type PackageFRecordsView,
+  type PackageFSeasonHistoryView,
+  type PackageFRivalryHistoryView,
   type ContractTermsV1,
   type RoleCommitment,
   type RosterStatus,
@@ -399,6 +417,78 @@ export class ProductSession {
     if (this.#snapshot.setup.phase !== 'ready') return null;
     return this.project((world, viewer) =>
       buildPackageFDraftHistory(world, viewer, season),
+    );
+  }
+
+  /** Current staff, attributed beliefs and multidimensional relationships. */
+  staffRoom(): PackageFStaffRoomView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFStaffRoom(world, viewer),
+    );
+  }
+
+  /** Effective decision rights by category and person. */
+  organizationMap(): PackageFOrganizationMapView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFOrganizationMap(world, viewer),
+    );
+  }
+
+  /** Immutable role/authority history for the viewer organization. */
+  staffHistory(): PackageFStaffHistoryView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFStaffHistory(world, viewer),
+    );
+  }
+
+  /** Material public league facts around the current date. */
+  leagueWeek(): PackageFLeagueWeekView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFLeagueWeek(world, viewer),
+    );
+  }
+
+  /** Seasons that actually have retained historical material. */
+  historyIndex(): PackageFHistoryIndexView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world) => buildPackageFHistoryIndex(world));
+  }
+
+  transactionHistory(
+    offset: number,
+    limit = 25,
+  ): PackageFTransactionHistoryView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world) =>
+      buildPackageFTransactionHistory(world, { offset, limit }),
+    );
+  }
+
+  recordsView(): PackageFRecordsView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world) => buildPackageFRecordsView(world));
+  }
+
+  seasonHistory(season: number): PackageFSeasonHistoryView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world) => buildPackageFSeasonHistory(world, season));
+  }
+
+  rivalryHistory(
+    organizationAId: string,
+    organizationBId: string,
+  ): PackageFRivalryHistoryView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world) =>
+      buildPackageFRivalryHistory(
+        world,
+        entityId(organizationAId),
+        entityId(organizationBId),
+      ),
     );
   }
 
