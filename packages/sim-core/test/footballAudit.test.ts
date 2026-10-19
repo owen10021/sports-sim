@@ -326,6 +326,7 @@ describe('football world audit', () => {
       status: 'pending' as const,
       resolutionReceiptId: null,
       resolvedActionKey: null,
+      directive: null,
       createdAt: game.playedAt,
       resolvedAt: null,
     };

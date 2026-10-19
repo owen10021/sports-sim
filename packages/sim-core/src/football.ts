@@ -397,6 +397,36 @@ export interface GameSession {
   readonly updatedAt: string;
 }
 
+export type GameSessionDirectiveEffect =
+  | {
+      readonly kind: 'workload_cap';
+      readonly playerId: EntityId;
+      /** Absolute in-game workload ceiling from this boundary forward. */
+      readonly maxLoadUnits: number;
+    }
+  | { readonly kind: 'remove_player'; readonly playerId: EntityId }
+  | {
+      readonly kind: 'replacement_role';
+      readonly unitKey: string;
+      readonly roleKey: string;
+      readonly preferredPlayerId: EntityId;
+    }
+  | {
+      readonly kind: 'contingency_emphasis';
+      readonly personnelPreferenceKey: string;
+    };
+
+/** Canonical prospective effect of one resolved live-game intervention. */
+export interface GameSessionDirective {
+  readonly id: RecordId;
+  readonly sessionId: RecordId;
+  readonly sourceInterventionId: RecordId;
+  readonly organizationId: EntityId;
+  /** First play sequence on which this directive may affect selection (1-based). */
+  readonly effectiveFromPlaySequence: number;
+  readonly effect: GameSessionDirectiveEffect;
+}
+
 export type GameInterventionStatus = 'pending' | 'resolved';
 
 /** Durable record that a live football boundary created a legitimate organization decision. */
@@ -416,6 +446,8 @@ export interface GameIntervention {
   readonly status: GameInterventionStatus;
   readonly resolutionReceiptId: RecordId | null;
   readonly resolvedActionKey: string | null;
+  /** Present only once the intervention is resolved; it affects future selection only. */
+  readonly directive: GameSessionDirective | null;
   readonly createdAt: string;
   readonly resolvedAt: string | null;
 }

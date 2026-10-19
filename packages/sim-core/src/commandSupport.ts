@@ -150,6 +150,10 @@ const takenRecordIds = (world: FootballWorld): Set<string> =>
     ...world.football.games.map((x) => x.id),
     ...world.football.plays.map((x) => x.id),
     ...world.football.causalLinks.map((x) => x.id),
+    ...world.football.gameSessions.flatMap((x) => [x.id, x.gameId]),
+    ...world.football.gameInterventions.flatMap((x) =>
+      x.directive === null ? [x.id] : [x.id, x.directive.id],
+    ),
   ]);
 
 /**

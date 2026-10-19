@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import {
   buildDefensiveSelectionView,
   buildOffensiveSelectionView,
+  createInitialGameSession,
+  footballForGameSession,
   entityId,
   recordId,
   selectDefensiveCall,
@@ -10,6 +12,8 @@ import {
   type CommittedDefensiveCall,
   type DefensiveSelectionView,
   type FootballWorld,
+  type GameIntervention,
+  type GameSessionDirective,
   type OffensiveSelectionView,
 } from '../src/index';
 import { E_FIXTURE_1, NF, SP } from './support/packageEHarness';
@@ -293,5 +297,112 @@ describe('no latent knowledge reaches selection', () => {
       ),
     ).toBe(JSON.stringify(views().offense));
     expect(SP.org).not.toBe(NF.org);
+  });
+});
+
+describe('GameSession overlay preserves selection privacy', () => {
+  it('cannot carry rival private plan changes or latent player truth into the selecting club view', () => {
+    const base = selectionWorld();
+    const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+    const player = base.football.designations.find(
+      (d) =>
+        d.fixtureId === E_FIXTURE_1 &&
+        d.organizationId === initial.session.homeOrganizationId &&
+        d.status === 'active' &&
+        d.unitKey === 'offense',
+    )!;
+    const directive: GameSessionDirective = {
+      id: recordId('privacy-live-directive'),
+      sourceInterventionId: recordId('privacy-live-intervention'),
+      sessionId: initial.session.id,
+      organizationId: player.organizationId,
+      effectiveFromPlaySequence: 1,
+      effect: { kind: 'remove_player', playerId: player.playerId },
+    };
+    const session = { ...initial.session, directiveIds: [directive.id] };
+    const intervention: GameIntervention = {
+      id: directive.sourceInterventionId,
+      sessionId: session.id,
+      fixtureId: session.fixtureId,
+      sourcePlayId: null,
+      organizationId: directive.organizationId,
+      category: 'privacy_test',
+      triggerKind: 'test',
+      situationFacts: {},
+      sourceRecordIds: [],
+      requiredRights: [],
+      legalActionKeys: ['protect_remove'],
+      defaultPolicyRef: null,
+      status: 'resolved',
+      resolutionReceiptId: recordId('privacy-live-receipt'),
+      resolvedActionKey: 'protect_remove',
+      directive,
+      createdAt: base.simDate,
+      resolvedAt: base.simDate,
+    };
+    const withLive = (w: FootballWorld): FootballWorld => ({
+      ...w,
+      football: {
+        ...w.football,
+        gameSessions: [session],
+        gameInterventions: [intervention],
+      },
+    });
+    const projected = footballForGameSession(withLive(base), session);
+    const expected = buildOffensiveSelectionView(
+      { football: projected },
+      RULESET,
+      E_FIXTURE_1,
+      state,
+    );
+
+    const rivalAndLatentChanged: FootballWorld = {
+      ...base,
+      football: {
+        ...base.football,
+        gamePlans: base.football.gamePlans.map((plan) =>
+          plan.organizationId === away
+            ? planFor(away, {
+                conceptKeys: ['man_press'],
+                personnelPreferenceKeys: ['nickel_defense'],
+                constraints: { secret: 'rival-private' },
+              })
+            : plan,
+        ),
+      },
+      roster: {
+        ...base.roster,
+        players: base.roster.players.map((p) => ({
+          ...p,
+          capabilities: p.capabilities.map((c) => ({
+            ...c,
+            valueBp: (c.valueBp + 3333) % 10001,
+          })),
+        })),
+      },
+      development: {
+        ...base.development,
+        readiness: base.development.readiness.map((r) => ({
+          ...r,
+          conditioningBp: 1,
+          acuteFatigueBp: 9999,
+        })),
+      },
+    };
+    const changedProjected = footballForGameSession(
+      withLive(rivalAndLatentChanged),
+      session,
+    );
+    const changed = buildOffensiveSelectionView(
+      { football: changedProjected },
+      RULESET,
+      E_FIXTURE_1,
+      state,
+    );
+
+    expect(JSON.stringify(changed)).toBe(JSON.stringify(expected));
+    const keys = allKeys(changed);
+    FORBIDDEN_KEYS.forEach((key) => expect(keys.has(key)).toBe(false));
+    expect(JSON.stringify(changed)).not.toContain(away);
   });
 });
