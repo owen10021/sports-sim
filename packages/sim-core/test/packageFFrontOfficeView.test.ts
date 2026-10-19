@@ -353,12 +353,43 @@ describe('Package F front-office authority and local impact', () => {
     );
     const fa = buildPackageFFreeAgencyBoard(world, GM_VIEWER, RULESET);
     expect(trade.candidatePlayerIds.length).toBeGreaterThan(0);
+    expect(trade.ownAssetRefs.length).toBeGreaterThan(0);
+    expect(trade.candidateAssetRefs.length).toBeGreaterThan(0);
+    expect(
+      trade.ownAssetRefs.every((asset) =>
+        asset.kind === 'player_rights'
+          ? asset.rightsId.length > 0
+          : asset.pickId.length > 0,
+      ),
+    ).toBe(true);
     expect(contract.player.playerId).toBe(OWN_PLAYER_ID);
     expect(
       fa.candidates.every((candidate) => candidate.playerId.length > 0),
     ).toBe(true);
     expect(canonicalString({ trade, contract, fa })).not.toMatch(
       /trade[_ ]?value|acceptance[_ ]?probability|willingness[_ ]?score|overall[_ ]?score/i,
+    );
+  });
+});
+
+describe('Package F public offer drafting rules', () => {
+  it('exposes only public contract-rule inputs needed to author an offer', () => {
+    const { world } = medicalFixture();
+    const contract = buildPackageFContractWorkspace(
+      world,
+      GM_VIEWER,
+      OWN_PLAYER_ID,
+      RULESET,
+    );
+    const freeAgency = buildPackageFFreeAgencyBoard(world, GM_VIEWER, RULESET);
+    const rules = RULESET.rules.transactions!.contracts;
+
+    expect(contract.offerRules.minimumBaseSalary).toBe(rules.minimumBaseSalary);
+    expect(contract.offerRules.minYears).toBe(rules.minYears);
+    expect(contract.offerRules.maxYears).toBe(rules.maxYears);
+    expect(freeAgency.offerRules).toEqual(contract.offerRules);
+    expect(canonicalString(contract.offerRules)).not.toMatch(
+      /accept|willing|preference|rating|potential/i,
     );
   });
 });

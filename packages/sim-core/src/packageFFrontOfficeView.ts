@@ -12,7 +12,9 @@ import {
   type CapacityProblem,
 } from './acquisitionImpact';
 import {
+  assetKey,
   tradePackageProblems,
+  type AcquisitionAssetRef,
   type TradePackageV1,
   type TradeProblem,
 } from './assets';
@@ -117,6 +119,10 @@ export interface PackageFTradeWorkspaceView {
   readonly inquiryResponses: readonly PackageFInquiryResponseView[];
   readonly offers: readonly TradeOfferRecord[];
   readonly offerResponses: readonly PackageFTradeResponseView[];
+  /** Stable refs the user's club may place on its side of a UI-authored draft. */
+  readonly ownAssetRefs: readonly AcquisitionAssetRef[];
+  /** Stable public refs the user may place on the counterparty side of a draft. */
+  readonly candidateAssetRefs: readonly AcquisitionAssetRef[];
   readonly candidatePlayerIds: readonly EntityId[];
   readonly candidatePickIds: readonly RecordId[];
   readonly draft: PackageFTradeDraftView | null;
@@ -159,6 +165,13 @@ export interface PackageFContractCommunicationView {
   readonly createdAt: string;
 }
 
+export interface PackageFContractOfferRules {
+  readonly currentSeason: number;
+  readonly minYears: number;
+  readonly maxYears: number;
+  readonly minimumBaseSalary: number;
+}
+
 export interface PackageFContractWorkspaceView {
   readonly meta: PackageFReadMeta;
   readonly player: {
@@ -170,6 +183,7 @@ export interface PackageFContractWorkspaceView {
   };
   readonly contract: PackageFContractSummary | null;
   readonly staffAssessments: PackageFAssessments;
+  readonly offerRules: PackageFContractOfferRules;
   readonly ownOffers: readonly PackageFContractOfferView[];
   readonly communications: readonly PackageFContractCommunicationView[];
   readonly releaseConsequences: ReleaseImpact | null;
@@ -190,6 +204,7 @@ export interface PackageFFallbackGroup {
 
 export interface PackageFFreeAgencyBoardView {
   readonly meta: PackageFReadMeta;
+  readonly offerRules: PackageFContractOfferRules;
   readonly candidates: readonly PackageFFreeAgentCandidate[];
   readonly ownOffers: readonly PackageFContractOfferView[];
   readonly fallbackGroups: readonly PackageFFallbackGroup[];
@@ -213,6 +228,19 @@ const transactionRules = (ruleset: LeagueRulesetManifest) => {
   if (tx === undefined)
     throw new PackageFViewError('the ruleset has no transaction rules');
   return tx;
+};
+
+const contractOfferRules = (
+  world: FootballWorld,
+  ruleset: LeagueRulesetManifest,
+): PackageFContractOfferRules => {
+  const tx = transactionRules(ruleset);
+  return {
+    currentSeason: seasonOfDate(world.simDate),
+    minYears: tx.contracts.minYears,
+    maxYears: tx.contracts.maxYears,
+    minimumBaseSalary: tx.contracts.minimumBaseSalary,
+  };
 };
 
 const frontOfficeAction = (
@@ -407,6 +435,27 @@ export const buildPackageFTradeWorkspace = (
         compareText(a.createdAt, b.createdAt) ||
         compareText(a.offerId, b.offerId),
     );
+  const refsFor = (playerIds: readonly EntityId[]): AcquisitionAssetRef[] =>
+    playerIds.flatMap((playerId) =>
+      activeRightsFor(world.roster, playerId, world.simDate).map((right) => ({
+        kind: 'player_rights' as const,
+        playerId,
+        rightsId: right.id,
+      })),
+    );
+  const ownAssetRefs: AcquisitionAssetRef[] = [
+    ...refsFor(acquisition.own.roster.map((player) => player.playerId)),
+    ...acquisition.own.picks
+      .filter((pick) => pick.status === 'available')
+      .map((pick) => ({ kind: 'draft_pick' as const, pickId: pick.pickId })),
+  ].sort((a, b) => compareText(assetKey(a), assetKey(b)));
+  const candidateAssetRefs: AcquisitionAssetRef[] = [
+    ...refsFor(acquisition.candidateIds.playerIds),
+    ...acquisition.candidateIds.pickIds.map((pickId) => ({
+      kind: 'draft_pick' as const,
+      pickId,
+    })),
+  ].sort((a, b) => compareText(assetKey(a), assetKey(b)));
   return {
     meta,
     own: {
@@ -424,6 +473,8 @@ export const buildPackageFTradeWorkspace = (
     inquiryResponses,
     offers: acquisition.market.offers,
     offerResponses,
+    ownAssetRefs,
+    candidateAssetRefs,
     candidatePlayerIds: acquisition.candidateIds.playerIds,
     candidatePickIds: acquisition.candidateIds.pickIds,
     draft:
@@ -529,6 +580,7 @@ export const buildPackageFContractWorkspace = (
     },
     contract: buildPackageFContractSummary(ctx, playerId),
     staffAssessments: buildPackageFAssessments(ctx, playerId),
+    offerRules: contractOfferRules(world, ruleset),
     ownOffers: offers.map((offer) => offerView(world, ruleset, offer)),
     communications: ownContractCommunications(world, offers),
     releaseConsequences:
@@ -629,6 +681,7 @@ export const buildPackageFFreeAgencyBoard = (
     .sort((a, b) => compareText(a.reservationId, b.reservationId));
   return {
     meta,
+    offerRules: contractOfferRules(world, ruleset),
     candidates,
     ownOffers: offerViews,
     fallbackGroups: [...groupMap.entries()]

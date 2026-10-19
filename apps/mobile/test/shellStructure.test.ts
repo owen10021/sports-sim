@@ -158,3 +158,25 @@ describe('touch targets', () => {
     }
   });
 });
+
+describe('front office workspaces are actionable, not decorative', () => {
+  it('wires trade negotiation to the real ProductSession offer path', () => {
+    const source = read(join(APP, '(tabs)', 'front-office', 'trade.tsx'));
+    expect(source).toContain('product.postTradeOffer');
+    expect(source).toContain('Send trade proposal');
+  });
+
+  it('wires contract and free-agency actions to real ProductSession commands', () => {
+    const contracts = read(
+      join(APP, '(tabs)', 'front-office', 'contracts.tsx'),
+    );
+    const freeAgency = read(
+      join(APP, '(tabs)', 'front-office', 'free-agency.tsx'),
+    );
+    expect(contracts).toContain('product.submitContractOffer');
+    expect(freeAgency).toContain('product.submitContractOffer');
+    expect(freeAgency).toContain('product.withdrawContractOffer');
+    expect(freeAgency).toContain('product.resolveFreeAgencyMarket');
+    expect(freeAgency).toContain('product.commitContractSigning');
+  });
+});

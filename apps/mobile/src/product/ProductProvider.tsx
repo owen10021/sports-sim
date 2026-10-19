@@ -1,4 +1,5 @@
 import type {
+  AcquisitionAssetRef,
   CommandEnvelope,
   PackageFCommandCenterView,
   PackageFOrganizationDirectory,
@@ -8,6 +9,11 @@ import type {
   PackageFPlayerProfile,
   PackageFPlayerComparison,
   PackageFProfileEntry,
+  PackageFTradeWorkspaceView,
+  PackageFContractWorkspaceView,
+  PackageFFreeAgencyBoardView,
+  RosterStatusAction,
+  TradePackageV1,
 } from '@sport-sim/sim-core';
 import {
   createContext,
@@ -47,6 +53,7 @@ import {
 import {
   ProductSession,
   type ProductCommandResult,
+  type ProductContractOfferDraft,
   type StartCareerOptions,
 } from './ProductSession';
 
@@ -92,6 +99,36 @@ export interface ProductApi {
     rightId: string,
   ): PackageFPlayerComparison | null;
   teamProfiles(entry?: PackageFProfileEntry): readonly PackageFPlayerProfile[];
+  tradeWorkspace(
+    draft: TradePackageV1 | null,
+  ): PackageFTradeWorkspaceView | null;
+  contractWorkspace(playerId: string): PackageFContractWorkspaceView | null;
+  freeAgencyBoard(): PackageFFreeAgencyBoardView | null;
+  marketInquiry(
+    contactedOrganizationId: string,
+    asset: AcquisitionAssetRef,
+    direction?: 'seek' | 'shop',
+  ): Promise<ProductCommandResult | undefined>;
+  postTradeOffer(
+    draft: TradePackageV1,
+  ): Promise<ProductCommandResult | undefined>;
+  submitContractOffer(
+    draft: ProductContractOfferDraft,
+  ): Promise<ProductCommandResult | undefined>;
+  withdrawContractOffer(
+    offerId: string,
+    offerRevision: number,
+  ): Promise<ProductCommandResult | undefined>;
+  resolveFreeAgencyMarket(): Promise<ProductCommandResult | undefined>;
+  commitContractSigning(
+    offerId: string,
+    offerRevision: number,
+  ): Promise<ProductCommandResult | undefined>;
+  releasePlayer(playerId: string): Promise<ProductCommandResult | undefined>;
+  changeRosterStatus(
+    playerId: string,
+    action: RosterStatusAction,
+  ): Promise<ProductCommandResult | undefined>;
   /** Counts returns to the foreground, so a screen can offer the briefing again. */
   readonly resumeToken: number;
   advance(days: number): Promise<ProductCommandResult | undefined>;
@@ -185,6 +222,17 @@ export function ProductProvider({ children }: { children: ReactNode }) {
       playerProfile: () => null,
       comparePlayers: () => null,
       teamProfiles: () => [],
+      tradeWorkspace: () => null,
+      contractWorkspace: () => null,
+      freeAgencyBoard: () => null,
+      marketInquiry: async () => undefined,
+      postTradeOffer: async () => undefined,
+      submitContractOffer: async () => undefined,
+      withdrawContractOffer: async () => undefined,
+      resolveFreeAgencyMarket: async () => undefined,
+      commitContractSigning: async () => undefined,
+      releasePlayer: async () => undefined,
+      changeRosterStatus: async () => undefined,
       resumeToken: 0,
       clearError: () => undefined,
       selectFranchise: async () => undefined,
@@ -271,6 +319,26 @@ function OpenProduct({
       comparePlayers: (leftId, rightId) =>
         safely(() => session.comparePlayers(leftId, rightId)),
       teamProfiles: (entry) => safely(() => session.teamProfiles(entry)) ?? [],
+      tradeWorkspace: (draft) => safely(() => session.tradeWorkspace(draft)),
+      contractWorkspace: (playerId) =>
+        safely(() => session.contractWorkspace(playerId)),
+      freeAgencyBoard: () => safely(() => session.freeAgencyBoard()),
+      marketInquiry: (contactedOrganizationId, asset, direction) =>
+        run(() =>
+          session.marketInquiry(contactedOrganizationId, asset, direction),
+        ),
+      postTradeOffer: (draft) => run(() => session.postTradeOffer(draft)),
+      submitContractOffer: (draft) =>
+        run(() => session.submitContractOffer(draft)),
+      withdrawContractOffer: (offerId, offerRevision) =>
+        run(() => session.withdrawContractOffer(offerId, offerRevision)),
+      resolveFreeAgencyMarket: () =>
+        run(() => session.resolveFreeAgencyMarket()),
+      commitContractSigning: (offerId, offerRevision) =>
+        run(() => session.commitContractSigning(offerId, offerRevision)),
+      releasePlayer: (playerId) => run(() => session.releasePlayer(playerId)),
+      changeRosterStatus: (playerId, action) =>
+        run(() => session.changeRosterStatus(playerId, action)),
       resumeToken,
       clearError: () => setError(null),
       selectFranchise: async (franchise) => {

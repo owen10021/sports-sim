@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MemoryCareerStore,
   fingerprintWorld,
+  moneyAmount,
   worldId,
   type CareerSnapshot,
   type CareerStore,
@@ -346,4 +347,203 @@ describe('ProductSession store contract', () => {
     expect(result.save.ok).toBe(true);
     expect(result.replay.ok).toBe(true);
   });
+});
+
+describe('ProductSession front-office command paths', () => {
+  it('submits a market inquiry as the chosen GM through the existing command path', async () => {
+    const { db, session } = await readySession();
+    const trade = session.tradeWorkspace(null)!;
+    const asset = trade.candidateAssetRefs[0]!;
+    const contactedOrganizationId =
+      asset.kind === 'player_rights'
+        ? trade.publicContext.players.find(
+            (player) => player.playerId === asset.playerId,
+          )!.holderOrganizationId!
+        : trade.publicContext.picks.find(
+            (pick) => pick.pickId === asset.pickId,
+          )!.ownerOrganizationId;
+
+    await session.marketInquiry(contactedOrganizationId, asset, 'seek');
+    expect(
+      session.tradeWorkspace(null)!.inquiryResponses.length,
+    ).toBeGreaterThan(0);
+    const history = await historyOf(db);
+    expect(history.commands.at(-1)!.envelope.command.type).toBe(
+      'SubmitMarketInquiry',
+    );
+    expect(history.commands.at(-1)!.envelope.actor.id).toBe(
+      NORTHFIELD.gmPersonId,
+    );
+  });
+
+  it('proposal-gates a roster status change and a later release instead of bypassing validation', async () => {
+    const { db, session } = await readySession();
+    await session.advance(1);
+    const active = session
+      .roster()!
+      .rows.find((row) => row.rosterStatus === 'active')!;
+
+    await session.changeRosterStatus(active.playerId, 'active_to_reserve');
+    expect(
+      session.roster()!.rows.find((row) => row.playerId === active.playerId)
+        ?.rosterStatus,
+    ).toBe('reserve');
+
+    await session.advance(1);
+    await session.releasePlayer(active.playerId);
+    expect(
+      session.roster()!.rows.some((row) => row.playerId === active.playerId),
+    ).toBe(false);
+
+    const history = await historyOf(db);
+    const types = history.commands.map(
+      (record) => record.envelope.command.type,
+    );
+    expect(types).toEqual(
+      expect.arrayContaining([
+        'SubmitProposal',
+        'CommitRosterStatusProposal',
+        'CommitReleaseProposal',
+      ]),
+    );
+  });
+});
+
+describe('ProductSession front-office negotiation paths', () => {
+  const advanceTo = async (session: ProductSession, date: string) => {
+    while ((session.getSnapshot().view?.simDate ?? date) < date) {
+      const current = session.getSnapshot().view!.simDate;
+      const remaining = Math.ceil(
+        (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${current}T00:00:00Z`)) /
+          86_400_000,
+      );
+      await session.advance(Math.min(30, remaining));
+    }
+  };
+
+  it('posts a real trade proposal and records the counterparty response', async () => {
+    const { db, session } = await readySession();
+    await session.advance(1);
+    const view = session.tradeWorkspace(null)!;
+    const own = view.ownAssetRefs[0]!;
+    const theirs = view.candidateAssetRefs.find((asset) => {
+      if (asset.kind === 'player_rights')
+        return (
+          view.publicContext.players.find((p) => p.playerId === asset.playerId)
+            ?.holderOrganizationId !== view.meta.organizationId
+        );
+      return (
+        view.publicContext.picks.find((p) => p.pickId === asset.pickId)
+          ?.ownerOrganizationId !== view.meta.organizationId
+      );
+    })!;
+    const counterpartyOrganizationId =
+      theirs.kind === 'player_rights'
+        ? view.publicContext.players.find(
+            (p) => p.playerId === theirs.playerId,
+          )!.holderOrganizationId!
+        : view.publicContext.picks.find((p) => p.pickId === theirs.pickId)!
+            .ownerOrganizationId;
+    const draft = {
+      organizationAId: view.meta.organizationId,
+      organizationBId: counterpartyOrganizationId,
+      assetsFromA: [own],
+      assetsFromB: [theirs],
+      validity: { expiresAt: null },
+      contingencies: {},
+    };
+
+    await session.postTradeOffer(draft);
+    const after = session.tradeWorkspace(null)!;
+    expect(after.offers.length).toBeGreaterThan(0);
+    expect(after.offerResponses.length).toBeGreaterThan(0);
+    const history = await historyOf(db);
+    expect(history.commands.map((c) => c.envelope.command.type)).toEqual(
+      expect.arrayContaining([
+        'SubmitProposal',
+        'PostTradeOffer',
+        'RequestTradeResponse',
+      ]),
+    );
+  });
+
+  it('submits, resolves, and can withdraw real contract offers without exposing player-private reasons', async () => {
+    const { db, session } = await readySession();
+    const tx = PACKAGE_F_CAREER_RULESET.rules.transactions!;
+    const initialBoard = session.freeAgencyBoard()!;
+    const season = tx.seasonRules.find(
+      (candidate) => candidate.season === initialBoard.offerRules.currentSeason,
+    )!;
+    await advanceTo(session, season.freeAgencyOpen);
+    const board = session.freeAgencyBoard()!;
+    const player = board.candidates[0]!;
+    const rules = board.offerRules;
+    const terms = {
+      startSeason: rules.currentSeason,
+      signingBonus: moneyAmount(0),
+      years: [
+        {
+          season: rules.currentSeason,
+          baseSalary: moneyAmount(rules.minimumBaseSalary),
+          rosterBonus: moneyAmount(0),
+          guaranteedBase: moneyAmount(0),
+        },
+      ],
+    };
+
+    await session.submitContractOffer({
+      playerId: player.playerId,
+      terms,
+      roleCommitment: 'depth',
+      targetRosterStatus: 'active',
+      priority: 100,
+      contingencyGroupId: null,
+    });
+    const live = session
+      .freeAgencyBoard()!
+      .ownOffers.find((offer) => offer.playerId === player.playerId)!;
+    expect(live.status).toBe('communicated');
+
+    await session.resolveFreeAgencyMarket();
+    expect(session.freeAgencyBoard()!.communications.length).toBeGreaterThan(0);
+
+    const second = session
+      .freeAgencyBoard()!
+      .candidates.find((candidate) => candidate.playerId !== player.playerId);
+    if (second !== undefined) {
+      await session.submitContractOffer({
+        playerId: second.playerId,
+        terms,
+        roleCommitment: 'depth',
+        targetRosterStatus: 'active',
+        priority: 50,
+        contingencyGroupId: null,
+      });
+      const secondOffer = session
+        .freeAgencyBoard()!
+        .ownOffers.find(
+          (offer) =>
+            offer.playerId === second.playerId &&
+            offer.status === 'communicated',
+        )!;
+      await session.withdrawContractOffer(
+        secondOffer.offerId,
+        secondOffer.revision,
+      );
+      expect(
+        session
+          .freeAgencyBoard()!
+          .ownOffers.find((offer) => offer.offerId === secondOffer.offerId)!
+          .status,
+      ).toBe('withdrawn');
+    }
+
+    const history = await historyOf(db);
+    const types = history.commands.map((c) => c.envelope.command.type);
+    expect(types).toContain('SubmitContractOffer');
+    expect(types).toContain('ResolveFreeAgencyMarket');
+    expect(JSON.stringify(session.freeAgencyBoard())).not.toMatch(
+      /reasons|preference/i,
+    );
+  }, 20_000);
 });

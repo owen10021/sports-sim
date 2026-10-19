@@ -5,10 +5,17 @@ import {
   buildPackageFRosterView,
   buildPackageFPlayerProfile,
   buildPackageFPlayerProfileFrom,
+  buildPackageFTradeWorkspace,
+  buildPackageFContractWorkspace,
+  buildPackageFFreeAgencyBoard,
   comparePackageFPlayers,
+  contractOfferProposalTerms,
   createPackageFPlayerContext,
   entityId,
+  agentFor,
   nextMeaningfulBoundary,
+  tradePackageTerms,
+  type AcquisitionAssetRef,
   type ActorRef,
   type CommandEnvelope,
   type EntityId,
@@ -22,6 +29,14 @@ import {
   type PackageFPlayerProfile,
   type PackageFPlayerComparison,
   type PackageFProfileEntry,
+  type PackageFTradeWorkspaceView,
+  type PackageFContractWorkspaceView,
+  type PackageFFreeAgencyBoardView,
+  type ContractTermsV1,
+  type RoleCommitment,
+  type RosterStatus,
+  type RosterStatusAction,
+  type TradePackageV1,
   type WorldSeedManifest,
 } from '@sport-sim/sim-core';
 import {
@@ -74,6 +89,16 @@ export interface ProductSnapshot {
 export interface ProductCommandResult {
   /** false means the kernel committed it but durable storage has not caught up yet. */
   readonly saved: boolean;
+}
+
+export interface ProductContractOfferDraft {
+  readonly playerId: string;
+  readonly terms: ContractTermsV1;
+  readonly roleCommitment: RoleCommitment;
+  readonly targetRosterStatus: RosterStatus;
+  readonly priority: number;
+  readonly contingencyGroupId: string | null;
+  readonly supersedesOfferId?: string | null;
 }
 
 export interface ProductSessionDeps {
@@ -311,6 +336,377 @@ export class ProductSession {
       return roster.rows.map((row) =>
         buildPackageFPlayerProfileFrom(context, row.playerId, { entry }),
       );
+    });
+  }
+
+  /** Trade workspace projection. Draft content is UI-authored and remains non-authoritative. */
+  tradeWorkspace(
+    draft: TradePackageV1 | null,
+  ): PackageFTradeWorkspaceView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFTradeWorkspace(world, viewer, this.#config.ruleset, draft),
+    );
+  }
+
+  /** Contract workspace for one player; exposes only organization-safe information. */
+  contractWorkspace(playerId: string): PackageFContractWorkspaceView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFContractWorkspace(
+        world,
+        viewer,
+        entityId(playerId),
+        this.#config.ruleset,
+      ),
+    );
+  }
+
+  /** Simultaneous-market free-agency projection for the chosen organization. */
+  freeAgencyBoard(): PackageFFreeAgencyBoardView | null {
+    if (this.#snapshot.setup.phase !== 'ready') return null;
+    return this.project((world, viewer) =>
+      buildPackageFFreeAgencyBoard(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** One real market inquiry through the accepted Package C command path. */
+  marketInquiry(
+    contactedOrganizationId: string,
+    asset: AcquisitionAssetRef,
+    direction: 'seek' | 'shop' = 'seek',
+  ): Promise<ProductCommandResult> {
+    return this.#serial(() => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`marketInquiry while setup phase is ${setup.phase}`);
+      return this.#submitNow({
+        type: 'SubmitMarketInquiry',
+        actingPersonId: setup.preferences.gmPersonId,
+        organizationId: setup.preferences.organizationId,
+        contactedOrganizationId,
+        asset,
+        direction,
+      });
+    });
+  }
+
+  /** Send one real trade proposal and ask the counterparty for its recorded response. */
+  postTradeOffer(draft: TradePackageV1): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`postTradeOffer while setup phase is ${setup.phase}`);
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('postTradeOffer without a loaded kernel');
+      const ownOrg = setup.preferences.organizationId;
+      if (draft.organizationAId !== ownOrg && draft.organizationBId !== ownOrg)
+        throw setupError(
+          'trade draft does not include the chosen organization',
+        );
+      const counterparty =
+        draft.organizationAId === ownOrg
+          ? draft.organizationBId
+          : draft.organizationAId;
+      const before = new Set(
+        kernel.world.decisions.proposals.map((proposal) => proposal.id),
+      );
+      await this.#submitNow({
+        type: 'SubmitProposal',
+        organizationId: ownOrg,
+        actingPersonId: setup.preferences.gmPersonId,
+        category: 'acquisition',
+        subjects: [{ kind: 'entity', id: counterparty }],
+        termsType: 'trade_package_v1',
+        terms: tradePackageTerms(draft),
+        requiredApproverPersonIds: [],
+        expiresAt: draft.validity.expiresAt,
+        contingencies: {},
+      });
+      const proposal = kernel.world.decisions.proposals.find(
+        (candidate) =>
+          !before.has(candidate.id) &&
+          candidate.organizationId === ownOrg &&
+          candidate.authorPersonId === setup.preferences.gmPersonId &&
+          candidate.termsType === 'trade_package_v1',
+      );
+      if (proposal === undefined)
+        throw setupError('trade proposal was not recorded');
+      if (proposal.state !== 'authorized')
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'APPROVAL_REQUIRED',
+          message: 'This trade needs approval before it can be sent.',
+          diagnostic: `trade proposal ${proposal.id} is ${proposal.state}`,
+        });
+      await this.#submitNow({
+        type: 'PostTradeOffer',
+        actingPersonId: setup.preferences.gmPersonId,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+      });
+      const offer = kernel.world.market.tradeOffers
+        .filter((candidate) => candidate.proposerProposalId === proposal.id)
+        .sort((a, b) => b.revision - a.revision)[0];
+      if (offer === undefined) throw setupError('trade offer was not recorded');
+      return this.#submitNow({
+        type: 'RequestTradeResponse',
+        actingPersonId: setup.preferences.gmPersonId,
+        offerId: offer.id,
+        offerRevision: offer.revision,
+      });
+    });
+  }
+
+  /** Create one authorized contract proposal, then communicate that exact offer. */
+  submitContractOffer(
+    draft: ProductContractOfferDraft,
+  ): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(
+          `submitContractOffer while setup phase is ${setup.phase}`,
+        );
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('submitContractOffer without a loaded kernel');
+      const playerId = entityId(draft.playerId);
+      const terms = contractOfferProposalTerms({
+        playerId,
+        targetRosterStatus: draft.targetRosterStatus,
+        roleCommitment: draft.roleCommitment,
+        terms: draft.terms,
+      });
+      const before = new Set(
+        kernel.world.decisions.proposals.map((proposal) => proposal.id),
+      );
+      await this.#submitNow({
+        type: 'SubmitProposal',
+        organizationId: setup.preferences.organizationId,
+        actingPersonId: setup.preferences.gmPersonId,
+        category: 'contract',
+        subjects: [{ kind: 'entity', id: playerId }],
+        termsType: 'contract_offer_v1',
+        terms,
+        requiredApproverPersonIds: [],
+        expiresAt: null,
+        contingencies: {},
+      });
+      const proposal = kernel.world.decisions.proposals.find(
+        (candidate) =>
+          !before.has(candidate.id) &&
+          candidate.organizationId === setup.preferences.organizationId &&
+          candidate.authorPersonId === setup.preferences.gmPersonId &&
+          candidate.termsType === 'contract_offer_v1',
+      );
+      if (proposal === undefined)
+        throw setupError('contract proposal was not recorded');
+      if (proposal.state !== 'authorized')
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'APPROVAL_REQUIRED',
+          message: 'This contract offer needs approval before it can be sent.',
+          diagnostic: `contract proposal ${proposal.id} is ${proposal.state}`,
+        });
+      const currentAgent = agentFor(
+        kernel.world,
+        playerId,
+        kernel.world.simDate,
+      );
+      return this.#submitNow({
+        type: 'SubmitContractOffer',
+        organizationId: setup.preferences.organizationId,
+        actingPersonId: setup.preferences.gmPersonId,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+        playerId,
+        agentPersonId: currentAgent,
+        terms: draft.terms,
+        roleCommitment: draft.roleCommitment,
+        targetRosterStatus: draft.targetRosterStatus,
+        priority: draft.priority,
+        contingencyGroupId: draft.contingencyGroupId,
+        ...(draft.supersedesOfferId === undefined ||
+        draft.supersedesOfferId === null
+          ? {}
+          : { supersedesOfferId: draft.supersedesOfferId }),
+      });
+    });
+  }
+
+  withdrawContractOffer(
+    offerId: string,
+    offerRevision: number,
+  ): Promise<ProductCommandResult> {
+    return this.#serial(() => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(
+          `withdrawContractOffer while setup phase is ${setup.phase}`,
+        );
+      return this.#submitNow({
+        type: 'WithdrawContractOffer',
+        actingPersonId: setup.preferences.gmPersonId,
+        offerId,
+        offerRevision,
+      });
+    });
+  }
+
+  resolveFreeAgencyMarket(): Promise<ProductCommandResult> {
+    return this.#serial(() =>
+      this.#submitNow({ type: 'ResolveFreeAgencyMarket' }),
+    );
+  }
+
+  commitContractSigning(
+    offerId: string,
+    offerRevision: number,
+  ): Promise<ProductCommandResult> {
+    return this.#serial(() => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(
+          `commitContractSigning while setup phase is ${setup.phase}`,
+        );
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('commitContractSigning without a loaded kernel');
+      const offer = kernel.world.market.contractOffers.find(
+        (candidate) =>
+          candidate.id === offerId && candidate.revision === offerRevision,
+      );
+      if (offer === undefined)
+        throw setupError('contract offer does not exist');
+      const proposal = kernel.world.decisions.proposals
+        .filter((candidate) => candidate.id === offer.organizationProposalId)
+        .sort((a, b) => b.revision - a.revision)[0];
+      if (proposal === undefined)
+        throw setupError('authorizing contract proposal is missing');
+      return this.#submitNow({
+        type: 'CommitContractSigning',
+        actingPersonId: setup.preferences.gmPersonId,
+        offerId,
+        offerRevision,
+        expectedRevision: proposal.revision,
+        beliefIds: [],
+        evidenceClaimIds: [],
+        rationale: { source: 'front_office_ui', confirmed: true },
+      });
+    });
+  }
+
+  /**
+   * Release/waive one player after UI confirmation. This creates an ordinary roster proposal
+   * and then commits it only if the existing authority model authorizes that proposal.
+   */
+  releasePlayer(playerId: string): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`releasePlayer while setup phase is ${setup.phase}`);
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('releasePlayer without a loaded kernel');
+      const before = new Set(
+        kernel.world.decisions.proposals.map((proposal) => proposal.id),
+      );
+      await this.#submitNow({
+        type: 'SubmitProposal',
+        organizationId: setup.preferences.organizationId,
+        actingPersonId: setup.preferences.gmPersonId,
+        category: 'roster',
+        subjects: [{ kind: 'entity', id: playerId }],
+        termsType: 'release_player_v1',
+        terms: { playerId },
+        requiredApproverPersonIds: [],
+        expiresAt: null,
+        contingencies: {},
+      });
+      const proposal = kernel.world.decisions.proposals.find(
+        (candidate) =>
+          !before.has(candidate.id) &&
+          candidate.organizationId === setup.preferences.organizationId &&
+          candidate.authorPersonId === setup.preferences.gmPersonId &&
+          candidate.termsType === 'release_player_v1',
+      );
+      if (proposal === undefined)
+        throw setupError('release proposal was not recorded');
+      if (proposal.state !== 'authorized')
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'APPROVAL_REQUIRED',
+          message: 'This roster move needs approval before it can execute.',
+          diagnostic: `release proposal ${proposal.id} is ${proposal.state}`,
+        });
+      return this.#submitNow({
+        type: 'CommitReleaseProposal',
+        actingPersonId: setup.preferences.gmPersonId,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+        beliefIds: [],
+        evidenceClaimIds: [],
+        rationale: { source: 'front_office_ui', confirmed: true },
+      });
+    });
+  }
+
+  /** One authoritative roster-status move, still proposal-gated and per-player validated. */
+  changeRosterStatus(
+    playerId: string,
+    action: RosterStatusAction,
+  ): Promise<ProductCommandResult> {
+    return this.#serial(async () => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(
+          `changeRosterStatus while setup phase is ${setup.phase}`,
+        );
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('changeRosterStatus without a loaded kernel');
+      const before = new Set(
+        kernel.world.decisions.proposals.map((proposal) => proposal.id),
+      );
+      await this.#submitNow({
+        type: 'SubmitProposal',
+        organizationId: setup.preferences.organizationId,
+        actingPersonId: setup.preferences.gmPersonId,
+        category: 'roster',
+        subjects: [{ kind: 'entity', id: playerId }],
+        termsType: 'roster_status_v1',
+        terms: { playerId, action },
+        requiredApproverPersonIds: [],
+        expiresAt: null,
+        contingencies: {},
+      });
+      const proposal = kernel.world.decisions.proposals.find(
+        (candidate) =>
+          !before.has(candidate.id) &&
+          candidate.organizationId === setup.preferences.organizationId &&
+          candidate.authorPersonId === setup.preferences.gmPersonId &&
+          candidate.termsType === 'roster_status_v1',
+      );
+      if (proposal === undefined)
+        throw setupError('roster-status proposal was not recorded');
+      if (proposal.state !== 'authorized')
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'APPROVAL_REQUIRED',
+          message: 'This roster move needs approval before it can execute.',
+          diagnostic: `roster proposal ${proposal.id} is ${proposal.state}`,
+        });
+      return this.#submitNow({
+        type: 'CommitRosterStatusProposal',
+        actingPersonId: setup.preferences.gmPersonId,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+        beliefIds: [],
+        evidenceClaimIds: [],
+        rationale: { source: 'front_office_ui', confirmed: true },
+      });
     });
   }
 
