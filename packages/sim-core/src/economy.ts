@@ -74,6 +74,11 @@ export type TransactionSeasonRules = RosterLimits & {
   readonly draftDate: string;
 };
 
+export type Nfl2026CapAccountingPolicy = {
+  readonly version: 'nfl_2026_v1';
+  readonly postJune1DesignationLimit: number;
+};
+
 export type ContractRules = {
   readonly minYears: number;
   readonly maxYears: number;
@@ -81,6 +86,8 @@ export type ContractRules = {
   readonly minimumBaseSalary: MoneyAmount;
   readonly guaranteedFutureBaseOnRelease: boolean;
   readonly signingBonusStaysWithOriginalClubOnTrade: boolean;
+  /** Optional production cap-accounting semantics. Omission preserves frozen legacy behavior. */
+  readonly capAccounting?: Nfl2026CapAccountingPolicy;
 };
 
 export type MarketRules = {
@@ -277,6 +284,26 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
   return { ...base, rosterLimitWindows: windows };
 };
 
+const parseCapAccounting = (
+  value: unknown,
+  path: string,
+): Nfl2026CapAccountingPolicy => {
+  const row = asRecord(value, path);
+  requireExactKeys(row, ['version', 'postJune1DesignationLimit'], [], path);
+  if (row.version !== 'nfl_2026_v1') {
+    fail(`${path}.version`, 'unsupported cap-accounting policy');
+  }
+  return {
+    version: 'nfl_2026_v1',
+    postJune1DesignationLimit: asSafeInt(
+      row.postJune1DesignationLimit,
+      `${path}.postJune1DesignationLimit`,
+      0,
+      100,
+    ),
+  };
+};
+
 const parseContracts = (v: unknown, path: string): ContractRules => {
   const r = asRecord(v, path);
   requireExactKeys(
@@ -289,7 +316,7 @@ const parseContracts = (v: unknown, path: string): ContractRules => {
       'guaranteedFutureBaseOnRelease',
       'signingBonusStaysWithOriginalClubOnTrade',
     ],
-    [],
+    ['capAccounting'],
     path,
   );
   const out: ContractRules = {
@@ -313,6 +340,14 @@ const parseContracts = (v: unknown, path: string): ContractRules => {
       r.signingBonusStaysWithOriginalClubOnTrade,
       `${path}.signingBonusStaysWithOriginalClubOnTrade`,
     ),
+    ...(r.capAccounting === undefined
+      ? {}
+      : {
+          capAccounting: parseCapAccounting(
+            r.capAccounting,
+            `${path}.capAccounting`,
+          ),
+        }),
   };
   if (out.minYears > out.maxYears)
     fail(path, 'minYears must not exceed maxYears');

@@ -125,6 +125,52 @@ describe('the synthetic Package C profile', () => {
   });
 });
 
+describe('opt-in NFL cap-accounting policy', () => {
+  it('accepts nfl_2026_v1 while legacy rules omit the field entirely', () => {
+    const legacy = seal(validTx());
+    expect(
+      'capAccounting' in
+        ((legacy.rules.transactions as any).contracts as Record<
+          string,
+          unknown
+        >),
+    ).toBe(false);
+
+    const tx = validTx();
+    (tx as any).contracts.capAccounting = {
+      version: 'nfl_2026_v1',
+      postJune1DesignationLimit: 2,
+    };
+    const parsed = seal(tx);
+    expect((parsed.rules.transactions as any).contracts.capAccounting).toEqual({
+      version: 'nfl_2026_v1',
+      postJune1DesignationLimit: 2,
+    });
+  });
+
+  it('rejects malformed cap-accounting policy declarations', () => {
+    rejects((tx) => {
+      tx.contracts.capAccounting = {
+        version: 'future_policy',
+        postJune1DesignationLimit: 2,
+      };
+    });
+    rejects((tx) => {
+      tx.contracts.capAccounting = {
+        version: 'nfl_2026_v1',
+        postJune1DesignationLimit: -1,
+      };
+    });
+    rejects((tx) => {
+      tx.contracts.capAccounting = {
+        version: 'nfl_2026_v1',
+        postJune1DesignationLimit: 2,
+        surprise: true,
+      };
+    });
+  });
+});
+
 describe('transaction rules validation (fail closed)', () => {
   it('rejects duplicate, unordered and missing seasons', () => {
     rejects((tx) => tx.seasonRules.push({ ...tx.seasonRules[0] }));
