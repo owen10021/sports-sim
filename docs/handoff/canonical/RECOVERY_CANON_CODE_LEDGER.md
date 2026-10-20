@@ -1,0 +1,91 @@
+# Sport Sim Recovery — Canon vs Code Ledger
+
+**Audit date:** 2026-10-20  
+**Purpose:** single recovery ledger reconciling the canonical product/research intent with the current `package-g-implementation` codebase. This file is a recovery aid; it does not supersede approved constitutional architecture or package specs.
+
+## Status vocabulary
+
+- **BUILT** — authoritative implementation exists and is covered by tests/receipts.
+- **PARTIAL** — meaningful implementation exists, but the canonical experience or fidelity is incomplete.
+- **UI-ONLY** — truthful presentation exists without the later authoritative domain promised by canon.
+- **MISSING** — canonical requirement is not authoritatively implemented.
+- **SUPERSEDED** — prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
+
+## Non-negotiable recovery rule
+
+Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe existing truth. R2 owns workbench/front-office product recovery. R3 requires a separate domain design for owner/career/people/conversations. R4 owns league-scale generation/calibration/long-save ecology.
+
+## Major-system ledger
+
+| System / surface | Status | Evidence in current code | Recovery owner |
+|---|---|---|---|
+| One authoritative `FootballWorld` / `WorldKernel` | BUILT | `world.ts`, `kernel.ts`, authority/command modules, extensive sim-core tests | Preserve all releases |
+| Determinism, event/RNG chain, replay | BUILT | `rng.ts`, `replay.ts`, `audit.ts`, package goldens/Hermes gates | Preserve all releases |
+| Save/load/recovery | BUILT | persistence/recovery contracts, memory career store, Package G resumable game state | Preserve / G |
+| Authority/delegation | BUILT | authority, authority commands, organization substrate, product read models | Preserve |
+| Knowledge safety / imperfect information | BUILT | information, knowledge view, scouting/history, read-model leak tests | Preserve |
+| Contracts & cap math | PARTIAL | contract math/lifecycle/commands, rookie contracts, economy exist; NFL-reference exactness/import snapshot not complete | R2 product; R4/reference calibration |
+| Trades / free agency / waivers | PARTIAL | authoritative market/command foundations exist; workspaces remain Package-F-thin | R2 |
+| Draft / scouting / board | PARTIAL | authoritative draft/scouting/board primitives exist; product workspace needs recovery | R2 |
+| Medical / availability | BUILT foundation | medical domain and separation from recommendation/usage exist | R1/R2 presentation |
+| Development | BUILT foundation | intent, resolution, passive development, role learning, audits exist | R1/R2 presentation |
+| Relationships | PARTIAL | relationship domain/commands and commitments exist, but canonical persistent-people network is not complete | R3 |
+| Persistent agents | PARTIAL | agent-related market/people substrate exists; no full persistent agent career/conversation simulation | R3 |
+| Personality model | MISSING | no authoritative personality domain found in app/sim-core source audit | R3 |
+| Conversation simulation | MISSING | no first-class structured conversation domain; prose must not fake it | R3 |
+| Promises / commitments | PARTIAL | relationship commitments exist; canonical explicit conversational promise lifecycle is incomplete | R3 |
+| Owner mandate / reviews / cash appetite | MISSING | organization authority substrate exists, but owner-career domain promised by canon does not | R3 |
+| GM firing / unemployment / interviews / job offers | MISSING | no authoritative career job-market lifecycle | R3 |
+| Career professional network / continuity | MISSING/PARTIAL | history/directory facts exist; career RPG network semantics do not | R3 |
+| Play-level football engine | BUILT foundation | game resolver, play resolver, football stats/actions/injuries/rules | Preserve / G |
+| Resumable live game authority | PARTIAL | Package G tasks 1–2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
+| GameCast/postgame/Sunday Proof | PARTIAL | Package F read models and parity exist; presentation requires visual recovery | R1 + G |
+| Today / GM desk | PARTIAL WIP | current uncommitted R1 Today model/screen exists; not yet accepted/committed | R1 |
+| Team roster | PARTIAL WIP | current uncommitted performance/presentation recovery exists | R1 |
+| Player profile | PARTIAL WIP | current uncommitted football-native profile recovery exists | R1 |
+| League surfaces | PARTIAL WIP | Package F league read models exist; current visual cleanup WIP is mixed into tree | R1 polish / later R2 |
+| Career tab | UI-ONLY | current R1 truthful current-role/history shell; future systems deliberately omitted | R1 shell, R3 domain |
+| Saved / watchlist / notes / alerts / reminders | MISSING | no authoritative workbench implementation found | R2 |
+| Simulation-grounded league pulse/news | PARTIAL | some current result/league material exists; no full grounded news/media system | R2+ |
+| Global search/workbench | MISSING | canonical requirement not implemented as recovered product | R2 |
+| 32-club calibrated league | MISSING | current scenarios are synthetic/small; no production 32-club calibration | R4 |
+| NFL-reference snapshot/import/provenance | MISSING | architecture amendment specifies it; not implemented | R4/reference data package |
+| Generated Universe mode | MISSING | world seeds exist, but not canonical generated 32-club ecosystem/modes | R4 |
+| Staff carousel / coaching-personnel trees | MISSING | staff substrate exists; long-career ecology absent | R4 |
+| Endogenous tactical/meta adaptation | MISSING | not found as canonical league-level adaptive ecology | R4 |
+| Long-save awards/Hall/legacy | PARTIAL/MISSING | history/records substrate exists; canonical long-save experience incomplete | R4 |
+| Visual world/club identity | PARTIAL WIP | R1 components/theme and visual recovery spec exist; still mixed/unaccepted | R1 |
+| Visual QA automation | MISSING | no Playwright/screenshot regression harness in dependencies/scripts | Recovery infrastructure |
+| Physical iPhone acceptance | SUPERSEDED | Package F walkthrough is defect evidence; R1 acceptance must restart | R1 Task 11 |
+
+## Scope fence
+
+### R1 — Product shell + first-hour identity
+
+Authorized recovery plan: `docs/superpowers/plans/2026-10-19-sport-sim-recovery-r1-implementation-plan.md`.
+
+R1 may recover visual language, Today/Team/League/Career shell, onboarding, roster performance, roster/player presentation, truthful Career shell, Front Office reachability and player-facing language. R1 **must not** fabricate owner pressure, reputation, conversations, promises, job offers, agent personalities or generated-league features.
+
+### R2 — Workbench + football-operations product
+
+Owns Saved/search/notes/alerts/reminders and redesign of scouting/draft/contracts/free-agency/trade/staff/organization plus grounded league pulse. Existing authoritative primitives should be reused rather than replaced.
+
+### R3 — Career & people simulation
+
+Requires its own approved domain design before code. It owns personality, persistent-agent semantics, structured conversations, explicit promises, richer multidimensional relationships, owner mandate/reviews, GM firing/unemployment/interviews/offers and professional-network continuity.
+
+### R4 — Living league / authenticity / generated universe
+
+Owns 32-club calibration, dated reference snapshots/provenance, generated universe modes, staff/player career ecology, league tactical adaptation, long-horizon stress and legacy depth. NFL-authentic rules/data fidelity is a simulation/content target; presentation identity remains replaceable/rights-safe.
+
+## Mixed-WIP warning
+
+The current worktree is intentionally **not clean** and contains a large R1/visual-recovery work-in-progress spanning mobile routes/components/tests plus a small sim-core Package-F rating/model migration. Do not blanket-reset, auto-format the entire repository, or commit all modified files as one unit. Stabilize by plan task and prove each slice before committing.
+
+## Visual QA gap
+
+The current stack has Expo Web support (`react-dom`, `react-native-web`) but no Playwright or screenshot-regression dependency/script. A safe next infrastructure package is a deterministic fixture-driven web render harness that captures iPhone-sized screenshots and compares approved baselines. It must be additive, presentation-only, and must not replace physical-iPhone acceptance for native performance, safe areas, typography, gestures or accessibility.
+
+## Audit conclusion
+
+The canonical vision was not missing. The codebase has a substantial trustworthy simulation foundation, but the product layer exposed too little of it, while major career/people and living-league systems were intentionally deferred or never implemented. Recovery should therefore preserve the engine, finish R1 cleanly, then implement R2/R3/R4 as explicit packages rather than pretending those systems already exist.
