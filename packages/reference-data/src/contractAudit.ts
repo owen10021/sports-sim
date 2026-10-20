@@ -1,0 +1,467 @@
+import {
+  contractTermsProblems,
+  moneyAmount,
+  type ContractTermsV1,
+  type TransactionRulesV1,
+} from '@sport-sim/sim-core';
+import {
+  PRESEASON_REFERENCE_CUTOFF,
+  type ReferenceContractV1,
+  type ReferenceSeasonAmountV1,
+  type ReferenceSourceFactV1,
+} from './types';
+
+export const REFERENCE_CONTRACT_STRUCTURAL_TERM_KINDS = [
+  'option_year',
+  'void_year',
+  'incentive',
+  'option_bonus',
+  'workout_bonus',
+  'per_game_bonus',
+  'guaranteed_roster_bonus',
+] as const;
+
+export type ReferenceContractStructuralTermKind =
+  (typeof REFERENCE_CONTRACT_STRUCTURAL_TERM_KINDS)[number];
+
+export type ReferenceContractStructuralTerm = {
+  readonly kind: ReferenceContractStructuralTermKind;
+  readonly season: number | null;
+  readonly amount?: number;
+  readonly sourceIds: readonly string[];
+};
+
+export type ReferenceContractAuditCompleteness =
+  'complete_public_economic_terms' | 'partial_public_economic_terms';
+
+export type ReferenceContractAuditDetailsV1 = {
+  readonly rosterBonusBySeason: ReferenceSourceFactV1<
+    readonly ReferenceSeasonAmountV1[]
+  >;
+  readonly guaranteedBaseBySeason?: ReferenceSourceFactV1<
+    readonly ReferenceSeasonAmountV1[]
+  >;
+  /**
+   * Meaning of the source's aggregate `guaranteedAmount`. Established contract sources often
+   * report total guarantees including signing bonus, while some fields are base-salary-only.
+   * Mixed/unknown guarantees fail closed instead of being guessed into guaranteed base.
+   */
+  readonly aggregateGuaranteeScope:
+    'base_salary_only' | 'total_guaranteed_cash' | 'mixed_or_unknown';
+  readonly structuralTerms: readonly ReferenceContractStructuralTerm[];
+  readonly completeness: ReferenceContractAuditCompleteness;
+};
+
+export type AuditableReferenceContractV1 = ReferenceContractV1 & {
+  readonly auditDetails: ReferenceContractAuditDetailsV1;
+};
+
+export type ContractRepresentabilityStatus =
+  'exact' | 'documented_transform' | 'not_representable';
+
+export type ContractRepresentabilityReasonCode =
+  | 'economic_detail_incomplete'
+  | 'base_salary_schedule_incomplete'
+  | 'base_salary_schedule_duplicate_season'
+  | 'roster_bonus_schedule_duplicate_season'
+  | 'guaranteed_base_schedule_duplicate_season'
+  | 'guarantee_total_mismatch'
+  | 'guaranteed_base_exceeds_base_salary'
+  | 'aggregate_guarantee_scope_unknown'
+  | 'aggregate_guarantee_allocation_unknown'
+  | 'aggregate_guarantee_exceeds_base_salary'
+  | 'signing_bonus_acceleration_timing_unsupported'
+  | 'future_guarantee_acceleration_timing_unsupported'
+  | 'future_guarantee_release_treatment_mismatch'
+  | 'option_year_unsupported'
+  | 'void_year_unsupported'
+  | 'incentive_unsupported'
+  | 'option_bonus_unsupported'
+  | 'workout_bonus_unsupported'
+  | 'per_game_bonus_unsupported'
+  | 'guaranteed_roster_bonus_unsupported'
+  | 'sim_contract_terms_illegal';
+
+export type ContractRepresentabilityReason = {
+  readonly code: ContractRepresentabilityReasonCode;
+  readonly detail: string;
+  readonly sourceIds: readonly string[];
+};
+
+export type ContractRepresentabilityTransform = {
+  readonly code: 'aggregate_guarantee_to_single_season_base_guarantee';
+  readonly detail: string;
+  readonly preserves: readonly ['cash', 'cap', 'release', 'trade'];
+  readonly sourceIds: readonly string[];
+};
+
+export type ContractRepresentabilityResult = {
+  readonly referenceContractId: string;
+  readonly status: ContractRepresentabilityStatus;
+  readonly reasons: readonly ContractRepresentabilityReason[];
+  readonly transforms: readonly ContractRepresentabilityTransform[];
+  readonly simTerms?: ContractTermsV1;
+};
+
+const compareText = (a: string, b: string): number =>
+  a < b ? -1 : a > b ? 1 : 0;
+
+const uniqueSorted = (values: readonly string[]): readonly string[] =>
+  [...new Set(values)].sort(compareText);
+
+const allContractSourceIds = (
+  contract: AuditableReferenceContractV1,
+): readonly string[] =>
+  uniqueSorted([
+    ...contract.startSeason.sourceIds,
+    ...contract.endSeason.sourceIds,
+    ...contract.baseSalaryBySeason.sourceIds,
+    ...contract.signingBonus.sourceIds,
+    ...contract.guaranteedAmount.sourceIds,
+    ...contract.auditDetails.rosterBonusBySeason.sourceIds,
+    ...(contract.auditDetails.guaranteedBaseBySeason?.sourceIds ?? []),
+    ...contract.auditDetails.structuralTerms.flatMap((term) => term.sourceIds),
+  ]);
+
+const scheduleMap = (
+  schedule: readonly ReferenceSeasonAmountV1[],
+  duplicateCode:
+    | 'base_salary_schedule_duplicate_season'
+    | 'roster_bonus_schedule_duplicate_season'
+    | 'guaranteed_base_schedule_duplicate_season',
+  sourceIds: readonly string[],
+): {
+  readonly bySeason: ReadonlyMap<number, number>;
+  readonly reasons: readonly ContractRepresentabilityReason[];
+} => {
+  const bySeason = new Map<number, number>();
+  const reasons: ContractRepresentabilityReason[] = [];
+  for (const row of schedule) {
+    if (bySeason.has(row.season)) {
+      reasons.push({
+        code: duplicateCode,
+        detail: `season ${row.season} appears more than once`,
+        sourceIds,
+      });
+      continue;
+    }
+    bySeason.set(row.season, row.amount);
+  }
+  return { bySeason, reasons };
+};
+
+const unsupportedReasonCode = (
+  kind: ReferenceContractStructuralTermKind,
+): ContractRepresentabilityReasonCode => `${kind}_unsupported`;
+
+const sumSchedule = (schedule: ReadonlyMap<number, number>): number =>
+  [...schedule.values()].reduce((sum, amount) => sum + amount, 0);
+
+/**
+ * Classifies whether one acquired public contract can be represented without changing its
+ * management consequences. This audit is deliberately fail-closed: unsupported semantics and
+ * incomplete economic detail never become a lossy production contract by convenience.
+ */
+export const auditContractRepresentability = (
+  referenceContract: AuditableReferenceContractV1,
+  transactionRules: TransactionRulesV1,
+): ContractRepresentabilityResult => {
+  const sourceIds = allContractSourceIds(referenceContract);
+  const reasons: ContractRepresentabilityReason[] = [];
+  const transforms: ContractRepresentabilityTransform[] = [];
+  const details = referenceContract.auditDetails;
+
+  if (details.completeness !== 'complete_public_economic_terms') {
+    reasons.push({
+      code: 'economic_detail_incomplete',
+      detail:
+        'public economic terms are not complete enough to prove consequence parity',
+      sourceIds,
+    });
+  }
+
+  for (const term of details.structuralTerms) {
+    reasons.push({
+      code: unsupportedReasonCode(term.kind),
+      detail: `${term.kind} has no authoritative equivalent in ContractTermsV1`,
+      sourceIds: uniqueSorted(term.sourceIds),
+    });
+  }
+
+  const base = scheduleMap(
+    referenceContract.baseSalaryBySeason.value,
+    'base_salary_schedule_duplicate_season',
+    referenceContract.baseSalaryBySeason.sourceIds,
+  );
+  const roster = scheduleMap(
+    details.rosterBonusBySeason.value,
+    'roster_bonus_schedule_duplicate_season',
+    details.rosterBonusBySeason.sourceIds,
+  );
+  reasons.push(...base.reasons, ...roster.reasons);
+
+  const startSeason = referenceContract.startSeason.value;
+  const endSeason = referenceContract.endSeason.value;
+  const expectedSeasons = Array.from(
+    { length: Math.max(0, endSeason - startSeason + 1) },
+    (_, index) => startSeason + index,
+  );
+  if (
+    expectedSeasons.length === 0 ||
+    expectedSeasons.some((season) => !base.bySeason.has(season)) ||
+    [...base.bySeason.keys()].some(
+      (season) => season < startSeason || season > endSeason,
+    )
+  ) {
+    reasons.push({
+      code: 'base_salary_schedule_incomplete',
+      detail: `base salary must cover every contract season ${startSeason}..${endSeason} exactly once`,
+      sourceIds: uniqueSorted(referenceContract.baseSalaryBySeason.sourceIds),
+    });
+  }
+
+  const signingBonus = referenceContract.signingBonus.value;
+  const guaranteeSourceIds = uniqueSorted([
+    ...referenceContract.guaranteedAmount.sourceIds,
+    ...(details.aggregateGuaranteeScope === 'total_guaranteed_cash'
+      ? referenceContract.signingBonus.sourceIds
+      : []),
+  ]);
+  let aggregateGuaranteedBase: number | null;
+  if (details.aggregateGuaranteeScope === 'base_salary_only') {
+    aggregateGuaranteedBase = referenceContract.guaranteedAmount.value;
+  } else if (details.aggregateGuaranteeScope === 'total_guaranteed_cash') {
+    if (referenceContract.guaranteedAmount.value < signingBonus) {
+      aggregateGuaranteedBase = null;
+      reasons.push({
+        code: 'guarantee_total_mismatch',
+        detail: `total guarantees ${referenceContract.guaranteedAmount.value} are below signing bonus ${signingBonus}`,
+        sourceIds: guaranteeSourceIds,
+      });
+    } else {
+      aggregateGuaranteedBase =
+        referenceContract.guaranteedAmount.value - signingBonus;
+    }
+  } else if (
+    referenceContract.guaranteedAmount.value === 0 &&
+    signingBonus === 0
+  ) {
+    aggregateGuaranteedBase = 0;
+  } else {
+    aggregateGuaranteedBase = null;
+    reasons.push({
+      code: 'aggregate_guarantee_scope_unknown',
+      detail:
+        'aggregate guarantee mixes or does not identify signing-bonus versus base-salary guarantees',
+      sourceIds: guaranteeSourceIds,
+    });
+  }
+
+  let guaranteedBySeason: ReadonlyMap<number, number>;
+  if (details.guaranteedBaseBySeason !== undefined) {
+    const guaranteed = scheduleMap(
+      details.guaranteedBaseBySeason.value,
+      'guaranteed_base_schedule_duplicate_season',
+      details.guaranteedBaseBySeason.sourceIds,
+    );
+    reasons.push(...guaranteed.reasons);
+    guaranteedBySeason = guaranteed.bySeason;
+
+    if (
+      aggregateGuaranteedBase !== null &&
+      sumSchedule(guaranteedBySeason) !== aggregateGuaranteedBase
+    ) {
+      reasons.push({
+        code: 'guarantee_total_mismatch',
+        detail: `scheduled guaranteed base ${sumSchedule(guaranteedBySeason)} does not equal derived guaranteed-base aggregate ${aggregateGuaranteedBase}`,
+        sourceIds: uniqueSorted([
+          ...details.guaranteedBaseBySeason.sourceIds,
+          ...guaranteeSourceIds,
+        ]),
+      });
+    }
+  } else if (aggregateGuaranteedBase === null) {
+    guaranteedBySeason = new Map();
+  } else if (aggregateGuaranteedBase === 0) {
+    guaranteedBySeason = new Map();
+  } else if (expectedSeasons.length !== 1) {
+    guaranteedBySeason = new Map();
+    reasons.push({
+      code: 'aggregate_guarantee_allocation_unknown',
+      detail: 'multi-year guaranteed base has no sourced per-season allocation',
+      sourceIds: guaranteeSourceIds,
+    });
+  } else {
+    const onlySeason = expectedSeasons[0]!;
+    const baseSalary = base.bySeason.get(onlySeason) ?? 0;
+    if (aggregateGuaranteedBase > baseSalary) {
+      guaranteedBySeason = new Map();
+      reasons.push({
+        code: 'aggregate_guarantee_exceeds_base_salary',
+        detail: `derived guaranteed base ${aggregateGuaranteedBase} exceeds season ${onlySeason} base salary ${baseSalary}`,
+        sourceIds: guaranteeSourceIds,
+      });
+    } else {
+      guaranteedBySeason = new Map([[onlySeason, aggregateGuaranteedBase]]);
+      transforms.push({
+        code: 'aggregate_guarantee_to_single_season_base_guarantee',
+        detail:
+          'one-year aggregate guaranteed base has exactly one possible per-season allocation after accounting for signing bonus',
+        preserves: ['cash', 'cap', 'release', 'trade'],
+        sourceIds: guaranteeSourceIds,
+      });
+    }
+  }
+
+  for (const [season, guaranteed] of guaranteedBySeason) {
+    const baseSalary = base.bySeason.get(season) ?? 0;
+    if (guaranteed > baseSalary) {
+      reasons.push({
+        code: 'guaranteed_base_exceeds_base_salary',
+        detail: `season ${season} guaranteed base ${guaranteed} exceeds base salary ${baseSalary}`,
+        sourceIds:
+          details.guaranteedBaseBySeason?.sourceIds ??
+          referenceContract.guaranteedAmount.sourceIds,
+      });
+    }
+  }
+
+  const cutoffSeason = Number(PRESEASON_REFERENCE_CUTOFF.slice(0, 4));
+  if (
+    signingBonus > 0 &&
+    expectedSeasons.some((season) => season > cutoffSeason)
+  ) {
+    reasons.push({
+      code: 'signing_bonus_acceleration_timing_unsupported',
+      detail:
+        'current sim contract math has no date-aware NFL pre/post-June-1 acceleration policy for future unamortized signing bonus',
+      sourceIds: uniqueSorted(referenceContract.signingBonus.sourceIds),
+    });
+  }
+
+  const hasFutureGuaranteedBase = [...guaranteedBySeason].some(
+    ([season, guaranteed]) => season > cutoffSeason && guaranteed > 0,
+  );
+  if (hasFutureGuaranteedBase) {
+    reasons.push({
+      code: 'future_guarantee_acceleration_timing_unsupported',
+      detail:
+        'current sim release math leaves future guaranteed base in scheduled seasons instead of accelerating its cap consequence to the release season',
+      sourceIds:
+        details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
+    });
+  }
+  if (
+    hasFutureGuaranteedBase &&
+    !transactionRules.contracts.guaranteedFutureBaseOnRelease
+  ) {
+    reasons.push({
+      code: 'future_guarantee_release_treatment_mismatch',
+      detail:
+        'ruleset would erase guaranteed future base on an early release instead of preserving the obligation',
+      sourceIds:
+        details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
+    });
+  }
+
+  const candidateTerms: ContractTermsV1 = {
+    startSeason,
+    signingBonus: moneyAmount(referenceContract.signingBonus.value),
+    years: expectedSeasons.map((season) => ({
+      season,
+      baseSalary: moneyAmount(base.bySeason.get(season) ?? 0),
+      rosterBonus: moneyAmount(roster.bySeason.get(season) ?? 0),
+      guaranteedBase: moneyAmount(guaranteedBySeason.get(season) ?? 0),
+    })),
+  };
+
+  for (const problem of contractTermsProblems(
+    transactionRules,
+    candidateTerms,
+  )) {
+    reasons.push({
+      code: 'sim_contract_terms_illegal',
+      detail: problem,
+      sourceIds,
+    });
+  }
+
+  if (reasons.length > 0) {
+    return {
+      referenceContractId: referenceContract.referenceContractId,
+      status: 'not_representable',
+      reasons,
+      transforms,
+    };
+  }
+
+  return {
+    referenceContractId: referenceContract.referenceContractId,
+    status: transforms.length === 0 ? 'exact' : 'documented_transform',
+    reasons: [],
+    transforms,
+    simTerms: candidateTerms,
+  };
+};
+
+export type ContractRepresentabilityBatchSummary = {
+  readonly total: number;
+  readonly exact: number;
+  readonly documentedTransform: number;
+  readonly notRepresentable: number;
+};
+
+export type ContractRepresentabilityBatchReport = {
+  readonly summary: ContractRepresentabilityBatchSummary;
+  readonly results: readonly ContractRepresentabilityResult[];
+  readonly blockingReasonCodes: readonly ContractRepresentabilityReasonCode[];
+  readonly productionSeedBlocked: boolean;
+};
+
+/**
+ * Runs the same audit over every acquired contract. Results are stable by reference contract
+ * id, and any unsupported management consequence blocks production seeding until resolved.
+ */
+export const auditReferenceContracts = (
+  referenceContracts: readonly AuditableReferenceContractV1[],
+  transactionRules: TransactionRulesV1,
+): ContractRepresentabilityBatchReport => {
+  const ids = new Set<string>();
+  for (const contract of referenceContracts) {
+    if (ids.has(contract.referenceContractId)) {
+      throw new TypeError(
+        `duplicate reference contract id: ${contract.referenceContractId}`,
+      );
+    }
+    ids.add(contract.referenceContractId);
+  }
+
+  const results = referenceContracts
+    .map((contract) =>
+      auditContractRepresentability(contract, transactionRules),
+    )
+    .sort((a, b) => compareText(a.referenceContractId, b.referenceContractId));
+
+  const summary: ContractRepresentabilityBatchSummary = {
+    total: results.length,
+    exact: results.filter((result) => result.status === 'exact').length,
+    documentedTransform: results.filter(
+      (result) => result.status === 'documented_transform',
+    ).length,
+    notRepresentable: results.filter(
+      (result) => result.status === 'not_representable',
+    ).length,
+  };
+  const blockingReasonCodes = uniqueSorted(
+    results
+      .filter((result) => result.status === 'not_representable')
+      .flatMap((result) => result.reasons.map((reason) => reason.code)),
+  ) as readonly ContractRepresentabilityReasonCode[];
+
+  return {
+    summary,
+    results,
+    blockingReasonCodes,
+    productionSeedBlocked: summary.notRepresentable > 0,
+  };
+};
