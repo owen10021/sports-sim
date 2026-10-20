@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "timeZone": "America/New_York",
+  "currentRosterProofAllowed": false,
+  "clubAcquisition": {
+    "historicalStateMethod": "cutoff_material_plus_dated_transactions",
+    "leagueTransactionSourceIds": [
+      "nfl-transactions-signings-2026-08",
+      "nfl-transactions-waivers-2026-08",
+      "nfl-transactions-terminations-2026-08",
+      "nfl-transactions-trades-2026-08",
+      "nfl-transactions-reserve-list-2026-08"
+    ],
+    "clubs": [
+      {
+        "referenceClubId": "nfl-ari",
+        "displayName": "Arizona Cardinals",
+        "officialClubLocator": "https://www.azcardinals.com/"
+      },
+      {
+        "referenceClubId": "nfl-atl",
+        "displayName": "Atlanta Falcons",
+        "officialClubLocator": "https://www.atlantafalcons.com/"
+      },
+      {
+        "referenceClubId": "nfl-bal",
+        "displayName": "Baltimore Ravens",
+        "officialClubLocator": "https://www.baltimoreravens.com/"
+      },
+      {
+        "referenceClubId": "nfl-buf",
+        "displayName": "Buffalo Bills",
+        "officialClubLocator": "https://www.buffalobills.com/"
+      },
+      {
+        "referenceClubId": "nfl-car",
+        "displayName": "Carolina Panthers",
+        "officialClubLocator": "https://www.panthers.com/"
+      },
+      {
+        "referenceClubId": "nfl-chi",
+        "displayName": "Chicago Bears",
+        "officialClubLocator": "https://www.chicagobears.com/"
+      },
+      {
+        "referenceClubId": "nfl-cin",
+        "displayName": "Cincinnati Bengals",
+        "officialClubLocator": "https://www.bengals.com/"
+      },
+      {
+        "referenceClubId": "nfl-cle",
+        "displayName": "Cleveland Browns",
+        "officialClubLocator": "https://www.clevelandbrowns.com/"
+      },
+      {
+        "referenceClubId": "nfl-dal",
+        "displayName": "Dallas Cowboys",
+        "officialClubLocator": "https://www.dallascowboys.com/"
+      },
+      {
+        "referenceClubId": "nfl-den",
+        "displayName": "Denver Broncos",
+        "officialClubLocator": "https://www.denverbroncos.com/"
+      },
+      {
+        "referenceClubId": "nfl-det",
+        "displayName": "Detroit Lions",
+        "officialClubLocator": "https://www.detroitlions.com/"
+      },
+      {
+        "referenceClubId": "nfl-gb",
+        "displayName": "Green Bay Packers",
+        "officialClubLocator": "https://www.packers.com/"
+      },
+      {
+        "referenceClubId": "nfl-hou",
+        "displayName": "Houston Texans",
+        "officialClubLocator": "https://www.houstontexans.com/"
+      },
+      {
+        "referenceClubId": "nfl-ind",
+        "displayName": "Indianapolis Colts",
+        "officialClubLocator": "https://www.colts.com/"
+      },
+      {
+        "referenceClubId": "nfl-jax",
+        "displayName": "Jacksonville Jaguars",
+        "officialClubLocator": "https://www.jaguars.com/"
+      },
+      {
+        "referenceClubId": "nfl-kc",
+        "displayName": "Kansas City Chiefs",
+        "officialClubLocator": "https://www.chiefs.com/"
+      },
+      {
+        "referenceClubId": "nfl-lv",
+        "displayName": "Las Vegas Raiders",
+        "officialClubLocator": "https://www.raiders.com/"
+      },
+      {
+        "referenceClubId": "nfl-lac",
+        "displayName": "Los Angeles Chargers",
+        "officialClubLocator": "https://www.chargers.com/"
+      },
+      {
+        "referenceClubId": "nfl-lar",
+        "displayName": "Los Angeles Rams",
+        "officialClubLocator": "https://www.therams.com/"
+      },
+      {
+        "referenceClubId": "nfl-mia",
+        "displayName": "Miami Dolphins",
+        "officialClubLocator": "https://www.miamidolphins.com/"
+      },
+      {
+        "referenceClubId": "nfl-min",
+        "displayName": "Minnesota Vikings",
+        "officialClubLocator": "https://www.vikings.com/"
+      },
+      {
+        "referenceClubId": "nfl-ne",
+        "displayName": "New England Patriots",
+        "officialClubLocator": "https://www.patriots.com/"
+      },
+      {
+        "referenceClubId": "nfl-no",
+        "displayName": "New Orleans Saints",
+        "officialClubLocator": "https://www.neworleanssaints.com/"
+      },
+      {
+        "referenceClubId": "nfl-nyg",
+        "displayName": "New York Giants",
+        "officialClubLocator": "https://www.giants.com/"
+      },
+      {
+        "referenceClubId": "nfl-nyj",
+        "displayName": "New York Jets",
+        "officialClubLocator": "https://www.newyorkjets.com/"
+      },
+      {
+        "referenceClubId": "nfl-phi",
+        "displayName": "Philadelphia Eagles",
+        "officialClubLocator": "https://www.philadelphiaeagles.com/"
+      },
+      {
+        "referenceClubId": "nfl-pit",
+        "displayName": "Pittsburgh Steelers",
+        "officialClubLocator": "https://www.steelers.com/"
+      },
+      {
+        "referenceClubId": "nfl-sf",
+        "displayName": "San Francisco 49ers",
+        "officialClubLocator": "https://www.49ers.com/"
+      },
+      {
+        "referenceClubId": "nfl-sea",
+        "displayName": "Seattle Seahawks",
+        "officialClubLocator": "https://www.seahawks.com/"
+      },
+      {
+        "referenceClubId": "nfl-tb",
+        "displayName": "Tampa Bay Buccaneers",
+        "officialClubLocator": "https://www.buccaneers.com/"
+      },
+      {
+        "referenceClubId": "nfl-ten",
+        "displayName": "Tennessee Titans",
+        "officialClubLocator": "https://www.tennesseetitans.com/"
+      },
+      {
+        "referenceClubId": "nfl-was",
+        "displayName": "Washington Commanders",
+        "officialClubLocator": "https://www.commanders.com/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "sourceId": "nfl-important-dates-2026-27",
+      "role": "league_calendar",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/news/2026-27-national-football-league-important-dates",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-07-07T17:43:00-04:00"
+    },
+    {
+      "sourceId": "nfl-transactions-signings-2026-08",
+      "role": "league_transactions",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/signings/2026/8",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00",
+      "transactionCategory": "signings"
+    },
+    {
+      "sourceId": "nfl-transactions-waivers-2026-08",
+      "role": "league_transactions",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/waivers/2026/8",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00",
+      "transactionCategory": "waivers"
+    },
+    {
+      "sourceId": "nfl-transactions-terminations-2026-08",
+      "role": "league_transactions",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/terminations/2026/8",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00",
+      "transactionCategory": "terminations"
+    },
+    {
+      "sourceId": "nfl-transactions-trades-2026-08",
+      "role": "league_transactions",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/trades/2026/8",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00",
+      "transactionCategory": "trades"
+    },
+    {
+      "sourceId": "nfl-transactions-reserve-list-2026-08",
+      "role": "league_transactions",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/reserve-list/2026/8",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00",
+      "transactionCategory": "reserve_list"
+    },
+    {
+      "sourceId": "otc-contracts-2026",
+      "role": "contract_cross_check",
+      "kind": "contract_reference",
+      "locator": "https://overthecap.com/contracts",
+      "retrievedAt": "2026-10-20T17:55:00-04:00",
+      "effectiveAt": "2026-08-05T23:59:59-04:00"
+    }
+  ]
+}
