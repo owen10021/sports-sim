@@ -29,12 +29,12 @@ describe('four-tab shell', () => {
     ),
   ].map((m) => [m[1], m[2]]);
 
-  it('is permanently Command, Team, Front Office, League, in that order', () => {
+  it('is permanently Today, Team, League, Career, in that order', () => {
     expect(screens).toEqual([
-      ['command', 'Command'],
+      ['today', 'Today'],
       ['team', 'Team'],
-      ['front-office', 'Front Office'],
       ['league', 'League'],
+      ['career', 'Career'],
     ]);
   });
 
@@ -51,10 +51,10 @@ describe('four-tab shell', () => {
     expect(layout).not.toMatch(/organizationId|franchise|displayName/i);
   });
 
-  it('opens through the launch gate and lands on the Command tab', () => {
+  it('opens through the launch gate and lands on Today', () => {
     const index = read(join(APP, 'index.tsx'));
     expect(index).toContain('WelcomeFlow');
-    expect(index).toContain("'/command'");
+    expect(index).toContain("'/today'");
     const gate = read(join(SRC, 'onboarding', 'WelcomeFlow.tsx'));
     expect(gate).toContain('<Redirect href={home}');
   });
@@ -66,12 +66,12 @@ describe('four-tab shell', () => {
 
   it('keeps developer tools out of the production tab bar', () => {
     expect(screens.map((s) => s[0])).not.toContain('diagnostics');
-    const command = read(join(SRC, 'screens', 'CommandScreen.tsx'));
+    const today = read(join(SRC, 'screens', 'TodayScreen.tsx'));
     // The only way in is a development-only row.
-    expect(command).toMatch(/__DEV__\s*&&/);
+    expect(today).toMatch(/__DEV__\s*&&/);
     const entry = 'router.push(DIAGNOSTICS)';
-    expect(command.split(entry)).toHaveLength(2);
-    expect(command.indexOf(entry)).toBeGreaterThan(command.indexOf('__DEV__'));
+    expect(today.split(entry)).toHaveLength(2);
+    expect(today.indexOf(entry)).toBeGreaterThan(today.indexOf('__DEV__'));
   });
 });
 

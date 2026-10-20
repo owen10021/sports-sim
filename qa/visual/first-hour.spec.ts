@@ -22,7 +22,9 @@ async function openTab(
   await expect(page).toHaveURL(new RegExp(`${path}(?:$|\\?)`));
 }
 
-test('first-hour shell renders deterministically from onboarding through primary workspaces', async ({ page }) => {
+test('first-hour shell renders deterministically from onboarding through primary workspaces', async ({
+  page,
+}) => {
   const pageErrors: string[] = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60_000 });
@@ -53,7 +55,10 @@ test('first-hour shell renders deterministically from onboarding through primary
 
   // Exercise one real player drill-down and one legacy football-operations route.
   // These are high-risk recovery seams: roster -> person and new shell -> hidden Front Office.
-  await page.getByRole('button', { name: /overall.*age/i }).first().click();
+  await page
+    .getByRole('button', { name: /age \d+.*roster.*availability/i })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/team\/player\//);
   await stableShot(page, '05b-player-profile.png');
   await page.goBack();
@@ -72,5 +77,8 @@ test('first-hour shell renders deterministically from onboarding through primary
 
   await openTab(page, 'Career', '/career');
   await stableShot(page, '07-career.png');
-  expect(pageErrors, 'first-hour journey must not raise browser page errors').toEqual([]);
+  expect(
+    pageErrors,
+    'first-hour journey must not raise browser page errors',
+  ).toEqual([]);
 });

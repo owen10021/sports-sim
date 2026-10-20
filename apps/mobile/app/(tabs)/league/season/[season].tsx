@@ -1,12 +1,34 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { Screen } from '../../../../src/design/components/Screen';
-import { SectionHeader } from '../../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../../src/design/components/StatusLine';
 import { Txt } from '../../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../../src/design/footballLanguage';
+import { formatSimDate } from '../../../../src/design/formatters';
 import { tokens } from '../../../../src/design/tokens';
-import { transactionLabel } from '../../../../src/league/leaguePresenter';
+import { LeagueDetailHeader } from '../../../../src/league/LeagueDetailHeader';
+import { transactionActivityLabel } from '../../../../src/league/leaguePresenter';
 import { useProduct } from '../../../../src/product/ProductProvider';
+
+function SectionTitle({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <View
+      style={{
+        paddingTop: tokens.space.md,
+        paddingBottom: tokens.space.xs,
+        borderBottomWidth: tokens.hairlineWidth,
+        borderBottomColor: tokens.color.hairline,
+      }}
+    >
+      <Txt variant="title">{title}</Txt>
+      {detail ? (
+        <Txt variant="caption" tone="dim">
+          {detail}
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
 
 export default function SeasonHistoryRoute() {
   const params = useLocalSearchParams<{ season?: string | string[] }>();
@@ -17,82 +39,144 @@ export default function SeasonHistoryRoute() {
     ? product.seasonHistory(season)
     : null;
   const staffHistory = product.staffHistory();
-  const organizationName = (id: string): string =>
-    product.directory?.organizations.find(
+  const organizationName = (id: string): string | null => {
+    const name = product.directory?.organizations.find(
       (organization) => organization.organizationId === id,
-    )?.name ?? 'Unknown club';
-  const playerName = (id: string): string =>
-    product.playerProfile(id, 'history')?.snapshot.name ?? 'Unknown player';
-  const personName = (id: string): string =>
-    staffHistory?.roleEpisodes.find((role) => role.personId === id)
-      ?.personName ?? 'Known staff member';
+    )?.name;
+    return name === undefined ? null : footballDisplayName(name);
+  };
+  const playerName = (id: string): string | null => {
+    const profile = product.playerProfile(id, 'history');
+    return profile === null ? null : footballDisplayName(profile.snapshot.name);
+  };
+  const personName = (id: string): string => {
+    const role = staffHistory?.roleEpisodes.find(
+      (item) => item.personId === id,
+    );
+    return role === undefined
+      ? 'Known staff member'
+      : footballDisplayName(role.personName);
+  };
 
   if (history === null) {
     return (
-      <Screen title="Season History" subtitle="Recorded chronology unavailable">
+      <Screen title="Season History">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.back()}
           style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
         >
-          <Txt tone="accent">‹ Back to History</Txt>
+          <Txt tone="accent">‹ History</Txt>
         </Pressable>
         <StatusLine
           tone="warning"
-          label="No accepted season history can be read for this year."
+          label="We don't have season history for this year."
         />
       </Screen>
     );
   }
 
   return (
-    <Screen
-      title={`${history.season} Season`}
-      subtitle="Chronology built only from recorded league facts"
-    >
+    <Screen>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel="Back to History"
         onPress={() => router.back()}
         style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
       >
-        <Txt tone="accent">‹ Back to History</Txt>
+        <Txt tone="accent">‹ History</Txt>
       </Pressable>
-      <SectionHeader title="Games" detail={`${history.games.length}`} />
+
+      <LeagueDetailHeader
+        title={`${history.season} Season`}
+        detail="Games, moves and staff changes"
+        facts={[
+          { label: 'Games', value: String(history.games.length) },
+          {
+            label: 'Draft picks',
+            value: String(history.draftSelections.length),
+          },
+          { label: 'Moves', value: String(history.transactions.length) },
+        ]}
+      />
+
+      <SectionTitle title="Games" detail={String(history.games.length)} />
       {history.games.length === 0 ? (
-        <Txt tone="dim">No games are recorded for this season.</Txt>
+        <Txt tone="dim">No games were played this season.</Txt>
       ) : (
         history.games.map((game) => (
-          <Txt key={game.gameId}>
-            {game.playedAt} · {game.awayOrganizationName} {game.awayScore} ·{' '}
-            {game.homeOrganizationName} {game.homeScore}
-          </Txt>
+          <View
+            key={game.gameId}
+            style={{
+              paddingVertical: tokens.space.xs,
+              borderBottomWidth: tokens.hairlineWidth,
+              borderBottomColor: tokens.color.hairline,
+            }}
+          >
+            <Txt variant="bodyStrong">
+              {footballDisplayName(game.awayOrganizationName)} {game.awayScore}{' '}
+              · {footballDisplayName(game.homeOrganizationName)}{' '}
+              {game.homeScore}
+            </Txt>
+            <Txt variant="caption" tone="dim">
+              {formatSimDate(game.playedAt, 'short')}
+            </Txt>
+          </View>
         ))
       )}
 
-      <SectionHeader
+      <SectionTitle
         title="Draft selections"
-        detail={`${history.draftSelections.length}`}
+        detail={String(history.draftSelections.length)}
       />
       {history.draftSelections.map((selection) => (
-        <Txt key={selection.selectionId}>
-          {selection.selectedAt} · {organizationName(selection.organizationId)}{' '}
-          · {playerName(selection.playerId)}
-        </Txt>
+        <View
+          key={selection.selectionId}
+          style={{
+            paddingVertical: tokens.space.xs,
+            borderBottomWidth: tokens.hairlineWidth,
+            borderBottomColor: tokens.color.hairline,
+          }}
+        >
+          <Txt variant="bodyStrong">
+            {organizationName(selection.organizationId) ?? 'Unknown club'} ·{' '}
+            {playerName(selection.playerId) ?? 'Unknown player'}
+          </Txt>
+          <Txt variant="caption" tone="dim">
+            {formatSimDate(selection.selectedAt, 'short')}
+          </Txt>
+        </View>
       ))}
 
-      <SectionHeader
+      <SectionTitle
         title="Transactions"
-        detail={`${history.transactions.length}`}
+        detail={String(history.transactions.length)}
       />
       {history.transactions.map((transaction) => (
-        <Txt key={transaction.id}>
-          {transaction.date} · {transactionLabel(transaction)}
-        </Txt>
+        <View
+          key={transaction.id}
+          style={{
+            paddingVertical: tokens.space.xs,
+            borderBottomWidth: tokens.hairlineWidth,
+            borderBottomColor: tokens.color.hairline,
+          }}
+        >
+          <Txt variant="bodyStrong">
+            {transactionActivityLabel(
+              transaction,
+              organizationName,
+              playerName,
+            )}
+          </Txt>
+          <Txt variant="caption" tone="dim">
+            {formatSimDate(transaction.date, 'short')}
+          </Txt>
+        </View>
       ))}
 
-      <SectionHeader
-        title="Staff chronology"
-        detail={`${history.staffRoleEpisodes.length}`}
+      <SectionTitle
+        title="Staff changes"
+        detail={String(history.staffRoleEpisodes.length)}
       />
       {history.staffRoleEpisodes.map((role) => (
         <View
@@ -103,12 +187,13 @@ export default function SeasonHistoryRoute() {
             borderBottomColor: tokens.color.hairline,
           }}
         >
-          <Txt style={{ fontWeight: '700' }}>
-            {personName(role.personId)} · {role.title}
+          <Txt variant="bodyStrong">
+            {personName(role.personId)} · {footballDisplayName(role.title)}
           </Txt>
-          <Txt tone="dim">
-            {organizationName(role.organizationId)} · {role.startDate} →{' '}
-            {role.endDate ?? 'present'}
+          <Txt variant="caption" tone="dim">
+            {organizationName(role.organizationId) ?? 'Unknown club'} ·{' '}
+            {formatSimDate(role.startDate, 'short')} →{' '}
+            {role.endDate ? formatSimDate(role.endDate, 'short') : 'present'}
           </Txt>
         </View>
       ))}

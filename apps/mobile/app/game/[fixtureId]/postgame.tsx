@@ -1,10 +1,12 @@
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Pressable } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
+import { GameScoreboard } from '../../../src/game/GameScoreboard';
 import {
   describeGameCastFrame,
   describePlayerStatLine,
@@ -22,7 +24,7 @@ export default function PostgameRoute() {
 
   if (!fixtureId || postgame === null)
     return (
-      <Screen title="Postgame" subtitle="No final game">
+      <Screen title="Postgame">
         <StatusLine
           tone="warning"
           label="There is no retained final result for this fixture."
@@ -40,10 +42,15 @@ export default function PostgameRoute() {
     );
 
   const orgName = (id: string): string =>
-    product.directory?.organizations.find((item) => item.organizationId === id)
-      ?.name ?? 'Club';
+    footballDisplayName(
+      product.directory?.organizations.find(
+        (item) => item.organizationId === id,
+      )?.name ?? 'Club',
+    );
   const playerName = (id: string): string =>
-    product.playerProfile(id, 'game')?.snapshot.name ?? 'Player';
+    footballDisplayName(
+      product.playerProfile(id, 'game')?.snapshot.name ?? 'Player',
+    );
   const players = postgame.fastSim.statistics.players.filter(
     (stat) =>
       stat.passAttempts > 0 ||
@@ -54,19 +61,17 @@ export default function PostgameRoute() {
   const ownProfiles = product.teamProfiles('game');
 
   return (
-    <Screen title="Postgame" subtitle={postgame.fastSim.playedAt}>
-      <SectionHeader title="Final" />
-      <Txt variant="display">
-        {orgName(postgame.fastSim.awayOrganizationId)}{' '}
-        {postgame.fastSim.awayScore} - {postgame.fastSim.homeScore}{' '}
-        {orgName(postgame.fastSim.homeOrganizationId)}
-      </Txt>
-      <Txt tone="dim">
-        {postgame.fastSim.playCount} retained plays. Fast Sim and GameCast read
-        this same game.
-      </Txt>
+    <Screen>
+      <GameScoreboard
+        awayName={orgName(postgame.fastSim.awayOrganizationId)}
+        homeName={orgName(postgame.fastSim.homeOrganizationId)}
+        awayScore={postgame.fastSim.awayScore}
+        homeScore={postgame.fastSim.homeScore}
+        status="Final"
+        detail={postgame.fastSim.playedAt}
+      />
 
-      <SectionHeader
+      <WorkspacePanel
         title="High-signal plays"
         detail={`${postgame.gameCast.condensedFrames.length}`}
       />
@@ -81,7 +86,7 @@ export default function PostgameRoute() {
         ))
       )}
 
-      <SectionHeader title="Player stat lines" detail={`${players.length}`} />
+      <WorkspacePanel title="Player stat lines" detail={`${players.length}`} />
       {players.length === 0 ? (
         <Txt tone="dim">No player stat line is retained for this game.</Txt>
       ) : (
@@ -92,7 +97,7 @@ export default function PostgameRoute() {
         ))
       )}
 
-      <SectionHeader title="Current team availability after the game" />
+      <WorkspacePanel title="Current team availability after the game" />
       {ownProfiles.length === 0 ? (
         <Txt tone="dim">No current roster availability view is available.</Txt>
       ) : (
@@ -119,7 +124,7 @@ export default function PostgameRoute() {
           />
         )}
 
-      <SectionHeader
+      <WorkspacePanel
         title="Sunday Proof"
         detail={`${postgame.sundayProof.highlights.length}`}
       />
@@ -135,7 +140,7 @@ export default function PostgameRoute() {
         ))
       )}
 
-      <SectionHeader title="Replay" />
+      <WorkspacePanel title="Replay" />
       <Pressable
         accessibilityRole="button"
         onPress={() => router.push(`/game/${fixtureId}/cast` as Href)}
@@ -145,11 +150,11 @@ export default function PostgameRoute() {
       </Pressable>
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.replace('/(tabs)/command' as Href)}
+        onPress={() => router.replace('/(tabs)/today' as Href)}
         style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
       >
         <Txt tone="accent" style={{ fontWeight: '800' }}>
-          Return to Command
+          Return to Today
         </Txt>
       </Pressable>
     </Screen>

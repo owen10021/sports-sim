@@ -20,6 +20,7 @@ import {
   actionVerb,
   availabilityPresentation,
   rosterRowAccessibilityLabel,
+  rosterRowPresentation,
 } from '../src/team/playerPresenter';
 
 const row = (
@@ -152,6 +153,25 @@ describe('Team presentation integrity', () => {
     expect(spoken).toContain('Mason East');
     expect(spoken).toContain('WR');
     expect(spoken).toContain('Limited');
+  });
+
+  it('uses compact football language and omits empty staff counters', () => {
+    const presented = rosterRowPresentation(
+      row(
+        'player-wr-2',
+        'Jordan Rivers',
+        'wide_receiver',
+        'active',
+        25,
+        'no_known_concern',
+      ),
+    );
+    expect(presented.role).toBe('WR');
+    expect(presented.status).toBe('Active');
+    expect(presented.availability.label).toBe('No designation');
+    expect(presented.staffSignal).toBeNull();
+    expect(JSON.stringify(presented)).not.toContain('_');
+    expect(presented.spoken).not.toMatch(/0 current staff views?/i);
   });
 
   it('keeps the long roster virtualized and exposes every stable Team destination', () => {

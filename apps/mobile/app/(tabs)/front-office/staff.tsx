@@ -2,8 +2,9 @@ import { router, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { EvidenceRow } from '../../../src/design/components/EvidenceRow';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -22,10 +23,23 @@ export default function StaffRoute() {
     'Known organization member';
 
   return (
-    <Screen
-      title="Staff Room"
-      subtitle="People, responsibilities, beliefs and working relationships — not one coach rating."
-    >
+    <Screen>
+      <WorkspaceHeader
+        area="Front Office"
+        title="Staff Room"
+        detail={room?.meta.asOf ?? 'Staff room loading'}
+        facts={[
+          { label: 'Staff', value: String(room?.people.length ?? 0) },
+          {
+            label: 'Relationships',
+            value: String(room?.relationships.length ?? 0),
+          },
+          {
+            label: 'Role history',
+            value: String(history?.roleEpisodes.length ?? 0),
+          },
+        ]}
+      />
       <FrontOfficeAreaNav active="Staff" />
       {room === null ? (
         <StatusLine
@@ -34,7 +48,7 @@ export default function StaffRoute() {
         />
       ) : (
         <>
-          <SectionHeader
+          <WorkspacePanel
             title="Current staff"
             detail={`${room.people.length}`}
           />
@@ -84,7 +98,7 @@ export default function StaffRoute() {
             </View>
           ))}
 
-          <SectionHeader
+          <WorkspacePanel
             title="Working relationships"
             detail={`${room.relationships.length}`}
           />
@@ -118,7 +132,7 @@ export default function StaffRoute() {
         </>
       )}
 
-      <SectionHeader
+      <WorkspacePanel
         title="Staff history"
         detail={`${history?.roleEpisodes.length ?? 0} organization role episodes`}
       />

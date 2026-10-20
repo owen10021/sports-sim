@@ -1,13 +1,13 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ThemeProvider } from '../src/design/theme';
+import { ProductThemeProvider } from '../src/design/ProductThemeProvider';
 import { tokens } from '../src/design/tokens';
 import { ProductProvider } from '../src/product/ProductProvider';
 
 export default function RootLayout() {
   return (
     <ProductProvider>
-      <ThemeProvider>
+      <ProductThemeProvider>
         <StatusBar style="light" />
         <Stack
           screenOptions={{
@@ -33,7 +33,7 @@ export default function RootLayout() {
             }}
           />
         </Stack>
-      </ThemeProvider>
+      </ProductThemeProvider>
     </ProductProvider>
   );
 }

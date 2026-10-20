@@ -26,12 +26,16 @@ describe('Package F product career configuration', () => {
       {
         organizationId: 'org-northfield',
         gmPersonId: 'person-nf-gm',
-        displayName: 'Northfield',
+        displayName: 'Northfield Ironmen',
+        abbreviation: 'NFD',
+        colors: { primary: '#E3B93C', secondary: '#6B8F71' },
       },
       {
         organizationId: 'org-southport',
         gmPersonId: 'person-sp-gm',
-        displayName: 'Southport',
+        displayName: 'Southport Gulls',
+        abbreviation: 'SPT',
+        colors: { primary: '#6FB3F2', secondary: '#A9C6DF' },
       },
     ]);
   });

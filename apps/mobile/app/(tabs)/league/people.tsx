@@ -1,11 +1,10 @@
 import { router, type Href } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
-import { StatusLine } from '../../../src/design/components/StatusLine';
 import { Txt } from '../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
-import { LeagueAreaNav } from '../../../src/league/LeagueAreaNav';
+import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
   leagueNavigationMemory,
@@ -17,24 +16,29 @@ import { useProduct } from '../../../src/product/ProductProvider';
 export default function PeopleRoute() {
   const product = useProduct();
   const room = product.staffRoom();
+  const people = room?.people ?? [];
+
   return (
-    <Screen
-      title="People"
-      subtitle="People the organization can legitimately place in context"
-    >
-      <LeagueAreaNav active="People" />
-      <StatusLine
-        tone="neutral"
-        label="A league-wide people directory is not supported by the accepted public data yet. Your organization’s visible staff are available below; rival-private staff information stays private."
-      />
-      <SectionHeader
-        title="Organization staff"
-        detail={`${room?.people.length ?? 0}`}
-      />
-      {room === null || room.people.length === 0 ? (
-        <Txt tone="dim">No organization staff are available.</Txt>
+    <Screen>
+      <LeagueShellHeader active="People" />
+      <View
+        style={{
+          paddingVertical: tokens.space.sm,
+          borderBottomWidth: tokens.hairlineWidth,
+          borderBottomColor: tokens.color.hairline,
+          gap: 2,
+        }}
+      >
+        <Txt variant="title">People</Txt>
+        <Txt variant="caption" tone="dim">
+          {people.length} staff member{people.length === 1 ? '' : 's'}
+        </Txt>
+      </View>
+
+      {people.length === 0 ? (
+        <Txt tone="dim">No staff available.</Txt>
       ) : (
-        room.people.map((person) => (
+        people.map((person) => (
           <Pressable
             key={person.personId}
             accessibilityRole="button"
@@ -54,17 +58,19 @@ export default function PeopleRoute() {
               );
               router.push(`/(tabs)/league/person/${person.personId}` as Href);
             }}
-            style={{
-              minHeight: tokens.touch.min,
+            style={({ pressed }) => ({
+              minHeight: 62,
               justifyContent: 'center',
               borderBottomWidth: tokens.hairlineWidth,
               borderBottomColor: tokens.color.hairline,
-            }}
+              opacity: pressed ? 0.7 : 1,
+            })}
           >
-            <Txt style={{ fontWeight: '700' }}>{person.name}</Txt>
-            <Txt tone="dim">
-              {person.currentRoles.map((role) => role.title).join(' · ') ||
-                'No current role'}
+            <Txt variant="bodyStrong">{footballDisplayName(person.name)}</Txt>
+            <Txt variant="caption" tone="dim">
+              {person.currentRoles
+                .map((role) => footballDisplayName(role.title))
+                .join(' · ') || 'No current role'}
             </Txt>
           </Pressable>
         ))

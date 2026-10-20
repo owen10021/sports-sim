@@ -1,18 +1,22 @@
 import type { PackageFRosterRow } from '@sport-sim/sim-core';
 import { router, type Href } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   Pressable,
-  TextInput,
   View,
+  type ListRenderItemInfo,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
 import { Txt } from '../../../src/design/components/Txt';
+import { ProductSurfaceProvider } from '../../../src/design/ProductSurfaceProvider';
+import {
+  footballDisplayName,
+  roleLabel,
+} from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
 import { useProduct } from '../../../src/product/ProductProvider';
 import {
@@ -21,79 +25,43 @@ import {
   reconcileRosterState,
   restoreRosterState,
   saveRosterState,
+  sortRosterPositions,
   teamNavigationMemory,
   toggleRosterComparison,
   type RosterSort,
   type RosterState,
   type RosterStatusFilter,
 } from '../../../src/team/rosterController';
-import {
-  availabilityPresentation,
-  humanizeTeamValue,
-  rosterRowAccessibilityLabel,
-} from '../../../src/team/playerPresenter';
-import { TeamAreaNav } from '../../../src/team/TeamAreaNav';
+import { availabilityPresentation } from '../../../src/team/playerPresenter';
+import { RosterHeader } from '../../../src/team/RosterHeader';
+import { RosterRow } from '../../../src/team/RosterRow';
 
-const SORTS: readonly RosterSort[] = [
-  'role',
-  'name',
-  'age',
-  'status',
-  'contract',
-];
-const STATUSES: readonly RosterStatusFilter[] = [
-  'all',
-  'active',
-  'reserve',
-  'practice_squad',
-];
+const formatMoney = (value: number | null): string =>
+  value === null
+    ? '\u2014'
+    : new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0,
+      }).format(value);
 
-const label = (value: string) =>
-  value === 'all'
-    ? 'All'
-    : value.replaceAll('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-
-function FilterButton({
-  text,
-  selected,
-  onPress,
-}: {
-  text: string;
-  selected: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: tokens.touch.min,
-        minWidth: tokens.touch.min,
-        paddingHorizontal: tokens.space.sm,
-        justifyContent: 'center',
-        borderBottomWidth: selected ? 2 : tokens.hairlineWidth,
-        borderBottomColor: selected ? tokens.color.info : tokens.color.hairline,
-        opacity: pressed ? 0.7 : 1,
-      })}
-    >
-      <Txt variant="footnote" tone={selected ? 'text' : 'dim'}>
-        {text}
-      </Txt>
-    </Pressable>
-  );
-}
+const signedThrough = (season: number | null | undefined): string =>
+  season === null || season === undefined
+    ? 'No current deal'
+    : `Signed through ${season}`;
 
 export default function TeamRosterRoute() {
   const product = useProduct();
   const roster = product.roster;
   const organizationId =
     product.preferences?.organizationId ?? roster?.meta.organizationId ?? null;
+
   const listRef = useRef<FlatList<PackageFRosterRow>>(null);
   const hydratedOrg = useRef<string | null>(null);
   const pendingRestoreOffset = useRef<number | null>(null);
+  const scrollOffsetRef = useRef(0);
   const [workspace, setWorkspace] = useState<RosterState>(DEFAULT_ROSTER_STATE);
-  const [scrollOffset, setScrollOffset] = useState(0);
+  const [comparisonMode, setComparisonMode] = useState(false);
 
   useEffect(() => {
     if (organizationId === null || roster === null) return;
@@ -105,7 +73,7 @@ export default function TeamRosterRoute() {
     );
     const restoredOffset = restored?.scrollOffset ?? 0;
     setWorkspace(next);
-    setScrollOffset(restoredOffset);
+    scrollOffsetRef.current = restoredOffset;
     pendingRestoreOffset.current = restoredOffset > 0 ? restoredOffset : null;
     hydratedOrg.current = organizationId;
   }, [organizationId, roster]);
@@ -125,15 +93,17 @@ export default function TeamRosterRoute() {
       teamNavigationMemory,
       organizationId,
       reconciledWorkspace,
-      scrollOffset,
+      scrollOffsetRef.current,
     );
-  }, [organizationId, reconciledWorkspace, scrollOffset]);
+  }, [organizationId, reconciledWorkspace]);
 
   const positions = useMemo(
     () =>
       roster === null
         ? []
-        : [...new Set(roster.rows.map((row) => row.primaryRole))].sort(),
+        : sortRosterPositions([
+            ...new Set(roster.rows.map((row) => row.primaryRole)),
+          ]),
     [roster],
   );
   const rows = useMemo(
@@ -141,6 +111,7 @@ export default function TeamRosterRoute() {
       roster === null ? [] : filterRosterRows(roster.rows, reconciledWorkspace),
     [reconciledWorkspace, roster],
   );
+
   const comparison =
     reconciledWorkspace.comparisonIds.length === 2
       ? product.comparePlayers(
@@ -149,223 +120,183 @@ export default function TeamRosterRoute() {
         )
       : null;
 
-  const rememberAndOpen = (playerId: string) => {
-    const next = { ...reconciledWorkspace, anchorPlayerId: playerId };
-    setWorkspace(next);
-    if (organizationId !== null)
-      saveRosterState(teamNavigationMemory, organizationId, next, scrollOffset);
-    router.push(`/(tabs)/team/player/${playerId}` as Href);
-  };
+  const comparisonFacts =
+    comparison === null
+      ? []
+      : [
+          {
+            key: 'contract',
+            label: 'Contract',
+            left: signedThrough(
+              comparison.left.contractCareer.contract?.finalSeason,
+            ),
+            right: signedThrough(
+              comparison.right.contractCareer.contract?.finalSeason,
+            ),
+          },
+          {
+            key: 'cap',
+            label: 'Cap hit',
+            left: formatMoney(
+              comparison.left.contractCareer.contract?.capChargeBySeason?.[0]
+                ?.amount ?? null,
+            ),
+            right: formatMoney(
+              comparison.right.contractCareer.contract?.capChargeBySeason?.[0]
+                ?.amount ?? null,
+            ),
+          },
+          {
+            key: 'availability',
+            label: 'Availability',
+            left: availabilityPresentation(
+              comparison.left.snapshot.availability,
+            ).label,
+            right: availabilityPresentation(
+              comparison.right.snapshot.availability,
+            ).label,
+          },
+          {
+            key: 'staff',
+            label: 'Staff reports',
+            left: String(comparison.left.snapshot.staffViews.currentCount),
+            right: String(comparison.right.snapshot.staffViews.currentCount),
+          },
+          {
+            key: 'games',
+            label: 'Games',
+            left: String(comparison.left.football.gamesPlayed),
+            right: String(comparison.right.football.gamesPlayed),
+          },
+        ];
 
-  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
-    setScrollOffset(Math.max(0, event.nativeEvent.contentOffset.y));
+  const persistScrollPosition = useCallback(() => {
+    if (organizationId === null || hydratedOrg.current !== organizationId)
+      return;
+    saveRosterState(
+      teamNavigationMemory,
+      organizationId,
+      reconciledWorkspace,
+      scrollOffsetRef.current,
+    );
+  }, [organizationId, reconciledWorkspace]);
 
-  const header = (
-    <View style={{ gap: tokens.space.md, paddingBottom: tokens.space.md }}>
-      <View style={{ gap: tokens.space.xs }}>
-        <Txt variant="display" accessibilityRole="header">
-          Team
-        </Txt>
-        <Txt tone="dim">Roster decisions without hidden ratings.</Txt>
-      </View>
-      <TeamAreaNav active="Roster" />
-      {roster === null ? (
-        <StatusLine
-          tone="neutral"
-          label="Roster unavailable until career setup is ready."
-        />
-      ) : (
-        <StatusLine
-          tone="neutral"
-          label={`${roster.rows.length} players on the current organization roster.`}
-        />
-      )}
-      <TextInput
-        accessibilityLabel="Search roster"
-        placeholder="Search player or role"
-        placeholderTextColor={tokens.color.textDim}
-        value={reconciledWorkspace.query}
-        onChangeText={(query) =>
-          setWorkspace((current) => ({ ...current, query }))
-        }
-        style={{
-          minHeight: tokens.touch.min,
-          color: tokens.color.text,
-          borderBottomWidth: tokens.hairlineWidth,
-          borderBottomColor: tokens.color.hairline,
-          paddingVertical: tokens.space.sm,
-          fontSize: 16,
-        }}
-      />
-      <View style={{ gap: tokens.space.xxs }}>
-        <Txt variant="caption" tone="dim">
-          Position
-        </Txt>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          <FilterButton
-            text="All"
-            selected={reconciledWorkspace.positionFilter === 'all'}
-            onPress={() =>
-              setWorkspace((current) => ({ ...current, positionFilter: 'all' }))
-            }
-          />
-          {positions.map((position) => (
-            <FilterButton
-              key={position}
-              text={position}
-              selected={reconciledWorkspace.positionFilter === position}
-              onPress={() =>
-                setWorkspace((current) => ({
-                  ...current,
-                  positionFilter: position,
-                }))
-              }
-            />
-          ))}
-        </View>
-      </View>
-      <View style={{ gap: tokens.space.xxs }}>
-        <Txt variant="caption" tone="dim">
-          Status
-        </Txt>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          {STATUSES.map((status) => (
-            <FilterButton
-              key={status}
-              text={label(status)}
-              selected={reconciledWorkspace.statusFilter === status}
-              onPress={() =>
-                setWorkspace((current) => ({
-                  ...current,
-                  statusFilter: status,
-                }))
-              }
-            />
-          ))}
-        </View>
-      </View>
-      <View style={{ gap: tokens.space.xxs }}>
-        <Txt variant="caption" tone="dim">
-          Sort
-        </Txt>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-          {SORTS.map((sort) => (
-            <FilterButton
-              key={sort}
-              text={label(sort)}
-              selected={reconciledWorkspace.sort === sort}
-              onPress={() => setWorkspace((current) => ({ ...current, sort }))}
-            />
-          ))}
-        </View>
-      </View>
-      {comparison !== null && (
-        <View style={{ gap: tokens.space.xs }}>
-          <SectionHeader
-            title="Compare"
-            detail={`${comparison.left.snapshot.name} · ${comparison.right.snapshot.name}`}
-          />
-          {comparison.rows.map((row) => (
-            <View
-              key={row.key}
-              accessible
-              accessibilityLabel={`${label(row.key)}. ${comparison.left.snapshot.name}: ${humanizeTeamValue(row.left)}. ${comparison.right.snapshot.name}: ${humanizeTeamValue(row.right)}.`}
-              style={{
-                flexDirection: 'row',
-                gap: tokens.space.sm,
-                paddingVertical: tokens.space.xs,
-                borderBottomWidth: tokens.hairlineWidth,
-                borderBottomColor: tokens.color.hairline,
-              }}
-            >
-              <Txt variant="caption" tone="dim" style={{ width: 82 }}>
-                {label(row.key)}
-              </Txt>
-              <Txt style={{ flex: 1 }}>{humanizeTeamValue(row.left)}</Txt>
-              <Txt style={{ flex: 1 }}>{humanizeTeamValue(row.right)}</Txt>
-            </View>
-          ))}
-        </View>
-      )}
-      <SectionHeader title="Roster" detail={`${rows.length} shown`} />
-    </View>
+  const rememberAndOpen = useCallback(
+    (playerId: string) => {
+      const next = { ...reconciledWorkspace, anchorPlayerId: playerId };
+      setWorkspace(next);
+      if (organizationId !== null)
+        saveRosterState(
+          teamNavigationMemory,
+          organizationId,
+          next,
+          scrollOffsetRef.current,
+        );
+      router.push(`/(tabs)/team/player/${playerId}` as Href);
+    },
+    [organizationId, reconciledWorkspace],
   );
 
-  return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: tokens.color.base }}
-      edges={['top']}
-    >
+  const toggleComparison = useCallback((playerId: string) => {
+    setWorkspace((current) => toggleRosterComparison(current, playerId));
+  }, []);
+
+  const toggleComparisonMode = useCallback(() => {
+    setComparisonMode((current) => !current);
+  }, []);
+
+  const clearComparison = useCallback(() => {
+    setWorkspace((current) => ({ ...current, comparisonIds: [] }));
+  }, []);
+
+  const finishComparison = useCallback(() => {
+    setWorkspace((current) => ({ ...current, comparisonIds: [] }));
+    setComparisonMode(false);
+  }, []);
+
+  const onScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      scrollOffsetRef.current = Math.max(0, event.nativeEvent.contentOffset.y);
+    },
+    [],
+  );
+
+  const setQuery = useCallback(
+    (query: string) => setWorkspace((current) => ({ ...current, query })),
+    [],
+  );
+  const setPosition = useCallback(
+    (positionFilter: string) =>
+      setWorkspace((current) => ({ ...current, positionFilter })),
+    [],
+  );
+  const setStatus = useCallback(
+    (statusFilter: RosterStatusFilter) =>
+      setWorkspace((current) => ({ ...current, statusFilter })),
+    [],
+  );
+  const setSort = useCallback(
+    (sort: RosterSort) => setWorkspace((current) => ({ ...current, sort })),
+    [],
+  );
+
+  const header = (
+    <RosterHeader
+      rosterCount={roster?.rows.length ?? 0}
+      shownCount={rows.length}
+      query={reconciledWorkspace.query}
+      positions={positions}
+      positionFilter={reconciledWorkspace.positionFilter}
+      statusFilter={reconciledWorkspace.statusFilter}
+      sort={reconciledWorkspace.sort}
+      comparisonMode={comparisonMode}
+      comparisonCount={reconciledWorkspace.comparisonIds.length}
+      onQuery={setQuery}
+      onPosition={setPosition}
+      onStatus={setStatus}
+      onSort={setSort}
+      onToggleComparisonMode={toggleComparisonMode}
+      onClearComparison={clearComparison}
+    />
+  );
+
+  const renderRosterRow = useCallback(
+    ({ item }: ListRenderItemInfo<PackageFRosterRow>) => (
+      <RosterRow
+        row={item}
+        comparing={reconciledWorkspace.comparisonIds.includes(item.playerId)}
+        comparisonMode={comparisonMode}
+        onOpen={rememberAndOpen}
+        onToggleCompare={toggleComparison}
+      />
+    ),
+    [
+      comparisonMode,
+      reconciledWorkspace.comparisonIds,
+      rememberAndOpen,
+      toggleComparison,
+    ],
+  );
+
+  const comparisonBoard =
+    comparison === null ? null : (
       <FlatList
-        ref={listRef}
-        data={rows}
-        keyExtractor={(item) => item.playerId}
-        ListHeaderComponent={header}
-        ListEmptyComponent={
-          <StatusLine
-            tone="neutral"
-            label={
-              roster === null
-                ? 'No roster loaded.'
-                : 'No players match these filters.'
-            }
-          />
-        }
+        data={comparisonFacts}
+        keyExtractor={(item) => item.key}
         contentContainerStyle={{
           paddingHorizontal: tokens.space.md,
           paddingBottom: tokens.space.xxl,
-          flexGrow: rows.length === 0 ? 1 : undefined,
         }}
-        contentOffset={{ x: 0, y: scrollOffset }}
-        onContentSizeChange={() => {
-          const offset = pendingRestoreOffset.current;
-          if (offset === null) return;
-          listRef.current?.scrollToOffset({ offset, animated: false });
-          pendingRestoreOffset.current = null;
-        }}
-        onScroll={onScroll}
-        scrollEventThrottle={120}
-        renderItem={({ item }) => {
-          const availability = availabilityPresentation(item.availability);
-          const comparing = reconciledWorkspace.comparisonIds.includes(
-            item.playerId,
-          );
-          return (
+        ListHeaderComponent={
+          <View style={{ gap: tokens.space.sm }}>
             <View
               style={{
+                paddingVertical: tokens.space.sm,
                 borderBottomWidth: tokens.hairlineWidth,
                 borderBottomColor: tokens.color.hairline,
-                paddingVertical: tokens.space.sm,
                 gap: tokens.space.xs,
               }}
             >
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={rosterRowAccessibilityLabel(item)}
-                accessibilityHint="Opens the player profile"
-                onPress={() => rememberAndOpen(item.playerId)}
-                style={({ pressed }) => ({ opacity: pressed ? 0.68 : 1 })}
-              >
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    gap: tokens.space.sm,
-                  }}
-                >
-                  <View style={{ flex: 1 }}>
-                    <Txt variant="bodyStrong">{item.name}</Txt>
-                    <Txt variant="footnote" tone="dim">
-                      {item.primaryRole} · age {item.ageYears} ·{' '}
-                      {label(item.rosterStatus)}
-                    </Txt>
-                  </View>
-                  <StatusLine
-                    tone={availability.tone}
-                    label={availability.label}
-                  />
-                </View>
-              </Pressable>
               <View
                 style={{
                   flexDirection: 'row',
@@ -373,38 +304,126 @@ export default function TeamRosterRoute() {
                   alignItems: 'center',
                 }}
               >
-                <Txt
-                  variant="caption"
-                  tone={item.attention.length > 0 ? 'accent' : 'dim'}
-                >
-                  {item.staffViews.conflictingTopicCount > 0
-                    ? `${item.staffViews.conflictingTopicCount} staff disagreement${item.staffViews.conflictingTopicCount === 1 ? '' : 's'}`
-                    : `${item.staffViews.currentCount} current staff view${item.staffViews.currentCount === 1 ? '' : 's'}`}
+                <Txt variant="overline" tone="dim">
+                  PLAYER COMPARISON
                 </Txt>
-                <Pressable
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: comparing }}
-                  accessibilityLabel={`${comparing ? 'Remove' : 'Add'} ${item.name} ${comparing ? 'from' : 'to'} comparison`}
-                  onPress={() =>
-                    setWorkspace((current) =>
-                      toggleRosterComparison(current, item.playerId),
-                    )
-                  }
-                  style={{
-                    minHeight: tokens.touch.min,
-                    justifyContent: 'center',
-                    paddingHorizontal: tokens.space.xs,
-                  }}
-                >
-                  <Txt variant="footnote" tone={comparing ? 'accent' : 'dim'}>
-                    {comparing ? 'Comparing' : 'Compare'}
+                <View style={{ flexDirection: 'row', gap: tokens.space.md }}>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={clearComparison}
+                  >
+                    <Txt variant="caption" tone="accent">
+                      Change players
+                    </Txt>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={finishComparison}
+                  >
+                    <Txt variant="caption" tone="dim">
+                      Done
+                    </Txt>
+                  </Pressable>
+                </View>
+              </View>
+
+              <View style={{ flexDirection: 'row', gap: tokens.space.sm }}>
+                <View style={{ flex: 1 }}>
+                  <Txt variant="title" numberOfLines={2}>
+                    {footballDisplayName(comparison.left.snapshot.name)}
                   </Txt>
-                </Pressable>
+                  <Txt variant="footnote" tone="dim">
+                    {roleLabel(comparison.left.snapshot.primaryRole)}{' '}
+                    {String.fromCodePoint(0xb7)} Age{' '}
+                    {comparison.left.snapshot.ageYears}
+                  </Txt>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Txt variant="title" numberOfLines={2}>
+                    {footballDisplayName(comparison.right.snapshot.name)}
+                  </Txt>
+                  <Txt variant="footnote" tone="dim">
+                    {roleLabel(comparison.right.snapshot.primaryRole)}{' '}
+                    {String.fromCodePoint(0xb7)} Age{' '}
+                    {comparison.right.snapshot.ageYears}
+                  </Txt>
+                </View>
               </View>
             </View>
-          );
-        }}
+
+            <Txt variant="overline" tone="dim">
+              VISIBLE CLUB FACTS
+            </Txt>
+          </View>
+        }
+        renderItem={({ item }) => (
+          <View
+            style={{
+              flexDirection: 'row',
+              gap: tokens.space.sm,
+              paddingVertical: tokens.space.xs,
+              borderBottomWidth: tokens.hairlineWidth,
+              borderBottomColor: tokens.color.hairline,
+            }}
+          >
+            <Txt variant="caption" tone="dim" style={{ width: 92 }}>
+              {item.label}
+            </Txt>
+            <Txt variant="footnote" style={{ flex: 1 }}>
+              {item.left}
+            </Txt>
+            <Txt variant="footnote" style={{ flex: 1 }}>
+              {item.right}
+            </Txt>
+          </View>
+        )}
       />
-    </SafeAreaView>
+    );
+
+  return (
+    <ProductSurfaceProvider mode="personnel">
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: tokens.color.personnelBase }}
+        edges={['top']}
+      >
+        {comparison === null ? (
+          <FlatList
+            ref={listRef}
+            data={rows}
+            keyExtractor={(item) => item.playerId}
+            ListHeaderComponent={header}
+            ListEmptyComponent={
+              <StatusLine
+                tone="neutral"
+                label={
+                  roster === null ? 'Roster unavailable.' : 'No players match.'
+                }
+              />
+            }
+            contentContainerStyle={{
+              paddingHorizontal: tokens.space.md,
+              paddingBottom: tokens.space.xxl,
+              flexGrow: rows.length === 0 ? 1 : undefined,
+            }}
+            onContentSizeChange={() => {
+              const offset = pendingRestoreOffset.current;
+              if (offset === null) return;
+              listRef.current?.scrollToOffset({ offset, animated: false });
+              pendingRestoreOffset.current = null;
+            }}
+            onScroll={onScroll}
+            onScrollEndDrag={persistScrollPosition}
+            onMomentumScrollEnd={persistScrollPosition}
+            scrollEventThrottle={120}
+            renderItem={renderRosterRow}
+            initialNumToRender={12}
+            maxToRenderPerBatch={12}
+            windowSize={9}
+          />
+        ) : (
+          comparisonBoard
+        )}
+      </SafeAreaView>
+    </ProductSurfaceProvider>
   );
 }

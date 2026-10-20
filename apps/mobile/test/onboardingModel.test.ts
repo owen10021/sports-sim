@@ -53,7 +53,6 @@ describe('onboarding state machine', () => {
       'welcome',
       'guidance',
       'franchise',
-      'first_day',
       'complete',
     ]);
   });
@@ -122,10 +121,10 @@ describe('onboarding state machine', () => {
     ).toBe('franchise');
   });
 
-  it('puts a fresh career on its first day inside the real Command Center', () => {
+  it('hands a fresh career straight to Today', () => {
     const p = prefs();
     expect(onboardingStep(ctx({ setup: ready(p), preferences: p }))).toBe(
-      'first_day',
+      'complete',
     );
   });
 
@@ -151,7 +150,7 @@ describe('onboarding state machine', () => {
     expect(onboardingStep(input)).toBe(onboardingStep(structuredClone(input)));
   });
 
-  it('only user-driven flow code may start a career: the flow never submits football commands', () => {
+  it('keeps first launch short and never submits football commands', () => {
     const flow = readFileSync(
       join(__dirname, '..', 'src', 'onboarding', 'WelcomeFlow.tsx'),
       'utf8',
@@ -160,6 +159,10 @@ describe('onboarding state machine', () => {
       /\.submit\(|\.advance\(|\.continue\(|\.continueToBoundary\(/,
     );
     expect(flow).toMatch(/startCareer/);
+    expect(flow).not.toMatch(
+      /Why this game is different|Development build|synthetic/i,
+    );
+    expect(flow).not.toContain('DIFFERENT');
   });
 });
 

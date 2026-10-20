@@ -6,15 +6,8 @@
     "scheme": "sportsim",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "platforms": [
-      "ios",
-      "web"
-    ],
-    "plugins": [
-      "expo-router",
-      "expo-sqlite",
-      "expo-status-bar"
-    ],
+    "platforms": ["ios", "web"],
+    "plugins": ["expo-router", "expo-sqlite", "expo-status-bar"],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.sportsim.app",

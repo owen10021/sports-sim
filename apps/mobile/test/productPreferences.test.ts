@@ -254,6 +254,8 @@ describe('ProductPreferencesService', () => {
           organizationId: entityId('org-northfield'),
           gmPersonId: entityId('person-sp-gm'),
           displayName: 'Mixed up',
+          abbreviation: 'MIX',
+          colors: { primary: '#FFFFFF' },
         },
         { status: 'empty', world: null },
       ),

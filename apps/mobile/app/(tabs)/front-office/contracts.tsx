@@ -2,8 +2,9 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { ContractOfferEditor } from '../../../src/frontOffice/ContractOfferEditor';
@@ -96,34 +97,35 @@ export default function ContractsRoute() {
 
   const header = (
     <>
-      <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-        <Txt variant="display" accessibilityRole="header">
-          Contracts
-        </Txt>
-        <Txt tone="dim">
-          Fast triage for routine business. Full structure when it matters.
-        </Txt>
-      </View>
+      <WorkspaceHeader
+        area="Front Office"
+        title="Contracts"
+        detail="Contract board"
+        facts={[
+          { label: 'Deals', value: String(rows.length) },
+          {
+            label: 'Final year',
+            value: String(
+              rows.filter((row) => row.contract?.yearsRemaining === 1).length,
+            ),
+          },
+          {
+            label: 'Selected',
+            value: String(workspace.selectedContractPlayerIds.length),
+          },
+        ]}
+      />
       <FrontOfficeAreaNav active="Contracts" />
       {product.error !== null && (
         <StatusLine tone="warning" label={product.error.message} />
       )}
       {roster === null ? (
-        <StatusLine
-          tone="neutral"
-          label="Contract workspace unavailable until career setup is ready."
-        />
+        <StatusLine tone="neutral" label="Contracts are loading." />
       ) : (
-        <>
-          <SectionHeader
-            title="Triage"
-            detail={`${workspace.selectedContractPlayerIds.length} selected`}
-          />
-          <StatusLine
-            tone="neutral"
-            label="Batch selection is a review queue only. Any future proposals are still submitted and validated per player."
-          />
-        </>
+        <WorkspacePanel
+          title="Contract board"
+          detail={`${workspace.selectedContractPlayerIds.length} selected`}
+        />
       )}
     </>
   );
@@ -131,9 +133,9 @@ export default function ContractsRoute() {
   const footer =
     detail === null ? null : (
       <>
-        <SectionHeader
+        <WorkspacePanel
           title={`${detail.player.name} | ${detail.player.primaryRole}`}
-          detail="Deep view"
+          detail="Contract detail"
         />
         {detail.contract === null ? (
           <Txt tone="dim">No active contract.</Txt>
@@ -154,7 +156,7 @@ export default function ContractsRoute() {
 
         {detail.ownOffers.length > 0 && (
           <>
-            <SectionHeader title="Live / Recent Offers" />
+            <WorkspacePanel title="Live / Recent Offers" />
             {detail.ownOffers.map((offer) => (
               <View
                 key={`${offer.offerId}:${offer.revision}`}
@@ -171,7 +173,7 @@ export default function ContractsRoute() {
           </>
         )}
 
-        <SectionHeader title="Offer Builder" />
+        <WorkspacePanel title="Offer Builder" />
         <ContractOfferEditor
           key={detail.player.playerId}
           playerId={detail.player.playerId}
@@ -181,9 +183,9 @@ export default function ContractsRoute() {
           onSubmit={(draft) => void product.submitContractOffer(draft)}
         />
 
-        <SectionHeader
-          title="Staff Context"
-          detail={`${detail.staffAssessments.staffViews.currentCount} current views`}
+        <WorkspacePanel
+          title="Staff reports"
+          detail={`${detail.staffAssessments.staffViews.currentCount} report${detail.staffAssessments.staffViews.currentCount === 1 ? '' : 's'}`}
         />
         {detail.staffAssessments.disagreements.length > 0 ? (
           detail.staffAssessments.disagreements.map((item) => (
@@ -192,16 +194,14 @@ export default function ContractsRoute() {
             </Txt>
           ))
         ) : (
-          <Txt tone="dim">
-            No current staff disagreement recorded for this player.
-          </Txt>
+          <Txt tone="dim">Staff are aligned here.</Txt>
         )}
 
         {detail.releaseConsequences !== null && (
           <>
-            <SectionHeader title="If Released Today" />
+            <WorkspacePanel title="If Released Today" />
             {detail.releaseConsequences.deadCapBySeason.length === 0 ? (
-              <Txt>No dead cap recorded.</Txt>
+              <Txt>No dead cap.</Txt>
             ) : (
               detail.releaseConsequences.deadCapBySeason.map((dead) => (
                 <Txt key={dead.season}>
@@ -216,7 +216,7 @@ export default function ContractsRoute() {
           </>
         )}
 
-        <SectionHeader title="Authority" />
+        <WorkspacePanel title="What you can do" />
         {detail.allowedActions.map((action) => (
           <Txt key={action.id} tone={action.enabled ? 'text' : 'dim'}>
             {humanize(action.id)}
@@ -237,7 +237,7 @@ export default function ContractsRoute() {
             marginTop: tokens.space.sm,
           }}
         >
-          <Txt tone="accent">Open canonical player profile</Txt>
+          <Txt tone="accent">Open player profile</Txt>
         </Pressable>
       </>
     );

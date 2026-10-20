@@ -6,17 +6,12 @@ import { Txt } from './Txt';
 export interface StickyActionBarProps {
   readonly label: string;
   readonly onPress: () => void;
-  /** When set the action is unavailable and this plain-language reason is shown. */
   readonly unavailableReason?: string;
   readonly busy?: boolean;
-  /** One short line of context shown above the button (the next stop, for Continue). */
   readonly context?: string;
 }
 
-/**
- * The single contextual primary action pinned above the tab bar. When a blocking decision
- * owns the next move the action stays visible but unavailable, with the reason in words.
- */
+/** Persistent league control with the next meaningful stop beside the action. */
 export function StickyActionBar({
   label,
   onPress,
@@ -27,26 +22,30 @@ export function StickyActionBar({
   const theme = useTeamTheme();
   const blocked = unavailableReason !== undefined;
   const inert = blocked || busy;
+  const compact = blocked || context !== undefined;
   return (
     <View
       style={{
-        backgroundColor: tokens.color.base,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: tokens.space.sm,
+        backgroundColor: tokens.color.raised,
         borderTopWidth: tokens.hairlineWidth,
         borderTopColor: tokens.color.hairline,
         paddingHorizontal: tokens.space.md,
-        paddingTop: tokens.space.sm,
-        paddingBottom: tokens.space.sm,
-        gap: tokens.space.xs,
+        paddingVertical: tokens.space.xxs,
       }}
     >
-      {(blocked || context !== undefined) && (
-        <Txt
-          variant="footnote"
-          tone={blocked ? 'warning' : 'dim'}
-          accessibilityLiveRegion="polite"
-        >
-          {blocked ? unavailableReason : context}
-        </Txt>
+      {compact && (
+        <View style={{ flex: 1 }}>
+          <Txt
+            variant="caption"
+            tone={blocked ? 'warning' : 'dim'}
+            accessibilityLiveRegion="polite"
+          >
+            {blocked ? unavailableReason : context}
+          </Txt>
+        </View>
       )}
       <Pressable
         accessibilityRole="button"
@@ -56,16 +55,19 @@ export function StickyActionBar({
         disabled={inert}
         onPress={onPress}
         style={({ pressed }) => ({
-          minHeight: 52,
-          borderRadius: tokens.radius.md,
+          flex: compact ? undefined : 1,
+          minWidth: 116,
+          minHeight: tokens.touch.min,
+          paddingHorizontal: tokens.space.md,
+          borderRadius: tokens.radius.sm,
           alignItems: 'center',
           justifyContent: 'center',
           flexDirection: 'row',
           gap: tokens.space.xs,
-          backgroundColor: blocked ? tokens.color.raised : theme.accent,
+          backgroundColor: blocked ? tokens.color.base : theme.accent,
           borderWidth: blocked ? tokens.hairlineWidth : 0,
           borderColor: tokens.color.hairline,
-          opacity: pressed ? 0.8 : 1,
+          opacity: pressed ? 0.76 : 1,
         })}
       >
         {busy && <ActivityIndicator color={theme.onAccent} />}

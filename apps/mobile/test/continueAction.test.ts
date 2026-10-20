@@ -19,15 +19,15 @@ describe('describeContinue', () => {
     );
     expect(action.label).toBe('Continue');
     expect(action.unavailableReason).toBeUndefined();
-    expect(action.context).toBe('Next stop: game day, Sep 12');
+    expect(action.context).toBe('Game day · Sep 12');
   });
 
   it('names each kind of stop in plain words', () => {
     expect(describeContinue(boundary({ kind: 'deadline' })).context).toBe(
-      'Next stop: a deadline, Mar 17',
+      'Deadline · Mar 17',
     );
     expect(describeContinue(boundary({ kind: 'calendar' })).context).toBe(
-      'Next stop: the next checkpoint, Mar 17',
+      'Advance to Mar 17',
     );
   });
 
@@ -62,6 +62,6 @@ describe('describeContinue', () => {
 
   it('never invents a date for an unreadable target', () => {
     const action = describeContinue(boundary({ targetDate: 'garbage' }));
-    expect(action.context).toBe('Next stop: the next checkpoint, —');
+    expect(action.context).toBe('Next date unavailable');
   });
 });

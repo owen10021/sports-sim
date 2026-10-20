@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { Txt } from '../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../src/design/footballLanguage';
+import { formatSimDate } from '../../../src/design/formatters';
 import { tokens } from '../../../src/design/tokens';
-import { LeagueAreaNav } from '../../../src/league/LeagueAreaNav';
+import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
   leagueNavigationMemory,
   restoreLeagueState,
   saveLeagueState,
 } from '../../../src/league/leagueController';
-import { transactionLabel } from '../../../src/league/leaguePresenter';
+import { transactionActivityLabel } from '../../../src/league/leaguePresenter';
 import { useProduct } from '../../../src/product/ProductProvider';
 
 const PAGE = 25;
@@ -23,6 +24,16 @@ export default function TransactionsRoute() {
       .transactionOffset ?? 0;
   const [offset, setOffset] = useState(initial);
   const history = product.transactionHistory(offset, PAGE);
+  const organizationName = (id: string): string | null => {
+    const name = product.directory?.organizations.find(
+      (organization) => organization.organizationId === id,
+    )?.name;
+    return name === undefined ? null : footballDisplayName(name);
+  };
+  const playerName = (id: string): string | null => {
+    const name = product.playerProfile(id, 'history')?.snapshot.name;
+    return name === undefined ? null : footballDisplayName(name);
+  };
   const changePage = (nextOffset: number) => {
     const next = Math.max(0, nextOffset);
     setOffset(next);
@@ -36,50 +47,58 @@ export default function TransactionsRoute() {
       0,
     );
   };
+
   return (
-    <Screen
-      title="Transactions"
-      subtitle="Newest-first chronology of recorded public transaction facts"
-    >
-      <LeagueAreaNav active="Transactions" />
-      <SectionHeader
-        title="Transaction chronology"
-        detail={
-          history === null ? undefined : `${history.total} recorded facts`
-        }
-      />
-      {history === null || history.items.length === 0 ? (
-        <Txt tone="dim">
-          No public transaction facts are recorded on this page.
+    <Screen>
+      <LeagueShellHeader active="Transactions" />
+      <View
+        style={{
+          paddingVertical: tokens.space.sm,
+          borderBottomWidth: tokens.hairlineWidth,
+          borderBottomColor: tokens.color.hairline,
+          gap: 2,
+        }}
+      >
+        <Txt variant="title">Transactions</Txt>
+        <Txt variant="caption" tone="dim">
+          {history === null
+            ? 'League activity'
+            : `${history.total} move${history.total === 1 ? '' : 's'} · Page ${Math.floor(offset / PAGE) + 1}`}
         </Txt>
+      </View>
+
+      {history === null || history.items.length === 0 ? (
+        <Txt tone="dim">No transactions on this page.</Txt>
       ) : (
-        history.items.map((transaction) => (
-          <View
-            key={transaction.id}
-            accessibilityLabel={`${transaction.date}. ${transactionLabel(transaction)}.`}
-            style={{
-              paddingVertical: tokens.space.sm,
-              borderBottomWidth: tokens.hairlineWidth,
-              borderBottomColor: tokens.color.hairline,
-            }}
-          >
-            <Txt style={{ fontWeight: '700' }}>
-              {transactionLabel(transaction)}
-            </Txt>
-            <Txt tone="dim">{transaction.date}</Txt>
-            <Txt tone="dim">
-              {transaction.organizationIds.length} organization reference
-              {transaction.organizationIds.length === 1 ? '' : 's'} ·{' '}
-              {transaction.playerIds.length} player reference
-              {transaction.playerIds.length === 1 ? '' : 's'}
-            </Txt>
-          </View>
-        ))
+        history.items.map((transaction) => {
+          const label = transactionActivityLabel(
+            transaction,
+            organizationName,
+            playerName,
+          );
+          return (
+            <View
+              key={transaction.id}
+              accessibilityLabel={`${formatSimDate(transaction.date, 'medium')}. ${label}.`}
+              style={{
+                paddingVertical: tokens.space.sm,
+                borderBottomWidth: tokens.hairlineWidth,
+                borderBottomColor: tokens.color.hairline,
+              }}
+            >
+              <Txt variant="bodyStrong">{label}</Txt>
+              <Txt variant="caption" tone="dim">
+                {formatSimDate(transaction.date, 'medium')}
+              </Txt>
+            </View>
+          );
+        })
       )}
+
       <View
         style={{
           flexDirection: 'row',
-          gap: tokens.space.md,
+          gap: tokens.space.lg,
           marginTop: tokens.space.md,
         }}
       >

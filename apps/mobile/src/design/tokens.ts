@@ -31,6 +31,15 @@ export const tokens = {
     info: '#6FB3F2',
     /** Text drawn on top of the accent in its default form. */
     onAccent: '#0F1512',
+    /** Personnel Binder surface from the approved roster/workspace direction. */
+    personnelBase: '#F0EDE0',
+    personnelRaised: '#E7E2D2',
+    personnelText: '#0F1212',
+    personnelTextDim: '#575952',
+    personnelHairline: '#B8B2A3',
+    personnelSection: '#593314',
+    personnelChip: '#1A1F24',
+    personnelOnChip: '#F0F2F5',
     /** Scrim behind sheets and modals. */
     scrim: 'rgba(5, 8, 6, 0.64)',
   },
@@ -59,13 +68,14 @@ export const tokens = {
   hairlineWidth: 1,
   /** Type scale. System font (SF on iPhone) so Dynamic Type and VoiceOver behave natively. */
   type: {
+    overline: { fontSize: 11, lineHeight: 14, fontWeight: '700' },
     caption: { fontSize: 12, lineHeight: 16, fontWeight: '500' },
     footnote: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
     body: { fontSize: 16, lineHeight: 22, fontWeight: '400' },
     bodyStrong: { fontSize: 16, lineHeight: 22, fontWeight: '600' },
-    title: { fontSize: 20, lineHeight: 26, fontWeight: '700' },
-    headline: { fontSize: 28, lineHeight: 34, fontWeight: '800' },
-    display: { fontSize: 40, lineHeight: 44, fontWeight: '800' },
+    title: { fontSize: 19, lineHeight: 25, fontWeight: '700' },
+    headline: { fontSize: 26, lineHeight: 32, fontWeight: '800' },
+    display: { fontSize: 34, lineHeight: 40, fontWeight: '800' },
   },
   /** Applied to every figure so columns of numbers line up. */
   numeric: ['tabular-nums'],

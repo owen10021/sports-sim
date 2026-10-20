@@ -1,11 +1,9 @@
 import { router, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
-import { StatusLine } from '../../../src/design/components/StatusLine';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
-import { LeagueAreaNav } from '../../../src/league/LeagueAreaNav';
+import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
   leagueNavigationMemory,
@@ -26,6 +24,10 @@ export default function HistoryRoute() {
     recordedSeasons.some((item) => item.season === remembered)
       ? remembered
       : (recordedSeasons[0]?.season ?? null);
+  const totalGames = recordedSeasons.reduce(
+    (sum, season) => sum + season.games,
+    0,
+  );
 
   const openSeason = (season: number) => {
     const prior =
@@ -41,56 +43,63 @@ export default function HistoryRoute() {
   };
 
   return (
-    <Screen
-      title="History"
-      subtitle="The universe you created stays easy to revisit"
-    >
-      <LeagueAreaNav active="History" />
+    <Screen>
+      <LeagueShellHeader active="History" />
+      <View
+        style={{
+          paddingVertical: tokens.space.sm,
+          borderBottomWidth: tokens.hairlineWidth,
+          borderBottomColor: tokens.color.hairline,
+          gap: 2,
+        }}
+      >
+        <Txt variant="title">History</Txt>
+        <Txt variant="caption" tone="dim">
+          {recordedSeasons.length} season
+          {recordedSeasons.length === 1 ? '' : 's'}
+          {totalGames > 0 ? ` · ${totalGames} games` : ''}
+        </Txt>
+      </View>
+
       {index === null || recordedSeasons.length === 0 ? (
-        <StatusLine
-          tone="neutral"
-          label="No season has retained historical material yet. Empty years are not fabricated."
-        />
+        <Txt tone="dim">No season history yet.</Txt>
       ) : (
-        <>
-          <SectionHeader
-            title="Recorded seasons"
-            detail={`${recordedSeasons.length}`}
-          />
-          {recordedSeasons.map((summary) => (
-            <Pressable
-              key={summary.season}
-              accessibilityRole="button"
-              accessibilityLabel={`${summary.season} season. ${summary.games} games, ${summary.transactions} transactions, ${summary.draftSelections} draft selections, ${summary.staffRoleChanges} staff role changes.`}
-              onPress={() => openSeason(summary.season)}
-              style={({ pressed }) => ({
-                minHeight: 64,
-                justifyContent: 'center',
-                paddingVertical: tokens.space.sm,
-                borderBottomWidth: tokens.hairlineWidth,
-                borderBottomColor: tokens.color.hairline,
-                opacity: pressed ? 0.7 : 1,
-              })}
+        recordedSeasons.map((summary) => (
+          <Pressable
+            key={summary.season}
+            accessibilityRole="button"
+            accessibilityLabel={`${summary.season} season. ${summary.games} games, ${summary.transactions} transactions, ${summary.draftSelections} draft selections, ${summary.staffRoleChanges} staff role changes.`}
+            onPress={() => openSeason(summary.season)}
+            style={({ pressed }) => ({
+              minHeight: 74,
+              justifyContent: 'center',
+              paddingVertical: tokens.space.sm,
+              borderBottomWidth: tokens.hairlineWidth,
+              borderBottomColor: tokens.color.hairline,
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
             >
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <Txt variant="title">{summary.season}</Txt>
-                {summary.season === selected && (
-                  <Txt tone="accent">Last viewed</Txt>
-                )}
-              </View>
-              <Txt tone="dim">
-                {summary.games} games · {summary.transactions} transactions ·{' '}
-                {summary.draftSelections} draft selections ·{' '}
-                {summary.staffRoleChanges} staff changes
-              </Txt>
-            </Pressable>
-          ))}
-        </>
+              <Txt variant="title">{summary.season}</Txt>
+              {summary.season === selected ? (
+                <Txt variant="caption" tone="accent">
+                  Last viewed
+                </Txt>
+              ) : null}
+            </View>
+            <Txt variant="caption" tone="dim">
+              {summary.games} games · {summary.transactions} moves ·{' '}
+              {summary.draftSelections} picks · {summary.staffRoleChanges} staff
+              changes
+            </Txt>
+          </Pressable>
+        ))
       )}
     </Screen>
   );

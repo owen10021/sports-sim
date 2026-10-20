@@ -3,10 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppState, Pressable, View } from 'react-native';
 import { useReduceMotion } from '../../../src/accessibility/useReduceMotion';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
+import { GameScoreboard } from '../../../src/game/GameScoreboard';
 import {
   advanceGameCast,
   backgroundGameCast,
@@ -72,7 +74,7 @@ export default function GameCastRoute() {
 
   if (!fixtureId || postgame === null)
     return (
-      <Screen title="GameCast" subtitle="No resolved game">
+      <Screen title="GameCast">
         <StatusLine
           tone="warning"
           label="This fixture has not produced a retained game yet."
@@ -91,12 +93,17 @@ export default function GameCastRoute() {
 
   const frame = playback.index >= 0 ? (frames[playback.index] ?? null) : null;
   const orgName = (id: string): string =>
-    product.directory?.organizations.find((item) => item.organizationId === id)
-      ?.name ?? 'Club';
+    footballDisplayName(
+      product.directory?.organizations.find(
+        (item) => item.organizationId === id,
+      )?.name ?? 'Club',
+    );
   const playerName = (id: string | null): string | null =>
     id === null
       ? null
-      : (product.playerProfile(id, 'game')?.snapshot.name ?? 'Player');
+      : footballDisplayName(
+          product.playerProfile(id, 'game')?.snapshot.name ?? 'Player',
+        );
   const principals =
     frame === null
       ? []
@@ -128,15 +135,15 @@ export default function GameCastRoute() {
   });
 
   return (
-    <Screen
-      title={mode === 'full' ? 'Full GameCast' : 'Condensed GameCast'}
-      subtitle={`Play ${Math.max(playback.index + 1, 0)} of ${frames.length}`}
-    >
-      <SectionHeader title="Score" />
-      <Txt variant="display">
-        {orgName(postgame.fastSim.awayOrganizationId)} {frame?.awayScore ?? 0} -{' '}
-        {frame?.homeScore ?? 0} {orgName(postgame.fastSim.homeOrganizationId)}
-      </Txt>
+    <Screen>
+      <GameScoreboard
+        awayName={orgName(postgame.fastSim.awayOrganizationId)}
+        homeName={orgName(postgame.fastSim.homeOrganizationId)}
+        awayScore={frame?.awayScore ?? 0}
+        homeScore={frame?.homeScore ?? 0}
+        status={mode === 'full' ? 'Full GameCast' : 'Condensed GameCast'}
+        detail={`Play ${Math.max(playback.index + 1, 0)} of ${frames.length}`}
+      />
 
       {frame === null ? (
         <StatusLine
@@ -145,7 +152,7 @@ export default function GameCastRoute() {
         />
       ) : (
         <>
-          <SectionHeader title="Current play" />
+          <WorkspacePanel title="Current play" />
           <Txt style={{ fontWeight: '800' }}>
             Q{frame.pre.period} ·{' '}
             {formatGameClock(frame.pre.clockSecondsRemaining)} ·{' '}
@@ -162,7 +169,7 @@ export default function GameCastRoute() {
             {frame.offense.conceptKey.replaceAll('_', ' ')}
           </Txt>
 
-          <SectionHeader title="Principals" />
+          <WorkspacePanel title="Principals" />
           {principals.length === 0 ? (
             <Txt tone="dim">
               No principal player is attached to this retained play fact.
@@ -175,7 +182,7 @@ export default function GameCastRoute() {
             ))
           )}
 
-          <SectionHeader title="Game statistics" />
+          <WorkspacePanel title="Game statistics" />
           {principalStats.length === 0 ? (
             <Txt tone="dim">
               No retained stat line is attached to the current principals.
@@ -197,7 +204,7 @@ export default function GameCastRoute() {
         </>
       )}
 
-      <SectionHeader title="Playback" />
+      <WorkspacePanel title="Playback" />
       {reduceMotion && (
         <StatusLine
           tone="info"
@@ -268,7 +275,7 @@ export default function GameCastRoute() {
         <Txt tone="accent">Skip to final</Txt>
       </Pressable>
 
-      <SectionHeader title="After the final whistle" />
+      <WorkspacePanel title="After the final whistle" />
       <Pressable
         accessibilityRole="button"
         onPress={() => router.replace(`/game/${fixtureId}/postgame` as Href)}

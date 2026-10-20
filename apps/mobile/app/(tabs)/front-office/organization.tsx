@@ -1,7 +1,8 @@
 import { View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -11,11 +12,28 @@ import { humanizeTeamValue } from '../../../src/team/playerPresenter';
 export default function OrganizationRoute() {
   const product = useProduct();
   const map = product.organizationMap();
+  const activePeople =
+    map?.categories.reduce(
+      (sum, category) =>
+        sum +
+        category.people.filter((person) => person.rights.length > 0).length,
+      0,
+    ) ?? 0;
+
   return (
-    <Screen
-      title="Organization Map"
-      subtitle="Who can propose, advise, approve, veto, execute and communicate — as of right now."
-    >
+    <Screen>
+      <WorkspaceHeader
+        area="Front Office"
+        title="Organization"
+        detail={map?.meta.asOf ?? 'Organization loading'}
+        facts={[
+          {
+            label: 'Decision areas',
+            value: String(map?.categories.length ?? 0),
+          },
+          { label: 'Active people', value: String(activePeople) },
+        ]}
+      />
       <FrontOfficeAreaNav active="Organization" />
       {map === null ? (
         <StatusLine
@@ -24,17 +42,13 @@ export default function OrganizationRoute() {
         />
       ) : (
         <>
-          <StatusLine
-            tone="neutral"
-            label="Authority shown here is descriptive. Every command is still revalidated by the kernel when submitted."
-          />
           {map.categories.map((category) => {
             const active = category.people.filter(
               (person) => person.rights.length > 0,
             );
             return (
               <View key={category.category}>
-                <SectionHeader
+                <WorkspacePanel
                   title={humanizeTeamValue(category.category)}
                   detail={`${active.length} people with current rights`}
                 />

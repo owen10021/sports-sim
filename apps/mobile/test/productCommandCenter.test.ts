@@ -72,7 +72,7 @@ describe('ProductSession.startCareer (first-launch setup)', () => {
     expect(snapshot.preferences).toMatchObject({
       organizationId: SOUTHPORT.organizationId,
       guidanceMode: 'light',
-      onboardingComplete: false,
+      onboardingComplete: true,
     });
     expect(snapshot.view?.revision).toBe(0);
     expect(await commitCount(db)).toBe(0);
@@ -102,7 +102,7 @@ describe('ProductSession.startCareer (first-launch setup)', () => {
     });
   });
 
-  it('a Veteran skips the first-day introduction', async () => {
+  it('all guidance modes enter the career with onboarding complete', async () => {
     const session = sessionOn(new NodeSqliteDatabase());
     await session.open();
     await session.startCareer(NORTHFIELD, 'veteran');

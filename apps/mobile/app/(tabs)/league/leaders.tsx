@@ -1,15 +1,29 @@
+import { View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
 import { StatusLine } from '../../../src/design/components/StatusLine';
-import { LeagueAreaNav } from '../../../src/league/LeagueAreaNav';
+import { Txt } from '../../../src/design/components/Txt';
+import { tokens } from '../../../src/design/tokens';
+import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 
 export default function LeadersRoute() {
   return (
-    <Screen title="Leaders" subtitle="League statistical leaders">
-      <LeagueAreaNav active="Leaders" />
-      <StatusLine
-        tone="neutral"
-        label="League-wide leader tables are unavailable in the accepted world model right now. Sport Sim will not estimate or invent leaders from incomplete data."
-      />
+    <Screen>
+      <LeagueShellHeader active="Leaders" />
+      <View
+        style={{
+          paddingVertical: tokens.space.sm,
+          borderBottomWidth: tokens.hairlineWidth,
+          borderBottomColor: tokens.color.hairline,
+        }}
+      >
+        <Txt variant="title">Leaders</Txt>
+      </View>
+      <View style={{ paddingVertical: tokens.space.md }}>
+        <StatusLine
+          tone="neutral"
+          label="Leader tables aren't available yet."
+        />
+      </View>
     </Screen>
   );
 }

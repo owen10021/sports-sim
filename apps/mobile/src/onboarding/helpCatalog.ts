@@ -7,7 +7,7 @@
 export const HELP_QUESTIONS = Object.freeze({
   meaning: 'What does this mean?',
   matters: 'Why does this matter?',
-  determined: 'How was this determined?',
+  determined: 'Where does this come from?',
 });
 
 export interface HelpTopic {
@@ -24,25 +24,25 @@ const topic = (value: HelpTopic): HelpTopic => Object.freeze(value);
 export const HELP_TOPICS: readonly HelpTopic[] = Object.freeze([
   topic({
     id: 'command-center',
-    title: 'Your Command Center',
-    summary: 'The home screen for your club.',
+    title: 'Today',
+    summary: 'Your football operations home.',
     meaning:
-      'The Command Center is where each day starts. It shows what needs your decision, what has changed, what comes next and a little of what is happening around the league.',
+      'Today shows your club, the decisions on your desk, the next games, league movement and quick links into the front office.',
     matters:
-      'You run the club by deciding, not by watching. The screen puts decisions first and goes quiet when nothing needs you, so a calm day looks calm.',
+      'It is the fastest way to see what deserves attention without digging through every menu.',
     determined:
-      'Everything here is built from your own club’s records and from public league results. Other clubs’ private plans never appear.',
+      'It pulls from your club, schedule and public league results. Private information from other clubs stays private.',
   }),
   topic({
     id: 'needs-you',
-    title: 'Needs you',
-    summary: 'Decisions only you can make right now.',
+    title: 'On your desk',
+    summary: 'The decisions waiting on you.',
     meaning:
-      'Needs you lists decisions waiting on you, such as a game plan that is due or a proposal waiting for your approval.',
+      'On your desk shows decisions that need your input now, such as an approval, roster move or game-day call.',
     matters:
-      'Time will not move past a decision you owe. A waiting decision holds up Continue, so the list stays short on purpose.',
+      'If something has to be decided before time can move, it shows up here.',
     determined:
-      'An item appears only when a real deadline or approval exists in your club’s records. Nothing is added to create urgency.',
+      'Only real deadlines and approvals create a desk item. Quiet days stay quiet.',
   }),
   topic({
     id: 'continue',

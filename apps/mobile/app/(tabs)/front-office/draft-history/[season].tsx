@@ -2,8 +2,9 @@ import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { EvidenceRow } from '../../../../src/design/components/EvidenceRow';
 import { Screen } from '../../../../src/design/components/Screen';
-import { SectionHeader } from '../../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../../src/design/components/Txt';
 import { tokens } from '../../../../src/design/tokens';
 import { useProduct } from '../../../../src/product/ProductProvider';
@@ -44,7 +45,7 @@ export default function DraftHistoryRoute() {
 
   if (view === null) {
     return (
-      <Screen title="Draft History" subtitle="History unavailable">
+      <Screen title="Draft History">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.back()}
@@ -61,10 +62,16 @@ export default function DraftHistoryRoute() {
   }
 
   return (
-    <Screen
-      title={`${view.season} Draft History`}
-      subtitle="What the organization knew then stays what it knew then."
-    >
+    <Screen>
+      <WorkspaceHeader
+        area="Front Office"
+        title={`${view.season} Draft`}
+        detail="Draft archive"
+        facts={[
+          { label: 'Selections', value: String(view.selections.length) },
+          { label: 'Board revs', value: String(view.boardSnapshots.length) },
+        ]}
+      />
       <Pressable
         accessibilityRole="button"
         onPress={() => router.back()}
@@ -73,7 +80,7 @@ export default function DraftHistoryRoute() {
         <Txt tone="accent">‹ Back to War Room</Txt>
       </Pressable>
 
-      <SectionHeader title="Selections" detail={`${view.selections.length}`} />
+      <WorkspacePanel title="Selections" detail={`${view.selections.length}`} />
       {view.selections.length === 0 ? (
         <Txt tone="dim">No selections are recorded for this season.</Txt>
       ) : (
@@ -102,7 +109,7 @@ export default function DraftHistoryRoute() {
         ))
       )}
 
-      <SectionHeader
+      <WorkspacePanel
         title="Your board then"
         detail={`${view.boardSnapshots.length} revision${view.boardSnapshots.length === 1 ? '' : 's'}`}
       />
@@ -141,7 +148,7 @@ export default function DraftHistoryRoute() {
             ))}
             {board.evaluations.length > 0 && (
               <>
-                <SectionHeader title="Recorded evaluations" />
+                <WorkspacePanel title="Recorded evaluations" />
                 {board.evaluations.map((evaluation) => (
                   <EvidenceRow
                     key={evaluation.beliefId}

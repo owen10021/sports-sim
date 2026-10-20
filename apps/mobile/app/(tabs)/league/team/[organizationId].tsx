@@ -1,16 +1,38 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { EvidenceRow } from '../../../../src/design/components/EvidenceRow';
 import { Screen } from '../../../../src/design/components/Screen';
-import { SectionHeader } from '../../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../../src/design/components/StatusLine';
 import { Txt } from '../../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../../src/design/footballLanguage';
+import { formatSimDate } from '../../../../src/design/formatters';
 import { tokens } from '../../../../src/design/tokens';
+import { LeagueDetailHeader } from '../../../../src/league/LeagueDetailHeader';
 import {
   seasonFromDate,
   standingsFromSeason,
 } from '../../../../src/league/leaguePresenter';
 import { useProduct } from '../../../../src/product/ProductProvider';
+
+function SectionTitle({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <View
+      style={{
+        paddingTop: tokens.space.md,
+        paddingBottom: tokens.space.xs,
+        borderBottomWidth: tokens.hairlineWidth,
+        borderBottomColor: tokens.color.hairline,
+      }}
+    >
+      <Txt variant="title">{title}</Txt>
+      {detail ? (
+        <Txt variant="caption" tone="dim">
+          {detail}
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
 
 export default function LeagueTeamRoute() {
   const params = useLocalSearchParams<{ organizationId?: string | string[] }>();
@@ -38,74 +60,96 @@ export default function LeagueTeamRoute() {
 
   if (organization === undefined) {
     return (
-      <Screen title="Team" subtitle="Public team context unavailable">
+      <Screen title="Team">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.back()}
           style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
         >
-          <Txt tone="accent">‹ Back to Teams</Txt>
+          <Txt tone="accent">‹ Teams</Txt>
         </Pressable>
         <StatusLine
           tone="warning"
-          label="This organization is no longer present in the public league directory."
+          label="This team isn't in the league directory."
         />
       </Screen>
     );
   }
 
+  const name = footballDisplayName(organization.name);
+  const record =
+    standing === null
+      ? '—'
+      : `${standing.wins}-${standing.losses}${standing.ties > 0 ? `-${standing.ties}` : ''}`;
+
   return (
-    <Screen
-      title={organization.name}
-      subtitle={organization.own ? 'Your organization' : 'League organization'}
-    >
+    <Screen>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel="Back to Teams"
         onPress={() => router.back()}
         style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
       >
-        <Txt tone="accent">‹ Back to Teams</Txt>
+        <Txt tone="accent">‹ Teams</Txt>
       </Pressable>
-      <SectionHeader
-        title="Current season"
-        detail={season === null ? undefined : String(season)}
+
+      <LeagueDetailHeader
+        title={name}
+        detail={organization.own ? 'Your club' : 'League club'}
+        facts={[
+          { label: 'Record', value: record },
+          { label: 'Season', value: season === null ? '—' : String(season) },
+        ]}
       />
+
+      <SectionTitle title="This season" />
       {standing === null ? (
-        <Txt tone="dim">No current-season record can be derived yet.</Txt>
+        <Txt tone="dim">No games yet.</Txt>
       ) : (
         <>
-          <EvidenceRow
-            label="Record"
-            value={`${standing.wins}-${standing.losses}${standing.ties > 0 ? `-${standing.ties}` : ''}`}
-          />
+          <EvidenceRow label="Record" value={record} />
           <EvidenceRow
             label="Points"
             value={`${standing.pointsFor} for · ${standing.pointsAgainst} against`}
           />
         </>
       )}
-      {rivalry !== null && (
+
+      {rivalry !== null ? (
         <>
-          <SectionHeader
-            title="History against your club"
-            detail={`${rivalry.meetings.length} recorded meetings`}
+          <SectionTitle
+            title="Head-to-head"
+            detail={`${rivalry.meetings.length} meeting${rivalry.meetings.length === 1 ? '' : 's'}`}
           />
           <EvidenceRow
             label="Series"
             value={`${rivalry.organizationAWins}-${rivalry.organizationBWins}${rivalry.ties > 0 ? `-${rivalry.ties}` : ''}`}
-            basis="Derived from retained game results only"
           />
           {rivalry.meetings
             .slice(-5)
             .reverse()
             .map((game) => (
-              <Txt key={game.gameId}>
-                {game.playedAt} · {game.awayOrganizationName} {game.awayScore} ·{' '}
-                {game.homeOrganizationName} {game.homeScore}
-              </Txt>
+              <View
+                key={game.gameId}
+                style={{
+                  paddingVertical: tokens.space.xs,
+                  borderBottomWidth: tokens.hairlineWidth,
+                  borderBottomColor: tokens.color.hairline,
+                }}
+              >
+                <Txt variant="bodyStrong">
+                  {footballDisplayName(game.awayOrganizationName)}{' '}
+                  {game.awayScore} ·{' '}
+                  {footballDisplayName(game.homeOrganizationName)}{' '}
+                  {game.homeScore}
+                </Txt>
+                <Txt variant="caption" tone="dim">
+                  {formatSimDate(game.playedAt, 'short')}
+                </Txt>
+              </View>
             ))}
         </>
-      )}
+      ) : null}
     </Screen>
   );
 }

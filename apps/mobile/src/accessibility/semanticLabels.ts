@@ -46,12 +46,21 @@ export function rosterAccessibilityLabel(input: {
   const staff =
     input.conflictingStaffViews > 0
       ? `${input.conflictingStaffViews} conflicting staff ${input.conflictingStaffViews === 1 ? 'view' : 'views'}.`
-      : `${input.currentStaffViews} current staff ${input.currentStaffViews === 1 ? 'view' : 'views'}.`;
+      : input.currentStaffViews > 0
+        ? `${input.currentStaffViews} staff ${input.currentStaffViews === 1 ? 'report' : 'reports'} on file.`
+        : null;
   const attention =
     input.attention.length === 0
-      ? 'No special attention flagged.'
+      ? null
       : `Attention: ${input.attention.map(sentenceCase).join(', ')}.`;
-  return `${input.name}. ${input.role}. age ${input.ageYears}. ${base.split('. ').slice(2).join('. ')} ${staff} ${attention}`;
+  return compact([
+    `${input.name}.`,
+    `${input.role}.`,
+    `age ${input.ageYears}.`,
+    `${base.split('. ').slice(2).join('. ')}`,
+    staff,
+    attention,
+  ]).join(' ');
 }
 
 export function medicalSemanticLabel(input: {

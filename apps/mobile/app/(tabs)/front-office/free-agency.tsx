@@ -2,8 +2,9 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -91,12 +92,32 @@ export default function FreeAgencyRoute() {
           paddingBottom: tokens.space.xxl,
         }}
       >
-        <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-          <Txt variant="display" accessibilityRole="header">
-            Free Agency
-          </Txt>
-          <Txt tone="dim">A simultaneous market, not a buy-now catalog.</Txt>
-        </View>
+        <WorkspaceHeader
+          area="Front Office"
+          title="Free Agency"
+          detail={board?.meta.asOf ?? 'Market loading'}
+          facts={[
+            {
+              label: 'Cap space',
+              value:
+                board?.capBySeason[0] === undefined
+                  ? '—'
+                  : money(board.capBySeason[0].space),
+            },
+            {
+              label: 'Roster',
+              value:
+                board === null
+                  ? '—'
+                  : `${board.capacity.active.count}/${board.capacity.active.limit}`,
+            },
+            { label: 'Players', value: String(board?.candidates.length ?? 0) },
+            {
+              label: 'Live offers',
+              value: String(board?.ownOffers.length ?? 0),
+            },
+          ]}
+        />
         <FrontOfficeAreaNav active="Free Agency" />
         {product.error !== null && (
           <StatusLine tone="warning" label={product.error.message} />
@@ -109,7 +130,7 @@ export default function FreeAgencyRoute() {
           />
         ) : (
           <>
-            <SectionHeader title="Market State" detail={board.meta.asOf} />
+            <WorkspacePanel title="Market State" detail={board.meta.asOf} />
             {board.allowedActions.map((action) => (
               <Txt key={action.id} tone={action.enabled ? 'text' : 'dim'}>
                 {humanize(action.id)}
@@ -139,7 +160,7 @@ export default function FreeAgencyRoute() {
               <Txt tone="accent">Resolve current market checkpoint</Txt>
             </Pressable>
 
-            <SectionHeader
+            <WorkspacePanel
               title="Your Live Offers"
               detail={`${board.ownOffers.length}`}
             />
@@ -211,7 +232,7 @@ export default function FreeAgencyRoute() {
 
             {board.fallbackGroups.length > 0 && (
               <>
-                <SectionHeader title="Fallback Groups" />
+                <WorkspacePanel title="Fallback Groups" />
                 {board.fallbackGroups.map((group) => (
                   <Txt key={group.contingencyGroupId}>
                     {group.contingencyGroupId}: {group.offerIds.length}{' '}
@@ -221,7 +242,7 @@ export default function FreeAgencyRoute() {
               </>
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="GM Review List"
               detail={`${workspace.freeAgencyTargetIds.length} pinned`}
             />
@@ -290,7 +311,7 @@ export default function FreeAgencyRoute() {
 
             {selectedCandidate !== undefined && (
               <>
-                <SectionHeader
+                <WorkspacePanel
                   title={`Offer: ${selectedCandidate.name}`}
                   detail={selectedCandidate.primaryRole}
                 />
@@ -305,7 +326,7 @@ export default function FreeAgencyRoute() {
               </>
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Communications"
               detail={`${board.communications.length}`}
             />
@@ -325,7 +346,7 @@ export default function FreeAgencyRoute() {
               ))
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Reserved Commitments"
               detail={`${board.reservations.length}`}
             />

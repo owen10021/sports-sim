@@ -6,8 +6,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable } from 'react-native';
 import { EvidenceRow } from '../../../../src/design/components/EvidenceRow';
 import { Screen } from '../../../../src/design/components/Screen';
-import { SectionHeader } from '../../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../../src/design/components/Txt';
 import { tokens } from '../../../../src/design/tokens';
 import { useProduct } from '../../../../src/product/ProductProvider';
@@ -48,7 +49,7 @@ export default function ProspectRoute() {
 
   if (profile === null) {
     return (
-      <Screen title="Prospect" subtitle="Profile unavailable">
+      <Screen title="Prospect">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.back()}
@@ -58,7 +59,7 @@ export default function ProspectRoute() {
         </Pressable>
         <StatusLine
           tone="warning"
-          label="This player is not available in the current organization knowledge view."
+          label="This player isn't in your current scouting file."
         />
       </Screen>
     );
@@ -68,10 +69,32 @@ export default function ProspectRoute() {
   const latestObservation = profile.development.observations[0] ?? null;
 
   return (
-    <Screen
-      title={snapshot.name}
-      subtitle={`${snapshot.primaryRole} · age ${snapshot.ageYears} · ${entry === 'history' ? 'career history' : 'draft prospect'}`}
-    >
+    <Screen>
+      <WorkspaceHeader
+        area={entry === 'history' ? 'Draft Archive' : 'Draft Room'}
+        title={snapshot.name}
+        detail={`${humanizeTeamValue(snapshot.primaryRole)} · Age ${snapshot.ageYears}`}
+        facts={[
+          {
+            label: 'Board tier',
+            value:
+              boardProspect === undefined || entry !== 'draft'
+                ? '—'
+                : String(boardProspect.boardTier),
+          },
+          {
+            label: 'Reports',
+            value: String(profile.assessments.rows.length),
+          },
+          {
+            label: 'Medical',
+            value:
+              profile.health === null
+                ? '—'
+                : String(profile.health.episodes.length),
+          },
+        ]}
+      />
       <Pressable
         accessibilityRole="button"
         onPress={() => router.back()}
@@ -82,7 +105,7 @@ export default function ProspectRoute() {
 
       {boardProspect !== undefined && entry === 'draft' && (
         <>
-          <SectionHeader title="Board context" />
+          <WorkspacePanel title="Board context" />
           <EvidenceRow
             label="Board tier"
             value={`Tier ${boardProspect.boardTier}`}
@@ -94,7 +117,6 @@ export default function ProspectRoute() {
           <EvidenceRow
             label="Roster priority"
             value={humanizeTeamValue(boardProspect.needPriority)}
-            basis="Roster need is decision context; it does not rewrite the scouting tier."
           />
           <EvidenceRow
             label="Selection context"
@@ -103,7 +125,7 @@ export default function ProspectRoute() {
         </>
       )}
 
-      <SectionHeader title="What we know" />
+      <WorkspacePanel title="What we know" />
       <EvidenceRow label="Listed role" value={snapshot.primaryRole} />
       <EvidenceRow
         label="Availability"
@@ -113,7 +135,7 @@ export default function ProspectRoute() {
         label="Latest observed development evidence"
         value={
           latestObservation === null
-            ? 'Unknown — no legitimate observation yet'
+            ? 'No observation yet'
             : `${humanizeTeamValue(latestObservation.dimension)}: ${humanizeTeamValue(latestObservation.signal)}`
         }
         basis={
@@ -123,15 +145,12 @@ export default function ProspectRoute() {
         }
       />
 
-      <SectionHeader
-        title="Staff assessments"
-        detail={`${profile.assessments.rows.length} recorded view${profile.assessments.rows.length === 1 ? '' : 's'}`}
+      <WorkspacePanel
+        title="Staff reports"
+        detail={`${profile.assessments.rows.length} report${profile.assessments.rows.length === 1 ? '' : 's'}`}
       />
       {profile.assessments.rows.length === 0 ? (
-        <StatusLine
-          tone="neutral"
-          label="No staff assessment is legitimately available yet. Unknown stays unknown."
-        />
+        <StatusLine tone="neutral" label="No staff report yet." />
       ) : (
         profile.assessments.rows
           .slice(0, 12)
@@ -147,7 +166,7 @@ export default function ProspectRoute() {
 
       {profile.assessments.disagreements.length > 0 && (
         <>
-          <SectionHeader title="Staff disagreement" />
+          <WorkspacePanel title="Staff disagreement" />
           {profile.assessments.disagreements.map((disagreement) => (
             <StatusLine
               key={disagreement.topicKey}
@@ -158,16 +177,11 @@ export default function ProspectRoute() {
         </>
       )}
 
-      <SectionHeader title="Medical" />
+      <WorkspacePanel title="Medical" />
       {profile.health === null ? (
-        <StatusLine
-          tone="neutral"
-          label="No organization medical information is available. The app will not invent certainty."
-        />
+        <StatusLine tone="neutral" label="No medical report yet." />
       ) : profile.health.episodes.length === 0 ? (
-        <Txt tone="dim">
-          No recorded medical episode is visible to this organization.
-        </Txt>
+        <Txt tone="dim">No injuries on file.</Txt>
       ) : (
         profile.health.episodes
           .slice(0, 5)
@@ -180,14 +194,10 @@ export default function ProspectRoute() {
           ))
       )}
 
-      <SectionHeader title="Career context" />
+      <WorkspacePanel title="Timeline" />
       <EvidenceRow
-        label="Recorded timeline"
+        label="Career events"
         value={`${profile.history.events.length} event${profile.history.events.length === 1 ? '' : 's'}`}
-      />
-      <StatusLine
-        tone="neutral"
-        label="Drafting this player does not unlock a hidden true rating. Camp, practice and games create future evidence."
       />
     </Screen>
   );

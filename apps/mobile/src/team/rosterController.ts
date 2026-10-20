@@ -39,6 +39,48 @@ const STATUS_ORDER: readonly PackageFRosterRow['rosterStatus'][] = [
 const compareText = (left: string, right: string): number =>
   left.localeCompare(right, 'en', { sensitivity: 'base' });
 
+const FOOTBALL_ROLE_ORDER = [
+  ['QB', 'quarterback'],
+  ['RB', 'running_back', 'halfback', 'tailback'],
+  ['FB', 'fullback'],
+  ['WR', 'wide_receiver'],
+  ['TE', 'tight_end'],
+  ['LT', 'left_tackle'],
+  ['LG', 'left_guard'],
+  ['C', 'center'],
+  ['RG', 'right_guard'],
+  ['RT', 'right_tackle'],
+  ['OL', 'offensive_line'],
+  ['EDGE', 'edge'],
+  ['DE', 'defensive_end'],
+  ['DT', 'defensive_tackle'],
+  ['DL', 'defensive_line'],
+  ['LB', 'linebacker'],
+  ['CB', 'cornerback'],
+  ['S', 'safety'],
+  ['DB', 'defensive_back'],
+  ['K', 'kicker'],
+  ['P', 'punter'],
+  ['LS', 'long_snapper'],
+] as const;
+
+const normalizeRole = (role: string): string =>
+  role.trim().replace(/[ -]+/g, '_').toLocaleLowerCase('en-US');
+
+const ROLE_RANK = new Map<string, number>();
+FOOTBALL_ROLE_ORDER.forEach((aliases, index) =>
+  aliases.forEach((alias) => ROLE_RANK.set(normalizeRole(alias), index)),
+);
+
+const roleRank = (role: string): number =>
+  ROLE_RANK.get(normalizeRole(role)) ?? Number.MAX_SAFE_INTEGER;
+
+const compareRole = (left: string, right: string): number =>
+  roleRank(left) - roleRank(right) || compareText(left, right);
+
+export const sortRosterPositions = (positions: readonly string[]): string[] =>
+  positions.slice().sort(compareRole);
+
 const contractEnd = (row: PackageFRosterRow): number =>
   row.contract?.finalSeason ?? Number.MAX_SAFE_INTEGER;
 
@@ -84,7 +126,7 @@ export function filterRosterRows(
           ordered = contractEnd(left) - contractEnd(right);
           break;
         case 'role':
-          ordered = compareText(left.primaryRole, right.primaryRole);
+          ordered = compareRole(left.primaryRole, right.primaryRole);
           break;
       }
       return (

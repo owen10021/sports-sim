@@ -7,8 +7,9 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -263,14 +264,35 @@ export default function TradeRoute() {
           paddingBottom: tokens.space.xxl,
         }}
       >
-        <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-          <Txt variant="display" accessibilityRole="header">
-            Trade Center
-          </Txt>
-          <Txt tone="dim">
-            Build a package. No trade-value bar. No hidden threshold.
-          </Txt>
-        </View>
+        <WorkspaceHeader
+          area="Front Office"
+          title="Trade Center"
+          detail={view?.meta.asOf ?? 'Market loading'}
+          facts={[
+            {
+              label: 'Your assets',
+              value: String(view?.ownAssetRefs.length ?? 0),
+            },
+            {
+              label: 'Other assets',
+              value: String(view?.candidateAssetRefs.length ?? 0),
+            },
+            {
+              label: 'Selected',
+              value: String(
+                safeWorkspace.trade.ownAssetKeys.length +
+                  safeWorkspace.trade.counterpartyAssetKeys.length,
+              ),
+            },
+            {
+              label: 'Responses',
+              value: String(
+                (view?.inquiryResponses.length ?? 0) +
+                  (view?.offerResponses.length ?? 0),
+              ),
+            },
+          ]}
+        />
         <FrontOfficeAreaNav active="Trade" />
         {product.error !== null && (
           <StatusLine tone="warning" label={product.error.message} />
@@ -282,7 +304,7 @@ export default function TradeRoute() {
           />
         ) : (
           <>
-            <SectionHeader
+            <WorkspacePanel
               title="Your Assets"
               detail={`${view.ownAssetRefs.length} available`}
             />
@@ -308,7 +330,7 @@ export default function TradeRoute() {
               />
             ))}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Counterparty Assets"
               detail={
                 safeWorkspace.trade.counterpartyOrganizationId ??
@@ -326,7 +348,7 @@ export default function TradeRoute() {
               />
             ))}
 
-            <SectionHeader title="Package Impact" />
+            <WorkspacePanel title="Package Impact" />
             {view.draft === null ? (
               <Txt tone="dim">
                 Select at least one asset to start a local what-if. Nothing is
@@ -386,7 +408,7 @@ export default function TradeRoute() {
 
             {comparison !== null && (
               <>
-                <SectionHeader title="Player Comparison" />
+                <WorkspacePanel title="Player Comparison" />
                 <Txt style={{ fontWeight: '700' }}>
                   {comparison.left.snapshot.name} vs{' '}
                   {comparison.right.snapshot.name}
@@ -427,7 +449,7 @@ export default function TradeRoute() {
               </>
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Market Communication"
               detail={`${view.inquiryResponses.length + view.offerResponses.length} responses`}
             />

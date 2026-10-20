@@ -1,5 +1,7 @@
-import { CommandScreen } from '../../../src/screens/CommandScreen';
+import { Redirect, type Href } from 'expo-router';
+
+const TODAY = '/today' as unknown as Href;
 
 export default function CommandRoute() {
-  return <CommandScreen />;
+  return <Redirect href={TODAY} />;
 }

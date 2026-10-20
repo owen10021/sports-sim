@@ -18,7 +18,6 @@ export const ONBOARDING_STEPS = [
   'welcome',
   'guidance',
   'franchise',
-  'first_day',
   'complete',
 ] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
@@ -37,10 +36,10 @@ export interface OnboardingContext {
 }
 
 export function onboardingStep(context: OnboardingContext): OnboardingStep {
-  const { setup, preferences, session } = context;
+  const { setup, session } = context;
   // The sting also covers the moment storage is still opening.
   if (setup.phase === 'loading' || !session.stingFinished) return 'islaria';
-  // A repair state belongs to the Command Center, never to onboarding.
+  // Repair belongs to the product shell, never to onboarding.
   if (setup.phase === 'repair') return 'complete';
   if (setup.phase === 'franchise_required') {
     if (!session.welcomeSeen) return 'welcome';
@@ -48,7 +47,7 @@ export function onboardingStep(context: OnboardingContext): OnboardingStep {
     return 'franchise';
   }
   if (setup.phase === 'career_required') return 'franchise';
-  return preferences?.onboardingComplete === true ? 'complete' : 'first_day';
+  return 'complete';
 }
 
 // --- Islaria sting ---------------------------------------------------------------------
@@ -96,22 +95,19 @@ export const GUIDANCE_OPTIONS: readonly GuidanceOption[] = [
   {
     mode: 'guided',
     title: 'Guided GM',
-    summary:
-      'Clear explanations and teaching prompts as new systems appear. Best if running a football organization is new to you.',
+    summary: 'Show me the why when a new front-office system shows up.',
     recommended: isRecommended('guided'),
   },
   {
     mode: 'light',
     title: 'Light Guidance',
-    summary:
-      'Explanations for important or unfamiliar systems, without frequent interruptions.',
+    summary: 'Teach the big stuff. Stay out of the way otherwise.',
     recommended: isRecommended('light'),
   },
   {
     mode: 'veteran',
     title: 'Veteran',
-    summary:
-      'Minimal teaching and denser screens. You already know how a front office works.',
+    summary: 'Minimal teaching. Give me the information and let me work.',
     recommended: isRecommended('veteran'),
   },
 ];
@@ -191,8 +187,7 @@ export const ADVANCED_SETUP: readonly AdvancedSetupSection[] = [
   {
     id: 'gameCastMode',
     title: 'Game presentation',
-    description:
-      'How games are shown. The outcome is the same in every style; this only changes how much you watch.',
+    description: 'Pick how much of each game you want to watch.',
     options: GAME_CAST_MODES.map((value) => ({
       value,
       label: GAME_CAST_LABEL[value],

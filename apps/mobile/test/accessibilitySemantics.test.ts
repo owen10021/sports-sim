@@ -82,7 +82,7 @@ describe('Package F accessibility semantics', () => {
       'utf8',
     );
     const critical = [
-      readFileSync(join(MOBILE, 'src', 'screens', 'CommandScreen.tsx'), 'utf8'),
+      readFileSync(join(MOBILE, 'src', 'screens', 'TodayScreen.tsx'), 'utf8'),
       readFileSync(join(MOBILE, 'app', '(tabs)', 'team', 'index.tsx'), 'utf8'),
       readFileSync(
         join(MOBILE, 'app', '(tabs)', 'front-office', 'draft.tsx'),
@@ -94,5 +94,28 @@ describe('Package F accessibility semantics', () => {
     expect(sting).toContain('plan.animated');
     expect(cast).toMatch(/reduceMotion|Reduce Motion/i);
     expect(critical).not.toMatch(/PanResponder|Draggable|GestureDetector/);
+  });
+
+  it('does not hard-truncate critical player identity text under Dynamic Type', () => {
+    const rosterRow = readFileSync(
+      join(MOBILE, 'src', 'team', 'RosterRow.tsx'),
+      'utf8',
+    );
+    const identity = readFileSync(
+      join(MOBILE, 'src', 'team', 'PlayerIdentityPanel.tsx'),
+      'utf8',
+    );
+    const leagueTabs = readFileSync(
+      join(MOBILE, 'src', 'league', 'LeagueAreaNav.tsx'),
+      'utf8',
+    );
+
+    expect(rosterRow).not.toMatch(
+      /<Txt variant="bodyStrong" numberOfLines=\{1\}>\s*\{shown\.name\}/,
+    );
+    expect(identity).not.toMatch(
+      /<Txt variant="headline" numberOfLines=\{1\}>/,
+    );
+    expect(leagueTabs).not.toContain('numberOfLines={1}');
   });
 });

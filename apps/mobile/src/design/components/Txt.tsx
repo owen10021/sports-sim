@@ -1,4 +1,5 @@
 import { Text, type TextProps } from 'react-native';
+import { useProductSurface } from '../ProductSurfaceProvider';
 import { useTeamTheme } from '../theme';
 import { tokens, type TypeStyleName } from '../tokens';
 
@@ -21,11 +22,12 @@ export function Txt({
   ...rest
 }: TxtProps) {
   const theme = useTeamTheme();
+  const surface = useProductSurface();
   const color =
     tone === 'text'
-      ? tokens.color.text
+      ? surface.text
       : tone === 'dim'
-        ? tokens.color.textDim
+        ? surface.textDim
         : tone === 'accent'
           ? theme.accent
           : tokens.color[tone];

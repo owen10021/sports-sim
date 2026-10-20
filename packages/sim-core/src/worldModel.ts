@@ -6,7 +6,6 @@ import { emptyContractsState, type ContractsState } from './contracts';
 import { emptyDevelopmentState, type DevelopmentState } from './development';
 import { emptyMedicalState, type MedicalState } from './medical';
 import {
-  emptyFootballState,
   emptyPackageEFootballState,
   type PackageEFootballState,
 } from './football';

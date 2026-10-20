@@ -1,8 +1,9 @@
 import { router, usePathname, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
+import { Txt } from '../design/components/Txt';
+import { useProductSurface } from '../design/ProductSurfaceProvider';
 import { useTeamTheme } from '../design/theme';
 import { tokens } from '../design/tokens';
-import { Txt } from '../design/components/Txt';
 
 const AREAS = [
   { label: 'Roster', href: '/(tabs)/team' },
@@ -15,6 +16,7 @@ export type TeamAreaLabel = (typeof AREAS)[number]['label'];
 
 export function TeamAreaNav({ active }: { active: TeamAreaLabel }) {
   const theme = useTeamTheme();
+  const surface = useProductSurface();
   const pathname = usePathname();
   return (
     <View
@@ -46,9 +48,7 @@ export function TeamAreaNav({ active }: { active: TeamAreaLabel }) {
                 justifyContent: 'center',
                 paddingHorizontal: tokens.space.sm,
                 borderBottomWidth: selected ? 2 : tokens.hairlineWidth,
-                borderBottomColor: selected
-                  ? theme.accent
-                  : tokens.color.hairline,
+                borderBottomColor: selected ? theme.accent : surface.hairline,
                 opacity: pressed ? 0.7 : 1,
               })}
             >

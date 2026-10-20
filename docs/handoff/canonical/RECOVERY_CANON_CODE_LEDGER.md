@@ -120,3 +120,13 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - The migration remains uncommitted and quarantined by policy. R1 Task 9 still requires authoritative Package F fingerprints/read-model hashes to remain unchanged by presentation recovery, so the v3 golden must not be normalized merely to make the mixed tree green.
 - The untracked `2026-10-19-sport-sim-authenticity-universe-conversations-design.md` remains explicitly marked "written design for user review; implementation is not authorized." Its R3/R4 ideas may inform planning, but they are not promoted to canonical implementation authority by this recovery run.
 - Updated the stale Visual QA section in this ledger: Playwright capture is now implemented and verified; physical-iPhone acceptance remains the outstanding native gate.
+
+## R1 functional checkpoint disposition - 2026-10-20
+
+- R1 is being locked as a **functional product-shell recovery baseline**, not as final visual acceptance. The prior mixed-WIP warnings and receipts above remain historical evidence of how the recovery was reached.
+- Physical iPhone launch is proved through Expo Go after moving the authorized remote/Metro session to the visible `OWEN\RescueAdmin` console and verifying Expo CLI identity `owenrockk`. The exhaustive native route/performance/VoiceOver/maximum-Dynamic-Type/Reduce-Motion torture pass was not completed and is explicitly deferred rather than marked passed.
+- Human art-direction signoff is **rejected**. The current product still reads too much like AI-generated software and lacks the player/team imagery, person identity, models/portraits and football-world atmosphere expected of the final game. Browser screenshots remain regression evidence only.
+- R1 Today, Team and player dossier surfaces are therefore considered functionally recovered enough to build on, while League remains partial and Career remains a truthful shell awaiting R3 domain work.
+- R2 must advance **depth and presentation together**. Its workbench/front-office redesign must reuse the existing authoritative trade, contract, free-agency, scouting, draft, staff and organization primitives while adding a rights-safe visual-identity/portrait/media asset pipeline rather than another typography-only dashboard pass.
+- R2 interaction rule: keep the context needed for one football decision in the same workspace. Do not force repeated navigation between roster/depth/cap/contracts/market/scouting screens just to answer one football question.
+- Saved/search/notes/alerts/reminders remain product-side workbench concerns unless a future approved design proves that a datum changes authoritative football truth. They must not be smuggled into the deterministic world/replay chain merely for UI convenience.

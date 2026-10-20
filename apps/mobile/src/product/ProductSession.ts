@@ -210,7 +210,7 @@ export class ProductSession {
 
   /**
    * First-launch setup as one turn: choose the club, record the guidance mode and create
-   * the career. Submits no command. A Veteran skips the first-day introduction.
+   * the career. Submits no command. The next screen is Today for every guidance mode.
    */
   startCareer(
     franchise: PlayableFranchise,
@@ -221,7 +221,7 @@ export class ProductSession {
       await this.#selectFranchiseNow(franchise);
       await this.#updatePreferencesNow({
         guidanceMode,
-        onboardingComplete: guidanceMode === 'veteran',
+        onboardingComplete: true,
         ...(options.gameCastMode === undefined
           ? {}
           : { gameCastMode: options.gameCastMode }),

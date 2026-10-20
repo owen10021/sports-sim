@@ -1,13 +1,49 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable } from 'react-native';
-import { EvidenceRow } from '../../../../src/design/components/EvidenceRow';
+import { Pressable, View } from 'react-native';
 import { Screen } from '../../../../src/design/components/Screen';
-import { SectionHeader } from '../../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../../src/design/components/StatusLine';
 import { Txt } from '../../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../../src/design/footballLanguage';
+import { formatSimDate } from '../../../../src/design/formatters';
 import { tokens } from '../../../../src/design/tokens';
+import { LeagueDetailHeader } from '../../../../src/league/LeagueDetailHeader';
+import {
+  authorityAreaLabel,
+  groupAuthorityAreas,
+  primaryStaffRoleLabel,
+  staffSinceLabel,
+} from '../../../../src/league/leaguePresenter';
 import { useProduct } from '../../../../src/product/ProductProvider';
 import { humanizeTeamValue } from '../../../../src/team/playerPresenter';
+
+function SectionTitle({ title, detail }: { title: string; detail?: string }) {
+  return (
+    <View
+      style={{
+        paddingTop: tokens.space.md,
+        paddingBottom: tokens.space.xs,
+        borderBottomWidth: tokens.hairlineWidth,
+        borderBottomColor: tokens.color.hairline,
+      }}
+    >
+      <Txt variant="title">{title}</Txt>
+      {detail ? (
+        <Txt variant="caption" tone="dim">
+          {detail}
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
+
+function DateRange({ start, end }: { start: string; end: string | null }) {
+  return (
+    <Txt variant="caption" tone="dim">
+      {formatSimDate(start, 'medium')} →{' '}
+      {end === null ? 'present' : formatSimDate(end, 'medium')}
+    </Txt>
+  );
+}
 
 export default function LeaguePersonRoute() {
   const params = useLocalSearchParams<{ personId?: string | string[] }>();
@@ -21,88 +57,162 @@ export default function LeaguePersonRoute() {
     room?.people.find((item) => item.personId === personId) ?? null;
   const roles =
     history?.roleEpisodes.filter((role) => role.personId === personId) ?? [];
+  const previousRoles = roles.filter((role) => role.endDate !== null);
   const destinations =
     history?.careerDestinations.filter((role) => role.personId === personId) ??
     [];
+  const authorityGroups = groupAuthorityAreas(person?.currentRights ?? []);
 
   if (person === null) {
     return (
-      <Screen title="Person" subtitle="Profile unavailable">
+      <Screen title="Person">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.back()}
           style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
         >
-          <Txt tone="accent">‹ Back to People</Txt>
+          <Txt tone="accent">‹ People</Txt>
         </Pressable>
-        <StatusLine
-          tone="neutral"
-          label="This person is unavailable through the organization’s legitimate staff view. Rival-private people are not exposed."
-        />
+        <StatusLine tone="neutral" label="Staff profile unavailable." />
       </Screen>
     );
   }
 
   return (
-    <Screen title={person.name} subtitle="Organization staff history">
+    <Screen>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel="Back to People"
         onPress={() => router.back()}
         style={{ minHeight: tokens.touch.min, justifyContent: 'center' }}
       >
-        <Txt tone="accent">‹ Back</Txt>
+        <Txt tone="accent">‹ People</Txt>
       </Pressable>
-      <SectionHeader title="Current responsibility" />
-      {person.currentRoles.map((role) => (
-        <EvidenceRow
-          key={role.id}
-          label={role.title}
-          value={humanizeTeamValue(role.role)}
-          basis={`${role.startDate} → ${role.endDate ?? 'present'}`}
-        />
-      ))}
-      <SectionHeader title="Current authority" />
-      {person.currentRights.length === 0 ? (
-        <Txt tone="dim">
-          No delegated decision rights are currently recorded.
-        </Txt>
-      ) : (
-        person.currentRights.map((item) => (
-          <EvidenceRow
-            key={item.category}
-            label={humanizeTeamValue(item.category)}
-            value={item.rights.map(humanizeTeamValue).join(' · ')}
-          />
-        ))
-      )}
-      <SectionHeader
-        title="Role chronology"
-        detail={`${roles.length} organization episodes`}
+
+      <LeagueDetailHeader
+        title={footballDisplayName(person.name)}
+        detail={primaryStaffRoleLabel(person.currentRoles)}
+        facts={[
+          { label: 'Since', value: staffSinceLabel(person.currentRoles) },
+          {
+            label: 'Authority areas',
+            value: String(person.currentRights.length),
+          },
+          { label: 'Career stops', value: String(destinations.length) },
+        ]}
       />
-      {roles
-        .slice()
-        .reverse()
-        .map((role) => (
-          <EvidenceRow
-            key={role.id}
-            label={role.title}
-            value={role.organizationName}
-            basis={`${role.startDate} → ${role.endDate ?? 'present'}`}
-          />
-        ))}
-      {destinations.length > 0 && (
+
+      {person.currentRoles.length > 1 ? (
         <>
-          <SectionHeader title="Later destinations" />
-          {destinations.map((role) => (
-            <EvidenceRow
+          <SectionTitle title="Current roles" />
+          {person.currentRoles.map((role) => (
+            <View
               key={role.id}
-              label={role.organizationName}
-              value={role.title}
-              basis={`${role.startDate} → ${role.endDate ?? 'present'}`}
-            />
+              style={{
+                paddingVertical: tokens.space.sm,
+                borderBottomWidth: tokens.hairlineWidth,
+                borderBottomColor: tokens.color.hairline,
+                gap: 3,
+              }}
+            >
+              <Txt variant="bodyStrong">{footballDisplayName(role.title)}</Txt>
+              {humanizeTeamValue(role.role) !==
+              footballDisplayName(role.title) ? (
+                <Txt variant="caption" tone="dim">
+                  {humanizeTeamValue(role.role)}
+                </Txt>
+              ) : null}
+              <DateRange start={role.startDate} end={role.endDate} />
+            </View>
           ))}
         </>
+      ) : person.currentRoles.length === 0 ? (
+        <StatusLine tone="neutral" label="No current role is recorded." />
+      ) : null}
+
+      <SectionTitle title="Decision authority" />
+      {authorityGroups.length === 0 ? (
+        <Txt tone="dim">No delegated authority is currently recorded.</Txt>
+      ) : (
+        authorityGroups.map((group) => (
+          <View
+            key={group.categories.join('|')}
+            style={{
+              paddingVertical: tokens.space.sm,
+              borderBottomWidth: tokens.hairlineWidth,
+              borderBottomColor: tokens.color.hairline,
+              gap: tokens.space.xs,
+            }}
+          >
+            <Txt variant="bodyStrong">{group.summary}</Txt>
+            <Txt variant="caption" tone="dim">
+              {authorityAreaLabel(group.categories)}
+            </Txt>
+          </View>
+        ))
       )}
+
+      {previousRoles.length > 0 ? (
+        <>
+          <SectionTitle
+            title="Career history"
+            detail={`${previousRoles.length} previous role${previousRoles.length === 1 ? '' : 's'}`}
+          />
+          {previousRoles
+            .slice()
+            .reverse()
+            .map((role) => (
+              <View
+                key={role.id}
+                style={{
+                  paddingVertical: tokens.space.sm,
+                  borderBottomWidth: tokens.hairlineWidth,
+                  borderBottomColor: tokens.color.hairline,
+                  gap: 3,
+                }}
+              >
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    gap: tokens.space.sm,
+                  }}
+                >
+                  <Txt variant="bodyStrong">
+                    {footballDisplayName(role.title)}
+                  </Txt>
+                  <Txt tone="dim">
+                    {footballDisplayName(role.organizationName)}
+                  </Txt>
+                </View>
+                <DateRange start={role.startDate} end={role.endDate} />
+              </View>
+            ))}
+        </>
+      ) : null}
+
+      {destinations.length > 0 ? (
+        <>
+          <SectionTitle title="Later destinations" />
+          {destinations.map((role) => (
+            <View
+              key={role.id}
+              style={{
+                paddingVertical: tokens.space.sm,
+                borderBottomWidth: tokens.hairlineWidth,
+                borderBottomColor: tokens.color.hairline,
+                gap: 3,
+              }}
+            >
+              <Txt variant="bodyStrong">
+                {footballDisplayName(role.organizationName)}
+              </Txt>
+              <Txt tone="dim">{footballDisplayName(role.title)}</Txt>
+              <DateRange start={role.startDate} end={role.endDate} />
+            </View>
+          ))}
+        </>
+      ) : null}
     </Screen>
   );
 }

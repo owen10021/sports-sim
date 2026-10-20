@@ -1,8 +1,9 @@
 import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -31,15 +32,26 @@ export default function ScoutingRoute() {
           paddingBottom: tokens.space.xxl,
         }}
       >
-        <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-          <Txt variant="display" accessibilityRole="header">
-            Scouting
-          </Txt>
-          <Txt tone="dim">
-            Direct staff attention toward football questions. Reports improve
-            information; they do not reveal a hidden true rating.
-          </Txt>
-        </View>
+        <WorkspaceHeader
+          area="Front Office"
+          title="Scouting"
+          detail="College scouting desk"
+          facts={[
+            {
+              label: 'Open',
+              value: String(
+                view?.questions.filter((question) => question.status === 'open')
+                  .length ?? 0,
+              ),
+            },
+            {
+              label: 'Assignments',
+              value: String(view?.assignments.length ?? 0),
+            },
+            { label: 'Reports', value: String(view?.reports.length ?? 0) },
+            { label: 'Boards', value: String(view?.boards.length ?? 0) },
+          ]}
+        />
         <FrontOfficeAreaNav active="Scouting" />
         {product.error !== null && (
           <StatusLine tone="warning" label={product.error.message} />
@@ -51,7 +63,7 @@ export default function ScoutingRoute() {
           />
         ) : (
           <>
-            <SectionHeader
+            <WorkspacePanel
               title="Open questions"
               detail={`${view.questions.filter((question) => question.status === 'open').length}`}
             />
@@ -93,7 +105,7 @@ export default function ScoutingRoute() {
                 ))
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Assignments"
               detail={`${view.assignments.length}`}
             />
@@ -133,7 +145,7 @@ export default function ScoutingRoute() {
               ))
             )}
 
-            <SectionHeader title="Reports" detail={`${view.reports.length}`} />
+            <WorkspacePanel title="Reports" detail={`${view.reports.length}`} />
             {view.reports.length === 0 ? (
               <Txt tone="dim">No completed scouting reports yet.</Txt>
             ) : (
@@ -179,7 +191,7 @@ export default function ScoutingRoute() {
                 ))
             )}
 
-            <SectionHeader
+            <WorkspacePanel
               title="Draft boards"
               detail={`${view.boards.length} revision${view.boards.length === 1 ? '' : 's'}`}
             />

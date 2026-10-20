@@ -115,8 +115,13 @@ describe('Package F Staff and League product surface', () => {
     for (const path of paths) expect(existsSync(path), path).toBe(true);
   });
 
-  it('exposes the nine stable League destinations from the landing surface', () => {
-    const source = readFileSync(leagueRoute('index.tsx'), 'utf8');
+  it('exposes the nine stable League destinations from persistent navigation', () => {
+    const source = readFileSync(
+      join(MOBILE, 'src', 'league', 'LeagueAreaNav.tsx'),
+      'utf8',
+    );
+    expect(source).toContain('PRIMARY_AREAS');
+    expect(source).toContain('SECONDARY_AREAS');
     for (const label of [
       'Standings',
       'Schedule',
@@ -132,11 +137,13 @@ describe('Package F Staff and League product surface', () => {
     }
   });
 
-  it('states unsupported leader and people data is unavailable instead of inventing it', () => {
+  it('keeps unsupported leaders honest and sources People from the visible staff room', () => {
     const leaders = readFileSync(leagueRoute('leaders.tsx'), 'utf8');
     const people = readFileSync(leagueRoute('people.tsx'), 'utf8');
-    expect(leaders).toMatch(/unavailable|not.*recorded|not.*supported/i);
-    expect(people).toMatch(/unavailable|organization.*staff|not.*supported/i);
+    expect(leaders).toMatch(
+      /unavailable|not.*available|aren't.*available|not.*recorded|not.*supported/i,
+    );
+    expect(people).toContain('product.staffRoom()');
     expect(`${leaders}\n${people}`).not.toMatch(
       /generated|estimated leader|projected leader/i,
     );
@@ -145,7 +152,7 @@ describe('Package F Staff and League product surface', () => {
   it('keeps chronology labels explicit on transaction and season history routes', () => {
     const transactions = readFileSync(leagueRoute('transactions.tsx'), 'utf8');
     const history = readFileSync(leagueRoute('season', '[season].tsx'), 'utf8');
-    expect(transactions).toMatch(/chronolog|newest|date/i);
-    expect(history).toMatch(/chronolog|season|recorded/i);
+    expect(transactions).toMatch(/page|newer|older|date/i);
+    expect(history).toMatch(/season|recorded|date/i);
   });
 });

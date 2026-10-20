@@ -53,7 +53,7 @@ export function HelpScreen() {
   return (
     <Screen
       title="GM Academy"
-      subtitle="What things mean, why they matter and how they are determined."
+      subtitle="Quick answers for running the football operation."
     >
       <View style={{ marginTop: tokens.space.md }}>
         {HELP_TOPICS.map((topic) => {

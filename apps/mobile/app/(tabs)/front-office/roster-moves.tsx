@@ -1,9 +1,10 @@
 import type { RosterStatusAction } from '@sport-sim/sim-core';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, View } from 'react-native';
+import { Alert, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -129,14 +130,36 @@ export default function RosterMovesRoute() {
           paddingBottom: tokens.space.xxl,
         }}
       >
-        <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-          <Txt variant="display" accessibilityRole="header">
-            Roster Moves
-          </Txt>
-          <Txt tone="dim">
-            Consequences first. Confirmation second. Kernel validation last.
-          </Txt>
-        </View>
+        <WorkspaceHeader
+          area="Front Office"
+          title="Roster Moves"
+          detail={roster?.meta.asOf ?? 'Roster loading'}
+          facts={[
+            { label: 'Players', value: String(roster?.rows.length ?? 0) },
+            {
+              label: 'Active',
+              value: String(
+                roster?.rows.filter((row) => row.rosterStatus === 'active')
+                  .length ?? 0,
+              ),
+            },
+            {
+              label: 'Reserve',
+              value: String(
+                roster?.rows.filter((row) => row.rosterStatus === 'reserve')
+                  .length ?? 0,
+              ),
+            },
+            {
+              label: 'Practice',
+              value: String(
+                roster?.rows.filter(
+                  (row) => row.rosterStatus === 'practice_squad',
+                ).length ?? 0,
+              ),
+            },
+          ]}
+        />
         <FrontOfficeAreaNav active="Roster Moves" />
         {product.error !== null && (
           <StatusLine tone="warning" label={product.error.message} />
@@ -149,7 +172,7 @@ export default function RosterMovesRoute() {
           />
         ) : (
           <>
-            <SectionHeader
+            <WorkspacePanel
               title="Roster"
               detail={`${roster.rows.length} players`}
             />
@@ -188,13 +211,13 @@ export default function RosterMovesRoute() {
 
         {selected !== null && (
           <>
-            <SectionHeader
+            <WorkspacePanel
               title={selected.name}
               detail={humanize(selected.rosterStatus)}
             />
             <Txt>{releaseSummary}</Txt>
 
-            <SectionHeader title="List Moves" />
+            <WorkspacePanel title="List Moves" />
             {movesFor(selected.rosterStatus).map((move) => (
               <Pressable
                 key={move.action}
@@ -213,7 +236,7 @@ export default function RosterMovesRoute() {
               </Pressable>
             ))}
 
-            <SectionHeader title="Release / Waive" />
+            <WorkspacePanel title="Release / Waive" />
             <StatusLine
               tone="warning"
               label="High-consequence move. The confirmation repeats the known contract consequences before submission."

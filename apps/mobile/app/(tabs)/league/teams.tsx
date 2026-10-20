@@ -1,10 +1,10 @@
 import { router, type Href } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Screen } from '../../../src/design/components/Screen';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { Txt } from '../../../src/design/components/Txt';
+import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
-import { LeagueAreaNav } from '../../../src/league/LeagueAreaNav';
+import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
   leagueNavigationMemory,
@@ -16,12 +16,26 @@ import { useProduct } from '../../../src/product/ProductProvider';
 export default function TeamsRoute() {
   const product = useProduct();
   const organizations = product.directory?.organizations ?? [];
+
   return (
-    <Screen title="Teams" subtitle="Public league club directory">
-      <LeagueAreaNav active="Teams" />
-      <SectionHeader title="Clubs" detail={`${organizations.length}`} />
+    <Screen>
+      <LeagueShellHeader active="Teams" />
+      <View
+        style={{
+          paddingVertical: tokens.space.sm,
+          borderBottomWidth: tokens.hairlineWidth,
+          borderBottomColor: tokens.color.hairline,
+          gap: 2,
+        }}
+      >
+        <Txt variant="title">Teams</Txt>
+        <Txt variant="caption" tone="dim">
+          {organizations.length} clubs
+        </Txt>
+      </View>
+
       {organizations.length === 0 ? (
-        <Txt tone="dim">No public organization directory is available yet.</Txt>
+        <Txt tone="dim">No clubs available.</Txt>
       ) : (
         organizations.map((organization) => (
           <Pressable
@@ -46,16 +60,20 @@ export default function TeamsRoute() {
               );
             }}
             style={{
-              minHeight: tokens.touch.min,
+              minHeight: 56,
               justifyContent: 'center',
               borderBottomWidth: tokens.hairlineWidth,
               borderBottomColor: tokens.color.hairline,
             }}
           >
-            <Txt style={{ fontWeight: '700' }}>
-              {organization.name}
-              {organization.own ? ' · Your club' : ''}
+            <Txt variant="bodyStrong">
+              {footballDisplayName(organization.name)}
             </Txt>
+            {organization.own ? (
+              <Txt variant="caption" tone="accent">
+                Your club
+              </Txt>
+            ) : null}
           </Pressable>
         ))
       )}

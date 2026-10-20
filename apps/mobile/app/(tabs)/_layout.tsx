@@ -3,10 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { useTeamTheme } from '../../src/design/theme';
 import { tokens } from '../../src/design/tokens';
 
-/**
- * The four permanent tabs, in this order, for every club: Command, Team, Front Office,
- * League. Only the accent colour follows the team; the structure never changes.
- */
+/** The permanent football shell. Workspaces can remain routeable without owning a tab. */
 export default function TabsLayout() {
   const theme = useTeamTheme();
   return (
@@ -23,11 +20,11 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen
-        name="command"
+        name="today"
         options={{
-          title: 'Command',
+          title: 'Today',
           tabBarIcon: ({ color, size }) => (
-            <SymbolView name="flag.fill" tintColor={color} size={size} />
+            <SymbolView name="house.fill" tintColor={color} size={size} />
           ),
         }}
       />
@@ -41,15 +38,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="front-office"
-        options={{
-          title: 'Front Office',
-          tabBarIcon: ({ color, size }) => (
-            <SymbolView name="briefcase.fill" tintColor={color} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="league"
         options={{
           title: 'League',
@@ -58,6 +46,21 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="career"
+        options={{
+          title: 'Career',
+          tabBarIcon: ({ color, size }) => (
+            <SymbolView
+              name="person.crop.circle.fill"
+              tintColor={color}
+              size={size}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen name="front-office" options={{ href: null }} />
+      <Tabs.Screen name="command" options={{ href: null }} />
     </Tabs>
   );
 }

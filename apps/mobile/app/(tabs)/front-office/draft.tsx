@@ -7,8 +7,9 @@ import { useMemo, useRef, useState } from 'react';
 import { Pressable, SectionList, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { warRoomProspectAccessibilityLabel } from '../../../src/accessibility/semanticLabels';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { draftBoardNavigationMemory } from '../../../src/draft/draftBoardMemory';
@@ -173,15 +174,32 @@ export default function DraftRoute() {
 
   const header = (
     <>
-      <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-        <Txt variant="display" accessibilityRole="header">
-          Draft War Room
-        </Txt>
-        <Txt tone="dim">
-          Board belief, roster context and league flow in one place. No
-          acceptance meter. No hidden true grade.
-        </Txt>
-      </View>
+      <WorkspaceHeader
+        area="Front Office"
+        title="Draft War Room"
+        detail={view?.meta.asOf ?? 'Draft room loading'}
+        facts={[
+          {
+            label: 'On clock',
+            value:
+              view?.currentPick === null || view?.currentPick === undefined
+                ? '—'
+                : `R${view.currentPick.round}${view.currentPick.slot === null ? '' : ` · ${view.currentPick.slot}`}`,
+          },
+          {
+            label: 'Next pick',
+            value:
+              view?.nextUserPick === null || view?.nextUserPick === undefined
+                ? '—'
+                : `R${view.nextUserPick.round}${view.nextUserPick.slot === null ? '' : ` · ${view.nextUserPick.slot}`}`,
+          },
+          { label: 'Board', value: String(availableProspectIds.length) },
+          {
+            label: 'Picks owned',
+            value: String(view?.remainingOwnedCapital.length ?? 0),
+          },
+        ]}
+      />
       <FrontOfficeAreaNav active="Draft" />
       {product.error !== null && (
         <StatusLine tone="warning" label={product.error.message} />
@@ -193,7 +211,7 @@ export default function DraftRoute() {
         />
       ) : (
         <>
-          <SectionHeader title="On the clock" />
+          <WorkspacePanel title="On the clock" />
           {view.currentPick === null ? (
             <Txt tone="dim">No live pick is waiting.</Txt>
           ) : (
@@ -205,12 +223,9 @@ export default function DraftRoute() {
               · {organizationName(view.currentPick.organizationId)}
             </Txt>
           )}
-          <Txt tone="dim">
-            The draft waits for an authoritative selection. There is no
-            wall-clock simulation.
-          </Txt>
+          <Txt tone="dim">The clock stops here until a pick is made.</Txt>
 
-          <SectionHeader title="Your next pick" />
+          <WorkspacePanel title="Your next pick" />
           {view.nextUserPick === null ? (
             <Txt tone="dim">
               No remaining pick is currently scheduled for your club.
@@ -227,7 +242,7 @@ export default function DraftRoute() {
             Remaining owned capital: {view.remainingOwnedCapital.length} picks
           </Txt>
 
-          <SectionHeader title="Roster context" />
+          <WorkspacePanel title="Roster context" />
           <Txt tone="dim">
             {view.rosterContext.length} players currently on the organization
             roster.
@@ -238,7 +253,7 @@ export default function DraftRoute() {
             </Txt>
           ))}
 
-          <SectionHeader title="Board controls" />
+          <WorkspacePanel title="Board controls" />
           <TextInput
             accessibilityLabel="Search draft board"
             placeholder="Search prospect or projected role"
@@ -314,7 +329,7 @@ export default function DraftRoute() {
             </Txt>
           </Pressable>
 
-          <SectionHeader
+          <WorkspacePanel
             title="Board"
             detail={`${availableProspectIds.length} available`}
           />
@@ -326,7 +341,7 @@ export default function DraftRoute() {
   const footer =
     view === null ? null : (
       <>
-        <SectionHeader
+        <WorkspacePanel
           title="Staff views"
           detail={
             selectedProspect === null
@@ -335,13 +350,11 @@ export default function DraftRoute() {
           }
         />
         {selectedProspect === null ? (
-          <Txt tone="dim">
-            Select a prospect from the board to inspect attributed staff views.
-          </Txt>
+          <Txt tone="dim">Select a prospect to hear from your staff.</Txt>
         ) : selectedProspect.staffAdvocacy.length === 0 ? (
           <StatusLine
             tone="neutral"
-            label="No current staff belief supports a War Room advocacy call here. The app will not manufacture one."
+            label="No staff member is pounding the table for this prospect."
           />
         ) : (
           selectedProspect.staffAdvocacy.map((advocacy) => (
@@ -363,7 +376,7 @@ export default function DraftRoute() {
           ))
         )}
 
-        <SectionHeader title="Actions" />
+        <WorkspacePanel title="Actions" />
         {selectedProspect === null ? (
           <Txt tone="dim">Select a prospect before taking an action.</Txt>
         ) : (
@@ -431,7 +444,7 @@ export default function DraftRoute() {
             );
             return comparison === null ? null : (
               <>
-                <SectionHeader title="Comparison" />
+                <WorkspacePanel title="Comparison" />
                 <Txt style={{ fontWeight: '700' }}>
                   {comparison.left.snapshot.name} vs{' '}
                   {comparison.right.snapshot.name}
@@ -446,7 +459,7 @@ export default function DraftRoute() {
             );
           })()}
 
-        <SectionHeader
+        <WorkspacePanel
           title="Recent picks"
           detail={`${view.recentSelections.length}`}
         />
@@ -460,7 +473,7 @@ export default function DraftRoute() {
           ))
         )}
 
-        <SectionHeader
+        <WorkspacePanel
           title="Trade activity"
           detail={`${view.tradeContext.inquiries.length + view.tradeContext.offers.length}`}
         />

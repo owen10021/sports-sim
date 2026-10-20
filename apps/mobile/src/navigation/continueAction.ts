@@ -7,18 +7,20 @@ import { formatSimDate } from '../design/formatters';
 
 export interface ContinueActionModel {
   readonly label: 'Continue';
-  /** One short line shown above the button when Continue is available. */
+  /** One short line shown beside the button when Continue is available. */
   readonly context?: string;
   /** Present when Continue cannot be used; the plain-language reason. */
   readonly unavailableReason?: string;
 }
 
-const STOP_NAME = {
-  decision: 'a decision',
-  fixture: 'game day',
-  deadline: 'a deadline',
-  calendar: 'the next checkpoint',
-} as const;
+const nextContext = (boundary: PackageFProgressionBoundary): string => {
+  const date = formatSimDate(boundary.targetDate, 'short');
+  if (date === '—') return 'Next date unavailable';
+  if (boundary.kind === 'fixture') return `Game day · ${date}`;
+  if (boundary.kind === 'deadline') return `Deadline · ${date}`;
+  if (boundary.kind === 'decision') return `Decision · ${date}`;
+  return `Advance to ${date}`;
+};
 
 export function describeContinue(
   boundary: PackageFProgressionBoundary | null,
@@ -38,6 +40,6 @@ export function describeContinue(
     };
   return {
     label: 'Continue',
-    context: `Next stop: ${STOP_NAME[boundary.kind]}, ${formatSimDate(boundary.targetDate, 'short')}`,
+    context: nextContext(boundary),
   };
 }

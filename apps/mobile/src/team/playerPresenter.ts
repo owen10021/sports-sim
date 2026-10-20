@@ -5,6 +5,12 @@ import type {
   PackageFRosterRow,
 } from '@sport-sim/sim-core';
 import { rosterAccessibilityLabel } from '../accessibility/semanticLabels';
+import {
+  footballDisplayName,
+  footballValue,
+  roleLabel,
+  rosterStatusLabel,
+} from '../design/footballLanguage';
 import type { Tone } from '../design/tone';
 
 export interface AvailabilityPresentation {
@@ -15,12 +21,12 @@ export interface AvailabilityPresentation {
 const AVAILABILITY: Readonly<
   Record<PackageFAvailability, AvailabilityPresentation>
 > = {
-  full: { label: 'Full availability', tone: 'good' },
+  full: { label: 'Full go', tone: 'good' },
   limited: { label: 'Limited', tone: 'warning' },
   out: { label: 'Out', tone: 'danger' },
   under_review: { label: 'Under review', tone: 'warning' },
-  no_known_concern: { label: 'No known concern', tone: 'neutral' },
-  not_known: { label: 'Availability unknown', tone: 'neutral' },
+  no_known_concern: { label: 'No designation', tone: 'neutral' },
+  not_known: { label: 'Unknown', tone: 'neutral' },
 };
 
 export const availabilityPresentation = (
@@ -44,20 +50,80 @@ export function actionVerb(action: PackageFAction): string {
   }
 }
 
-const words = (value: string): string =>
-  value.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+export interface PlayerActionPresentation {
+  readonly title: string;
+  readonly status: string;
+  readonly detail: string;
+  readonly tone: Tone;
+}
+
+export function playerActionPresentation(
+  action: PackageFAction,
+): PlayerActionPresentation {
+  const verb = actionVerb(action);
+  const area = footballValue(action.category);
+  const right = footballValue(action.requiredRight);
+  return action.enabled
+    ? {
+        title: `${verb} ${area}`,
+        status: 'Your call',
+        detail: `${verb} authority is part of your current role.`,
+        tone: 'accent',
+      }
+    : {
+        title: `${verb} ${area}`,
+        status: 'Outside your role',
+        detail: `Needs ${right} authority.`,
+        tone: 'neutral',
+      };
+}
 
 export function rosterRowAccessibilityLabel(row: PackageFRosterRow): string {
   return rosterAccessibilityLabel({
-    name: row.name,
-    role: row.primaryRole,
+    name: footballDisplayName(row.name),
+    role: roleLabel(row.primaryRole),
     ageYears: row.ageYears,
-    rosterStatus: row.rosterStatus,
+    rosterStatus: rosterStatusLabel(row.rosterStatus),
     availability: availabilityPresentation(row.availability).label,
     currentStaffViews: row.staffViews.currentCount,
     conflictingStaffViews: row.staffViews.conflictingTopicCount,
     attention: row.attention,
   });
+}
+
+export interface RosterRowPresentation {
+  readonly name: string;
+  readonly role: string;
+  readonly age: string;
+  readonly status: string;
+  readonly availability: AvailabilityPresentation;
+  readonly contract: string | null;
+  readonly staffSignal: string | null;
+  readonly spoken: string;
+}
+
+export function rosterRowPresentation(
+  row: PackageFRosterRow,
+): RosterRowPresentation {
+  const years = row.contract?.yearsRemaining ?? null;
+  const contract =
+    row.contract !== null && years === 1
+      ? `Final year · through ${row.contract.finalSeason}`
+      : null;
+  const conflicts = row.staffViews.conflictingTopicCount;
+  return {
+    name: footballDisplayName(row.name),
+    role: roleLabel(row.primaryRole),
+    age: String(row.ageYears),
+    status: rosterStatusLabel(row.rosterStatus),
+    availability: availabilityPresentation(row.availability),
+    contract,
+    staffSignal:
+      conflicts > 0
+        ? `${conflicts} staff disagreement${conflicts === 1 ? '' : 's'}`
+        : null,
+    spoken: rosterRowAccessibilityLabel(row),
+  };
 }
 
 export interface SnapshotLine {
@@ -78,7 +144,7 @@ export function playerSnapshotLines(
   return [
     {
       label: 'Role',
-      value: `${snapshot.primaryRole} · ${snapshot.rosterStatus === null ? words(snapshot.relationship) : words(snapshot.rosterStatus)}`,
+      value: `${roleLabel(snapshot.primaryRole)} · ${snapshot.rosterStatus === null ? footballValue(snapshot.relationship) : rosterStatusLabel(snapshot.rosterStatus)}`,
       tone: 'neutral',
     },
     { label: 'Age', value: String(snapshot.ageYears), tone: 'neutral' },
@@ -98,7 +164,7 @@ export function playerSnapshotLines(
       value:
         snapshot.attention.length === 0
           ? 'Nothing urgent'
-          : snapshot.attention.map(words).join(', '),
+          : snapshot.attention.map(footballValue).join(', '),
       tone: snapshot.attention.length === 0 ? 'neutral' : 'accent',
     },
   ];
@@ -108,5 +174,5 @@ export const humanizeTeamValue = (value: unknown): string => {
   if (value === null || value === undefined) return '—';
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   if (typeof value === 'number') return value.toLocaleString('en-US');
-  return words(String(value));
+  return footballValue(String(value));
 };

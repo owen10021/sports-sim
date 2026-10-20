@@ -1,8 +1,9 @@
 import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SectionHeader } from '../../../src/design/components/SectionHeader';
 import { StatusLine } from '../../../src/design/components/StatusLine';
+import { WorkspaceHeader } from '../../../src/design/components/WorkspaceHeader';
+import { WorkspacePanel } from '../../../src/design/components/WorkspacePanel';
 import { Txt } from '../../../src/design/components/Txt';
 import { tokens } from '../../../src/design/tokens';
 import { FrontOfficeAreaNav } from '../../../src/frontOffice/FrontOfficeAreaNav';
@@ -64,12 +65,36 @@ export default function FrontOfficeRoute() {
           paddingBottom: tokens.space.xxl,
         }}
       >
-        <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
-          <Txt variant="display" accessibilityRole="header">
-            Front Office
-          </Txt>
-          <Txt tone="dim">Build the roster without an oracle.</Txt>
-        </View>
+        <WorkspaceHeader
+          area="Football Operations"
+          title="Front Office"
+          detail={trade?.meta.asOf ?? 'Career loading'}
+          facts={[
+            {
+              label: 'Roster',
+              value:
+                trade === null
+                  ? '—'
+                  : `${trade.own.capacity.active.count}/${trade.own.capacity.active.limit}`,
+            },
+            {
+              label: 'Cap space',
+              value: cap === null ? '—' : money(cap.space),
+            },
+            {
+              label: 'Picks',
+              value:
+                trade === null
+                  ? '—'
+                  : String(
+                      trade.own.picks.filter(
+                        (pick) => pick.status === 'available',
+                      ).length,
+                    ),
+            },
+            { label: 'Live offers', value: String(activeOffers) },
+          ]}
+        />
         <FrontOfficeAreaNav active="Overview" />
 
         {trade === null ? (
@@ -78,39 +103,26 @@ export default function FrontOfficeRoute() {
             label="Front office becomes available when career setup is ready."
           />
         ) : (
-          <>
-            <SectionHeader title="Organization" detail={trade.meta.asOf} />
-            <View style={{ gap: tokens.space.xs }}>
+          <WorkspacePanel title="Open work">
+            <View style={{ gap: tokens.space.xs, paddingTop: tokens.space.sm }}>
               <Txt>
-                Active roster: {trade.own.capacity.active.count}/
-                {trade.own.capacity.active.limit}
-              </Txt>
-              {cap !== null && <Txt>Current cap space: {money(cap.space)}</Txt>}
-              <Txt>
-                Draft picks owned:{' '}
-                {
-                  trade.own.picks.filter((pick) => pick.status === 'available')
-                    .length
-                }
-              </Txt>
-              <Txt>Live contract offers: {activeOffers}</Txt>
-              <Txt>
-                Open scouting questions:{' '}
+                Scouting ·{' '}
                 {scouting?.questions.filter(
                   (question) => question.status === 'open',
-                ).length ?? 0}
+                ).length ?? 0}{' '}
+                open
               </Txt>
               <Txt>
-                Draft board:{' '}
+                Draft board ·{' '}
                 {warRoom?.currentBoardRevisionId === null || warRoom === null
-                  ? 'No current revision'
+                  ? 'not set'
                   : `${warRoom.boardTiers.length} tiers`}
               </Txt>
             </View>
-          </>
+          </WorkspacePanel>
         )}
 
-        <SectionHeader title="Workspaces" />
+        <WorkspacePanel title="Workspaces" />
         <Destination
           title="Scouting"
           detail="Set the questions, review assignments, and live with incomplete information."
