@@ -50,12 +50,23 @@ export const ZERO_MONEY = 0 as MoneyAmount;
 // TransactionRulesV1
 // ---------------------------------------------------------------------------
 
-export type TransactionSeasonRules = {
-  readonly season: number;
-  readonly salaryCap: MoneyAmount;
+export type RosterLimits = {
   readonly activeRosterLimit: number;
   readonly reserveRosterLimit: number;
   readonly practiceSquadLimit: number;
+};
+
+export type RosterLimitWindow = RosterLimits & {
+  /** Inclusive timezone-free logical dates `YYYY-MM-DD`. */
+  readonly startDate: string;
+  readonly endDate: string;
+};
+
+export type TransactionSeasonRules = RosterLimits & {
+  readonly season: number;
+  readonly salaryCap: MoneyAmount;
+  /** Optional date-specific overrides. Gaps fall back to the season-wide limits above. */
+  readonly rosterLimitWindows?: readonly RosterLimitWindow[];
   /** Timezone-free logical dates `YYYY-MM-DD`. */
   readonly freeAgencyOpen: string;
   readonly freeAgencyClose: string;
@@ -138,6 +149,59 @@ const asArray = (v: unknown, path: string): readonly unknown[] => {
 
 const dateIndex = (iso: string): number => SimDate.parse(iso).epochDay;
 
+const parseRosterLimitWindow = (
+  value: unknown,
+  path: string,
+  season: number,
+): RosterLimitWindow => {
+  const row = asRecord(value, path);
+  requireExactKeys(
+    row,
+    [
+      'startDate',
+      'endDate',
+      'activeRosterLimit',
+      'reserveRosterLimit',
+      'practiceSquadLimit',
+    ],
+    [],
+    path,
+  );
+  const startDate = asDate(row.startDate, `${path}.startDate`);
+  const endDate = asDate(row.endDate, `${path}.endDate`);
+  if (dateIndex(startDate) > dateIndex(endDate)) {
+    fail(path, 'startDate must not be after endDate');
+  }
+  if (
+    SimDate.parse(startDate).year !== season ||
+    SimDate.parse(endDate).year !== season
+  ) {
+    fail(path, `roster-limit window dates must remain inside season ${season}`);
+  }
+  return {
+    startDate,
+    endDate,
+    activeRosterLimit: asSafeInt(
+      row.activeRosterLimit,
+      `${path}.activeRosterLimit`,
+      1,
+      1000,
+    ),
+    reserveRosterLimit: asSafeInt(
+      row.reserveRosterLimit,
+      `${path}.reserveRosterLimit`,
+      0,
+      1000,
+    ),
+    practiceSquadLimit: asSafeInt(
+      row.practiceSquadLimit,
+      `${path}.practiceSquadLimit`,
+      0,
+      1000,
+    ),
+  };
+};
+
 const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
   const r = asRecord(v, path);
   requireExactKeys(
@@ -153,11 +217,12 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
       'tradeDeadline',
       'draftDate',
     ],
-    [],
+    ['rosterLimitWindows'],
     path,
   );
-  const out: TransactionSeasonRules = {
-    season: asSafeInt(r.season, `${path}.season`, 1900, 3000),
+  const season = asSafeInt(r.season, `${path}.season`, 1900, 3000);
+  const base: TransactionSeasonRules = {
+    season,
     salaryCap: asMoney(r.salaryCap, `${path}.salaryCap`),
     activeRosterLimit: asSafeInt(
       r.activeRosterLimit,
@@ -182,9 +247,34 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
     tradeDeadline: asDate(r.tradeDeadline, `${path}.tradeDeadline`),
     draftDate: asDate(r.draftDate, `${path}.draftDate`),
   };
-  if (dateIndex(out.freeAgencyOpen) > dateIndex(out.freeAgencyClose))
+  if (dateIndex(base.freeAgencyOpen) > dateIndex(base.freeAgencyClose))
     fail(path, 'freeAgencyOpen must not be after freeAgencyClose');
-  return out;
+
+  if (r.rosterLimitWindows === undefined) return base;
+  const windows = asArray(
+    r.rosterLimitWindows,
+    `${path}.rosterLimitWindows`,
+  ).map((window, index) =>
+    parseRosterLimitWindow(
+      window,
+      `${path}.rosterLimitWindows[${index}]`,
+      season,
+    ),
+  );
+  if (windows.length === 0) {
+    fail(`${path}.rosterLimitWindows`, 'must not be empty when declared');
+  }
+  for (let index = 1; index < windows.length; index += 1) {
+    const previous = windows[index - 1]!;
+    const current = windows[index]!;
+    if (dateIndex(current.startDate) <= dateIndex(previous.endDate)) {
+      fail(
+        `${path}.rosterLimitWindows`,
+        'windows must be listed in ascending order and must not overlap',
+      );
+    }
+  }
+  return { ...base, rosterLimitWindows: windows };
 };
 
 const parseContracts = (v: unknown, path: string): ContractRules => {
@@ -438,6 +528,29 @@ export const transactionSeasonRules = (
   const found = tx.seasonRules.find((s) => s.season === season);
   if (found === undefined) throw new UnknownTransactionSeasonError(season);
   return found;
+};
+
+/** Effective roster limits for one simulation date. Optional windows are inclusive. */
+export const rosterLimitsForDate = (
+  tx: TransactionRulesV1,
+  date: string,
+): RosterLimits => {
+  const parsed = SimDate.parse(date);
+  const season = transactionSeasonRules(tx, parsed.year);
+  const window = season.rosterLimitWindows?.find(
+    (candidate) => candidate.startDate <= date && date <= candidate.endDate,
+  );
+  return window === undefined
+    ? {
+        activeRosterLimit: season.activeRosterLimit,
+        reserveRosterLimit: season.reserveRosterLimit,
+        practiceSquadLimit: season.practiceSquadLimit,
+      }
+    : {
+        activeRosterLimit: window.activeRosterLimit,
+        reserveRosterLimit: window.reserveRosterLimit,
+        practiceSquadLimit: window.practiceSquadLimit,
+      };
 };
 
 /**

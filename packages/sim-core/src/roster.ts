@@ -1,7 +1,7 @@
 import {
-  transactionSeasonRules,
+  rosterLimitsForDate,
+  type RosterLimits,
   type TransactionRulesV1,
-  type TransactionSeasonRules,
 } from './economy';
 import { entityId, recordId, type EntityId, type RecordId } from './ids';
 import type { PackageCSubstrateSeed } from './packageCSeedParse';
@@ -272,28 +272,25 @@ export type StatusCapacity = {
 };
 export type RosterCapacity = { readonly [S in RosterStatus]: StatusCapacity };
 
-const limitFor = (
-  seasonRules: TransactionSeasonRules,
-  status: RosterStatus,
-): number =>
+const limitFor = (limits: RosterLimits, status: RosterStatus): number =>
   status === 'active'
-    ? seasonRules.activeRosterLimit
+    ? limits.activeRosterLimit
     : status === 'reserve'
-      ? seasonRules.reserveRosterLimit
-      : seasonRules.practiceSquadLimit;
+      ? limits.reserveRosterLimit
+      : limits.practiceSquadLimit;
 
-/** Roster counts against the ruleset limits for the date's season. Throws on an uncovered season. */
+/** Roster counts against the ruleset limits effective on `date`. Throws on an uncovered season. */
 export const rosterCapacity = (
   roster: Pick<RosterState, 'memberships'>,
   tx: TransactionRulesV1,
   organizationId: EntityId,
   date: string,
 ): RosterCapacity => {
-  const rules = transactionSeasonRules(tx, seasonOfDate(date));
+  const limits = rosterLimitsForDate(tx, date);
   const grouped = organizationRoster(roster, organizationId, date);
   const one = (status: RosterStatus): StatusCapacity => {
     const count = grouped[status].length;
-    const limit = limitFor(rules, status);
+    const limit = limitFor(limits, status);
     return { count, limit, room: Math.max(0, limit - count) };
   };
   return {
