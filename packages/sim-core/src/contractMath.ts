@@ -5,6 +5,7 @@ import type {
   SeasonAmount,
 } from './contracts';
 import {
+  MoneyError,
   ZERO_MONEY,
   addMoney,
   moneyAmount,
@@ -16,6 +17,7 @@ import {
   type TransactionRulesV1,
 } from './economy';
 import type { EntityId } from './ids';
+import { SimDate } from './simDate';
 
 /**
  * Integer-only contract and cap arithmetic. Everything here is a pure function of contract
@@ -142,6 +144,82 @@ export const releaseImpact = (
   return { deadCapBySeason: nonZero(dead), guaranteedCashDue: sumMoney(cash) };
 };
 
+export type ContractDisposition = {
+  /** Timezone-free logical transaction date. */
+  readonly logicalDate: string;
+  /** League year whose cap is currently active. */
+  readonly leagueSeason: number;
+  /** Release-only election that applies post-June-1 accounting before June 2. */
+  readonly postJune1Designation?: boolean;
+};
+
+const afterJune1 = (
+  disposition: ContractDisposition,
+  allowDesignation: boolean,
+): boolean => {
+  if (!SimDate.isValidISO(disposition.logicalDate)) {
+    throw new MoneyError(
+      `contract disposition date must be YYYY-MM-DD, got ${disposition.logicalDate}`,
+    );
+  }
+  const date = SimDate.parse(disposition.logicalDate);
+  if (date.year !== disposition.leagueSeason) {
+    throw new MoneyError(
+      `contract disposition date ${disposition.logicalDate} does not belong to league season ${disposition.leagueSeason}`,
+    );
+  }
+  return (
+    (allowDesignation && disposition.postJune1Designation === true) ||
+    date.epochDay > SimDate.parse(`${disposition.leagueSeason}-06-01`).epochDay
+  );
+};
+
+/**
+ * Date-aware production release accounting. Legacy rules delegate to `releaseImpact` exactly.
+ * Under nfl_2026_v1, ordinary pre-June-2 terminations accelerate every remaining signing-bonus
+ * proration and guaranteed base obligation into the current league year. Post-June-1 treatment
+ * keeps current-year obligations current and accelerates future obligations into the next year.
+ */
+export const releaseImpactAt = (
+  rules: ContractRules,
+  terms: ContractTermsV1,
+  disposition: ContractDisposition,
+): ReleaseImpact => {
+  if (rules.capAccounting?.version !== 'nfl_2026_v1') {
+    return releaseImpact(rules, terms, disposition.leagueSeason);
+  }
+
+  const split = afterJune1(disposition, true);
+  const bonus = bonusProration(rules, terms);
+  let currentDead = ZERO_MONEY;
+  let futureDead = ZERO_MONEY;
+  const cash: MoneyAmount[] = [];
+
+  terms.years.forEach((year, index) => {
+    if (year.season < disposition.leagueSeason) return;
+    const owed =
+      year.season === disposition.leagueSeason ||
+      rules.guaranteedFutureBaseOnRelease
+        ? year.guaranteedBase
+        : ZERO_MONEY;
+    cash.push(owed);
+    const obligation = addMoney(bonus[index]!, owed);
+    if (split && year.season > disposition.leagueSeason) {
+      futureDead = addMoney(futureDead, obligation);
+    } else {
+      currentDead = addMoney(currentDead, obligation);
+    }
+  });
+
+  return {
+    deadCapBySeason: nonZero([
+      { season: disposition.leagueSeason, amount: currentDead },
+      { season: disposition.leagueSeason + 1, amount: futureDead },
+    ]),
+    guaranteedCashDue: sumMoney(cash),
+  };
+};
+
 export type TradeImpact = {
   /** Cap the receiving club takes on, by season (seasons >= the trade season). */
   readonly receiverCapBySeason: readonly SeasonAmount[];
@@ -174,6 +252,52 @@ export const tradeImpact = (
   return {
     receiverCapBySeason: receiver,
     senderDeadCapBySeason: nonZero(sender),
+  };
+};
+
+/**
+ * Date-aware assignment accounting. The receiving club assumes scheduled salary/roster-bonus
+ * charges. When signing-bonus proration stays with the original club, remaining proration
+ * accelerates using the same June 1 boundary as an ordinary NFL assignment; release-only
+ * post-June-1 designation is intentionally ignored for trades.
+ */
+export const tradeImpactAt = (
+  rules: ContractRules,
+  terms: ContractTermsV1,
+  disposition: ContractDisposition,
+): TradeImpact => {
+  if (rules.capAccounting?.version !== 'nfl_2026_v1') {
+    return tradeImpact(rules, terms, disposition.leagueSeason);
+  }
+  if (!rules.signingBonusStaysWithOriginalClubOnTrade) {
+    return tradeImpact(rules, terms, disposition.leagueSeason);
+  }
+
+  const split = afterJune1(disposition, false);
+  const bonus = bonusProration(rules, terms);
+  const receiver: SeasonAmount[] = [];
+  let currentDead = ZERO_MONEY;
+  let futureDead = ZERO_MONEY;
+
+  terms.years.forEach((year, index) => {
+    if (year.season < disposition.leagueSeason) return;
+    receiver.push({
+      season: year.season,
+      amount: sumMoney([year.baseSalary, year.rosterBonus]),
+    });
+    if (split && year.season > disposition.leagueSeason) {
+      futureDead = addMoney(futureDead, bonus[index]!);
+    } else {
+      currentDead = addMoney(currentDead, bonus[index]!);
+    }
+  });
+
+  return {
+    receiverCapBySeason: receiver,
+    senderDeadCapBySeason: nonZero([
+      { season: disposition.leagueSeason, amount: currentDead },
+      { season: disposition.leagueSeason + 1, amount: futureDead },
+    ]),
   };
 };
 

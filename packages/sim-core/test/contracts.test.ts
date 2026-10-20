@@ -13,8 +13,10 @@ import {
   organizationCommitments,
   recordId,
   releaseImpact,
+  releaseImpactAt,
   requireTransactionRules,
   tradeImpact,
+  tradeImpactAt,
   type ContractAgreement,
   type ContractTermsV1,
   type ContractsState,
@@ -244,6 +246,134 @@ describe('release consequences', () => {
     const bonusAndGuaranteed =
       100_000 + A.years.reduce((a, y) => a + y.guaranteedBase, 0);
     expect(dead).toBe(bonusAndGuaranteed);
+  });
+});
+
+describe('nfl_2026_v1 date-aware acceleration', () => {
+  const NFL_RULES = withTx({
+    capAccounting: {
+      version: 'nfl_2026_v1',
+      postJune1DesignationLimit: 2,
+    },
+  });
+  const futureGuaranteed: ContractTermsV1 = {
+    ...A,
+    years: [
+      A.years[0]!,
+      A.years[1]!,
+      { ...A.years[2]!, guaranteedBase: m(50_000) },
+    ],
+  };
+
+  it('accelerates all remaining release obligations into the current league year before June 1', () => {
+    expect(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2028-05-31',
+        leagueSeason: 2028,
+      }),
+    ).toEqual({
+      deadCapBySeason: [{ season: 2028, amount: 226_666 }],
+      guaranteedCashDue: 160_000,
+    });
+  });
+
+  it('splits current and future release obligations after June 1', () => {
+    expect(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2028-06-02',
+        leagueSeason: 2028,
+      }),
+    ).toEqual({
+      deadCapBySeason: [
+        { season: 2028, amount: 143_333 },
+        { season: 2029, amount: 83_333 },
+      ],
+      guaranteedCashDue: 160_000,
+    });
+  });
+
+  it('lets an explicit post-June-1 designation use the split before June 1', () => {
+    expect(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2028-05-31',
+        leagueSeason: 2028,
+        postJune1Designation: true,
+      }),
+    ).toEqual(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2028-06-02',
+        leagueSeason: 2028,
+      }),
+    );
+  });
+
+  it('has no future bucket in the final contract year', () => {
+    expect(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2029-06-02',
+        leagueSeason: 2029,
+      }),
+    ).toEqual({
+      deadCapBySeason: [{ season: 2029, amount: 83_333 }],
+      guaranteedCashDue: 50_000,
+    });
+  });
+
+  it('accelerates sender signing-bonus proration on assignment instead of leaving it scheduled', () => {
+    expect(
+      tradeImpactAt(NFL_RULES, A, {
+        logicalDate: '2028-05-31',
+        leagueSeason: 2028,
+      }),
+    ).toEqual({
+      receiverCapBySeason: [
+        { season: 2028, amount: 230_000 },
+        { season: 2029, amount: 240_000 },
+      ],
+      senderDeadCapBySeason: [{ season: 2028, amount: 66_666 }],
+    });
+    expect(
+      tradeImpactAt(NFL_RULES, A, {
+        logicalDate: '2028-06-02',
+        leagueSeason: 2028,
+      }),
+    ).toEqual({
+      receiverCapBySeason: [
+        { season: 2028, amount: 230_000 },
+        { season: 2029, amount: 240_000 },
+      ],
+      senderDeadCapBySeason: [
+        { season: 2028, amount: 33_333 },
+        { season: 2029, amount: 33_333 },
+      ],
+    });
+  });
+
+  it('conserves every remaining unit of signing-bonus proration', () => {
+    for (const logicalDate of ['2028-05-31', '2028-06-02']) {
+      const impact = tradeImpactAt(NFL_RULES, A, {
+        logicalDate,
+        leagueSeason: 2028,
+      });
+      expect(
+        impact.senderDeadCapBySeason.reduce((sum, row) => sum + row.amount, 0),
+      ).toBe(66_666);
+    }
+  });
+
+  it('falls back byte-for-byte to legacy impacts when the policy is omitted', () => {
+    expect(
+      releaseImpactAt(RULES, A, {
+        logicalDate: '2028-06-02',
+        leagueSeason: 2028,
+      }),
+    ).toEqual(releaseImpact(RULES, A, 2028));
+    expect(
+      tradeImpactAt(RULES, A, {
+        logicalDate: '2028-06-02',
+        leagueSeason: 2028,
+      }),
+    ).toEqual(tradeImpact(RULES, A, 2028));
   });
 });
 
