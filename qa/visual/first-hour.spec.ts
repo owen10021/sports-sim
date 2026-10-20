@@ -51,6 +51,22 @@ test('first-hour shell renders deterministically from onboarding through primary
   await openTab(page, 'Team', '/team');
   await stableShot(page, '05-team.png');
 
+  // Exercise one real player drill-down and one legacy football-operations route.
+  // These are high-risk recovery seams: roster -> person and new shell -> hidden Front Office.
+  await page.getByRole('button', { name: /overall.*age/i }).first().click();
+  await expect(page).toHaveURL(/\/team\/player\//);
+  await stableShot(page, '05b-player-profile.png');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/team(?:$|\?)/);
+  await page.getByText('Today', { exact: true }).last().click();
+  await expect(page).toHaveURL(/\/today(?:$|\?)/);
+
+  await page.getByText('Trade center', { exact: true }).click();
+  await expect(page).toHaveURL(/\/front-office\/trade(?:$|\?)/);
+  await stableShot(page, '05c-trade-workspace.png');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/today(?:$|\?)/);
+
   await openTab(page, 'League', '/league');
   await stableShot(page, '06-league.png');
 

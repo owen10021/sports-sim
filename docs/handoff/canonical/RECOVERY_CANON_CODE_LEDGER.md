@@ -1,6 +1,6 @@
 # Sport Sim Recovery — Canon vs Code Ledger
 
-**Audit date:** 2026-10-20  
+**Audit date:** 2026-10-20
 **Purpose:** single recovery ledger reconciling the canonical product/research intent with the current `package-g-implementation` codebase. This file is a recovery aid; it does not supersede approved constitutional architecture or package specs.
 
 ## Status vocabulary
@@ -105,3 +105,11 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Visual inspection also confirms the current R1 world is still too dark/placeholder-heavy (Northfield/Southport monograms, sparse identity, dashboard feel). These screenshots are regression evidence, not a claim that R1 art direction is accepted.
 
 - QA hardening receipt (2026-10-20): first-hour Playwright gate now rejects horizontal viewport overflow and browser page errors on every captured primary surface; global journey timeout raised to 90s after a real cold-start RED timeout on the overnight runner. Re-run passed 1/1 in 33.0s. Targeted presentation/visual contract suite also passed 90/90.
+
+## Recovery QA receipt - 2026-10-20 run 6
+
+- Expanded the deterministic visual journey beyond shell screenshots into two high-risk seams: Team roster -> real player profile and Today -> hidden Front Office Trade Center. The gate now captures nine surfaces total and applies the same viewport-overflow/page-error checks to both new surfaces.
+- The first RED run proved the original selector was hitting the QB filter rather than a roster row; the harness was corrected to use the player's accessible button label. A second RED exposed that browser history correctly returns profile -> Team, so the route proof now explicitly switches to Today before entering Trade Center. These failures improved the QA journey rather than being papered over.
+- Visual inspection found concrete unresolved product defects: the Trade Center still exposes raw role enums/internal IDs (`running_back | player-nf-01`), and the current player profile exposes OVR plus capability-derived numeric attributes.
+- **Stop condition:** the capability-derived `PackageFPlayerRating` WIP conflicts with the currently approved R1 contract (`no universal OVR/potential` and no hidden-truth reach-through) and changes Package F read-model hashes/golden identity. Do not commit or normalize that sim-core slice as R1 presentation work until the governing product/domain decision is explicitly reconciled. The QA evidence is preserved; no destructive revert was performed against the mixed WIP.
+- The raw Trade Center language belongs to R2 product recovery; R1 may preserve reachability but must not pretend that workspace is visually accepted.
