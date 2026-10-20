@@ -1,0 +1,125 @@
+import type {
+  AcquisitionDecisionView,
+  PublicContractFact,
+  PublicPlayerFact,
+} from './acquisitionView';
+import type { TransactionRulesV1 } from './economy';
+import type { EntityId } from './ids';
+import { rosterCapacity, type RosterStatus } from './roster';
+import type { FootballWorld } from './world';
+
+export type RosterComplianceStatus = {
+  readonly count: number;
+  readonly limit: number;
+  readonly excess: number;
+  readonly compliant: boolean;
+};
+
+export type RosterCompliance = {
+  readonly organizationId: EntityId;
+  readonly asOf: string;
+  readonly active: RosterComplianceStatus;
+  readonly reserve: RosterComplianceStatus;
+  readonly practice_squad: RosterComplianceStatus;
+  readonly compliant: boolean;
+};
+
+const complianceStatus = (
+  count: number,
+  limit: number,
+): RosterComplianceStatus => {
+  const excess = Math.max(0, count - limit);
+  return { count, limit, excess, compliant: excess === 0 };
+};
+
+export const rosterComplianceAt = (
+  world: Pick<FootballWorld, 'roster'>,
+  tx: TransactionRulesV1,
+  organizationId: EntityId,
+  date: string,
+): RosterCompliance => {
+  const capacity = rosterCapacity(world.roster, tx, organizationId, date);
+  const active = complianceStatus(capacity.active.count, capacity.active.limit);
+  const reserve = complianceStatus(
+    capacity.reserve.count,
+    capacity.reserve.limit,
+  );
+  const practiceSquad = complianceStatus(
+    capacity.practice_squad.count,
+    capacity.practice_squad.limit,
+  );
+  return {
+    organizationId,
+    asOf: date,
+    active,
+    reserve,
+    practice_squad: practiceSquad,
+    compliant: active.compliant && reserve.compliant && practiceSquad.compliant,
+  };
+};
+
+export type RosterCutdownCandidate = Pick<
+  PublicPlayerFact,
+  | 'playerId'
+  | 'primaryRole'
+  | 'birthDate'
+  | 'holderOrganizationId'
+  | 'rosterStatus'
+>;
+
+export type RosterCutdownDecisionInput = {
+  readonly organizationId: EntityId;
+  readonly asOf: string;
+  readonly rosterAuthority: readonly string[];
+  readonly compliance: Readonly<Record<RosterStatus, RosterComplianceStatus>>;
+  readonly capBySeason: AcquisitionDecisionView['own']['capBySeason'];
+  readonly contracts: readonly PublicContractFact[];
+  readonly plans: AcquisitionDecisionView['plans'];
+  readonly knowledge: AcquisitionDecisionView['knowledge'];
+  readonly candidates: readonly RosterCutdownCandidate[];
+};
+
+const byText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+/**
+ * Creates the information available to any user/CPU cutdown policy. The input is already an
+ * organization-legitimate view, so latent capabilities and rival private state are impossible
+ * to consult here. This function ranks nobody; policy belongs above this neutral boundary.
+ */
+export const buildRosterCutdownDecisionInput = (
+  view: AcquisitionDecisionView,
+): RosterCutdownDecisionInput => {
+  const one = (status: RosterStatus): RosterComplianceStatus => {
+    const capacity = view.own.capacity[status];
+    return complianceStatus(capacity.count, capacity.limit);
+  };
+  return {
+    organizationId: view.organizationId,
+    asOf: view.asOf,
+    rosterAuthority: view.authority.roster,
+    compliance: {
+      active: one('active'),
+      reserve: one('reserve'),
+      practice_squad: one('practice_squad'),
+    },
+    capBySeason: view.own.capBySeason,
+    contracts: view.publicContext.contracts.filter(
+      (contract) => contract.organizationId === view.organizationId,
+    ),
+    plans: view.plans,
+    knowledge: view.knowledge,
+    candidates: view.own.roster
+      .filter(
+        (player): player is PublicPlayerFact & { rosterStatus: RosterStatus } =>
+          player.rosterStatus !== null,
+      )
+      .map((player) => ({
+        playerId: player.playerId,
+        primaryRole: player.primaryRole,
+        birthDate: player.birthDate,
+        holderOrganizationId: player.holderOrganizationId,
+        rosterStatus: player.rosterStatus,
+      }))
+      .sort((a, b) => byText(a.playerId, b.playerId)),
+  };
+};
