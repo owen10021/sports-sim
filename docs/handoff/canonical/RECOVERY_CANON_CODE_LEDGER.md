@@ -1,15 +1,15 @@
-# Sport Sim Recovery — Canon vs Code Ledger
+# Sport Sim Recovery â€” Canon vs Code Ledger
 
 **Audit date:** 2026-10-20
 **Purpose:** single recovery ledger reconciling the canonical product/research intent with the current `package-g-implementation` codebase. This file is a recovery aid; it does not supersede approved constitutional architecture or package specs.
 
 ## Status vocabulary
 
-- **BUILT** — authoritative implementation exists and is covered by tests/receipts.
-- **PARTIAL** — meaningful implementation exists, but the canonical experience or fidelity is incomplete.
-- **UI-ONLY** — truthful presentation exists without the later authoritative domain promised by canon.
-- **MISSING** — canonical requirement is not authoritatively implemented.
-- **SUPERSEDED** — prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
+- **BUILT** â€” authoritative implementation exists and is covered by tests/receipts.
+- **PARTIAL** â€” meaningful implementation exists, but the canonical experience or fidelity is incomplete.
+- **UI-ONLY** â€” truthful presentation exists without the later authoritative domain promised by canon.
+- **MISSING** â€” canonical requirement is not authoritatively implemented.
+- **SUPERSEDED** â€” prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
 
 ## Non-negotiable recovery rule
 
@@ -38,7 +38,7 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | GM firing / unemployment / interviews / job offers | MISSING | no authoritative career job-market lifecycle | R3 |
 | Career professional network / continuity | MISSING/PARTIAL | history/directory facts exist; career RPG network semantics do not | R3 |
 | Play-level football engine | BUILT foundation | game resolver, play resolver, football stats/actions/injuries/rules | Preserve / G |
-| Resumable live game authority | PARTIAL | Package G tasks 1–2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
+| Resumable live game authority | PARTIAL | Package G tasks 1â€“2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
 | GameCast/postgame/Sunday Proof | PARTIAL | Package F read models and parity exist; presentation requires visual recovery | R1 + G |
 | Today / GM desk | PARTIAL WIP | current uncommitted R1 Today model/screen exists; not yet accepted/committed | R1 |
 | Team roster | PARTIAL WIP | current uncommitted performance/presentation recovery exists | R1 |
@@ -55,26 +55,26 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | Endogenous tactical/meta adaptation | MISSING | not found as canonical league-level adaptive ecology | R4 |
 | Long-save awards/Hall/legacy | PARTIAL/MISSING | history/records substrate exists; canonical long-save experience incomplete | R4 |
 | Visual world/club identity | PARTIAL WIP | R1 components/theme and visual recovery spec exist; still mixed/unaccepted | R1 |
-| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390×844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
+| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390Ã—844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
 | Physical iPhone acceptance | SUPERSEDED | Package F walkthrough is defect evidence; R1 acceptance must restart | R1 Task 11 |
 
 ## Scope fence
 
-### R1 — Product shell + first-hour identity
+### R1 â€” Product shell + first-hour identity
 
 Authorized recovery plan: `docs/superpowers/plans/2026-10-19-sport-sim-recovery-r1-implementation-plan.md`.
 
 R1 may recover visual language, Today/Team/League/Career shell, onboarding, roster performance, roster/player presentation, truthful Career shell, Front Office reachability and player-facing language. R1 **must not** fabricate owner pressure, reputation, conversations, promises, job offers, agent personalities or generated-league features.
 
-### R2 — Workbench + football-operations product
+### R2 â€” Workbench + football-operations product
 
 Owns Saved/search/notes/alerts/reminders and redesign of scouting/draft/contracts/free-agency/trade/staff/organization plus grounded league pulse. Existing authoritative primitives should be reused rather than replaced.
 
-### R3 — Career & people simulation
+### R3 â€” Career & people simulation
 
 Requires its own approved domain design before code. It owns personality, persistent-agent semantics, structured conversations, explicit promises, richer multidimensional relationships, owner mandate/reviews, GM firing/unemployment/interviews/offers and professional-network continuity.
 
-### R4 — Living league / authenticity / generated universe
+### R4 â€” Living league / authenticity / generated universe
 
 Owns 32-club calibration, dated reference snapshots/provenance, generated universe modes, staff/player career ecology, league tactical adaptation, long-horizon stress and legacy depth. NFL-authentic rules/data fidelity is a simulation/content target; presentation identity remains replaceable/rights-safe.
 
@@ -82,9 +82,9 @@ Owns 32-club calibration, dated reference snapshots/provenance, generated univer
 
 The current worktree is intentionally **not clean** and contains a large R1/visual-recovery work-in-progress spanning mobile routes/components/tests plus a small sim-core Package-F rating/model migration. Do not blanket-reset, auto-format the entire repository, or commit all modified files as one unit. Stabilize by plan task and prove each slice before committing.
 
-## Visual QA gap
+## Visual QA status
 
-The current stack has Expo Web support (`react-dom`, `react-native-web`) but no Playwright or screenshot-regression dependency/script. A safe next infrastructure package is a deterministic fixture-driven web render harness that captures iPhone-sized screenshots and compares approved baselines. It must be additive, presentation-only, and must not replace physical-iPhone acceptance for native performance, safe areas, typography, gestures or accessibility.
+The recovery stack now has Playwright screenshot regression over the real Expo Web product path at a 390x844 iPhone-class viewport. The deterministic journey covers onboarding, Today, Team, a real player profile, a hidden Front Office trade route, League and Career, and rejects horizontal overflow plus browser page errors. These browser baselines are regression evidence, not art-direction approval, and they do not replace physical-iPhone acceptance for native performance, safe areas, typography, gestures or accessibility.
 
 ## Audit conclusion
 
@@ -98,7 +98,7 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 
 ## Recovery infrastructure receipt - 2026-10-20 run 3
 
-- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390×844 iPhone-class viewport.
+- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390Ã—844 iPhone-class viewport.
 - Browser QA uses the same authoritative ProductSession/kernel with in-memory persistence only on web; iOS remains on SQLite. This prevents browser-only persistence limitations from creating a second simulation path.
 - Captured and visually inspected approved baselines for Welcome, guidance, club selection, Today, Team, League and Career. The harness now catches clipping/layout drift before physical-device review.
 - Verification: visual suite 1/1 green, seven screenshot baselines generated/inspected with the first four stable on immediate rerun; mobile TypeScript checks green; targeted diff check clean.
@@ -113,3 +113,10 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Visual inspection found concrete unresolved product defects: the Trade Center still exposes raw role enums/internal IDs (`running_back | player-nf-01`), and the current player profile exposes OVR plus capability-derived numeric attributes.
 - **Stop condition:** the capability-derived `PackageFPlayerRating` WIP conflicts with the currently approved R1 contract (`no universal OVR/potential` and no hidden-truth reach-through) and changes Package F read-model hashes/golden identity. Do not commit or normalize that sim-core slice as R1 presentation work until the governing product/domain decision is explicitly reconciled. The QA evidence is preserved; no destructive revert was performed against the mixed WIP.
 - The raw Trade Center language belongs to R2 product recovery; R1 may preserve reachability but must not pretend that workspace is visually accepted.
+
+## Recovery reconciliation receipt - 2026-10-20 run 7
+
+- Rechecked the mixed sim-core Package F rating migration against the approved R1 contract. It deliberately derives own-roster OVR/attributes from hidden capability truth, changes roster/player-profile read-model hashes, and advances the Package F golden from v2 to v3. That is a real domain-policy change, not presentation-only R1 work.
+- The migration remains uncommitted and quarantined by policy. R1 Task 9 still requires authoritative Package F fingerprints/read-model hashes to remain unchanged by presentation recovery, so the v3 golden must not be normalized merely to make the mixed tree green.
+- The untracked `2026-10-19-sport-sim-authenticity-universe-conversations-design.md` remains explicitly marked "written design for user review; implementation is not authorized." Its R3/R4 ideas may inform planning, but they are not promoted to canonical implementation authority by this recovery run.
+- Updated the stale Visual QA section in this ledger: Playwright capture is now implemented and verified; physical-iPhone acceptance remains the outstanding native gate.
