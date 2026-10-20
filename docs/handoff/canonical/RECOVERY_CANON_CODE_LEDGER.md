@@ -89,3 +89,9 @@ The current stack has Expo Web support (`react-dom`, `react-native-web`) but no 
 ## Audit conclusion
 
 The canonical vision was not missing. The codebase has a substantial trustworthy simulation foundation, but the product layer exposed too little of it, while major career/people and living-league systems were intentionally deferred or never implemented. Recovery should therefore preserve the engine, finish R1 cleanly, then implement R2/R3/R4 as explicit packages rather than pretending those systems already exist.
+## Recovery infrastructure receipt - 2026-10-20 run 2
+
+- Installed @playwright/test as a root development dependency and installed Playwright Chromium/FFmpeg/Winldd on the authorized Windows host.
+- This establishes the browser-capture dependency required by the planned deterministic Expo Web visual-QA harness; fixture routes, screenshot specs, baseline policy and CI wiring remain to be added as a separate reviewable slice.
+- No simulation authority or product behavior was changed by this infrastructure install.
+- Existing mixed R1 WIP remains intentionally uncommitted as a whole; do not blanket-commit it.
