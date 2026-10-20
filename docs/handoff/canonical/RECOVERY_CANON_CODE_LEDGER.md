@@ -55,7 +55,7 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | Endogenous tactical/meta adaptation | MISSING | not found as canonical league-level adaptive ecology | R4 |
 | Long-save awards/Hall/legacy | PARTIAL/MISSING | history/records substrate exists; canonical long-save experience incomplete | R4 |
 | Visual world/club identity | PARTIAL WIP | R1 components/theme and visual recovery spec exist; still mixed/unaccepted | R1 |
-| Visual QA automation | MISSING | no Playwright/screenshot regression harness in dependencies/scripts | Recovery infrastructure |
+| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390×844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
 | Physical iPhone acceptance | SUPERSEDED | Package F walkthrough is defect evidence; R1 acceptance must restart | R1 Task 11 |
 
 ## Scope fence
@@ -95,3 +95,11 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - This establishes the browser-capture dependency required by the planned deterministic Expo Web visual-QA harness; fixture routes, screenshot specs, baseline policy and CI wiring remain to be added as a separate reviewable slice.
 - No simulation authority or product behavior was changed by this infrastructure install.
 - Existing mixed R1 WIP remains intentionally uncommitted as a whole; do not blanket-commit it.
+
+## Recovery infrastructure receipt - 2026-10-20 run 3
+
+- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390×844 iPhone-class viewport.
+- Browser QA uses the same authoritative ProductSession/kernel with in-memory persistence only on web; iOS remains on SQLite. This prevents browser-only persistence limitations from creating a second simulation path.
+- Captured and visually inspected approved baselines for Welcome, guidance, club selection, Today, Team, League and Career. The harness now catches clipping/layout drift before physical-device review.
+- Verification: visual suite 1/1 green, seven screenshot baselines generated/inspected with the first four stable on immediate rerun; mobile TypeScript checks green; targeted diff check clean.
+- Visual inspection also confirms the current R1 world is still too dark/placeholder-heavy (Northfield/Southport monograms, sparse identity, dashboard feel). These screenshots are regression evidence, not a claim that R1 art direction is accepted.

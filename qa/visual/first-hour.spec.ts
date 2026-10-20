@@ -1,0 +1,49 @@
+import { expect, test } from '@playwright/test';
+
+async function stableShot(page: import('@playwright/test').Page, name: string) {
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot(name, { fullPage: true });
+}
+
+async function openTab(
+  page: import('@playwright/test').Page,
+  label: 'Team' | 'League' | 'Career',
+  path: string,
+) {
+  await page.getByText(label, { exact: true }).last().click();
+  await expect(page).toHaveURL(new RegExp(`${path}(?:$|\\?)`));
+}
+
+test('first-hour shell renders deterministically from onboarding through primary workspaces', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60_000 });
+
+  const skipSting = page.getByRole('button', { name: /Islaria presents/ });
+  await expect(skipSting).toBeVisible({ timeout: 15_000 });
+  await skipSting.click();
+  await expect(page.getByText('Take the job')).toBeVisible({ timeout: 15_000 });
+  await stableShot(page, '01-welcome.png');
+
+  await page.getByText('Set up my office').click();
+  await expect(page.getByText('How much help?')).toBeVisible();
+  await stableShot(page, '02-guidance.png');
+
+  await page.getByText('Choose a club').click();
+  await expect(page.getByText('Choose your club')).toBeVisible();
+  await stableShot(page, '03-club-selection.png');
+
+  const takeOver = page.getByText(/^Take over /);
+  await expect(takeOver).toBeVisible();
+  await takeOver.click();
+
+  await expect(page).toHaveURL(/\/today(?:$|\?)/, { timeout: 30_000 });
+  await stableShot(page, '04-today.png');
+
+  await openTab(page, 'Team', '/team');
+  await stableShot(page, '05-team.png');
+
+  await openTab(page, 'League', '/league');
+  await stableShot(page, '06-league.png');
+
+  await openTab(page, 'Career', '/career');
+  await stableShot(page, '07-career.png');
+});

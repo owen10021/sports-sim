@@ -33,7 +33,10 @@
     "hermes:package-e:check": "node scripts/hermes-golden.mjs --scenario package-e",
     "golden:package-f:check": "tsx packages/headless/src/bin.ts package-f-golden",
     "golden:package-f:write": "tsx packages/headless/src/bin.ts package-f-golden --write",
-    "hermes:package-f:check": "node scripts/hermes-golden.mjs --scenario package-f"
+    "hermes:package-f:check": "node scripts/hermes-golden.mjs --scenario package-f",
+    "qa:web": "npm run start --workspace apps/mobile -- --web --port 8090",
+    "qa:visual": "playwright test",
+    "qa:visual:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
     "@babel/core": "7.29.7",

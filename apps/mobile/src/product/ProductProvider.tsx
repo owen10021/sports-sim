@@ -29,6 +29,7 @@ import type {
   RosterStatusAction,
   TradePackageV1,
 } from '@sport-sim/sim-core';
+import { MemoryCareerStore } from '@sport-sim/sim-core';
 import {
   createContext,
   useCallback,
@@ -39,13 +40,14 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 import type { DiagnosticLine } from '../diagnostics/careerDiagnostics';
 import { CareerLifecycle, type CareerView } from '../lifecycle/careerLifecycle';
 import { ExpoSqliteDatabase } from '../persistence/expoSqliteDatabase';
 import { SqliteCareerStore } from '../persistence/sqliteCareerStore';
 import { platformIdSource } from '../platform/idSource';
 import {
+  MemoryProductPreferencesStore,
   ProductPreferencesService,
   type GuidanceMode,
   type ProductPreferencesPatch,
@@ -206,16 +208,23 @@ const safely = <T,>(read: () => T | null): T | null => {
 };
 
 const openSession = async (): Promise<ProductSession> => {
-  const db = await ExpoSqliteDatabase.open(PACKAGE_F_PRODUCT_DATABASE);
+  // Web exists only as a deterministic visual-QA target. Keep device persistence on SQLite,
+  // while browser captures use the same authoritative kernel through in-memory stores.
+  const db =
+    Platform.OS === 'web'
+      ? null
+      : await ExpoSqliteDatabase.open(PACKAGE_F_PRODUCT_DATABASE);
   const session = new ProductSession({
     lifecycle: new CareerLifecycle({
-      store: new SqliteCareerStore(db),
+      store: db === null ? new MemoryCareerStore() : new SqliteCareerStore(db),
       ruleset: PACKAGE_F_CAREER_RULESET,
       seed: PACKAGE_F_CAREER_SEED,
       idSource: platformIdSource,
     }),
     preferences: new ProductPreferencesService(
-      new SqliteProductPreferencesStore(db),
+      db === null
+        ? new MemoryProductPreferencesStore()
+        : new SqliteProductPreferencesStore(db),
     ),
     ruleset: PACKAGE_F_CAREER_RULESET,
     seed: PACKAGE_F_CAREER_SEED,
