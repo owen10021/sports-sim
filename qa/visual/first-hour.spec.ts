@@ -2,6 +2,14 @@ import { expect, test } from '@playwright/test';
 
 async function stableShot(page: import('@playwright/test').Page, name: string) {
   await page.evaluate(() => document.fonts.ready);
+  const overflow = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+  }));
+  expect(
+    overflow.document,
+    `${name} must not horizontally overflow the iPhone viewport`,
+  ).toBeLessThanOrEqual(overflow.viewport);
   await expect(page).toHaveScreenshot(name, { fullPage: true });
 }
 
@@ -15,6 +23,8 @@ async function openTab(
 }
 
 test('first-hour shell renders deterministically from onboarding through primary workspaces', async ({ page }) => {
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60_000 });
 
   const skipSting = page.getByRole('button', { name: /Islaria presents/ });
@@ -46,4 +56,5 @@ test('first-hour shell renders deterministically from onboarding through primary
 
   await openTab(page, 'Career', '/career');
   await stableShot(page, '07-career.png');
+  expect(pageErrors, 'first-hour journey must not raise browser page errors').toEqual([]);
 });

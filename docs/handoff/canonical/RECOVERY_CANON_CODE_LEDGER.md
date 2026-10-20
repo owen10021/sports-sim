@@ -103,3 +103,5 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Captured and visually inspected approved baselines for Welcome, guidance, club selection, Today, Team, League and Career. The harness now catches clipping/layout drift before physical-device review.
 - Verification: visual suite 1/1 green, seven screenshot baselines generated/inspected with the first four stable on immediate rerun; mobile TypeScript checks green; targeted diff check clean.
 - Visual inspection also confirms the current R1 world is still too dark/placeholder-heavy (Northfield/Southport monograms, sparse identity, dashboard feel). These screenshots are regression evidence, not a claim that R1 art direction is accepted.
+
+- QA hardening receipt (2026-10-20): first-hour Playwright gate now rejects horizontal viewport overflow and browser page errors on every captured primary surface; global journey timeout raised to 90s after a real cold-start RED timeout on the overnight runner. Re-run passed 1/1 in 33.0s. Targeted presentation/visual contract suite also passed 90/90.
