@@ -185,6 +185,21 @@ describe('dated roster transaction description adapter', () => {
       ],
     });
   });
+  it('normalizes the observed off-waives typo without swallowing source-team prose into player names', () => {
+    expect(
+      parseRosterTransactionClause(
+        'Claimed WR Colton Dowell off waives from San Francisco and TE Lance Mason off waivers from Seattle',
+      ),
+    ).toMatchObject({
+      action: 'claim',
+      participants: [
+        { displayName: 'Colton Dowell', position: 'WR' },
+        { displayName: 'Lance Mason', position: 'TE' },
+      ],
+      before: null,
+      after: { club: 'source_team', status: 'active' },
+    });
+  });
   it('fails closed on unsupported wording instead of inventing roster semantics', () => {
     expect(
       parseRosterTransactionClause(

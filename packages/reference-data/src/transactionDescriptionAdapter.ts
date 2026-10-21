@@ -272,15 +272,18 @@ export const parseRosterTransactionClause = (
   }
 
   if (verb === 'claimed') {
-    const claimPattern = /\s+off waivers from .+$/i;
-    if (!claimPattern.test(body)) {
+    const claimSourcePhrase = new RegExp(
+      `\\s+off waive(?:rs|s) from .+?(?=\\s+and\\s+${POSITION_PATTERN}\\s+|$)`,
+      'gi',
+    );
+    if (!/\s+off waive(?:rs|s) from /i.test(body)) {
       return {
         kind: 'unsupported',
         rawClause,
         reason: 'unsupported_transaction_language',
       };
     }
-    body = body.replace(claimPattern, '').trim();
+    body = body.replace(claimSourcePhrase, '').trim();
     return membershipChange(rawClause, 'claim', body, null, {
       club: 'source_team',
       status: 'active',
