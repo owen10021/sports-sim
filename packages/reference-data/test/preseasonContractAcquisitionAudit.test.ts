@@ -193,4 +193,46 @@ describe('preseason contract acquisition audit', () => {
       ]),
     ).toThrow(/duplicate.*player/i);
   });
+
+  it('treats source-null non-applicable bonus and guarantee fields as complete when cap/cash economics are present', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({
+        seasonEconomics: [
+          row(2026, {
+            proratedBonus: null,
+            optionBonus: null,
+            rosterBonus: null,
+            guaranteedSalary: null,
+            workoutBonus: null,
+            perGameRosterBonus: null,
+            otherBonus: null,
+          }),
+        ],
+      }),
+    );
+    expect(result.status).toBe('ready');
+    expect(result.reasons).toEqual([]);
+  });
+
+  it('ignores pre-2026 and other-club historical economics when classifying the cutoff contract', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({
+        seasonEconomics: [
+          row(2024, {
+            team: 'Lions',
+            proratedBonus: 900_000,
+            workoutBonus: 50_000,
+          }),
+          row(2026),
+          row(2027, {
+            team: 'Packers',
+            optionBonus: 2_000_000,
+            guaranteedSalary: 3_000_000,
+          }),
+        ],
+      }),
+    );
+    expect(result.status).toBe('ready');
+    expect(result.reasons).toEqual([]);
+  });
 });

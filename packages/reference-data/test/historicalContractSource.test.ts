@@ -123,6 +123,78 @@ describe('historical OTC contract source normalization', () => {
     ]);
   });
 
+  it('preserves a source-null practice-contract term instead of inventing years', () => {
+    const source = table(
+      [
+        'team',
+        'contract_type',
+        'status',
+        'year_signed',
+        'yrs',
+        'total',
+        'apy',
+        'guarantees',
+        'amount_earned',
+        'percent_earned',
+        'effective_apy',
+      ],
+      [
+        [
+          'Vikings',
+          'Practice',
+          'Expired',
+          2017,
+          null,
+          0.1224,
+          0.1224,
+          0,
+          0.0216,
+          0.176,
+          0.0216,
+        ],
+      ],
+    );
+
+    expect(normalizeHistoricalContractHistory(source)).toEqual([
+      expect.objectContaining({
+        team: 'Vikings',
+        contractType: 'Practice',
+        status: 'Expired',
+        signedSeason: 2017,
+        years: null,
+      }),
+    ]);
+  });
+
+  it('preserves a source-empty contract type as unknown instead of guessing a category', () => {
+    const source = table(
+      [
+        'team',
+        'contract_type',
+        'status',
+        'year_signed',
+        'yrs',
+        'total',
+        'apy',
+        'guarantees',
+        'amount_earned',
+        'percent_earned',
+        'effective_apy',
+      ],
+      [['Texans', '', 'Elevated', 2020, 1, 0.170282, 0.170282, 0, 0, 0, 0]],
+    );
+
+    expect(normalizeHistoricalContractHistory(source)).toEqual([
+      expect.objectContaining({
+        team: 'Texans',
+        contractType: null,
+        status: 'Elevated',
+        signedSeason: 2020,
+        years: 1,
+      }),
+    ]);
+  });
+
   it('is byte-stable across cloned source tables', () => {
     const source = table(
       ['year', 'team', 'base_salary', 'cap_number'],

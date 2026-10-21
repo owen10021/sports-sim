@@ -1,4 +1,4 @@
-import type { HistoricalSeasonEconomics } from './historicalContractSource';
+﻿import type { HistoricalSeasonEconomics } from './historicalContractSource';
 
 export type PreseasonContractAcquisitionCandidate = {
   readonly referencePlayerId: string;
@@ -101,12 +101,11 @@ const nonZero = (value: number | null): boolean =>
   value !== null && value !== 0;
 
 const currentEconomicsComplete = (row: HistoricalSeasonEconomics): boolean =>
-  row.baseSalary !== null &&
-  row.proratedBonus !== null &&
-  row.rosterBonus !== null &&
-  row.guaranteedSalary !== null &&
-  row.capNumber !== null &&
-  row.cashPaid !== null;
+  // OTC/nflverse carries non-applicable bonus/guarantee cells as NA/null while
+  // still providing the authoritative base, cap and cash economics for the year.
+  // Preserve those nulls as provenance; only absence of the material season totals
+  // makes the source row incomplete.
+  row.baseSalary !== null && row.capNumber !== null && row.cashPaid !== null;
 
 export const auditPreseasonContractAcquisition = (
   candidate: PreseasonContractAcquisitionCandidate,
@@ -155,30 +154,34 @@ export const auditPreseasonContractAcquisition = (
     };
   }
 
+  const relevantEconomics = candidate.seasonEconomics.filter(
+    (row) =>
+      row.season >= 2026 &&
+      teamMatchesClub(row.team, candidate.referenceClubId),
+  );
+
   const capabilityCodes: PreseasonContractAcquisitionReasonCode[] = [];
   if (
-    candidate.seasonEconomics.some(
+    relevantEconomics.some(
       (row) => row.season > 2026 && nonZero(row.guaranteedSalary),
     )
   ) {
     capabilityCodes.push('future_guarantee_present');
   }
-  if (candidate.seasonEconomics.some((row) => nonZero(row.proratedBonus))) {
+  if (relevantEconomics.some((row) => nonZero(row.proratedBonus))) {
     capabilityCodes.push('legacy_proration_present');
   }
-  if (candidate.seasonEconomics.some((row) => nonZero(row.optionBonus))) {
+  if (relevantEconomics.some((row) => nonZero(row.optionBonus))) {
     capabilityCodes.push('option_bonus_present');
   }
-  if (candidate.seasonEconomics.some((row) => nonZero(row.otherBonus))) {
+  if (relevantEconomics.some((row) => nonZero(row.otherBonus))) {
     capabilityCodes.push('other_bonus_present');
   }
-  if (
-    candidate.seasonEconomics.some((row) => nonZero(row.perGameRosterBonus))
-  ) {
+  if (relevantEconomics.some((row) => nonZero(row.perGameRosterBonus))) {
     capabilityCodes.push('per_game_roster_bonus_present');
   }
   if (
-    candidate.seasonEconomics.some(
+    relevantEconomics.some(
       (row) =>
         row.season > 2026 &&
         nonZero(row.baseSalary) &&
@@ -188,7 +191,7 @@ export const auditPreseasonContractAcquisition = (
   ) {
     capabilityCodes.push('void_year_economics_present');
   }
-  if (candidate.seasonEconomics.some((row) => nonZero(row.workoutBonus))) {
+  if (relevantEconomics.some((row) => nonZero(row.workoutBonus))) {
     capabilityCodes.push('workout_bonus_present');
   }
 

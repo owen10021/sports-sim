@@ -20,10 +20,10 @@ export type HistoricalSeasonEconomics = {
 
 export type HistoricalContractSummary = {
   readonly team: string;
-  readonly contractType: string;
+  readonly contractType: string | null;
   readonly status: string;
   readonly signedSeason: number;
-  readonly years: number;
+  readonly years: number | null;
   readonly totalValue: number | null;
   readonly averagePerYear: number | null;
   readonly guarantees: number | null;
@@ -67,6 +67,16 @@ const stringField = (row: SourceRow, name: string): string => {
   return value.trim();
 };
 
+const nullableStringField = (row: SourceRow, name: string): string | null => {
+  const value = row[name];
+  if (value === null || value === undefined) return null;
+  if (typeof value !== 'string') {
+    throw new TypeError(`${name} must be a string or null`);
+  }
+  const trimmed = value.trim();
+  return trimmed.length === 0 ? null : trimmed;
+};
+
 const integerField = (row: SourceRow, name: string): number => {
   const value = row[name];
   const parsed =
@@ -79,6 +89,12 @@ const integerField = (row: SourceRow, name: string): number => {
     throw new TypeError(`${name} must be a non-negative integer`);
   }
   return parsed;
+};
+
+const nullableIntegerField = (row: SourceRow, name: string): number | null => {
+  if (!(name in row) || row[name] === null || row[name] === undefined)
+    return null;
+  return integerField(row, name);
 };
 
 const moneyField = (row: SourceRow, name: string): number | null => {
@@ -158,10 +174,10 @@ export const normalizeHistoricalContractHistory = (
     if (isAllNull(row)) continue;
     normalized.push({
       team: stringField(row, 'team'),
-      contractType: stringField(row, 'contract_type'),
+      contractType: nullableStringField(row, 'contract_type'),
       status: stringField(row, 'status'),
       signedSeason: integerField(row, 'year_signed'),
-      years: integerField(row, 'yrs'),
+      years: nullableIntegerField(row, 'yrs'),
       totalValue: moneyField(row, 'total'),
       averagePerYear: moneyField(row, 'apy'),
       guarantees: moneyField(row, 'guarantees'),
