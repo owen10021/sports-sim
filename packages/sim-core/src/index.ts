@@ -68,6 +68,7 @@ export * from './packageBGoldenExpected';
 export * from './transactionCommit';
 export * from './rosterCommands';
 export * from './contractMath';
+export * from './nflCapAccounting';
 export * from './packageCWorldSeed';
 export * from './contractCommands';
 export * from './contractLifecycle';
