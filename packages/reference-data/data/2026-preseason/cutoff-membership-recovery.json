@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "purpose": "resolve explicitly proven stale membership states in the Aug. 15 player-universe anchor; never a general override layer",
+  "sources": [
+    {
+      "sourceId": "espn-transactions-2026-01-01-to-08-05",
+      "kind": "transaction_ledger",
+      "locator": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/transactions",
+      "coverage": {
+        "startDate": "2026-01-01",
+        "endDate": "2026-08-05"
+      },
+      "recordCount": 1039,
+      "sha256": "e00e5efb4a30bc904be71a4aece0837741f0d99692fa9c9da6b7f5c9ee7f86f7"
+    },
+    {
+      "sourceId": "ravens-transactions-2026",
+      "kind": "official_club",
+      "locator": "https://www.baltimoreravens.com/team/transactions/index-app"
+    },
+    {
+      "sourceId": "texans-transactions-2026-08-03",
+      "kind": "official_club",
+      "locator": "https://www.houstontexans.com/news/houston-texans-transactions-8-3-2026"
+    },
+    {
+      "sourceId": "dolphins-transactions-2026-06-15",
+      "kind": "official_club",
+      "locator": "https://www.miamidolphins.com/news/dolphins-make-roster-moves-x0830"
+    },
+    {
+      "sourceId": "nfl-waivers-2026-06",
+      "kind": "official_league",
+      "locator": "https://www.nfl.com/transactions/league/waivers/2026/6"
+    },
+    {
+      "sourceId": "falcons-ilb-preview-2026-07-10",
+      "kind": "official_club",
+      "locator": "https://www.atlantafalcons.com/news/falcons-2026-training-camp-preview-inside-linebackers"
+    },
+    {
+      "sourceId": "commanders-udfa-2026-05-07",
+      "kind": "official_club",
+      "locator": "https://www.commanders.com/news/commanders-undrafted-free-agent-signings-2026"
+    },
+    {
+      "sourceId": "falcons-udfa-2026-05-07",
+      "kind": "official_club",
+      "locator": "https://www.atlantafalcons.com/news/agree-to-terms-14-undrafted-free-agents"
+    }
+  ],
+  "recoveries": [
+    {
+      "referencePlayerId": "gsis:00-0031921",
+      "displayName": "Kendall Lamm",
+      "position": "OT",
+      "membership": {
+        "clubId": "nfl-bal",
+        "status": "active"
+      },
+      "method": "official_club_event",
+      "evidenceSourceIds": ["ravens-transactions-2026"],
+      "evidenceDate": "2026-08-05",
+      "rationale": "Baltimore transaction register records Kendall Lamm signed by the cutoff.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0033455",
+      "displayName": "Anthony Firkser",
+      "position": "TE",
+      "membership": {
+        "clubId": "nfl-det",
+        "status": "reserve"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-04",
+      "transactionRecordId": "espn:db3e9e464b873a0690fec02d",
+      "transactionParticipant": {
+        "displayName": "Anthony Firkser",
+        "position": "TE"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Placed TE Anthony Firkser on injured reserve",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0035646",
+      "displayName": "Sione Takitaki",
+      "position": "LB",
+      "membership": {
+        "clubId": "nfl-hou",
+        "status": "active"
+      },
+      "method": "official_club_event",
+      "evidenceSourceIds": ["texans-transactions-2026-08-03"],
+      "evidenceDate": "2026-08-03",
+      "rationale": "Houston officially signed Sione Takitaki on Aug. 3; the complete pre-cutoff ledger contains no later membership change.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0036510",
+      "displayName": "Kenny Yeboah",
+      "position": "TE",
+      "membership": {
+        "clubId": "nfl-ari",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-06-11",
+      "transactionRecordId": "espn:bf23625ba612a4fa3f5dfbb3",
+      "transactionParticipant": {
+        "displayName": "Kenny Yeboah",
+        "position": "TE"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed TE Kenny Yeboah to a contract",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0036839",
+      "displayName": "Kion Smith",
+      "position": "OL",
+      "membership": null,
+      "method": "official_club_event",
+      "evidenceSourceIds": ["dolphins-transactions-2026-06-15"],
+      "evidenceDate": "2026-06-15",
+      "rationale": "Miami officially released Kion Smith on Jun. 15; the complete pre-cutoff ledger contains no later membership change.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0036850",
+      "displayName": "Cameron Sample",
+      "position": "DL",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-05",
+      "transactionRecordId": "espn:5285ab9c42efe7037574472e",
+      "transactionParticipant": {
+        "displayName": "Cameron Sample",
+        "position": "DE"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Released DT Kevin Givens and DE Cameron Sample",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038105",
+      "displayName": "Damarri Mathis",
+      "position": "DB",
+      "membership": {
+        "clubId": "nfl-cle",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-21",
+      "transactionRecordId": "espn:cf10cae87e18c05216483b31",
+      "transactionParticipant": {
+        "displayName": "Damarri Mathis",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed CB Damarri Mathis to a contract",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038401",
+      "displayName": "Jarrick Bernard-Converse",
+      "position": "DB",
+      "membership": {
+        "clubId": "nfl-nyg",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-01-03",
+      "transactionRecordId": "espn:99835db3bed548bfe5cbfb45",
+      "transactionParticipant": {
+        "displayName": "Jarrick Bernard-Converse",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed CB Jarrick Bernard-Converse, WR Xavier Gipson, and RB Dante Miller to the active roster",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038581",
+      "displayName": "KJ Henry",
+      "position": "DL",
+      "membership": {
+        "clubId": "nfl-pit",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-01-14",
+      "transactionRecordId": "espn:3d5754d2e061e4f2710761c0",
+      "transactionParticipant": {
+        "displayName": "K.J. Henry",
+        "position": "DE"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed LS Cal Adomitis, DT Kyler Baugh, WRs Cole Burgess, Max Hurleman and John Rhys Plumlee, DEs Anthony Goodlow and K.J. Henry, DBs Daequan Hardy and Jack Henderson, G Steven Jones, RB Lew Nichols, OLB Julius Welschoff and OL Aiden Williams to reserve/futures contracts",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038795",
+      "displayName": "PJ Mustipher",
+      "position": "DL",
+      "membership": {
+        "clubId": "nfl-ari",
+        "status": "reserve"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-01",
+      "transactionRecordId": "espn:c64dd4e6a687938b1a2d90e5",
+      "transactionParticipant": {
+        "displayName": "P.J. Mustipher",
+        "position": "DL"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Placed DL P.J. Mustipher on injured reserve",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038801",
+      "displayName": "Andre Carter II",
+      "position": "LB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-29",
+      "transactionRecordId": "espn:fdb5f68f14739dea22a7216f",
+      "transactionParticipant": {
+        "displayName": "Andre Carter",
+        "position": "OLB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Released OLB Andre Carter and TE Anthony Firkser",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0038853",
+      "displayName": "Otis Reese",
+      "position": "LB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-31",
+      "transactionRecordId": "espn:7aaa01b05bcc34eee10721e9",
+      "transactionParticipant": {
+        "displayName": "Otis Reese",
+        "position": "LB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Released LB Otis Reese",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0039367",
+      "displayName": "Xavier Thomas",
+      "position": "LB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-06",
+      "transactionRecordId": "espn:108d33d9f5231a132d3eaac7",
+      "transactionParticipant": {
+        "displayName": "Xavier Thomas",
+        "position": "LB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived LB Xavier Thomas and CB Ajani Carter",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0039381",
+      "displayName": "Dominique Hampton",
+      "position": "DB",
+      "membership": null,
+      "method": "official_league_event",
+      "evidenceSourceIds": ["nfl-waivers-2026-06"],
+      "evidenceDate": "2026-06-16",
+      "rationale": "NFL waiver register records Chicago waiving Dominique Hampton on Jun. 16; no later pre-cutoff membership change is present.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0039454",
+      "displayName": "Beanie Bishop Jr.",
+      "position": "DB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-28",
+      "transactionRecordId": "espn:d258c6a2911e98968639c28f",
+      "transactionParticipant": {
+        "displayName": "Beanie Bishop",
+        "position": "DB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived DB Beanie Bishop",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0039800",
+      "displayName": "DJ James",
+      "position": "CB",
+      "membership": {
+        "clubId": "nfl-nyg",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-05",
+      "transactionRecordId": "espn:6a428b8e6bfaefc861982898",
+      "transactionParticipant": {
+        "displayName": "D.J. James",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed CBs D.J. James and David Long Jr",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040027",
+      "displayName": "Brandon Johnson",
+      "position": "DB",
+      "membership": {
+        "clubId": "nfl-sea",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-22",
+      "transactionRecordId": "espn:6db524d18132d81aa18fa89f",
+      "transactionParticipant": {
+        "displayName": "Brandon Johnson",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed CB Brandon Johnson to a contract",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040395",
+      "displayName": "Jared Bartlett",
+      "position": "LB",
+      "membership": {
+        "clubId": "nfl-jax",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-02",
+      "transactionRecordId": "espn:be9f806ed1e4d3bd82789025",
+      "transactionParticipant": {
+        "displayName": "Jared Bartlett",
+        "position": "LB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed LB Jared Bartlett",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040414",
+      "displayName": "Junior Tafuna",
+      "position": "DL",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-05",
+      "transactionRecordId": "espn:1a53e4fe20fc2bb64e47e640",
+      "transactionParticipant": {
+        "displayName": "Junior Tafuna",
+        "position": "DT"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived DT Junior Tafuna",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040554",
+      "displayName": "Malik Verdon",
+      "position": "LB",
+      "membership": {
+        "clubId": "nfl-atl",
+        "status": "active"
+      },
+      "method": "official_club_roster",
+      "evidenceSourceIds": ["falcons-ilb-preview-2026-07-10"],
+      "evidenceDate": "2026-07-10",
+      "rationale": "Atlanta’s July 10 training-camp preview lists Malik Verdon on the inside-linebacker roster; the complete pre-cutoff ledger contains no later membership change.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040567",
+      "displayName": "Brock Lampe",
+      "position": "RB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-22",
+      "transactionRecordId": "espn:143af5ea77167e420b25a5bc",
+      "transactionParticipant": {
+        "displayName": "Brock Lampe",
+        "position": "FB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Released FB Brock Lampe",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040915",
+      "displayName": "Jeadyn Lukus",
+      "position": "DB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-01",
+      "transactionRecordId": "espn:e56c547076a4e88e848022f1",
+      "transactionParticipant": {
+        "displayName": "Jeadyn Lukus",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived CB Jeadyn Lukus",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0040974",
+      "displayName": "Lance Mason",
+      "position": "TE",
+      "membership": {
+        "clubId": "nfl-sea",
+        "status": "active"
+      },
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-05-01",
+      "transactionRecordId": "espn:baa2450283180dba0b0e825d",
+      "transactionParticipant": {
+        "displayName": "Lance Mason",
+        "position": "TE"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Signed WRs Michael Briscoe and Levi Wentz, LBs Devean Deal, Aidan Hibbard and Marvin Jones Jr., TE Lance Mason and NT Uso Seumalo to UDFA contracts",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041010",
+      "displayName": "Tanner Wall",
+      "position": "DB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-05",
+      "transactionRecordId": "espn:028ff20c1961e3cff0c5707f",
+      "transactionParticipant": {
+        "displayName": "Tanner Wall",
+        "position": "DB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived TE Zack Kuntz and DB Tanner Wall",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041163",
+      "displayName": "Kahlil Saunders",
+      "position": "DL",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-07-27",
+      "transactionRecordId": "espn:cf8cf07bff39477856daef98",
+      "transactionParticipant": {
+        "displayName": "Kahlil Saunders",
+        "position": "DL"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived DL Kahlil Saunders",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041179",
+      "displayName": "Chris Hilton",
+      "position": "WR",
+      "membership": {
+        "clubId": "nfl-was",
+        "status": "active"
+      },
+      "method": "official_club_event",
+      "evidenceSourceIds": ["commanders-udfa-2026-05-07"],
+      "evidenceDate": "2026-05-07",
+      "rationale": "Washington officially signed Chris Hilton Jr. to the active roster May 7; the complete pre-cutoff ledger contains no later membership change.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041187",
+      "displayName": "Le'Meke Brockington",
+      "position": "WR",
+      "membership": {
+        "clubId": "nfl-atl",
+        "status": "active"
+      },
+      "method": "official_club_event",
+      "evidenceSourceIds": ["falcons-udfa-2026-05-07"],
+      "evidenceDate": "2026-05-07",
+      "rationale": "Atlanta officially signed Le'Meke Brockington as a UDFA May 7; the complete pre-cutoff ledger contains no later membership change.",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041281",
+      "displayName": "T.J. Harden",
+      "position": "RB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-03",
+      "transactionRecordId": "espn:21a6754861b9b599af3b1f04",
+      "transactionParticipant": {
+        "displayName": "T.J. Harden",
+        "position": "RB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived RB T.J. Harden",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041291",
+      "displayName": "Ahmari Harvey",
+      "position": "DB",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-06-18",
+      "transactionRecordId": "espn:e997df94237e53d8b44667cd",
+      "transactionParticipant": {
+        "displayName": "Amari Harvey",
+        "position": "CB"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived OL Nash Jones and CB Amari Harvey",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041536",
+      "displayName": "Kyre Duplessis",
+      "position": "WR",
+      "membership": null,
+      "method": "latest_pre_cutoff_transaction",
+      "evidenceSourceIds": ["espn-transactions-2026-01-01-to-08-05"],
+      "evidenceDate": "2026-08-04",
+      "transactionRecordId": "espn:4359435064aa670d8553dd44",
+      "transactionParticipant": {
+        "displayName": "Kyre Duplessis",
+        "position": "WR"
+      },
+      "rationale": "Latest reviewed membership-changing transaction at or before cutoff: Waived WR Kyre Duplessis",
+      "coverageSourceId": "espn-transactions-2026-01-01-to-08-05"
+    }
+  ]
+}

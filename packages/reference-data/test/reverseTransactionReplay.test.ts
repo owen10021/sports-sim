@@ -158,6 +158,44 @@ describe('reverse membership reconstruction from a post-cutoff anchor', () => {
     expect(result.unresolved).toEqual([]);
   });
 
+  it('classifies a fully stale multi-step transaction suffix as not reflected', () => {
+    const result = reverseMembershipFromAnchor(
+      [membership('player-1', 'club-a')],
+      [
+        tx(
+          'waive-a',
+          'player-1',
+          '2026-08-09',
+          1,
+          { clubId: 'club-a', status: 'active' },
+          null,
+        ),
+        tx('revert-a', 'player-1', '2026-08-10', 1, null, {
+          clubId: 'club-a',
+          status: 'reserve',
+        }),
+        tx(
+          'release-a',
+          'player-1',
+          '2026-08-12',
+          1,
+          { clubId: 'club-a', status: 'reserve' },
+          null,
+        ),
+      ],
+      '2026-08-05T23:59:59-04:00',
+      '2026-08-15T15:42:10Z',
+    );
+
+    expect(result.memberships).toEqual([membership('player-1', 'club-a')]);
+    expect(result.reversedTransactionIds).toEqual([]);
+    expect(result.notReflectedTransactionIds).toEqual([
+      'release-a',
+      'revert-a',
+      'waive-a',
+    ]);
+    expect(result.unresolved).toEqual([]);
+  });
   it('fails closed when the anchor does not prove the transaction after-state', () => {
     const result = reverseMembershipFromAnchor(
       [membership('player-1', 'club-a')],

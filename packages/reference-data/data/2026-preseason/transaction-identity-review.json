@@ -1,0 +1,3193 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "anchorBoundary": {
+    "anchorAsOf": "2026-08-15T15:42:10Z",
+    "reverseThroughDate": "2026-08-14",
+    "excludedDate": "2026-08-15"
+  },
+  "sources": [
+    {
+      "sourceId": "espn-athlete-3124587",
+      "locator": "https://www.espn.com/nfl/player/_/id/3124587"
+    },
+    {
+      "sourceId": "espn-athlete-4362855",
+      "locator": "https://www.espn.com/nfl/player/_/id/4362855"
+    },
+    {
+      "sourceId": "espn-athlete-4428532",
+      "locator": "https://www.espn.com/nfl/player/_/id/4428532"
+    },
+    {
+      "sourceId": "espn-athlete-4430632",
+      "locator": "https://www.espn.com/nfl/player/_/id/4430632"
+    },
+    {
+      "sourceId": "espn-athlete-4431158",
+      "locator": "https://www.espn.com/nfl/player/_/id/4431158"
+    },
+    {
+      "sourceId": "espn-athlete-4431461",
+      "locator": "https://www.espn.com/nfl/player/_/id/4431461"
+    },
+    {
+      "sourceId": "espn-athlete-4432709",
+      "locator": "https://www.espn.com/nfl/player/_/id/4432709"
+    },
+    {
+      "sourceId": "espn-athlete-4565547",
+      "locator": "https://www.espn.com/nfl/player/_/id/4565547"
+    },
+    {
+      "sourceId": "espn-athlete-4574814",
+      "locator": "https://www.espn.com/nfl/player/_/id/4574814"
+    },
+    {
+      "sourceId": "espn-athlete-4577793",
+      "locator": "https://www.espn.com/nfl/player/_/id/4577793"
+    },
+    {
+      "sourceId": "espn-athlete-4594337",
+      "locator": "https://www.espn.com/nfl/player/_/id/4594337"
+    },
+    {
+      "sourceId": "espn-athlete-4682503",
+      "locator": "https://www.espn.com/nfl/player/_/id/4682503"
+    },
+    {
+      "sourceId": "espn-athlete-4683119",
+      "locator": "https://www.espn.com/nfl/player/_/id/4683119"
+    },
+    {
+      "sourceId": "espn-athlete-4683174",
+      "locator": "https://www.espn.com/nfl/player/_/id/4683174"
+    },
+    {
+      "sourceId": "espn-athlete-4689654",
+      "locator": "https://www.espn.com/nfl/player/_/id/4689654"
+    },
+    {
+      "sourceId": "espn-athlete-4692661",
+      "locator": "https://www.espn.com/nfl/player/_/id/4692661"
+    },
+    {
+      "sourceId": "espn-athlete-4718540",
+      "locator": "https://www.espn.com/nfl/player/_/id/4718540"
+    },
+    {
+      "sourceId": "espn-athlete-4880841",
+      "locator": "https://www.espn.com/nfl/player/_/id/4880841"
+    },
+    {
+      "sourceId": "espn-athlete-4890180",
+      "locator": "https://www.espn.com/nfl/player/_/id/4890180"
+    },
+    {
+      "sourceId": "espn-athlete-5086603",
+      "locator": "https://www.espn.com/nfl/player/_/id/5086603"
+    },
+    {
+      "sourceId": "espn-athlete-5222226",
+      "locator": "https://www.espn.com/nfl/player/_/id/5222226"
+    },
+    {
+      "sourceId": "espn-transactions-2026-08-06-to-15",
+      "locator": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/transactions?limit=500&dates=20260806-20260815"
+    },
+    {
+      "sourceId": "nflverse-player-registry-2026-10-21",
+      "locator": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+    },
+    {
+      "sourceId": "nflverse-roster-archive-2026-08-15",
+      "locator": "https://github.com/nflverse/nflverse-data-archives/releases/download/archive-2026-08-15/roster_2026.rds"
+    }
+  ],
+  "resolutions": [
+    {
+      "transactionRecordId": "espn:02021502e6c5e9cff11ee8dd",
+      "participantIndex": 0,
+      "rawName": "Timothy McKay",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0040320",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:02ff3ef51354b4f214b70675",
+      "participantIndex": 0,
+      "rawName": "Lecitus Smith",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0037308",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0451f1e4efcb15bbd454eb94",
+      "participantIndex": 0,
+      "rawName": "Cornell Powell",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0036647",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0451f1e4efcb15bbd454eb94",
+      "participantIndex": 1,
+      "rawName": "Isaiah Winstead",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0038883",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0451f1e4efcb15bbd454eb94",
+      "participantIndex": 2,
+      "rawName": "Lorenzo Thompson",
+      "rawPosition": "T",
+      "referencePlayerId": "gsis:00-0039517",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0700d1fce8fb367fa5e2ceb2",
+      "participantIndex": 0,
+      "rawName": "Miles Kitselman",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0041457",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:08a63f02b46818aa7eef3fc0",
+      "participantIndex": 0,
+      "rawName": "Nick Muse",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0037317",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:08a63f02b46818aa7eef3fc0",
+      "participantIndex": 1,
+      "rawName": "Teddy Bridgewater",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0031237",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:08a63f02b46818aa7eef3fc0",
+      "participantIndex": 2,
+      "rawName": "Amen Ogbongbemiga",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0036716",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:08a63f02b46818aa7eef3fc0",
+      "participantIndex": 3,
+      "rawName": "Ryan Cooper Jr",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0039245",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:093185107517312d49264cec",
+      "participantIndex": 0,
+      "rawName": "Owen Wright",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0038458",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:093185107517312d49264cec",
+      "participantIndex": 1,
+      "rawName": "Jack Stonehouse",
+      "rawPosition": "P",
+      "referencePlayerId": "gsis:00-0041310",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0a13a48b943bbc3057328ee5",
+      "participantIndex": 0,
+      "rawName": "Zxavian Harris",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041328",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:0c036fb52c812a84d8130f0b",
+      "participantIndex": 0,
+      "rawName": "Power Echols",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040270",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:111eb5733d4c67cb067f711c",
+      "participantIndex": 0,
+      "rawName": "Jeremiah McClendon",
+      "rawPosition": "CB",
+      "referencePlayerId": "espn:4880841",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4880841"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:111eb5733d4c67cb067f711c",
+      "participantIndex": 1,
+      "rawName": "Tyron Herring",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0040038",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:13f401ab5a12950b00a2c017",
+      "participantIndex": 0,
+      "rawName": "Montrell Washington",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0037272",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:13f401ab5a12950b00a2c017",
+      "participantIndex": 1,
+      "rawName": "Chris Freeman",
+      "rawPosition": "K",
+      "referencePlayerId": "espn:4577793",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4577793"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:14c485701df52aeef5ad05a9",
+      "participantIndex": 0,
+      "rawName": "Drey Norwood",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0041420",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:17b40f4234ff6e05ce9efb7b",
+      "participantIndex": 0,
+      "rawName": "Malick Meiga",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041542",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:185ea6959d411ac908d96a44",
+      "participantIndex": 0,
+      "rawName": "Luke Elkin",
+      "rawPosition": "LS",
+      "referencePlayerId": "gsis:00-0040271",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:185ea6959d411ac908d96a44",
+      "participantIndex": 1,
+      "rawName": "KC Eziomume",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0041166",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:185ea6959d411ac908d96a44",
+      "participantIndex": 2,
+      "rawName": "Gervarrius Owens",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0038413",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:185ea6959d411ac908d96a44",
+      "participantIndex": 3,
+      "rawName": "Beanie Bishop Jr",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0039454",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1864b19ef3bab57a7f6cf1e2",
+      "participantIndex": 0,
+      "rawName": "Pharaoh Brown",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0033439",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "participantIndex": 0,
+      "rawName": "Keeshawn Silver",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041334",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "participantIndex": 1,
+      "rawName": "Deion Jones",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0032388",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "participantIndex": 2,
+      "rawName": "Brien Taylor",
+      "rawPosition": "DT",
+      "referencePlayerId": "espn:5222226",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-5222226"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "participantIndex": 3,
+      "rawName": "Malakai Williams",
+      "rawPosition": "DE",
+      "referencePlayerId": "espn:4718540",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4718540"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "participantIndex": 4,
+      "rawName": "Zxavian Harris",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041328",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1baa5c4b3e0c328a078a0b5b",
+      "participantIndex": 0,
+      "rawName": "Drey Norwood",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041420",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1caa2235b096c9aa11c45109",
+      "participantIndex": 0,
+      "rawName": "D.J. Montgomery",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0035045",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1caa2235b096c9aa11c45109",
+      "participantIndex": 1,
+      "rawName": "Liam Clifford",
+      "rawPosition": "WR",
+      "referencePlayerId": "espn:4594337",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4594337"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1dd678fc931fa1858aafacbf",
+      "participantIndex": 0,
+      "rawName": "Brandon Hill",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038644",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1dd678fc931fa1858aafacbf",
+      "participantIndex": 1,
+      "rawName": "William Wright",
+      "rawPosition": "DB",
+      "referencePlayerId": "espn:4692661",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4692661"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1dd678fc931fa1858aafacbf",
+      "participantIndex": 2,
+      "rawName": "K.C. Eziomume",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041166",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1dd678fc931fa1858aafacbf",
+      "participantIndex": 3,
+      "rawName": "Gervarrius Owens",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038413",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1f99d644ccce45fc8204570f",
+      "participantIndex": 0,
+      "rawName": "Zech McPhearson",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0036917",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1f99d644ccce45fc8204570f",
+      "participantIndex": 1,
+      "rawName": "Drey Norwood",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041420",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:1fb022981a44fb6bde817e3b",
+      "participantIndex": 0,
+      "rawName": "Shad Banks",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040911",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:24ebd66c6a8036522fc35689",
+      "participantIndex": 0,
+      "rawName": "Garrett DiGiorgio",
+      "rawPosition": "T",
+      "referencePlayerId": "gsis:00-0041208",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:24ebd66c6a8036522fc35689",
+      "participantIndex": 1,
+      "rawName": "Jared Bartlett",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040395",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:24ebd66c6a8036522fc35689",
+      "participantIndex": 2,
+      "rawName": "Geron Christian",
+      "rawPosition": "T",
+      "referencePlayerId": "gsis:00-0034817",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:24ebd66c6a8036522fc35689",
+      "participantIndex": 3,
+      "rawName": "Geron Christian",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0034817",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:252669d60174a083063f1dde",
+      "participantIndex": 0,
+      "rawName": "Jashaun Corbin",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0037410",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:252669d60174a083063f1dde",
+      "participantIndex": 1,
+      "rawName": "Dominic Richardson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0040937",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:25bdea7663f3904625a4f309",
+      "participantIndex": 0,
+      "rawName": "Lorenzo Thompson",
+      "rawPosition": "OT",
+      "referencePlayerId": "gsis:00-0039517",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2605d8bae62fb251087a2f13",
+      "participantIndex": 0,
+      "rawName": "Chris Freeman",
+      "rawPosition": "K",
+      "referencePlayerId": "espn:4577793",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4577793"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:277c7601549aae8222882e21",
+      "participantIndex": 0,
+      "rawName": "Dare Ogunbowale",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0033854",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:28ce184e51621cb534c057a2",
+      "participantIndex": 0,
+      "rawName": "Roman Parodie",
+      "rawPosition": "CB",
+      "referencePlayerId": "espn:4565547",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4565547"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:28ce184e51621cb534c057a2",
+      "participantIndex": 1,
+      "rawName": "Kemon Hall",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0035542",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2a55ef74c6770d4450437c2e",
+      "participantIndex": 0,
+      "rawName": "Joshua Gray",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0040548",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2a55ef74c6770d4450437c2e",
+      "participantIndex": 1,
+      "rawName": "Chamon Metayer",
+      "rawPosition": "TE",
+      "referencePlayerId": "espn:4431461",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4431461"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2a55ef74c6770d4450437c2e",
+      "participantIndex": 2,
+      "rawName": "Nick Hampton",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0039076",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2a55ef74c6770d4450437c2e",
+      "participantIndex": 3,
+      "rawName": "Malick Meiga",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041542",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2f602d15979705c1f1ed467c",
+      "participantIndex": 0,
+      "rawName": "Doug Kramer Jr",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0037088",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:2f602d15979705c1f1ed467c",
+      "participantIndex": 1,
+      "rawName": "Nick Zakelj",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0037831",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:326e1825fe76524f326389bd",
+      "participantIndex": 0,
+      "rawName": "Omar Brown",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0039566",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:34381b33815fcbf9d2ab762e",
+      "participantIndex": 0,
+      "rawName": "Brock Lampe",
+      "rawPosition": "FB",
+      "referencePlayerId": "gsis:00-0040567",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:34381b33815fcbf9d2ab762e",
+      "participantIndex": 1,
+      "rawName": "TJ Harden",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0041281",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:36b325afb592fcdec28a237b",
+      "participantIndex": 0,
+      "rawName": "Brandon Hill",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0038644",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:372ac2bd8f3320245371238a",
+      "participantIndex": 0,
+      "rawName": "Kendall Lamm",
+      "rawPosition": "OT",
+      "referencePlayerId": "gsis:00-0031921",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3a6d638ee90b191d5f19f1da",
+      "participantIndex": 0,
+      "rawName": "Chris Hilton Jr.",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041179",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3a6d638ee90b191d5f19f1da",
+      "participantIndex": 1,
+      "rawName": "Johnathan Baldwin",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040033",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3a6d638ee90b191d5f19f1da",
+      "participantIndex": 2,
+      "rawName": "Marlon Jones",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041493",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3bd70632796e47a3313f7dfb",
+      "participantIndex": 0,
+      "rawName": "Otis Reese IV",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0038853",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3bd70632796e47a3313f7dfb",
+      "participantIndex": 1,
+      "rawName": "Demetrius Flannigan-Fowles",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0035020",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3c9b092bd4490ec6598636f6",
+      "participantIndex": 0,
+      "rawName": "Keni-H Lovely",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0039475",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3d332d2734ad5f4274c5b51c",
+      "participantIndex": 0,
+      "rawName": "Amari Burney",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0038617",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:3d332d2734ad5f4274c5b51c",
+      "participantIndex": 1,
+      "rawName": "Keni-H Lovely",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0039475",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:40576ce2997066b70662c250",
+      "participantIndex": 0,
+      "rawName": "Colton Dowell",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0038632",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:40576ce2997066b70662c250",
+      "participantIndex": 1,
+      "rawName": "Lance Mason",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040974",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:40576ce2997066b70662c250",
+      "participantIndex": 2,
+      "rawName": "J.J. Galbreath",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040528",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:40576ce2997066b70662c250",
+      "participantIndex": 3,
+      "rawName": "A.T. Perry",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0038612",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:43c6df3e4c5fdcf0150beb6f",
+      "participantIndex": 0,
+      "rawName": "Wesley French",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0037396",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:43c6df3e4c5fdcf0150beb6f",
+      "participantIndex": 1,
+      "rawName": "Brandon Hill",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038644",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:444a936a7092ad6026e96e09",
+      "participantIndex": 0,
+      "rawName": "Brandon Johnson",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040027",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 0,
+      "rawName": "Eli Apple",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0032379",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 1,
+      "rawName": "Zamir White",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0038040",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 2,
+      "rawName": "Xavier Thomas",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0039367",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 3,
+      "rawName": "Junior Bergen",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040247",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 4,
+      "rawName": "Jack Bouwmeester",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041560",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "participantIndex": 5,
+      "rawName": "K.J. Henry",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0038581",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "participantIndex": 0,
+      "rawName": "Stefon Diggs",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0031588",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "participantIndex": 1,
+      "rawName": "Trey Amos",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0040731",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "participantIndex": 2,
+      "rawName": "Dorance Armstrong",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0034373",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "participantIndex": 3,
+      "rawName": "Tress Way",
+      "rawPosition": "P",
+      "referencePlayerId": "gsis:00-0030140",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "participantIndex": 4,
+      "rawName": "Tyler Cooper",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0040036",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:473e1d629aa098eb07b2d496",
+      "participantIndex": 0,
+      "rawName": "Josh Kattus",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0041246",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4854014741d2d8301a02178a",
+      "participantIndex": 0,
+      "rawName": "Karsen Barnhart",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0039655",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4854014741d2d8301a02178a",
+      "participantIndex": 1,
+      "rawName": "Drew Biber",
+      "rawPosition": "TE",
+      "referencePlayerId": "espn:4683174",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4683174"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4854014741d2d8301a02178a",
+      "participantIndex": 2,
+      "rawName": "Luke Lachey",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040250",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:49cf94613f14cc46fc7148b2",
+      "participantIndex": 0,
+      "rawName": "KJ Henry",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0038581",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4bcf57183fa768aa04319845",
+      "participantIndex": 0,
+      "rawName": "Colton Dowell",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0038632",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4c3aace0296dee1b0472b4bb",
+      "participantIndex": 0,
+      "rawName": "Byron Cowart",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0035278",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4c3aace0296dee1b0472b4bb",
+      "participantIndex": 1,
+      "rawName": "Sala Aumavae-Laulu",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0038382",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4c3aace0296dee1b0472b4bb",
+      "participantIndex": 2,
+      "rawName": "Rob McDaniel",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0040319",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4574814"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:4c3aace0296dee1b0472b4bb",
+      "participantIndex": 3,
+      "rawName": "Curtis Jacobs",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0039318",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5088f5d779c8b549ba585adb",
+      "participantIndex": 0,
+      "rawName": "Andre Carter II",
+      "rawPosition": "OLB",
+      "referencePlayerId": "gsis:00-0038801",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5088f5d779c8b549ba585adb",
+      "participantIndex": 1,
+      "rawName": "Mante Morrow",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041474",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:55d5ed48cb426ba1aac8899d",
+      "participantIndex": 0,
+      "rawName": "Ainas Smith",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0039747",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4428532"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:55d5ed48cb426ba1aac8899d",
+      "participantIndex": 1,
+      "rawName": "Saahdiq Charles",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0036334",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5d2e5064241db47008002c55",
+      "participantIndex": 0,
+      "rawName": "Kion Smith",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0036839",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5d2e5064241db47008002c55",
+      "participantIndex": 1,
+      "rawName": "Colton Dowell",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0038632",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5defbc4f2e7ab5e1ca2bf3e4",
+      "participantIndex": 0,
+      "rawName": "Nick Emmanwori",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0040733",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5defbc4f2e7ab5e1ca2bf3e4",
+      "participantIndex": 1,
+      "rawName": "Aaron Smith",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:SMI016240",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5defbc4f2e7ab5e1ca2bf3e4",
+      "participantIndex": 2,
+      "rawName": "Robbie Ouzts",
+      "rawPosition": "FB",
+      "referencePlayerId": "gsis:00-0040649",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5ee66629e6d6229e442113fe",
+      "participantIndex": 0,
+      "rawName": "Joey Blount",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0037141",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5ee66629e6d6229e442113fe",
+      "participantIndex": 1,
+      "rawName": "Kenny Yeboah",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0036510",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:5fb1f70035689cd3a9dd3c27",
+      "participantIndex": 0,
+      "rawName": "Jordan Turner",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040634",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:63848a209cdeac5df77308f1",
+      "participantIndex": 0,
+      "rawName": "RJ Maryland",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040945",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:6b44dedd0a4ae3b42783d555",
+      "participantIndex": 0,
+      "rawName": "Jashaun Corbin",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0037410",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:6b44dedd0a4ae3b42783d555",
+      "participantIndex": 1,
+      "rawName": "Dominic Richardson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0040937",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:6b44dedd0a4ae3b42783d555",
+      "participantIndex": 2,
+      "rawName": "Charles Snowden",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0036711",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:6db3de0d780245a4811a8428",
+      "participantIndex": 0,
+      "rawName": "Le'Meke Brockington",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041187",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:6db3de0d780245a4811a8428",
+      "participantIndex": 1,
+      "rawName": "Malik Verdon",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0040554",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:709dd8dc47a800a17b7e91ef",
+      "participantIndex": 0,
+      "rawName": "Power Echols",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040270",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:709dd8dc47a800a17b7e91ef",
+      "participantIndex": 1,
+      "rawName": "Joseph Vaughn",
+      "rawPosition": "LB",
+      "referencePlayerId": "espn:4430632",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4430632"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:723dde50dfa5fac5793b9269",
+      "participantIndex": 0,
+      "rawName": "Jack Nelson",
+      "rawPosition": "OT",
+      "referencePlayerId": "gsis:00-0040224",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:74dfffc6d6ae41b86a06c8f8",
+      "participantIndex": 0,
+      "rawName": "Eric Butler",
+      "rawPosition": "S",
+      "referencePlayerId": "espn:5086603",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-5086603"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:74dfffc6d6ae41b86a06c8f8",
+      "participantIndex": 1,
+      "rawName": "David Blay Jr",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041315",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:755b1470fb5377b52ace9254",
+      "participantIndex": 0,
+      "rawName": "De'Shawn Rucker",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041461",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7aa9215d4536daf734c8a326",
+      "participantIndex": 0,
+      "rawName": "Emmanuel Ogbah",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0033073",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7abfe84bd70e075b19f8ca6b",
+      "participantIndex": 0,
+      "rawName": "Aaron Anderson",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041491",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7ad9acef139f99ac18238ab0",
+      "participantIndex": 0,
+      "rawName": "Xavier Woods",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0033579",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7ad9acef139f99ac18238ab0",
+      "participantIndex": 1,
+      "rawName": "Dallis Flowers",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0037395",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7b8ce47b12cb34fa3794fcc3",
+      "participantIndex": 0,
+      "rawName": "Ugo Amadi",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0035142",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7b8ce47b12cb34fa3794fcc3",
+      "participantIndex": 1,
+      "rawName": "Sam Webb",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0037516",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7c4b060f842f4eb98c5227c2",
+      "participantIndex": 0,
+      "rawName": "Kahlil Saunders",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041163",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7c4b060f842f4eb98c5227c2",
+      "participantIndex": 1,
+      "rawName": "Dillon Radunz",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0036619",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7f257bb6f2da3eaf5d5dde14",
+      "participantIndex": 0,
+      "rawName": "Jahlani Taval",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0035240",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-3124587"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7fbb69973a5c2be45464bc76",
+      "participantIndex": 0,
+      "rawName": "Juwann Winfree",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0035593",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:7fbb69973a5c2be45464bc76",
+      "participantIndex": 1,
+      "rawName": "Sione Takitaki",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0035646",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:84093a36a165f0a2bc25bf1a",
+      "participantIndex": 0,
+      "rawName": "Jack Stonehouse",
+      "rawPosition": "P",
+      "referencePlayerId": "gsis:00-0041310",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:884e91d35444cf95dcff8e71",
+      "participantIndex": 0,
+      "rawName": "Bryce Phillips",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040962",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:8f138717a33640bc608f0cad",
+      "participantIndex": 0,
+      "rawName": "Shawn Bowman",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0039550",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:8f138717a33640bc608f0cad",
+      "participantIndex": 1,
+      "rawName": "Eugene Asante",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040299",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:9185397d756ccd2368e98c3b",
+      "participantIndex": 0,
+      "rawName": "Eric Watts",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0039291",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:9358530264bdd5b7e5ee586a",
+      "participantIndex": 0,
+      "rawName": "PJ Mustipher",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0038795",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:94e74a27fc17cb02792d7643",
+      "participantIndex": 0,
+      "rawName": "Dominique Hampton",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0039381",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:94e74a27fc17cb02792d7643",
+      "participantIndex": 1,
+      "rawName": "Shad Banks Jr",
+      "rawPosition": "LB",
+      "referencePlayerId": "espn:4431158",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4431158"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:960903087d4513fee4889257",
+      "participantIndex": 0,
+      "rawName": "Daniel Rickert",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0041587",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:988514583e93bec5adbed080",
+      "participantIndex": 0,
+      "rawName": "Elandon Roberts",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0032442",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:98ec1c55168d5098bc733813",
+      "participantIndex": 0,
+      "rawName": "Nick Muse",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0037317",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:98ec1c55168d5098bc733813",
+      "participantIndex": 1,
+      "rawName": "Trey Sermon",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0036984",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:9dc850c9166c60fea04dbb24",
+      "participantIndex": 0,
+      "rawName": "Jamari Thrash",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0039379",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:9f3aca569fc64c1e9ea80367",
+      "participantIndex": 0,
+      "rawName": "Zach Harrison",
+      "rawPosition": "DL",
+      "referencePlayerId": "gsis:00-0038980",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a6dd3107bcc82d344424a579",
+      "participantIndex": 0,
+      "rawName": "Justin Pickett",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0041003",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a6f1fe4dc844a682a5132b2b",
+      "participantIndex": 0,
+      "rawName": "Ray-Ray McCloud III",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0034407",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a6f1fe4dc844a682a5132b2b",
+      "participantIndex": 1,
+      "rawName": "Kyron Hudson",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041407",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a8122f3b2c1b5bc57db88f91",
+      "participantIndex": 0,
+      "rawName": "Hassan Haskins",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0037617",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a8122f3b2c1b5bc57db88f91",
+      "participantIndex": 1,
+      "rawName": "Myles Montgomery",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0041323",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "participantIndex": 0,
+      "rawName": "Matt Henningsen",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0037303",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "participantIndex": 1,
+      "rawName": "Sam Webb",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0037516",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "participantIndex": 2,
+      "rawName": "Kyre Duplessis",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041536",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "participantIndex": 3,
+      "rawName": "Kyrese Rowan",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0040633",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "participantIndex": 4,
+      "rawName": "Ricardo Hallman",
+      "rawPosition": "DB",
+      "referencePlayerId": "espn:4682503",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4682503"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:aa88f2ee6d83544af8957f45",
+      "participantIndex": 0,
+      "rawName": "Tyron Herring",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040038",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:ac9de44a865746e6d7aef27d",
+      "participantIndex": 0,
+      "rawName": "Austin Reed",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0039464",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:ac9de44a865746e6d7aef27d",
+      "participantIndex": 1,
+      "rawName": "Skylar Thompson",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0037327",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:ae9b517fb359510d2605a020",
+      "participantIndex": 0,
+      "rawName": "PJ Mustipher",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0038795",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:b86a4cad05476efc74061e42",
+      "participantIndex": 0,
+      "rawName": "Junior Tafuna",
+      "rawPosition": "DL",
+      "referencePlayerId": "gsis:00-0040414",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:b86a4cad05476efc74061e42",
+      "participantIndex": 1,
+      "rawName": "Patrick Jenkins",
+      "rawPosition": "DL",
+      "referencePlayerId": "gsis:00-0040684",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:b94dbad0ed0dbee534fe22e6",
+      "participantIndex": 0,
+      "rawName": "J.T. Woods",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038091",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:b94dbad0ed0dbee534fe22e6",
+      "participantIndex": 1,
+      "rawName": "Sam Roberts",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0037298",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bcb9b24aa7db80aa58e4b20f",
+      "participantIndex": 0,
+      "rawName": "Israel Mukuama",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0036661",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4362855"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bcb9b24aa7db80aa58e4b20f",
+      "participantIndex": 1,
+      "rawName": "Amari Harvey",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0041291",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4432709"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bdbce17163ad1120c84a28c1",
+      "participantIndex": 0,
+      "rawName": "Joseph Vaughn",
+      "rawPosition": "LB",
+      "referencePlayerId": "espn:4430632",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4430632"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bdbce17163ad1120c84a28c1",
+      "participantIndex": 1,
+      "rawName": "Justin Jones",
+      "rawPosition": "RB",
+      "referencePlayerId": "espn:4689654",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4689654"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bdbce17163ad1120c84a28c1",
+      "participantIndex": 2,
+      "rawName": "Power Echols",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040270",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bfcfb4e63c6c0da337a63b8a",
+      "participantIndex": 0,
+      "rawName": "Kisean Johnson",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0040616",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bfcfb4e63c6c0da337a63b8a",
+      "participantIndex": 1,
+      "rawName": "Chris Hilton Jr.",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041179",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bfcfb4e63c6c0da337a63b8a",
+      "participantIndex": 2,
+      "rawName": "Johnathan Baldwin II",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0040033",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:bfcfb4e63c6c0da337a63b8a",
+      "participantIndex": 3,
+      "rawName": "Marlon Jones",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0041493",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 0,
+      "rawName": "D.J. Davidson",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0037260",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 1,
+      "rawName": "Daniel Brunskill",
+      "rawPosition": "C",
+      "referencePlayerId": "gsis:00-0033221",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 2,
+      "rawName": "Nicholas Petit-Frere",
+      "rawPosition": "T",
+      "referencePlayerId": "gsis:00-0037754",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 3,
+      "rawName": "Max Scharping",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0035245",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 4,
+      "rawName": "Chris Hilton",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0041179",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "participantIndex": 5,
+      "rawName": "Timothy McKay",
+      "rawPosition": "T",
+      "referencePlayerId": "gsis:00-0040320",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c23f847fbac4cd4cc1b7f673",
+      "participantIndex": 0,
+      "rawName": "Pharaoh Brown",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0033439",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c23f847fbac4cd4cc1b7f673",
+      "participantIndex": 1,
+      "rawName": "Sean McKeon",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0036032",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 0,
+      "rawName": "David Blay Jr.",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041315",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 1,
+      "rawName": "Ja'Quinden Jackson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0040332",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 2,
+      "rawName": "Tarron Jackson",
+      "rawPosition": "OLB",
+      "referencePlayerId": "gsis:00-0036921",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 3,
+      "rawName": "Jaeden Roberts",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0040924",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 4,
+      "rawName": "Dae'Quan Wright",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040927",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "participantIndex": 5,
+      "rawName": "Elijah Mitchell",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0036567",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3f6eb8701d73dc1bed4a5b3",
+      "participantIndex": 0,
+      "rawName": "Sala Aumavae-Laulu",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0038382",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c3f6eb8701d73dc1bed4a5b3",
+      "participantIndex": 1,
+      "rawName": "Rob McDaniel",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0040319",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4574814"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "participantIndex": 0,
+      "rawName": "Jawaan Taylor",
+      "rawPosition": "RT",
+      "referencePlayerId": "gsis:00-0035237",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "participantIndex": 1,
+      "rawName": "Cameron Sample",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0036850",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "participantIndex": 2,
+      "rawName": "Phil Florenzo",
+      "rawPosition": "LS",
+      "referencePlayerId": "gsis:00-0041189",
+      "method": "reviewed_alias",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4890180"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "participantIndex": 3,
+      "rawName": "Jack Nelson",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0040224",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c88781fe8363dd3d77cb5a8c",
+      "participantIndex": 0,
+      "rawName": "Kyle Trask",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0036928",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c88781fe8363dd3d77cb5a8c",
+      "participantIndex": 1,
+      "rawName": "Jeremiah Moon",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0037179",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c88781fe8363dd3d77cb5a8c",
+      "participantIndex": 2,
+      "rawName": "Nick Hampton",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0039076",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:c88781fe8363dd3d77cb5a8c",
+      "participantIndex": 3,
+      "rawName": "Malick Meiga",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0041542",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cb4b29f2e02a772a75b70efe",
+      "participantIndex": 0,
+      "rawName": "Trey Dean III",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0038494",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cb4b29f2e02a772a75b70efe",
+      "participantIndex": 1,
+      "rawName": "Tra Fluellen",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0039959",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cb4b29f2e02a772a75b70efe",
+      "participantIndex": 2,
+      "rawName": "Drew Biber",
+      "rawPosition": "TE",
+      "referencePlayerId": "espn:4683174",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4683174"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cb4b29f2e02a772a75b70efe",
+      "participantIndex": 3,
+      "rawName": "Karsen Barnhart",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0039655",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cfc73b68a984f805460214c7",
+      "participantIndex": 0,
+      "rawName": "Anthony Kendall",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038848",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:cfc73b68a984f805460214c7",
+      "participantIndex": 1,
+      "rawName": "Kody Huisman",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041271",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d03929a50af82378fe0e00d9",
+      "participantIndex": 0,
+      "rawName": "Monty Rice",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0037000",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d172a122069e808d7986774f",
+      "participantIndex": 0,
+      "rawName": "Kristian Wilkerson",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0036183",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d172a122069e808d7986774f",
+      "participantIndex": 1,
+      "rawName": "Troy Andersen",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0037810",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d17f075f7cd6e9b1046edc1b",
+      "participantIndex": 0,
+      "rawName": "DJ James",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0039800",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d17f075f7cd6e9b1046edc1b",
+      "participantIndex": 1,
+      "rawName": "Beaux Collins",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0040432",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d3a2c18fb095a250de0e1ba4",
+      "participantIndex": 0,
+      "rawName": "Jermar Jefferson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0036670",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d3a2c18fb095a250de0e1ba4",
+      "participantIndex": 1,
+      "rawName": "Jordan Mims",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0038678",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d3d9b84a69cf03b5bc16e62d",
+      "participantIndex": 0,
+      "rawName": "Niko Lalos",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0035816",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d3d9b84a69cf03b5bc16e62d",
+      "participantIndex": 1,
+      "rawName": "Caedan Wallace",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0039863",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d58cb155e1179f797f36de3c",
+      "participantIndex": 0,
+      "rawName": "Braeden Daniels",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0039010",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d58cb155e1179f797f36de3c",
+      "participantIndex": 1,
+      "rawName": "Justin Pickett",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0041003",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d601dec42c10a6a92bb06f71",
+      "participantIndex": 0,
+      "rawName": "Omar Brown",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0039566",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cd1ca54935961f0ad924ef",
+      "participantIndex": 0,
+      "rawName": "Tanner Wall",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0041010",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cd1ca54935961f0ad924ef",
+      "participantIndex": 1,
+      "rawName": "Ahmari Harvey",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0041291",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cd1ca54935961f0ad924ef",
+      "participantIndex": 2,
+      "rawName": "Mark Gronowski",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0041156",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cd1ca54935961f0ad924ef",
+      "participantIndex": 3,
+      "rawName": "Omar Brown",
+      "rawPosition": "S",
+      "referencePlayerId": "gsis:00-0039566",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cdfb4817abf321a984efd1",
+      "participantIndex": 0,
+      "rawName": "Joshua Dobbs",
+      "rawPosition": "QB",
+      "referencePlayerId": "gsis:00-0033949",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cdfb4817abf321a984efd1",
+      "participantIndex": 1,
+      "rawName": "Anthony Firkser",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0033455",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cdfb4817abf321a984efd1",
+      "participantIndex": 2,
+      "rawName": "De'Shawn Rucker",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0041461",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6cdfb4817abf321a984efd1",
+      "participantIndex": 3,
+      "rawName": "Aidan Keanaaina",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041456",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6d5985a8e585ad86850b198",
+      "participantIndex": 0,
+      "rawName": "Nick McCloud",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0036589",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6d5985a8e585ad86850b198",
+      "participantIndex": 1,
+      "rawName": "Zane Gonzalez",
+      "rawPosition": "K",
+      "referencePlayerId": "gsis:00-0033862",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:d6d5985a8e585ad86850b198",
+      "participantIndex": 2,
+      "rawName": "Anthony Hankerson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0041157",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e0bc53fd01a0cf9db2b811f6",
+      "participantIndex": 0,
+      "rawName": "Dominic Richardson",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0040937",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e0bc53fd01a0cf9db2b811f6",
+      "participantIndex": 1,
+      "rawName": "Charles Snowden",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0036711",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e19a3d301db1d9da84e56296",
+      "participantIndex": 0,
+      "rawName": "Jarrick Bernard-Converse",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0038401",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e19a3d301db1d9da84e56296",
+      "participantIndex": 1,
+      "rawName": "Brenden Jaimes",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0036636",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e7a7aef07bc7ab494e4a4fdf",
+      "participantIndex": 0,
+      "rawName": "Wande Owens",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040364",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e7a7aef07bc7ab494e4a4fdf",
+      "participantIndex": 1,
+      "rawName": "Otis Reese",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0038853",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e7f43ec7305cfe8d04c53900",
+      "participantIndex": 0,
+      "rawName": "Dae'Quan Wright",
+      "rawPosition": "TE",
+      "referencePlayerId": "gsis:00-0040927",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:e7f43ec7305cfe8d04c53900",
+      "participantIndex": 1,
+      "rawName": "Damarri Mathis",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0038105",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f032b8eac3bb39919baad1ae",
+      "participantIndex": 0,
+      "rawName": "Grant Finley",
+      "rawPosition": "FB",
+      "referencePlayerId": "gsis:00-0041585",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f032b8eac3bb39919baad1ae",
+      "participantIndex": 1,
+      "rawName": "Tyler Moore",
+      "rawPosition": "TE",
+      "referencePlayerId": "espn:4683119",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "espn-athlete-4683119"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f0e4050a76cb619610e31c36",
+      "participantIndex": 0,
+      "rawName": "Matthew McDoom",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040983",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f0f15d41fd145e5f6b4ffd63",
+      "participantIndex": 0,
+      "rawName": "JaMycal Hasty",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0035806",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f0f15d41fd145e5f6b4ffd63",
+      "participantIndex": 1,
+      "rawName": "Terrell Jennings",
+      "rawPosition": "RB",
+      "referencePlayerId": "gsis:00-0039757",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 0,
+      "rawName": "Jack Conley",
+      "rawPosition": "OL",
+      "referencePlayerId": "gsis:00-0040564",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 1,
+      "rawName": "Jeadyn Lukus",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0040915",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 2,
+      "rawName": "Jamari Thrash",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0039379",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 3,
+      "rawName": "Reid Carrico",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0041492",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 4,
+      "rawName": "Kendrick Green",
+      "rawPosition": "G",
+      "referencePlayerId": "gsis:00-0036983",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "participantIndex": 5,
+      "rawName": "Patrick Jenkins",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0040684",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f42a69ad644d0f698ac7c3c5",
+      "participantIndex": 0,
+      "rawName": "Jaylin Noel",
+      "rawPosition": "WR",
+      "referencePlayerId": "gsis:00-0040138",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f96a6a75720e3689ce9c26f6",
+      "participantIndex": 0,
+      "rawName": "Jamon Johnson",
+      "rawPosition": "LB",
+      "referencePlayerId": "gsis:00-0040037",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:f96a6a75720e3689ce9c26f6",
+      "participantIndex": 1,
+      "rawName": "Matthew McDoom",
+      "rawPosition": "DB",
+      "referencePlayerId": "gsis:00-0040983",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:fa0d1b41cc6e7d1f7889a51b",
+      "participantIndex": 0,
+      "rawName": "De'Shawn Rucker",
+      "rawPosition": "CB",
+      "referencePlayerId": "gsis:00-0041461",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:fa0d1b41cc6e7d1f7889a51b",
+      "participantIndex": 1,
+      "rawName": "Ben Stille",
+      "rawPosition": "DL",
+      "referencePlayerId": "gsis:00-0037356",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:fad6fb37e3b3cafea753d6fb",
+      "participantIndex": 0,
+      "rawName": "Garrett Nelson",
+      "rawPosition": "DE",
+      "referencePlayerId": "gsis:00-0038693",
+      "method": "reviewed_override",
+      "reviewNote": "cross_source_identity_or_position_discrepancy_reviewed",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-player-registry-2026-10-21"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:fad6fb37e3b3cafea753d6fb",
+      "participantIndex": 1,
+      "rawName": "Bryan Bresee",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0038995",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    },
+    {
+      "transactionRecordId": "espn:fad6fb37e3b3cafea753d6fb",
+      "participantIndex": 2,
+      "rawName": "Keeshawn Silver",
+      "rawPosition": "DT",
+      "referencePlayerId": "gsis:00-0041334",
+      "method": "exact_name_position",
+      "sourceIds": [
+        "espn-transactions-2026-08-06-to-15",
+        "nflverse-roster-archive-2026-08-15"
+      ]
+    }
+  ]
+}

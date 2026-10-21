@@ -9,3 +9,4 @@ export * from './transactionIdentityResolver';
 export * from './sourceManifest';
 export * from './contractAudit';
 export * from './preseasonCapAudit';
+export * from './preseasonAcquisition';

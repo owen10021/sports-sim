@@ -140,6 +140,36 @@ export const reverseMembershipFromAnchor = (
   const notReflectedTransactionIds: string[] = [];
   const ignoredTransactionIds: string[] = [];
   const unresolved: ReverseMembershipUnresolved[] = [];
+  const pendingByPlayer = new Map<string, ReverseMembershipTransaction[]>();
+
+  const chainStartsAt = (
+    start: ReverseMembershipEndpoint | null,
+    transactionsDescending: readonly ReverseMembershipTransaction[],
+  ): boolean => {
+    let state = start;
+    for (const candidate of [...transactionsDescending].reverse()) {
+      if (!endpointsEqual(state, candidate.before)) return false;
+      state = candidate.after;
+    }
+    return true;
+  };
+
+  const flushPendingAsUnresolved = (
+    playerId: string,
+    observed: ReverseMembershipEndpoint | null,
+  ): void => {
+    const pending = pendingByPlayer.get(playerId) ?? [];
+    for (const candidate of pending) {
+      unresolved.push({
+        transactionId: candidate.transactionId,
+        playerId: candidate.playerId,
+        reason: 'anchor_state_does_not_match_transaction_after_state',
+        observed,
+        expectedAfter: candidate.after,
+      });
+    }
+    pendingByPlayer.delete(playerId);
+  };
 
   for (const transaction of ordered) {
     if (
@@ -152,33 +182,57 @@ export const reverseMembershipFromAnchor = (
 
     const current = memberships.get(transaction.playerId);
     const observed = endpointOf(current);
-    if (!endpointsEqual(observed, transaction.after)) {
-      if (endpointsEqual(observed, transaction.before)) {
-        notReflectedTransactionIds.push(transaction.transactionId);
+    const pending = pendingByPlayer.get(transaction.playerId) ?? [];
+
+    if (endpointsEqual(observed, transaction.after)) {
+      if (pending.length > 0) {
+        if (chainStartsAt(observed, pending)) {
+          notReflectedTransactionIds.push(
+            ...pending.map((candidate) => candidate.transactionId),
+          );
+          pendingByPlayer.delete(transaction.playerId);
+        } else {
+          flushPendingAsUnresolved(transaction.playerId, observed);
+        }
+      }
+
+      reversedTransactionIds.push(transaction.transactionId);
+      if (transaction.before === null) {
+        memberships.delete(transaction.playerId);
         continue;
       }
-      unresolved.push({
-        transactionId: transaction.transactionId,
+
+      memberships.set(transaction.playerId, {
         playerId: transaction.playerId,
-        reason: 'anchor_state_does_not_match_transaction_after_state',
-        observed,
-        expectedAfter: transaction.after,
+        clubId: transaction.before.clubId,
+        status: transaction.before.status,
+        sourceIds: sourceIdsWith(
+          current?.sourceIds ?? [],
+          transaction.sourceId,
+        ),
       });
       continue;
     }
 
-    reversedTransactionIds.push(transaction.transactionId);
-    if (transaction.before === null) {
-      memberships.delete(transaction.playerId);
+    if (endpointsEqual(observed, transaction.before)) {
+      const staleSuffix = [...pending, transaction];
+      if (chainStartsAt(observed, staleSuffix)) {
+        notReflectedTransactionIds.push(
+          ...staleSuffix.map((candidate) => candidate.transactionId),
+        );
+        pendingByPlayer.delete(transaction.playerId);
+      } else {
+        flushPendingAsUnresolved(transaction.playerId, observed);
+        notReflectedTransactionIds.push(transaction.transactionId);
+      }
       continue;
     }
 
-    memberships.set(transaction.playerId, {
-      playerId: transaction.playerId,
-      clubId: transaction.before.clubId,
-      status: transaction.before.status,
-      sourceIds: sourceIdsWith(current?.sourceIds ?? [], transaction.sourceId),
-    });
+    pendingByPlayer.set(transaction.playerId, [...pending, transaction]);
+  }
+
+  for (const [playerId] of pendingByPlayer) {
+    flushPendingAsUnresolved(playerId, endpointOf(memberships.get(playerId)));
   }
 
   return {
