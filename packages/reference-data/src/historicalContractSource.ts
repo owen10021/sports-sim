@@ -91,14 +91,27 @@ const integerField = (row: SourceRow, name: string): number => {
   return parsed;
 };
 
+const isRNumericNA = (value: unknown): boolean =>
+  typeof value === 'number' && Number.isNaN(value);
+
 const nullableIntegerField = (row: SourceRow, name: string): number | null => {
-  if (!(name in row) || row[name] === null || row[name] === undefined)
+  if (
+    !(name in row) ||
+    row[name] === null ||
+    row[name] === undefined ||
+    isRNumericNA(row[name])
+  )
     return null;
   return integerField(row, name);
 };
 
 const moneyField = (row: SourceRow, name: string): number | null => {
-  if (!(name in row) || row[name] === null || row[name] === undefined)
+  if (
+    !(name in row) ||
+    row[name] === null ||
+    row[name] === undefined ||
+    isRNumericNA(row[name])
+  )
     return null;
   const value = row[name];
   if (typeof value !== 'number' || !Number.isFinite(value)) {
@@ -112,7 +125,12 @@ const moneyField = (row: SourceRow, name: string): number | null => {
 };
 
 const shareBasisPoints = (row: SourceRow, name: string): number | null => {
-  if (!(name in row) || row[name] === null || row[name] === undefined)
+  if (
+    !(name in row) ||
+    row[name] === null ||
+    row[name] === undefined ||
+    isRNumericNA(row[name])
+  )
     return null;
   const value = row[name];
   if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {

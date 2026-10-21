@@ -195,6 +195,59 @@ describe('historical OTC contract source normalization', () => {
     ]);
   });
 
+  it('preserves R numeric NA values as null while rejecting non-missing infinities', () => {
+    const season = table(
+      ['year', 'team', 'base_salary', 'option_bonus', 'cap_number'],
+      [['2026', 'Jets', 1.3, Number.NaN, 1.3]],
+    );
+    expect(normalizeHistoricalSeasonHistory(season)).toEqual([
+      expect.objectContaining({ optionBonus: null }),
+    ]);
+
+    const history = table(
+      [
+        'team',
+        'contract_type',
+        'status',
+        'year_signed',
+        'yrs',
+        'total',
+        'apy',
+        'guarantees',
+        'amount_earned',
+        'percent_earned',
+        'effective_apy',
+      ],
+      [
+        [
+          'Jets',
+          'Other',
+          'Active',
+          2026,
+          Number.NaN,
+          1.3,
+          1.3,
+          0,
+          0,
+          Number.NaN,
+          0,
+        ],
+      ],
+    );
+    expect(normalizeHistoricalContractHistory(history)).toEqual([
+      expect.objectContaining({ years: null, percentEarnedBp: null }),
+    ]);
+
+    expect(() =>
+      normalizeHistoricalSeasonHistory(
+        table(
+          ['year', 'team', 'base_salary'],
+          [['2026', 'Jets', Number.POSITIVE_INFINITY]],
+        ),
+      ),
+    ).toThrow(/base_salary/i);
+  });
+
   it('is byte-stable across cloned source tables', () => {
     const source = table(
       ['year', 'team', 'base_salary', 'cap_number'],
