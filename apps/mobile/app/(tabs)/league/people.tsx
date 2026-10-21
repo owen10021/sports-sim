@@ -4,6 +4,8 @@ import { Screen } from '../../../src/design/components/Screen';
 import { Txt } from '../../../src/design/components/Txt';
 import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { tokens } from '../../../src/design/tokens';
+import { R2A_VISUAL_IDENTITY_SEED_VERSION } from '../../../src/identity/identityConfig';
+import { PersonPortrait } from '../../../src/identity/PersonPortrait';
 import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
@@ -66,12 +68,30 @@ export default function PeopleRoute() {
               opacity: pressed ? 0.7 : 1,
             })}
           >
-            <Txt variant="bodyStrong">{footballDisplayName(person.name)}</Txt>
-            <Txt variant="caption" tone="dim">
-              {person.currentRoles
-                .map((role) => footballDisplayName(role.title))
-                .join(' · ') || 'No current role'}
-            </Txt>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: tokens.space.sm,
+              }}
+            >
+              <PersonPortrait
+                personId={person.personId}
+                seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}
+                affiliationKey={person.currentRoles[0]?.organizationId ?? null}
+                size={42}
+              />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt variant="bodyStrong">
+                  {footballDisplayName(person.name)}
+                </Txt>
+                <Txt variant="caption" tone="dim">
+                  {person.currentRoles
+                    .map((role) => footballDisplayName(role.title))
+                    .join(' · ') || 'No current role'}
+                </Txt>
+              </View>
+            </View>
           </Pressable>
         ))
       )}

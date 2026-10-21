@@ -15,6 +15,15 @@ describe('R2A identity surfaces', () => {
     expect(profile).toContain('personId={personId}');
   });
 
+  it('uses the same persistent portrait system on the real League people surface', () => {
+    const people = read('app/(tabs)/league/people.tsx');
+    expect(people).toContain('PersonPortrait');
+    expect(people).toContain('personId={person.personId}');
+    expect(people).toContain('seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}');
+    expect(people).not.toMatch(
+      /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
+    );
+  });
   it('derives identity only from stable football person id plus the frozen visual seed', () => {
     for (const source of [
       read('src/team/RosterRow.tsx'),
