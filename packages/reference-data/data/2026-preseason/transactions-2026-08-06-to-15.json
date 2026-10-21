@@ -1,0 +1,914 @@
+{
+  "version": 1,
+  "sourceId": "espn-transaction-history-2026-08-06-to-15",
+  "sourceLocator": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/transactions?limit=500&dates=20260806-20260815",
+  "range": {
+    "startDate": "2026-08-06",
+    "endDate": "2026-08-15"
+  },
+  "records": [
+    {
+      "transactionRecordId": "espn:3bd70632796e47a3313f7dfb",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-buf",
+      "description": "Signed LB Otis Reese IV to a contract. Placed LB Demetrius Flannigan-Fowles on injured reserve.",
+      "sourceOrder": 118
+    },
+    {
+      "transactionRecordId": "espn:55d5ed48cb426ba1aac8899d",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-car",
+      "description": "Waived/injured WR Ainas Smith. Released G Saahdiq Charles with an injury settlement.",
+      "sourceOrder": 128
+    },
+    {
+      "transactionRecordId": "espn:473e1d629aa098eb07b2d496",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-cin",
+      "description": "Activated TE Josh Kattus from the NFI list.",
+      "sourceOrder": 119
+    },
+    {
+      "transactionRecordId": "espn:c23f847fbac4cd4cc1b7f673",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-ind",
+      "description": "Signed RB Jonathan Taylor to a three-year contract extension. Signed TE Pharaoh Brown to a contract. Placed TE Sean McKeon on injured reserve.",
+      "sourceOrder": 121
+    },
+    {
+      "transactionRecordId": "espn:277c7601549aae8222882e21",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-lv",
+      "description": "Signed RB Dare Ogunbowale to a contract.",
+      "sourceOrder": 122
+    },
+    {
+      "transactionRecordId": "espn:f032b8eac3bb39919baad1ae",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-nyg",
+      "description": "Signed FB Grant Finley to a contract. Waived TE Tyler Moore.",
+      "sourceOrder": 123
+    },
+    {
+      "transactionRecordId": "espn:b86a4cad05476efc74061e42",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-nyj",
+      "description": "Claimed DL Junior Tafuna off waivers from Houston. Waived DL Patrick Jenkins",
+      "sourceOrder": 124
+    },
+    {
+      "transactionRecordId": "espn:bcb9b24aa7db80aa58e4b20f",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Signed DB Israel Mukuama to a contract. Released CB Amari Harvey.",
+      "sourceOrder": 125
+    },
+    {
+      "transactionRecordId": "espn:34381b33815fcbf9d2ab762e",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Signed FB Brock Lampe and RB TJ Harden to contracts.",
+      "sourceOrder": 127
+    },
+    {
+      "transactionRecordId": "espn:5d2e5064241db47008002c55",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-sf",
+      "description": "Signed OL Kion Smith to a one-year contract. Waived WR Colton Dowell.",
+      "sourceOrder": 126
+    },
+    {
+      "transactionRecordId": "espn:94e74a27fc17cb02792d7643",
+      "effectiveAt": "2026-08-06T07:00Z",
+      "referenceClubId": "nfl-ten",
+      "description": "Signed LB Dominique Hampton to a contract. Waived/injured LB Shad Banks Jr.",
+      "sourceOrder": 120
+    },
+    {
+      "transactionRecordId": "espn:d172a122069e808d7986774f",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Signed WR Kristian Wilkerson to a contract. Released LB Troy Andersen.",
+      "sourceOrder": 102
+    },
+    {
+      "transactionRecordId": "espn:7ad9acef139f99ac18238ab0",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Signed DB Xavier Woods to a contract. Placed DB Dallis Flowers on injured reserve.",
+      "sourceOrder": 103
+    },
+    {
+      "transactionRecordId": "espn:f3a7ed8bd17f8d8fc4ea21a5",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Signed T/G Jack Conley and CB Jeadyn Lukus to contracts. Waived/injured WR Jamari Thrash. Waived LB Reid Carrico. Placed G Kendrick Green on injured reserve. Claimed DT Patrick Jenkins off waivers from the N.Y. Jets.",
+      "sourceOrder": 104
+    },
+    {
+      "transactionRecordId": "espn:252669d60174a083063f1dde",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-dal",
+      "description": "Signed RB Jashaun Corbin to a contract. Waived RB Dominic Richardson.",
+      "sourceOrder": 105
+    },
+    {
+      "transactionRecordId": "espn:fa0d1b41cc6e7d1f7889a51b",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-det",
+      "description": "Waived/injured CB De'Shawn Rucker. Signed DL Ben Stille to a contract.",
+      "sourceOrder": 106
+    },
+    {
+      "transactionRecordId": "espn:f42a69ad644d0f698ac7c3c5",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Activated WR Jaylin Noel from the NFI list.",
+      "sourceOrder": 117
+    },
+    {
+      "transactionRecordId": "espn:1864b19ef3bab57a7f6cf1e2",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-ind",
+      "description": "Signed TE Pharaoh Brown to a contract.",
+      "sourceOrder": 108
+    },
+    {
+      "transactionRecordId": "espn:7f257bb6f2da3eaf5d5dde14",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-jax",
+      "description": "Signed LB Jahlani Taval to a contract.",
+      "sourceOrder": 116
+    },
+    {
+      "transactionRecordId": "espn:960903087d4513fee4889257",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-lar",
+      "description": "Signed DE Daniel Rickert to a contract.",
+      "sourceOrder": 109
+    },
+    {
+      "transactionRecordId": "espn:d6cd1ca54935961f0ad924ef",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-mia",
+      "description": "Signed S Tanner Wall to a contract. Claimed CB Ahmari Harvey off waivers from Pittsburgh. Waived QB Mark Gronowski. Waived/injured S Omar Brown.",
+      "sourceOrder": 110
+    },
+    {
+      "transactionRecordId": "espn:74dfffc6d6ae41b86a06c8f8",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-ne",
+      "description": "Signed S Eric Butler to a contract. Released DT David Blay Jr.",
+      "sourceOrder": 111
+    },
+    {
+      "transactionRecordId": "espn:fad6fb37e3b3cafea753d6fb",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-no",
+      "description": "Claimed DE Garrett Nelson off waivers from Seattle. Placed DT Bryan Bresee on injured reserve. Waived DT Keeshawn Silver.",
+      "sourceOrder": 112
+    },
+    {
+      "transactionRecordId": "espn:40576ce2997066b70662c250",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Claimed WR Colton Dowell off waives from San Francisco and TE Lance Mason off waivers from Seattle. Waived TE J.J. Galbreath and WR A.T. Perry.",
+      "sourceOrder": 113
+    },
+    {
+      "transactionRecordId": "espn:709dd8dc47a800a17b7e91ef",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Signed LB Power Echols to a contract. Waived LB Joseph Vaughn.",
+      "sourceOrder": 114
+    },
+    {
+      "transactionRecordId": "espn:328e7032b4dc441865ee2f3c",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-ten",
+      "description": "Signed G Peter Skoronski to a multi-year contract extension.",
+      "sourceOrder": 107
+    },
+    {
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-was",
+      "description": "Signed WR Stefon Diggs to a contract. Activated CB Trey Amos, DE Dorance Armstrong and P Tress Way from the PUP list. Released G Tyler Cooper.",
+      "sourceOrder": 115
+    },
+    {
+      "transactionRecordId": "espn:5ee66629e6d6229e442113fe",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-ari",
+      "description": "Placed S Joey Blount and TE Kenny Yeboah on injured reserve.",
+      "sourceOrder": 96
+    },
+    {
+      "transactionRecordId": "espn:9f3aca569fc64c1e9ea80367",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Activated DL Zach Harrison from the non-football injury list.",
+      "sourceOrder": 86
+    },
+    {
+      "transactionRecordId": "espn:f96a6a75720e3689ce9c26f6",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-bal",
+      "description": "Signed LB Jamon Johnson. Waived DB Matthew McDoom.",
+      "sourceOrder": 100
+    },
+    {
+      "transactionRecordId": "espn:1dd678fc931fa1858aafacbf",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Signed DBs Brandon Hill and William Wright. Waived DBs K.C. Eziomume and Gervarrius Owens.",
+      "sourceOrder": 87
+    },
+    {
+      "transactionRecordId": "espn:9dc850c9166c60fea04dbb24",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Reverted WR Jamari Thrash to injured reserve after clearing waivers.",
+      "sourceOrder": 88
+    },
+    {
+      "transactionRecordId": "espn:6b44dedd0a4ae3b42783d555",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-dal",
+      "description": "Signed RB Jashaun Corbin. Waived RB Dominic Richardson and DE Charles Snowden.",
+      "sourceOrder": 89
+    },
+    {
+      "transactionRecordId": "espn:a88761e110b2f404724ab7e8",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-den",
+      "description": "Placed DE Matt Henningsen on injured reserve. Released DB Sam Webb. Signed WRs Kyre Duplessis and Kyrese Rowan. Signed DB Ricardo Hallman.",
+      "sourceOrder": 90
+    },
+    {
+      "transactionRecordId": "espn:755b1470fb5377b52ace9254",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-det",
+      "description": "Reverted DB De'Shawn Rucker to injured reserve after clearing waivers.",
+      "sourceOrder": 91
+    },
+    {
+      "transactionRecordId": "espn:093185107517312d49264cec",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Signed RB Owen Wright. Waived P Jack Stonehouse.",
+      "sourceOrder": 101
+    },
+    {
+      "transactionRecordId": "espn:24ebd66c6a8036522fc35689",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-jax",
+      "description": "Placed T Garrett DiGiorgio on injured reserve. Reverted LB Jared Bartlett to injured reserve after clearing waivers. Signed T Geron Christian. Signed OL Geron Christian.",
+      "sourceOrder": 99
+    },
+    {
+      "transactionRecordId": "espn:1baa5c4b3e0c328a078a0b5b",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-lar",
+      "description": "Waived DB Drey Norwood.",
+      "sourceOrder": 92
+    },
+    {
+      "transactionRecordId": "espn:d601dec42c10a6a92bb06f71",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-mia",
+      "description": "Reverted DB Omar Brown to injured reserve.",
+      "sourceOrder": 93
+    },
+    {
+      "transactionRecordId": "espn:18903abb2ac3d58a450d74e5",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-no",
+      "description": "Reverted DT Keeshawn Silver to injured reserve after clearing waivers. Signed LB Deion Jones, DT Brien Taylor, and DE Malakai Williams. Waived DT Zxavian Harris.",
+      "sourceOrder": 94
+    },
+    {
+      "transactionRecordId": "espn:e19a3d301db1d9da84e56296",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-nyg",
+      "description": "Reverted DB Jarrick Bernard-Converse to injured reserve after clearing waivers. Signed G Brenden Jaimes.",
+      "sourceOrder": 95
+    },
+    {
+      "transactionRecordId": "espn:bdbce17163ad1120c84a28c1",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Reverted LB Joseph Vaughn to injured reserve after clearing waivers. Signed RB Justin Jones. Waived LB Power Echols.",
+      "sourceOrder": 97
+    },
+    {
+      "transactionRecordId": "espn:c22346d84cb429d4dd9f83ec",
+      "effectiveAt": "2026-08-08T07:00Z",
+      "referenceClubId": "nfl-was",
+      "description": "Placed DT D.J. Davidson on the retired list. Signed C Daniel Brunskill, T Nicholas Petit-Frere, and G Max Scharping. Waived WR Chris Hilton and T Timothy McKay.",
+      "sourceOrder": 98
+    },
+    {
+      "transactionRecordId": "espn:8f138717a33640bc608f0cad",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-ari",
+      "description": "Signed TE Shawn Bowman and LB Eugene Asante.",
+      "sourceOrder": 79
+    },
+    {
+      "transactionRecordId": "espn:f0e4050a76cb619610e31c36",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-bal",
+      "description": "Waived DB Matthew McDoom.",
+      "sourceOrder": 84
+    },
+    {
+      "transactionRecordId": "espn:c88781fe8363dd3d77cb5a8c",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-car",
+      "description": "Signed QB Kyle Trask and LB Jeremiah Moon. Waived/injured LBs Nick Hampton and Malick Meiga.",
+      "sourceOrder": 83
+    },
+    {
+      "transactionRecordId": "espn:185ea6959d411ac908d96a44",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Waived LS Luke Elkin. Placed RB KC Eziomume and S Gervarrius Owens on injured reserve. Signed CB Beanie Bishop Jr.",
+      "sourceOrder": 72
+    },
+    {
+      "transactionRecordId": "espn:e0bc53fd01a0cf9db2b811f6",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-dal",
+      "description": "Waived RB Dominic Richardson and DE Charles Snowden.",
+      "sourceOrder": 73
+    },
+    {
+      "transactionRecordId": "espn:08a63f02b46818aa7eef3fc0",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-det",
+      "description": "Released TE Nick Muse. Placed QB Teddy Bridgewater on the reserve/retired list. Signed LB Amen Ogbongbemiga and DB Ryan Cooper Jr.",
+      "sourceOrder": 74
+    },
+    {
+      "transactionRecordId": "espn:bfcfb4e63c6c0da337a63b8a",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Signed WR Kisean Johnson. Claimed WR Chris Hilton Jr. off waivers from Washington. Waived/injured S Johnathan Baldwin II and CB Marlon Jones.",
+      "sourceOrder": 75
+    },
+    {
+      "transactionRecordId": "espn:84093a36a165f0a2bc25bf1a",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Waived P Jack Stonehouse.",
+      "sourceOrder": 85
+    },
+    {
+      "transactionRecordId": "espn:1caa2235b096c9aa11c45109",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-ind",
+      "description": "Signed WR D.J. Montgomery. Waived WR Liam Clifford.",
+      "sourceOrder": 76
+    },
+    {
+      "transactionRecordId": "espn:14c485701df52aeef5ad05a9",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-lar",
+      "description": "Placed S Drey Norwood on injured reserve.",
+      "sourceOrder": 77
+    },
+    {
+      "transactionRecordId": "espn:0a13a48b943bbc3057328ee5",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-no",
+      "description": "Waived DT Zxavian Harris.",
+      "sourceOrder": 78
+    },
+    {
+      "transactionRecordId": "espn:4bcf57183fa768aa04319845",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Waived WR Colton Dowell.",
+      "sourceOrder": 80
+    },
+    {
+      "transactionRecordId": "espn:0c036fb52c812a84d8130f0b",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Waived LB Power Echols.",
+      "sourceOrder": 81
+    },
+    {
+      "transactionRecordId": "espn:02021502e6c5e9cff11ee8dd",
+      "effectiveAt": "2026-08-09T07:00Z",
+      "referenceClubId": "nfl-was",
+      "description": "Waived G Timothy McKay.",
+      "sourceOrder": 82
+    },
+    {
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Reinstated RT Jawaan Taylor from the active/PUP list. Signed DE Cameron Sample. Waived LS Phil Florenzo. Waived/injured OL Jack Nelson.",
+      "sourceOrder": 55
+    },
+    {
+      "transactionRecordId": "espn:2a55ef74c6770d4450437c2e",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-car",
+      "description": "Signed G Joshua Gray. Waived TE Chamon Metayer. Reverted LB Nick Hampton and WR Malick Meiga to injured reserve after they cleared waivers.",
+      "sourceOrder": 70
+    },
+    {
+      "transactionRecordId": "espn:a6f1fe4dc844a682a5132b2b",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Signed WR Ray-Ray McCloud III. Waived/injured WR Kyron Hudson.",
+      "sourceOrder": 56
+    },
+    {
+      "transactionRecordId": "espn:5fb1f70035689cd3a9dd3c27",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-den",
+      "description": "Reinstated LB Jordan Turner from the active/non-football injury list.",
+      "sourceOrder": 57
+    },
+    {
+      "transactionRecordId": "espn:d6cdfb4817abf321a984efd1",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-det",
+      "description": "Signed QB Joshua Dobbs to a one-year contract. Released TE Anthony Firkser. Waived DB De'Shawn Rucker. Placed DT Aidan Keanaaina on injured reserve.",
+      "sourceOrder": 58
+    },
+    {
+      "transactionRecordId": "espn:3a6d638ee90b191d5f19f1da",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Claimed WR Chris Hilton Jr. off waivers from Washington. Reverted DBs Johnathan Baldwin and Marlon Jones to injured reserve after they cleared waivers.",
+      "sourceOrder": 59
+    },
+    {
+      "transactionRecordId": "espn:7fbb69973a5c2be45464bc76",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Signed WR Juwann Winfree. Placed LB Sione Takitaki on injured reserve.",
+      "sourceOrder": 71
+    },
+    {
+      "transactionRecordId": "espn:5088f5d779c8b549ba585adb",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-lac",
+      "description": "Signed OLB Andre Carter II. Waived WR Mante Morrow.",
+      "sourceOrder": 67
+    },
+    {
+      "transactionRecordId": "espn:1f99d644ccce45fc8204570f",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-lar",
+      "description": "Signed CB Zech McPhearson. Waived DB Drey Norwood.",
+      "sourceOrder": 61
+    },
+    {
+      "transactionRecordId": "espn:d6d5985a8e585ad86850b198",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-mia",
+      "description": "Signed CB Nick McCloud. Placed K Zane Gonzalez on injured reserve. Waived RB Anthony Hankerson.",
+      "sourceOrder": 62
+    },
+    {
+      "transactionRecordId": "espn:d3d9b84a69cf03b5bc16e62d",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-ne",
+      "description": "Signed DE Niko Lalos. Traded OL Caedan Wallace and a 2029 seventh-round draft pick to Miami in exchange for a 2028 sixth-round draft pick.",
+      "sourceOrder": 63
+    },
+    {
+      "transactionRecordId": "espn:b94dbad0ed0dbee534fe22e6",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-nyg",
+      "description": "Signed DB J.T. Woods. Released DT Sam Roberts.",
+      "sourceOrder": 64
+    },
+    {
+      "transactionRecordId": "espn:c3006f0881d29f8d54bd7386",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-phi",
+      "description": "Signed DT David Blay Jr., RB Ja'Quinden Jackson and OLB Tarron Jackson. Waived G Jaeden Roberts and TE Dae'Quan Wright. Placed RB Elijah Mitchell on injured reserve.",
+      "sourceOrder": 65
+    },
+    {
+      "transactionRecordId": "espn:0451f1e4efcb15bbd454eb94",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Signed WRs Cornell Powell and Isaiah Winstead. Waived T Lorenzo Thompson.",
+      "sourceOrder": 66
+    },
+    {
+      "transactionRecordId": "espn:2f602d15979705c1f1ed467c",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-sf",
+      "description": "Signed OL Doug Kramer Jr. Released OL Nick Zakelj.",
+      "sourceOrder": 68
+    },
+    {
+      "transactionRecordId": "espn:28ce184e51621cb534c057a2",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-tb",
+      "description": "Signed CB Roman Parodie. Placed DB Kemon Hall on injured reserve.",
+      "sourceOrder": 69
+    },
+    {
+      "transactionRecordId": "espn:1fb022981a44fb6bde817e3b",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-ten",
+      "description": "Waived LB Shad Banks.",
+      "sourceOrder": 60
+    },
+    {
+      "transactionRecordId": "espn:9358530264bdd5b7e5ee586a",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-ari",
+      "description": "Released DT PJ Mustipher from injured reserve with a settlement.",
+      "sourceOrder": 51
+    },
+    {
+      "transactionRecordId": "espn:98ec1c55168d5098bc733813",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Signed TE Nick Muse and RB Trey Sermon.",
+      "sourceOrder": 47
+    },
+    {
+      "transactionRecordId": "espn:43c6df3e4c5fdcf0150beb6f",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Signed OL Wesley French to a contract. Waived DB Brandon Hill.",
+      "sourceOrder": 48
+    },
+    {
+      "transactionRecordId": "espn:e7f43ec7305cfe8d04c53900",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Claimed TE Dae'Quan Wright off waivers from Philadelphia. Placed CB Damarri Mathis on injured reserve.",
+      "sourceOrder": 49
+    },
+    {
+      "transactionRecordId": "espn:cb4b29f2e02a772a75b70efe",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Signed Ss Trey Dean III and Tra Fluellen. Released TE Drew Biber and G Karsen Barnhart.",
+      "sourceOrder": 50
+    },
+    {
+      "transactionRecordId": "espn:3d332d2734ad5f4274c5b51c",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-jax",
+      "description": "Signed LB Amari Burney to a contract. Waived CB Keni-H Lovely.",
+      "sourceOrder": 54
+    },
+    {
+      "transactionRecordId": "espn:5defbc4f2e7ab5e1ca2bf3e4",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Reinstated S Nick Emmanwori from the active/PUP list. Signed LB Aaron Smith. Placed FB Robbie Ouzts on injured reserve.",
+      "sourceOrder": 52
+    },
+    {
+      "transactionRecordId": "espn:4c3aace0296dee1b0472b4bb",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-was",
+      "description": "Signed DT Byron Cowart. Released G Sala Aumavae-Laulu and S Rob McDaniel. Signed LB Curtis Jacobs to a contract.",
+      "sourceOrder": 53
+    },
+    {
+      "transactionRecordId": "espn:ae9b517fb359510d2605a020",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-ari",
+      "description": "Waived DT PJ Mustipher.",
+      "sourceOrder": 40
+    },
+    {
+      "transactionRecordId": "espn:6db3de0d780245a4811a8428",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Reverted DT Le'Meke Brockington and S Malik Verdon to injured reserve after they cleared waivers.",
+      "sourceOrder": 29
+    },
+    {
+      "transactionRecordId": "espn:ac9de44a865746e6d7aef27d",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-bal",
+      "description": "Signed QB Austin Reed. Placed QB Skylar Thompson on injured reserve.",
+      "sourceOrder": 45
+    },
+    {
+      "transactionRecordId": "espn:cfc73b68a984f805460214c7",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-buf",
+      "description": "Signed DB Anthony Kendall. Waived DT Kody Huisman.",
+      "sourceOrder": 30
+    },
+    {
+      "transactionRecordId": "espn:17b40f4234ff6e05ce9efb7b",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-car",
+      "description": "Released WR Malick Meiga from injured reserve with a settlement.",
+      "sourceOrder": 43
+    },
+    {
+      "transactionRecordId": "espn:36b325afb592fcdec28a237b",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-chi",
+      "description": "Waived S Brandon Hill.",
+      "sourceOrder": 31
+    },
+    {
+      "transactionRecordId": "espn:7abfe84bd70e075b19f8ca6b",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Waived WR Aaron Anderson.",
+      "sourceOrder": 32
+    },
+    {
+      "transactionRecordId": "espn:0700d1fce8fb367fa5e2ceb2",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-det",
+      "description": "Waived TE Miles Kitselman.",
+      "sourceOrder": 33
+    },
+    {
+      "transactionRecordId": "espn:4854014741d2d8301a02178a",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Waived G Karsen Barnhart and TE Drew Biber. Released TE Luke Lachey from injured reserve with a settlement.",
+      "sourceOrder": 34
+    },
+    {
+      "transactionRecordId": "espn:13f401ab5a12950b00a2c017",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Waived WR Montrell Washington. Signed K Chris Freeman.",
+      "sourceOrder": 46
+    },
+    {
+      "transactionRecordId": "espn:3c9b092bd4490ec6598636f6",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-jax",
+      "description": "Waived CB Keni-H Lovely.",
+      "sourceOrder": 44
+    },
+    {
+      "transactionRecordId": "espn:d58cb155e1179f797f36de3c",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-lv",
+      "description": "Signed OL Braeden Daniels. Waived G Justin Pickett with an injury designation.",
+      "sourceOrder": 35
+    },
+    {
+      "transactionRecordId": "espn:326e1825fe76524f326389bd",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-mia",
+      "description": "Waived DT Omar Brown.",
+      "sourceOrder": 36
+    },
+    {
+      "transactionRecordId": "espn:d3a2c18fb095a250de0e1ba4",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-min",
+      "description": "Signed RB Jermar Jefferson. Waived RB Jordan Mims.",
+      "sourceOrder": 37
+    },
+    {
+      "transactionRecordId": "espn:a8122f3b2c1b5bc57db88f91",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-ne",
+      "description": "Signed RB Hassan Haskins. Waived RB Myles Montgomery with an injury designation.",
+      "sourceOrder": 38
+    },
+    {
+      "transactionRecordId": "espn:7c4b060f842f4eb98c5227c2",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-no",
+      "description": "Signed DT Kahlil Saunders. Placed OL Dillon Radunz on injured reserve, ending his season.",
+      "sourceOrder": 39
+    },
+    {
+      "transactionRecordId": "espn:45250c5f9bd33b686e79f4e3",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-sf",
+      "description": "Signed CB Eli Apple, RB Zamir White and DE Xavier Thomas. Waived LB Junior Bergen and WR Jack Bouwmeester and DE K.J. Henry (injured).",
+      "sourceOrder": 41
+    },
+    {
+      "transactionRecordId": "espn:c3f6eb8701d73dc1bed4a5b3",
+      "effectiveAt": "2026-08-12T07:00Z",
+      "referenceClubId": "nfl-was",
+      "description": "Waived G Sala Aumavae-Laulu and S Rob McDaniel.",
+      "sourceOrder": 42
+    },
+    {
+      "transactionRecordId": "espn:111eb5733d4c67cb067f711c",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Signed CB Jeremiah McClendon. Waived CB Tyron Herring with an injury designation.",
+      "sourceOrder": 20
+    },
+    {
+      "transactionRecordId": "espn:02ff3ef51354b4f214b70675",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-den",
+      "description": "Signed OL Lecitus Smith.",
+      "sourceOrder": 21
+    },
+    {
+      "transactionRecordId": "espn:7aa9215d4536daf734c8a326",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-kc",
+      "description": "Signed DE Emmanuel Ogbah.",
+      "sourceOrder": 22
+    },
+    {
+      "transactionRecordId": "espn:d03929a50af82378fe0e00d9",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-lar",
+      "description": "Signed LB Monty Rice.",
+      "sourceOrder": 24
+    },
+    {
+      "transactionRecordId": "espn:a6dd3107bcc82d344424a579",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-lv",
+      "description": "Placed G Justin Pickett on injured reserve",
+      "sourceOrder": 23
+    },
+    {
+      "transactionRecordId": "espn:f0f15d41fd145e5f6b4ffd63",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-ne",
+      "description": "Signed RB JaMycal Hasty. Placed RB Terrell Jennings on injured reserve.",
+      "sourceOrder": 25
+    },
+    {
+      "transactionRecordId": "espn:7b8ce47b12cb34fa3794fcc3",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-nyg",
+      "description": "Signed DBs Ugo Amadi and Sam Webb.",
+      "sourceOrder": 26
+    },
+    {
+      "transactionRecordId": "espn:988514583e93bec5adbed080",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Signed LB Elandon Roberts.",
+      "sourceOrder": 27
+    },
+    {
+      "transactionRecordId": "espn:49cf94613f14cc46fc7148b2",
+      "effectiveAt": "2026-08-13T07:00Z",
+      "referenceClubId": "nfl-sf",
+      "description": "Placed DE KJ Henry on injured reserve.",
+      "sourceOrder": 28
+    },
+    {
+      "transactionRecordId": "espn:723dde50dfa5fac5793b9269",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "description": "Waived OT Jack Nelson with an injury settlement.",
+      "sourceOrder": 9
+    },
+    {
+      "transactionRecordId": "espn:372ac2bd8f3320245371238a",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-bal",
+      "description": "Placed OT Kendall Lamm on the reserve/retire list.",
+      "sourceOrder": 18
+    },
+    {
+      "transactionRecordId": "espn:e7a7aef07bc7ab494e4a4fdf",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-buf",
+      "description": "Signed DB Wande Owens. Waived LB Otis Reese.",
+      "sourceOrder": 10
+    },
+    {
+      "transactionRecordId": "espn:aa88f2ee6d83544af8957f45",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-cle",
+      "description": "Placed DB Tyron Herring on injured reserve.",
+      "sourceOrder": 11
+    },
+    {
+      "transactionRecordId": "espn:63848a209cdeac5df77308f1",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Waived TE RJ Maryland.",
+      "sourceOrder": 12
+    },
+    {
+      "transactionRecordId": "espn:2605d8bae62fb251087a2f13",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Waived K Chris Freeman.",
+      "sourceOrder": 19
+    },
+    {
+      "transactionRecordId": "espn:884e91d35444cf95dcff8e71",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-kc",
+      "description": "Waived DB Bryce Phillips.",
+      "sourceOrder": 13
+    },
+    {
+      "transactionRecordId": "espn:d17f075f7cd6e9b1046edc1b",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-nyg",
+      "description": "Placed DB DJ James on injured reserve. Waived WR Beaux Collins with an injury settlement.",
+      "sourceOrder": 14
+    },
+    {
+      "transactionRecordId": "espn:9185397d756ccd2368e98c3b",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-nyj",
+      "description": "Waived DE Eric Watts.",
+      "sourceOrder": 15
+    },
+    {
+      "transactionRecordId": "espn:25bdea7663f3904625a4f309",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Waived OT Lorenzo Thompson with an injury settlement.",
+      "sourceOrder": 16
+    },
+    {
+      "transactionRecordId": "espn:444a936a7092ad6026e96e09",
+      "effectiveAt": "2026-08-14T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Waived DB Brandon Johnson with an injury settlement.",
+      "sourceOrder": 17
+    },
+    {
+      "transactionRecordId": "espn:5242b8611026486877c6c202",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-ari",
+      "description": "Signed TE Baylor Cupp, DL Keveion'ta Spears and RB Tre Stewart. Placed OL Chase Bisontis, TE Jameson Geers and LB Austin Keys on injured reserve.",
+      "sourceOrder": 5
+    },
+    {
+      "transactionRecordId": "espn:0a1420303434b6e2d20b9c56",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-cin",
+      "description": "Signed CB Matthew McDoom. Placed CB Ceyair Wright on the exempt/left list. Reinstated DT B.J. Hill from the physically unable to perform list.",
+      "sourceOrder": 0
+    },
+    {
+      "transactionRecordId": "espn:c36c11b86ccde2ce586221e9",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-gb",
+      "description": "Released QB Kyron Drones.",
+      "sourceOrder": 1
+    },
+    {
+      "transactionRecordId": "espn:f7e2a6b7f2460e4c8ef8c482",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-hou",
+      "description": "Signed QB Brett Rypien. Placed QB Graham Mertz and RB Josh Pitsenberger on injured reserve.",
+      "sourceOrder": 8
+    },
+    {
+      "transactionRecordId": "espn:0068fe32274968199e6197fc",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-lv",
+      "description": "Signed DT Folorunso Fatukasi. Placed LB Brennan Jackson on injured reserve.",
+      "sourceOrder": 2
+    },
+    {
+      "transactionRecordId": "espn:1de2d025d81bae44f7e3deae",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-ne",
+      "description": "Signed OLs Darrian Dalcourt and Joe Michalski. Waived LS Niko Lalos. Placed G Andrew Rupcich on injured reserve. Waived RB Terrell Jennings with an injury settlement.",
+      "sourceOrder": 3
+    },
+    {
+      "transactionRecordId": "espn:6604f6c9278ebb8cf9015d87",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-phi",
+      "description": "Signed LB Brandon George. Waived WR Brandon Hayes.",
+      "sourceOrder": 4
+    },
+    {
+      "transactionRecordId": "espn:69608fd6b0b1b2347497bb7f",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-pit",
+      "description": "Agreed to terms with DT Keeanu Benton on a four-year contract extension.",
+      "sourceOrder": 6
+    },
+    {
+      "transactionRecordId": "espn:0b985bf894a832dc521d0406",
+      "effectiveAt": "2026-08-15T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "description": "Agreed to terms with CB Devon Witherspoon on a four-year contract extension.",
+      "sourceOrder": 7
+    }
+  ]
+}
