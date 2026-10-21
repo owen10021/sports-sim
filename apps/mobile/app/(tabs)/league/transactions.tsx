@@ -65,7 +65,7 @@ export default function TransactionsRoute() {
         <Txt variant="caption" tone="dim">
           {history === null
             ? 'League activity'
-            : `${history.total} move${history.total === 1 ? '' : 's'} Â· Page ${Math.floor(offset / PAGE) + 1}`}
+            : `${history.total} move${history.total === 1 ? '' : 's'} · Page ${Math.floor(offset / PAGE) + 1}`}
         </Txt>
       </View>
 

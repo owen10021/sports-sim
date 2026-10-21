@@ -6,6 +6,16 @@ const MOBILE = join(__dirname, '..');
 const read = (path: string) => readFileSync(join(MOBILE, path), 'utf8');
 
 describe('R2A identity surfaces', () => {
+  it('keeps R2A-owned identity surfaces free of encoding mojibake', () => {
+    for (const source of [
+      read('app/(tabs)/league/transactions.tsx'),
+      read('app/(tabs)/league/people.tsx'),
+      read('src/team/RosterRow.tsx'),
+      read('src/team/PlayerIdentityPanel.tsx'),
+    ]) {
+      expect(source).not.toMatch(/Â|Ã|â€™|â€“|ï¿½/);
+    }
+  });
   it('uses the shared portrait on roster rows and player profiles', () => {
     const roster = read('src/team/RosterRow.tsx');
     const profile = read('src/team/PlayerIdentityPanel.tsx');
