@@ -1,6 +1,19 @@
-import { capChargeBySeason, capPosition } from './contractMath';
-import type { SeasonAmount } from './contracts';
-import { UnknownTransactionSeasonError, addMoney } from './economy';
+import { capChargeBySeason, extensionRetainedBonus } from './contractMath';
+import type {
+  ContractAgreement,
+  ContractTermination,
+  SeasonAmount,
+} from './contracts';
+import {
+  capPositionForSeasonAt,
+  usesNfl2026PreseasonCap,
+} from './nflCapAccounting';
+import {
+  MoneyError,
+  UnknownTransactionSeasonError,
+  addMoney,
+  moneyAmount,
+} from './economy';
 import type { TransactionRulesV1 } from './economy';
 import type { EntityId } from './ids';
 import type {
@@ -14,7 +27,7 @@ import {
   rankAcceptableOffers,
   type OfferAsSeenByPlayer,
 } from './playerMarketView';
-import { rosterCapacity } from './roster';
+import { rosterCapacity, seasonOfDate } from './roster';
 import type { FootballWorld } from './world';
 
 /**
@@ -79,6 +92,151 @@ export const offerCharges = (
     .filter((x) => x.amount > 0);
 };
 
+export type OfferCapDelta = {
+  readonly season: number;
+  readonly delta: number;
+};
+
+/**
+ * Cap-only hypothetical signing state. It mirrors the contract effects of committing offers
+ * closely enough for the shared cap calculator without mutating rights, memberships or market
+ * records. Virtual agreement ids use offer ids so ordering stays deterministic before commit.
+ */
+export const worldWithOffersForCap = (
+  world: FootballWorld,
+  tx: TransactionRulesV1,
+  offers: readonly ContractOfferRecord[],
+): FootballWorld => {
+  let agreements = [...world.contracts.agreements];
+  let terminations = [...world.contracts.terminations];
+  const season = seasonOfDate(world.simDate);
+
+  for (const offer of [...offers].sort((a, b) =>
+    a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+  )) {
+    const old = agreements.find(
+      (agreement) =>
+        agreement.playerId === offer.playerId &&
+        agreement.organizationId === offer.organizationId &&
+        agreement.status === 'active',
+    );
+    if (offer.extension && old === undefined) {
+      throw new MoneyError(
+        `extension offer ${offer.id} has no active agreement to supersede`,
+      );
+    }
+    if (offer.extension && old !== undefined) {
+      agreements = agreements.map((agreement) =>
+        agreement.id === old.id
+          ? { ...agreement, status: 'superseded' as const }
+          : agreement,
+      );
+      const retained = extensionRetainedBonus(tx.contracts, old.terms, season);
+      if (retained.length > 0) {
+        terminations.push({
+          id: offer.id,
+          agreementId: old.id,
+          organizationId: offer.organizationId,
+          playerId: offer.playerId,
+          terminatedAt: world.simDate,
+          reason: 'extension_retained_bonus',
+          deadCapBySeason: retained,
+          guaranteedCashDue: moneyAmount(0),
+        } satisfies ContractTermination);
+      }
+    }
+    agreements.push({
+      id: offer.id,
+      playerId: offer.playerId,
+      organizationId: offer.organizationId,
+      terms: offer.terms,
+      signedAt: world.simDate,
+      sourceOfferId: offer.id,
+      sourceProposalId: offer.organizationProposalId,
+      supersedesAgreementId: old?.id ?? null,
+      status: 'active',
+    } satisfies ContractAgreement);
+  }
+
+  return {
+    ...world,
+    contracts: {
+      ...world.contracts,
+      agreements: agreements
+        .slice()
+        .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
+      terminations: terminations
+        .slice()
+        .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)),
+    },
+  };
+};
+
+/** Exact marginal cap effect of hypothetically committing the offers now. */
+export const offerCapDeltasAt = (
+  world: FootballWorld,
+  tx: TransactionRulesV1,
+  offers: readonly ContractOfferRecord[],
+): readonly OfferCapDelta[] => {
+  if (offers.length === 0) return [];
+  const organizationId = offers[0]!.organizationId;
+  if (offers.some((offer) => offer.organizationId !== organizationId)) {
+    throw new MoneyError(
+      'cap simulation may only combine offers from one organization',
+    );
+  }
+  if (!usesNfl2026PreseasonCap(tx)) {
+    const delta = new Map<number, number>();
+    for (const offer of offers)
+      for (const charge of offerCharges(world, tx, offer))
+        delta.set(
+          charge.season,
+          (delta.get(charge.season) ?? 0) + charge.amount,
+        );
+    return [...delta.entries()]
+      .filter(([, amount]) => amount !== 0)
+      .sort(([a], [b]) => a - b)
+      .map(([season, amount]) => ({ season, delta: amount }));
+  }
+
+  const after = worldWithOffersForCap(world, tx, offers);
+  const currentSeason = seasonOfDate(world.simDate);
+  return tx.seasonRules
+    .map((rule) => rule.season)
+    .filter((seasonNumber) => seasonNumber >= currentSeason)
+    .map((seasonNumber) => {
+      const before = capPositionForSeasonAt(
+        world,
+        tx,
+        organizationId,
+        world.simDate,
+        seasonNumber,
+      );
+      const afterPosition = capPositionForSeasonAt(
+        after,
+        tx,
+        organizationId,
+        world.simDate,
+        seasonNumber,
+      );
+      return {
+        season: seasonNumber,
+        delta: afterPosition.committed - before.committed,
+      };
+    })
+    .filter((row) => row.delta !== 0);
+};
+
+/** Positive room held by one offer; reductions never reserve negative cap. */
+export const offerReservationCharges = (
+  world: FootballWorld,
+  tx: TransactionRulesV1,
+  offer: ContractOfferRecord,
+): readonly SeasonAmount[] =>
+  offerCapDeltasAt(world, tx, [offer])
+    .filter((row) => row.delta > 0)
+    .map((row) => ({ season: row.season, amount: moneyAmount(row.delta) }));
+
 /** The roster slot a signing needs; an extension needs none. */
 export const offerSlot = (offer: ContractOfferRecord) =>
   offer.extension ? null : offer.targetRosterStatus;
@@ -95,22 +253,39 @@ export const fitProblem = (
 ): string | null => {
   const all = [...chosen, candidate];
   try {
-    for (const charge of offerCharges(world, tx, candidate)) {
-      const position = capPosition(
-        tx,
-        world.contracts,
-        candidate.organizationId,
-        charge.season,
-      );
-      const incoming = all.reduce(
-        (sum, o) =>
-          sum +
-          (offerCharges(world, tx, o).find((x) => x.season === charge.season)
-            ?.amount ?? 0),
-        0,
-      );
-      if (position.committed + incoming > position.cap)
-        return `cap: season ${charge.season} would exceed ${position.cap}`;
+    if (usesNfl2026PreseasonCap(tx)) {
+      const after = worldWithOffersForCap(world, tx, all);
+      for (const row of offerCapDeltasAt(world, tx, all)) {
+        if (row.delta <= 0) continue;
+        const position = capPositionForSeasonAt(
+          after,
+          tx,
+          candidate.organizationId,
+          world.simDate,
+          row.season,
+        );
+        if (position.committed > position.cap)
+          return `cap: season ${row.season} would exceed ${position.cap}`;
+      }
+    } else {
+      for (const charge of offerCharges(world, tx, candidate)) {
+        const position = capPositionForSeasonAt(
+          world,
+          tx,
+          candidate.organizationId,
+          world.simDate,
+          charge.season,
+        );
+        const incoming = all.reduce(
+          (sum, o) =>
+            sum +
+            (offerCharges(world, tx, o).find((x) => x.season === charge.season)
+              ?.amount ?? 0),
+          0,
+        );
+        if (position.committed + incoming > position.cap)
+          return `cap: season ${charge.season} would exceed ${position.cap}`;
+      }
     }
     const slot = offerSlot(candidate);
     if (slot !== null) {

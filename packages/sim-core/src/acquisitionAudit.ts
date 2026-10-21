@@ -1,5 +1,6 @@
 import { assetKey } from './assets';
-import { capPosition, contractTermsProblems } from './contractMath';
+import { contractTermsProblems } from './contractMath';
+import { capPositionForSeasonAt } from './nflCapAccounting';
 import {
   UnknownTransactionSeasonError,
   type TransactionRulesV1,
@@ -257,7 +258,7 @@ export const auditAcquisitionWorld = (
         for (const c of r.capBySeason) seasons.add(c.season);
     for (const season of [...seasons].sort((a, b) => a - b)) {
       try {
-        const position = capPosition(tx, world.contracts, org, season);
+        const position = capPositionForSeasonAt(world, tx, org, today, season);
         if (position.committed > position.cap)
           add(
             'CAP_EXCEEDED',

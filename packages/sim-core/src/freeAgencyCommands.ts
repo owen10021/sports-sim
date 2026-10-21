@@ -14,11 +14,11 @@ import {
   spec,
   type Cmd,
 } from './commandSupport';
+import { contractTermsProblems, extensionRetainedBonus } from './contractMath';
 import {
-  capPosition,
-  contractTermsProblems,
-  extensionRetainedBonus,
-} from './contractMath';
+  capPositionForSeasonAt,
+  usesNfl2026PreseasonCap,
+} from './nflCapAccounting';
 import type {
   ContractAgreement,
   ContractTermination,
@@ -32,7 +32,7 @@ import {
 } from './economy';
 import {
   fitProblem,
-  offerCharges,
+  offerReservationCharges,
   offerSlot,
   resolveFreeAgencyRound,
 } from './freeAgency';
@@ -435,7 +435,7 @@ const routeSubmit = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     reservationId,
     communicated: [],
   };
-  const charges = offerCharges(world, tx, draft);
+  const charges = offerReservationCharges(world, tx, draft);
   const reservation: Reservation = {
     id: reservationId,
     organizationId: org,
@@ -454,7 +454,13 @@ const routeSubmit = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   const hypothetical = { reservations: [...freed, reservation] };
   try {
     for (const charge of charges) {
-      const position = capPosition(tx, world.contracts, org, charge.season);
+      const position = capPositionForSeasonAt(
+        world,
+        tx,
+        org,
+        today,
+        charge.season,
+      );
       const held = reservedCap(hypothetical, org, charge.season);
       if (position.committed + held > position.cap)
         return bad(
@@ -839,6 +845,31 @@ const routeCommit = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     },
     nextIds: { ...world.nextIds, record: minted.next },
   };
+
+  if (usesNfl2026PreseasonCap(tx)) {
+    try {
+      for (const season of [
+        ...new Set(offer.terms.years.map((year) => year.season)),
+      ].sort((a, b) => a - b)) {
+        const position = capPositionForSeasonAt(
+          nextWorld,
+          tx,
+          org,
+          today,
+          season,
+        );
+        if (position.committed > position.cap) {
+          return bad(
+            `stale offer: cap season ${season} would exceed ${position.cap} after commit (committed ${position.committed})`,
+          );
+        }
+      }
+    } catch (e) {
+      if (e instanceof UnknownTransactionSeasonError) return bad(e.message);
+      throw e;
+    }
+  }
+
   return commitAuthorizedDomainChange(ctx, {
     nextWorld,
     domainEvents: [

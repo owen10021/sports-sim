@@ -1,5 +1,10 @@
 import { adjustedSalaryCap, type ContractAgreement } from './contracts';
-import { bonusProration, type CapPosition } from './contractMath';
+import {
+  bonusProration,
+  capPosition,
+  organizationCommitments,
+  type CapPosition,
+} from './contractMath';
 import {
   MoneyError,
   ZERO_MONEY,
@@ -285,5 +290,58 @@ export const capPositionAt = (
     organizationId,
     logicalDate,
   ).committed;
+  return { season, cap, committed, space: cap - committed };
+};
+
+/** True only when the ruleset has explicitly opted into the production 2026 preseason model. */
+export const usesNfl2026PreseasonCap = (tx: TransactionRulesV1): boolean =>
+  tx.contracts.capAccounting?.version === 'nfl_2026_signing_bonus_v1' &&
+  tx.contracts.capAccounting.preseason !== undefined;
+
+/**
+ * Shared selector for transaction/read paths that need one season's cap position as of a
+ * logical date. Legacy rules preserve `capPosition` exactly. Under the production policy,
+ * the current 2026 season uses date-aware Top-51/full-roster accounting while future declared
+ * seasons use full contract commitments with the organization's sourced cap adjustments.
+ */
+export const capPositionForSeasonAt = (
+  world: FootballWorld,
+  tx: TransactionRulesV1,
+  organizationId: EntityId,
+  logicalDate: string,
+  season: number,
+): CapPosition => {
+  if (!usesNfl2026PreseasonCap(tx)) {
+    return capPosition(tx, world.contracts, organizationId, season);
+  }
+
+  if (!SimDate.isValidISO(logicalDate)) {
+    throw new MoneyError(
+      `cap accounting date must be YYYY-MM-DD, got ${logicalDate}`,
+    );
+  }
+  const currentSeason = SimDate.parse(logicalDate).year;
+  if (currentSeason !== 2026) {
+    throw new MoneyError(
+      `nfl_2026 preseason cap accounting only represents league season 2026, got ${currentSeason}`,
+    );
+  }
+  if (season === currentSeason) {
+    return capPositionAt(world, tx, organizationId, logicalDate);
+  }
+
+  const baseCap = transactionSeasonRules(tx, season).salaryCap;
+  const cap = adjustedSalaryCap(
+    baseCap,
+    world.contracts,
+    organizationId,
+    season,
+  );
+  const committed = organizationCommitments(
+    tx.contracts,
+    world.contracts,
+    organizationId,
+    season,
+  );
   return { season, cap, committed, space: cap - committed };
 };

@@ -22,9 +22,12 @@ import {
 import {
   assignedContractTerms,
   capChargeBySeason,
-  capPosition,
   tradeImpactAt,
 } from './contractMath';
+import {
+  capPositionForSeasonAt,
+  usesNfl2026PreseasonCap,
+} from './nflCapAccounting';
 import type {
   ContractAgreement,
   ContractTermination,
@@ -178,6 +181,76 @@ const claimCharges = (
   }).receiverCapBySeason;
 };
 
+export type WaiverClaimCapDelta = {
+  readonly season: number;
+  readonly delta: number;
+};
+
+/** Exact cap effect of assigning the waived contract to one claimant now. */
+export const claimCapDeltasAt = (
+  world: FootballWorld,
+  tx: TransactionRulesV1,
+  organizationId: EntityId,
+  agreement: ContractAgreement,
+  virtualAgreementId: RecordId,
+): readonly WaiverClaimCapDelta[] => {
+  const today = world.simDate;
+  if (!usesNfl2026PreseasonCap(tx)) {
+    return claimCharges(tx, agreement, today).map((charge) => ({
+      season: charge.season,
+      delta: charge.amount,
+    }));
+  }
+
+  const assumed: ContractAgreement = {
+    id: virtualAgreementId,
+    playerId: agreement.playerId,
+    organizationId,
+    terms: assignedContractTerms(
+      tx.contracts,
+      agreement.terms,
+      seasonOfDate(today),
+    ),
+    signedAt: agreement.signedAt,
+    sourceOfferId: null,
+    sourceProposalId: null,
+    supersedesAgreementId: agreement.id,
+    status: 'active',
+  };
+  const after: FootballWorld = {
+    ...world,
+    contracts: {
+      ...world.contracts,
+      agreements: [...world.contracts.agreements, assumed].sort(byId),
+    },
+  };
+  const currentSeason = seasonOfDate(today);
+  return tx.seasonRules
+    .map((rule) => rule.season)
+    .filter((season) => season >= currentSeason)
+    .map((season) => {
+      const before = capPositionForSeasonAt(
+        world,
+        tx,
+        organizationId,
+        today,
+        season,
+      );
+      const afterPosition = capPositionForSeasonAt(
+        after,
+        tx,
+        organizationId,
+        today,
+        season,
+      );
+      return {
+        season,
+        delta: afterPosition.committed - before.committed,
+      };
+    })
+    .filter((row) => row.delta !== 0);
+};
+
 /**
  * Why a club cannot take on this contract and roster slot now, or `null` when it can.
  * Reservations are counted only when asked: submitting a claim must respect room already
@@ -188,23 +261,33 @@ export const claimObstacle = (
   tx: TransactionRulesV1,
   organizationId: EntityId,
   status: RosterStatus | null,
-  charges: readonly { readonly season: number; readonly amount: number }[],
+  agreement: ContractAgreement,
+  virtualAgreementId: RecordId,
   withReservations: boolean,
 ): string | null => {
   const today = world.simDate;
   try {
-    for (const charge of charges) {
-      const position = capPosition(
+    const deltas = claimCapDeltasAt(
+      world,
+      tx,
+      organizationId,
+      agreement,
+      virtualAgreementId,
+    );
+    for (const row of deltas) {
+      if (row.delta <= 0) continue;
+      const position = capPositionForSeasonAt(
+        world,
         tx,
-        world.contracts,
         organizationId,
-        charge.season,
+        today,
+        row.season,
       );
       const held = withReservations
-        ? reservedCap(world.market, organizationId, charge.season)
+        ? reservedCap(world.market, organizationId, row.season)
         : 0;
-      if (position.committed + held + charge.amount > position.cap)
-        return `cap: season ${charge.season} would exceed ${position.cap} (committed ${position.committed}, reserved ${held}, incoming ${charge.amount})`;
+      if (position.committed + held + row.delta > position.cap)
+        return `cap: season ${row.season} would exceed ${position.cap} (committed ${position.committed}, reserved ${held}, incoming ${row.delta})`;
     }
     if (status !== null) {
       const capacity = rosterCapacity(world.roster, tx, organizationId, today)[
@@ -274,20 +357,28 @@ const routeClaim = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   if (agreement === undefined) return bad('the waived contract is not active');
   const tx = ctx.ruleset.rules.transactions;
   if (tx === undefined) return bad('the ruleset has no transaction rules');
-  const charges = claimCharges(tx, agreement, today);
+  const minted = mintRecordIds(world, 2);
+  const claimId = minted.ids[0]!;
+  const reservationId = minted.ids[1]!;
+  const charges = claimCapDeltasAt(
+    world,
+    tx,
+    organizationId,
+    agreement,
+    claimId,
+  )
+    .filter((row) => row.delta > 0)
+    .map((row) => ({ season: row.season, amount: moneyAmount(row.delta) }));
   const obstacle = claimObstacle(
     world,
     tx,
     organizationId,
     status,
-    charges,
+    agreement,
+    claimId,
     true,
   );
   if (obstacle !== null) return bad(obstacle);
-
-  const minted = mintRecordIds(world, 2);
-  const claimId = minted.ids[0]!;
-  const reservationId = minted.ids[1]!;
   const reservation: Reservation = {
     id: reservationId,
     organizationId,
@@ -382,7 +473,10 @@ const resolveOne = (
         rank(a.claimingOrganizationId) - rank(b.claimingOrganizationId) ||
         (a.id < b.id ? -1 : 1),
     );
-  const charges = claimCharges(tx, agreement, today);
+  // The first record minted by an award is always the successor agreement, regardless of
+  // which claimant wins. Use that exact future id in the Top-51 simulation so tie-breaking
+  // matches the authoritative award state.
+  const predictedAgreementId = mintRecordIds(world, 1).ids[0]!;
   const winning = claims.find(
     (x) =>
       claimObstacle(
@@ -390,7 +484,8 @@ const resolveOne = (
         tx,
         x.claimingOrganizationId,
         x.rosterStatus,
-        charges,
+        agreement,
+        predictedAgreementId,
         false,
       ) === null,
   );
@@ -524,6 +619,24 @@ const resolveOne = (
       },
       reservationFate,
     );
+    if (usesNfl2026PreseasonCap(tx)) {
+      for (const season of [
+        ...new Set(assumed.terms.years.map((year) => year.season)),
+      ].sort((a, b) => a - b)) {
+        const position = capPositionForSeasonAt(
+          world,
+          tx,
+          winner,
+          today,
+          season,
+        );
+        if (position.committed > position.cap) {
+          throw new MoneyError(
+            `waiver award would exceed ${position.cap} in season ${season} (committed ${position.committed})`,
+          );
+        }
+      }
+    }
     events.push(
       spec('WaiverAwarded', {
         waiverId: waiver.id,

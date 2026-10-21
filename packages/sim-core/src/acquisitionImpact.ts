@@ -1,9 +1,14 @@
 import {
+  applyTradePackage,
   assetKey,
   type AcquisitionAssetRef,
   type TradePackageV1,
 } from './assets';
-import { agreementCapCharge, capPosition, tradeImpactAt } from './contractMath';
+import { agreementCapCharge, tradeImpactAt } from './contractMath';
+import {
+  capPositionForSeasonAt,
+  usesNfl2026PreseasonCap,
+} from './nflCapAccounting';
 import type { SeasonAmount } from './contracts';
 import { UnknownTransactionSeasonError } from './economy';
 import type { TransactionRulesV1 } from './economy';
@@ -122,6 +127,32 @@ export const previewAcquisitionImpact = (
     for (const c of x.charges) bump(c.season, c.amount);
     if (x.status !== null) slots[x.status] -= 1;
   }
+
+  // Under Top-51 accounting, a trade can move another contract across the cutoff. Rebuild the
+  // authoritative post-trade state and derive the delta from the shared cap calculator instead
+  // of pretending the moved contract's standalone charge is the marginal cap effect.
+  if (usesNfl2026PreseasonCap(tx)) {
+    const afterTrade = applyTradePackage(world, tx, pkg, date);
+    const seasons = new Set<number>([...delta.keys(), seasonOfDate(date)]);
+    for (const season of seasons) {
+      const beforePosition = capPositionForSeasonAt(
+        world,
+        tx,
+        organizationId,
+        date,
+        season,
+      );
+      const afterPosition = capPositionForSeasonAt(
+        afterTrade,
+        tx,
+        organizationId,
+        date,
+        season,
+      );
+      delta.set(season, afterPosition.committed - beforePosition.committed);
+    }
+  }
+
   const before = rosterCapacity(world.roster, tx, organizationId, date);
   const pickIds = (assets: readonly AcquisitionAssetRef[]) =>
     assets
@@ -177,7 +208,7 @@ export const tradeCapacityProblems = (
     try {
       for (const d of p.capDeltaBySeason) {
         if (d.delta <= 0) continue;
-        const pos = capPosition(tx, world.contracts, org, d.season);
+        const pos = capPositionForSeasonAt(world, tx, org, date, d.season);
         const held = reservedCap(world.market, org, d.season);
         if (pos.committed + held + d.delta > pos.cap)
           out.push({

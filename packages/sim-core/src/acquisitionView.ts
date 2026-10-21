@@ -1,10 +1,10 @@
 import { effectiveRightsAt } from './authority';
 import {
   agreementCapCharge,
-  capPosition,
   tradeImpactAt,
   type CapPosition,
 } from './contractMath';
+import { capPositionForSeasonAt } from './nflCapAccounting';
 import {
   UnknownTransactionSeasonError,
   type TransactionRulesV1,
@@ -221,7 +221,9 @@ export const buildAcquisitionDecisionView = (
   const capBySeason: CapPosition[] = [];
   for (let s = season; s < season + 4; s += 1) {
     try {
-      capBySeason.push(capPosition(tx, world.contracts, organizationId, s));
+      capBySeason.push(
+        capPositionForSeasonAt(world, tx, organizationId, today, s),
+      );
     } catch (e) {
       if (!(e instanceof UnknownTransactionSeasonError)) throw e;
     }

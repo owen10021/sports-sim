@@ -19,14 +19,15 @@ import {
   type TradeProblem,
 } from './assets';
 import {
-  capPosition,
   releaseImpactAt,
+  type CapPosition,
   type ReleaseImpact,
 } from './contractMath';
+import { capPositionForSeasonAt } from './nflCapAccounting';
 import type { ContractTermsV1, SeasonAmount } from './contracts';
 import type { EntityId, RecordId } from './ids';
 import { isUndraftedProspect } from './draft';
-import { offerCharges } from './freeAgency';
+import { offerCapDeltasAt, offerCharges } from './freeAgency';
 import type {
   ContractOfferRecord,
   ContractOfferResponse,
@@ -109,7 +110,7 @@ export interface PackageFTradeWorkspaceView {
   readonly meta: PackageFReadMeta;
   readonly own: {
     readonly roster: readonly PublicPlayerFact[];
-    readonly capBySeason: readonly ReturnType<typeof capPosition>[];
+    readonly capBySeason: readonly CapPosition[];
     readonly capacity: RosterCapacity;
     readonly picks: readonly PublicPickFact[];
     readonly reservationIds: readonly RecordId[];
@@ -223,7 +224,7 @@ export interface PackageFFreeAgencyBoardView {
     readonly createdAt: string;
   }[];
   readonly communications: readonly PackageFContractCommunicationView[];
-  readonly capBySeason: readonly ReturnType<typeof capPosition>[];
+  readonly capBySeason: readonly CapPosition[];
   readonly capacity: RosterCapacity;
   readonly allowedActions: readonly PackageFFrontOfficeAction[];
 }
@@ -326,6 +327,7 @@ const offerView = (
 ): PackageFContractOfferView => {
   const tx = transactionRules(ruleset);
   const charges = offerCharges(world, tx, offer);
+  const capDeltas = offerCapDeltasAt(world, tx, [offer]);
   return {
     offerId: offer.id,
     revision: offer.revision,
@@ -342,20 +344,21 @@ const offerView = (
     reservationId: offer.reservationId,
     communicated: [...offer.communicated],
     capCharges: charges,
-    capAfterBySeason: charges.map((charge) => {
-      const position = capPosition(
+    capAfterBySeason: capDeltas.map((row) => {
+      const position = capPositionForSeasonAt(
+        world,
         tx,
-        world.contracts,
         offer.organizationId,
-        charge.season,
+        world.simDate,
+        row.season,
       );
       return {
-        season: charge.season,
+        season: row.season,
         cap: position.cap,
         committedBefore: position.committed,
         spaceBefore: position.space,
-        addedCharge: charge.amount,
-        spaceAfter: position.space - charge.amount,
+        addedCharge: row.delta,
+        spaceAfter: position.space - row.delta,
       };
     }),
   };
