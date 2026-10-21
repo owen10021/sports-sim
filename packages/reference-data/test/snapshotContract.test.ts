@@ -145,6 +145,65 @@ describe('ReferenceSnapshotV1 contract', () => {
     );
   });
 
+  it('preserves sourced player service/origin facts and club cap adjustments in the canonical hash', () => {
+    const enriched = completeSnapshot() as any;
+    enriched.players[0].creditedSeasons = fact(2, 'league-roster');
+    enriched.players[0].accruedSeasons = fact(2, 'league-roster');
+    enriched.players[0].leagueEntry = fact(
+      { kind: 'drafted', draftSeason: 2024, round: 1 },
+      'league-roster',
+    );
+    enriched.clubs[0].capAdjustments = fact(
+      [
+        {
+          adjustmentId: 'club-1-carryover-2026',
+          season: 2026,
+          direction: 'credit',
+          amount: 1_250_000,
+          kind: 'carryover',
+          reason: '2025 carryover',
+        },
+      ],
+      'contract-source',
+    );
+
+    const parsed = parseReferenceSnapshotV1(enriched);
+    expect(parsed.players[0]).toMatchObject({
+      creditedSeasons: { value: 2, sourceIds: ['league-roster'] },
+      accruedSeasons: { value: 2, sourceIds: ['league-roster'] },
+      leagueEntry: {
+        value: { kind: 'drafted', draftSeason: 2024, round: 1 },
+        sourceIds: ['league-roster'],
+      },
+    });
+    expect(parsed.clubs[0]!.capAdjustments?.value).toEqual([
+      {
+        adjustmentId: 'club-1-carryover-2026',
+        season: 2026,
+        direction: 'credit',
+        amount: 1_250_000,
+        kind: 'carryover',
+        reason: '2025 carryover',
+      },
+    ]);
+
+    const changed = structuredClone(enriched);
+    changed.clubs[0].capAdjustments.value[0].amount += 1;
+    expect(hashReferenceSnapshot(parseReferenceSnapshotV1(changed))).not.toBe(
+      hashReferenceSnapshot(parsed),
+    );
+  });
+
+  it('keeps service/cap acquisition fields optional at parse time so older normalized snapshots remain readable', () => {
+    const parsed = parseReferenceSnapshotV1(completeSnapshot());
+    expect(parsed.players[0]!.creditedSeasons).toBeUndefined();
+    expect(parsed.players[0]!.accruedSeasons).toBeUndefined();
+    expect(parsed.players[0]!.leagueEntry).toBeUndefined();
+    expect(
+      parsed.clubs.every((club) => club.capAdjustments === undefined),
+    ).toBe(true);
+  });
+
   it('hashes canonical snapshot content stably regardless of object key insertion order', () => {
     const parsed = parseReferenceSnapshotV1(completeSnapshot());
     const reordered = {

@@ -34,6 +34,9 @@ export type ReferenceContractStructuralTerm = {
 export type ReferenceContractAuditCompleteness =
   'complete_public_economic_terms' | 'partial_public_economic_terms';
 
+export type ReferenceSalaryCapTreatment =
+  'standard' | 'veteran_salary_benefit' | 'four_year_qualifying_contract';
+
 export type ReferenceContractAuditDetailsV1 = {
   readonly rosterBonusBySeason: ReferenceSourceFactV1<
     readonly ReferenceSeasonAmountV1[]
@@ -48,6 +51,8 @@ export type ReferenceContractAuditDetailsV1 = {
    */
   readonly aggregateGuaranteeScope:
     'base_salary_only' | 'total_guaranteed_cash' | 'mixed_or_unknown';
+  /** Publicly sourced NFL salary-cap treatment; production readiness requires this fact. */
+  readonly salaryCapTreatment?: ReferenceSourceFactV1<ReferenceSalaryCapTreatment>;
   readonly structuralTerms: readonly ReferenceContractStructuralTerm[];
   readonly completeness: ReferenceContractAuditCompleteness;
 };
@@ -80,6 +85,7 @@ export type ContractRepresentabilityReasonCode =
   | 'workout_bonus_unsupported'
   | 'per_game_bonus_unsupported'
   | 'guaranteed_roster_bonus_unsupported'
+  | 'veteran_salary_benefit_unsupported'
   | 'sim_contract_terms_illegal';
 
 export type ContractRepresentabilityReason = {
@@ -120,6 +126,7 @@ const allContractSourceIds = (
     ...contract.guaranteedAmount.sourceIds,
     ...contract.auditDetails.rosterBonusBySeason.sourceIds,
     ...(contract.auditDetails.guaranteedBaseBySeason?.sourceIds ?? []),
+    ...(contract.auditDetails.salaryCapTreatment?.sourceIds ?? []),
     ...contract.auditDetails.structuralTerms.flatMap((term) => term.sourceIds),
   ]);
 
@@ -177,6 +184,17 @@ export const auditContractRepresentability = (
       detail:
         'public economic terms are not complete enough to prove consequence parity',
       sourceIds,
+    });
+  }
+
+  if (
+    details.salaryCapTreatment !== undefined &&
+    details.salaryCapTreatment.value !== 'standard'
+  ) {
+    reasons.push({
+      code: 'veteran_salary_benefit_unsupported',
+      detail: `${details.salaryCapTreatment.value} has no authoritative cap-charge representation in the current contract model`,
+      sourceIds: uniqueSorted(details.salaryCapTreatment.sourceIds),
     });
   }
 
@@ -329,12 +347,14 @@ export const auditContractRepresentability = (
   const cutoffSeason = Number(PRESEASON_REFERENCE_CUTOFF.slice(0, 4));
   if (
     signingBonus > 0 &&
-    expectedSeasons.some((season) => season > cutoffSeason)
+    expectedSeasons.some((season) => season > cutoffSeason) &&
+    transactionRules.contracts.capAccounting?.version !==
+      'nfl_2026_signing_bonus_v1'
   ) {
     reasons.push({
       code: 'signing_bonus_acceleration_timing_unsupported',
       detail:
-        'current sim contract math has no date-aware NFL pre/post-June-1 acceleration policy for future unamortized signing bonus',
+        'the active ruleset has no date-aware NFL pre/post-June-1 acceleration policy for future unamortized signing bonus',
       sourceIds: uniqueSorted(referenceContract.signingBonus.sourceIds),
     });
   }
@@ -346,7 +366,7 @@ export const auditContractRepresentability = (
     reasons.push({
       code: 'future_guarantee_acceleration_timing_unsupported',
       detail:
-        'current sim release math leaves future guaranteed base in scheduled seasons instead of accelerating its cap consequence to the release season',
+        'future guaranteed salary requires CBA present-value Team Salary semantics that the current contract schema cannot represent exactly',
       sourceIds:
         details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
     });

@@ -51,6 +51,20 @@ const baseContract = (
 const rules = (): TransactionRulesV1 =>
   requireTransactionRules(SYNTHETIC_PACKAGE_C_RULESET);
 
+const productionRules = (): TransactionRulesV1 => {
+  const tx = rules();
+  return {
+    ...tx,
+    contracts: {
+      ...tx.contracts,
+      capAccounting: {
+        version: 'nfl_2026_signing_bonus_v1',
+        postJune1DesignationLimit: 2,
+      },
+    },
+  };
+};
+
 const term = (
   kind: ReferenceContractStructuralTerm['kind'],
   season = 2027,
@@ -121,6 +135,20 @@ describe('contract representability audit', () => {
     expect(result.simTerms).toBeUndefined();
   });
 
+  it('allows multi-year signing-bonus proration under the explicit production acceleration policy', () => {
+    const contract = baseContract({
+      signingBonus: fact(40_000),
+      guaranteedAmount: fact(40_000),
+    });
+
+    const result = auditContractRepresentability(contract, productionRules());
+    expect(result.reasons.map((reason) => reason.code)).not.toContain(
+      'signing_bonus_acceleration_timing_unsupported',
+    );
+    expect(result.status).not.toBe('not_representable');
+    expect(result.simTerms?.signingBonus).toBe(40_000);
+  });
+
   it('refuses future guaranteed base when the current domain cannot accelerate its cap consequence to the release season', () => {
     const contract = baseContract({
       guaranteedAmount: fact(80_000),
@@ -134,6 +162,26 @@ describe('contract representability audit', () => {
     });
 
     const result = auditContractRepresentability(contract, rules());
+    expect(result.status).toBe('not_representable');
+    expect(result.reasons.map((reason) => reason.code)).toContain(
+      'future_guarantee_acceleration_timing_unsupported',
+    );
+    expect(result.simTerms).toBeUndefined();
+  });
+
+  it('keeps future guaranteed base blocked even under the production signing-bonus policy', () => {
+    const contract = baseContract({
+      guaranteedAmount: fact(80_000),
+      auditDetails: {
+        ...baseContract().auditDetails,
+        guaranteedBaseBySeason: fact([
+          { season: 2026, amount: 20_000 },
+          { season: 2027, amount: 60_000 },
+        ]),
+      },
+    });
+
+    const result = auditContractRepresentability(contract, productionRules());
     expect(result.status).toBe('not_representable');
     expect(result.reasons.map((reason) => reason.code)).toContain(
       'future_guarantee_acceleration_timing_unsupported',
@@ -195,6 +243,21 @@ describe('contract representability audit', () => {
       expect(result.simTerms).toBeUndefined();
     },
   );
+
+  it('blocks a sourced veteran salary-benefit cap treatment until the cap formula is modeled', () => {
+    const contract = baseContract({
+      auditDetails: {
+        ...baseContract().auditDetails,
+        salaryCapTreatment: fact('veteran_salary_benefit'),
+      },
+    });
+
+    const result = auditContractRepresentability(contract, productionRules());
+    expect(result.status).toBe('not_representable');
+    expect(result.reasons.map((reason) => reason.code)).toContain(
+      'veteran_salary_benefit_unsupported',
+    );
+  });
 
   it('uses a documented transform for a one-year aggregate guarantee with only one possible allocation', () => {
     const contract = baseContract({

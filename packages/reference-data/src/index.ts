@@ -5,3 +5,4 @@ export * from './reconcile';
 export * from './transactionReplay';
 export * from './sourceManifest';
 export * from './contractAudit';
+export * from './preseasonCapAudit';

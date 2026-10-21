@@ -3,8 +3,11 @@ import { parseReferenceSourceManifestV1, referenceSourceIds } from './manifest';
 import {
   PRESEASON_REFERENCE_CUTOFF,
   PRESEASON_REFERENCE_TIME_ZONE,
+  type ReferenceCapAdjustmentKind,
+  type ReferenceClubCapAdjustmentV1,
   type ReferenceClubV1,
   type ReferenceContractV1,
+  type ReferenceLeagueEntryV1,
   type ReferenceMembershipStatus,
   type ReferenceMembershipV1,
   type ReferencePlayerV1,
@@ -106,6 +109,61 @@ const parseFact = <T>(
   };
 };
 
+const CAP_ADJUSTMENT_KINDS: readonly ReferenceCapAdjustmentKind[] = [
+  'carryover',
+  'league_adjustment',
+  'other',
+];
+
+const parseCapAdjustments = (
+  value: unknown,
+  path: string,
+): readonly ReferenceClubCapAdjustmentV1[] =>
+  asArray(value, path).map((item, index) => {
+    const row = asRecord(item, `${path}[${index}]`);
+    const direction = asString(row.direction, `${path}[${index}].direction`);
+    if (direction !== 'credit' && direction !== 'debit') {
+      throw new TypeError(`${path}[${index}].direction is not supported`);
+    }
+    const kind = asString(row.kind, `${path}[${index}].kind`);
+    if (!CAP_ADJUSTMENT_KINDS.includes(kind as ReferenceCapAdjustmentKind)) {
+      throw new TypeError(`${path}[${index}].kind is not supported`);
+    }
+    return {
+      adjustmentId: asString(
+        row.adjustmentId,
+        `${path}[${index}].adjustmentId`,
+      ),
+      season: asSafeInt(row.season, `${path}[${index}].season`, 1900),
+      direction,
+      amount: asSafeInt(row.amount, `${path}[${index}].amount`),
+      kind: kind as ReferenceCapAdjustmentKind,
+      reason: asString(row.reason, `${path}[${index}].reason`),
+    };
+  });
+
+const parseLeagueEntry = (
+  value: unknown,
+  path: string,
+): ReferenceLeagueEntryV1 => {
+  const row = asRecord(value, path);
+  const kind = asString(row.kind, `${path}.kind`);
+  if (kind === 'drafted') {
+    return {
+      kind,
+      draftSeason: asSafeInt(row.draftSeason, `${path}.draftSeason`, 1900),
+      round: asSafeInt(row.round, `${path}.round`, 1),
+    };
+  }
+  if (kind === 'undrafted' || kind === 'other') {
+    return {
+      kind,
+      entrySeason: asSafeInt(row.entrySeason, `${path}.entrySeason`, 1900),
+    };
+  }
+  throw new TypeError(`${path}.kind is not supported`);
+};
+
 const parseClub = (
   value: unknown,
   index: number,
@@ -122,6 +180,16 @@ const parseClub = (
       sources,
       asString,
     ),
+    ...(row.capAdjustments === undefined
+      ? {}
+      : {
+          capAdjustments: parseFact(
+            row.capAdjustments,
+            `${path}.capAdjustments`,
+            sources,
+            parseCapAdjustments,
+          ),
+        }),
   };
 };
 
@@ -156,6 +224,36 @@ const parsePlayer = (
       sources,
       (raw, valuePath) => asSafeInt(raw, valuePath),
     ),
+    ...(row.creditedSeasons === undefined
+      ? {}
+      : {
+          creditedSeasons: parseFact(
+            row.creditedSeasons,
+            `${path}.creditedSeasons`,
+            sources,
+            (raw, valuePath) => asSafeInt(raw, valuePath),
+          ),
+        }),
+    ...(row.accruedSeasons === undefined
+      ? {}
+      : {
+          accruedSeasons: parseFact(
+            row.accruedSeasons,
+            `${path}.accruedSeasons`,
+            sources,
+            (raw, valuePath) => asSafeInt(raw, valuePath),
+          ),
+        }),
+    ...(row.leagueEntry === undefined
+      ? {}
+      : {
+          leagueEntry: parseFact(
+            row.leagueEntry,
+            `${path}.leagueEntry`,
+            sources,
+            parseLeagueEntry,
+          ),
+        }),
     ...(row.heightInches === undefined
       ? {}
       : {
