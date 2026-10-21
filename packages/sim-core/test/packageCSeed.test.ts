@@ -237,6 +237,96 @@ describe('createWorld populates Package C state from the seed', () => {
   });
 });
 
+describe('optional public player service facts', () => {
+  const editPlayer = (
+    s: Sub,
+    index: number,
+    values: Record<string, unknown>,
+  ): void => {
+    Object.assign(
+      s.players[index] as unknown as Record<string, unknown>,
+      values,
+    );
+  };
+
+  it('preserves distinct credited/accrued seasons and league entry from seed to world', () => {
+    const seeded = reseal((s) => {
+      editPlayer(s, 0, {
+        creditedSeasons: 3,
+        accruedSeasons: 4,
+        leagueEntry: { kind: 'drafted', draftSeason: 2023, round: 2 },
+      });
+      editPlayer(s, 1, {
+        creditedSeasons: 0,
+        accruedSeasons: 1,
+        leagueEntry: { kind: 'undrafted', entrySeason: 2026 },
+      });
+      editPlayer(s, 2, {
+        creditedSeasons: 7,
+        accruedSeasons: 8,
+        leagueEntry: { kind: 'other', entrySeason: 2018 },
+      });
+    });
+    const w = createWorld(seeded, SYNTHETIC_PACKAGE_C_RULESET, ids);
+    const player = (index: number) =>
+      w.roster.players.find(
+        (p) =>
+          p.personId === seeded.packageCSubstrate!.players[index]!.personId,
+      )!;
+
+    expect(player(0)).toMatchObject({
+      creditedSeasons: 3,
+      accruedSeasons: 4,
+      leagueEntry: { kind: 'drafted', draftSeason: 2023, round: 2 },
+    });
+    expect(player(1)).toMatchObject({
+      creditedSeasons: 0,
+      accruedSeasons: 1,
+      leagueEntry: { kind: 'undrafted', entrySeason: 2026 },
+    });
+    expect(player(2)).toMatchObject({
+      creditedSeasons: 7,
+      accruedSeasons: 8,
+      leagueEntry: { kind: 'other', entrySeason: 2018 },
+    });
+  });
+
+  it('omits all production service fields from legacy normalized player records', () => {
+    const w = createWorld(PACKAGE_C_SEED, SYNTHETIC_PACKAGE_C_RULESET, ids);
+    for (const player of w.roster.players) {
+      expect('creditedSeasons' in player).toBe(false);
+      expect('accruedSeasons' in player).toBe(false);
+      expect('leagueEntry' in player).toBe(false);
+    }
+  });
+
+  it('rejects malformed service counts and entry origins instead of guessing', () => {
+    const rejects = (values: Record<string, unknown>) =>
+      expect(() =>
+        reseal((s) => {
+          editPlayer(s, 0, values);
+        }),
+      ).toThrow(ManifestFormatError);
+
+    for (const bad of [-1, 1.5, '3', null]) {
+      rejects({ creditedSeasons: bad });
+      rejects({ accruedSeasons: bad });
+    }
+    rejects({ leagueEntry: { kind: 'future', entrySeason: 2026 } });
+    rejects({ leagueEntry: { kind: 'drafted', draftSeason: 2023 } });
+    rejects({
+      leagueEntry: {
+        kind: 'drafted',
+        draftSeason: 2023,
+        round: 2,
+        surprise: true,
+      },
+    });
+    rejects({ leagueEntry: { kind: 'undrafted', entrySeason: '2026' } });
+    rejects({ leagueEntry: { kind: 'other', entrySeason: 1800 } });
+  });
+});
+
 describe('seed validation: structure (fail closed)', () => {
   const rejects = (edit: (s: Sub) => Sub | void) =>
     expect(() => reseal(edit)).toThrow(ManifestFormatError);

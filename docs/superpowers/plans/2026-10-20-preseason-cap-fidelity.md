@@ -38,7 +38,7 @@
 
 - Modify: `packages/sim-core/src/packageCSeedParse.ts`
 - Modify: `packages/sim-core/src/roster.ts`
-- Test: `packages/sim-core/test/packageCSeedValidation.test.ts`
+- Test: `packages/sim-core/test/packageCSeed.test.ts`
 - Test: `packages/sim-core/test/packageFRecoveryR1Parity.test.ts`
 
 **Interfaces:**
@@ -59,7 +59,7 @@
 - Modify: `packages/sim-core/src/packageCSeedParse.ts`
 - Modify: `packages/sim-core/src/contracts.ts`
 - Test: `packages/sim-core/test/transactionRules.test.ts`
-- Test: `packages/sim-core/test/packageCSeedValidation.test.ts`
+- Test: `packages/sim-core/test/packageCSeed.test.ts`
 - Test: new `packages/sim-core/test/organizationCapAdjustments.test.ts`
 
 **Interfaces:**

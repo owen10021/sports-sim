@@ -23,6 +23,21 @@ export type PlayerCapability = {
   readonly valueBp: number;
 };
 
+export type PlayerLeagueEntry =
+  | {
+      readonly kind: 'drafted';
+      readonly draftSeason: number;
+      readonly round: number;
+    }
+  | {
+      readonly kind: 'undrafted';
+      readonly entrySeason: number;
+    }
+  | {
+      readonly kind: 'other';
+      readonly entrySeason: number;
+    };
+
 export type PlayerRecord = {
   /** A Package B person entity. */
   readonly personId: EntityId;
@@ -30,6 +45,11 @@ export type PlayerRecord = {
   readonly primaryRole: string;
   readonly roleTags: readonly string[];
   readonly capabilities: readonly PlayerCapability[];
+  /** Public CBA service facts; absent in frozen synthetic worlds. */
+  readonly creditedSeasons?: number;
+  readonly accruedSeasons?: number;
+  /** Public league-entry provenance; never inferred from hidden football truth. */
+  readonly leagueEntry?: PlayerLeagueEntry;
 };
 
 export const RIGHTS_KINDS = ['contract', 'draft', 'exclusive'] as const;
@@ -138,6 +158,15 @@ export const seededRosterState = (
         capabilities: p.capabilities
           .map((c) => ({ key: c.key, valueBp: c.valueBp }))
           .sort((a, b) => byText(a.key, b.key)),
+        ...(p.creditedSeasons === undefined
+          ? {}
+          : { creditedSeasons: p.creditedSeasons }),
+        ...(p.accruedSeasons === undefined
+          ? {}
+          : { accruedSeasons: p.accruedSeasons }),
+        ...(p.leagueEntry === undefined
+          ? {}
+          : { leagueEntry: { ...p.leagueEntry } }),
       }))
       .sort((a, b) => byText(a.personId, b.personId)),
     rights: sub.rights

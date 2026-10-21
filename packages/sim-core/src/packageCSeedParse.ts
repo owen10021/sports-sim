@@ -29,12 +29,32 @@ export type SeedPlayerCapability = {
   readonly valueBp: number;
 };
 
+export type SeedPlayerLeagueEntry =
+  | {
+      readonly kind: 'drafted';
+      readonly draftSeason: number;
+      readonly round: number;
+    }
+  | {
+      readonly kind: 'undrafted';
+      readonly entrySeason: number;
+    }
+  | {
+      readonly kind: 'other';
+      readonly entrySeason: number;
+    };
+
 export type SeedPlayer = {
   readonly personId: string;
   readonly birthDate: string;
   readonly primaryRole: string;
   readonly roleTags: readonly string[];
   readonly capabilities: readonly SeedPlayerCapability[];
+  /** Public CBA service facts. Omitted by frozen legacy fixtures. */
+  readonly creditedSeasons?: number;
+  readonly accruedSeasons?: number;
+  /** Public league-entry provenance; never inferred from age or roster status. */
+  readonly leagueEntry?: SeedPlayerLeagueEntry;
 };
 
 export type SeedRight = {
@@ -193,12 +213,45 @@ const parseCapability = (raw: unknown, what: string): SeedPlayerCapability => {
   return { key, valueBp: asSafeInt(rec.valueBp, `${what}.valueBp`, 0, 10000) };
 };
 
+const parsePlayerLeagueEntry = (
+  raw: unknown,
+  what: string,
+): SeedPlayerLeagueEntry => {
+  const rec = asRecord(raw, what);
+  if (rec.kind === 'drafted') {
+    requireExactKeys(rec, ['kind', 'draftSeason', 'round'], [], what);
+    return {
+      kind: 'drafted',
+      draftSeason: asSafeInt(
+        rec.draftSeason,
+        `${what}.draftSeason`,
+        1900,
+        3000,
+      ),
+      round: asSafeInt(rec.round, `${what}.round`, 1, 100),
+    };
+  }
+  if (rec.kind === 'undrafted' || rec.kind === 'other') {
+    requireExactKeys(rec, ['kind', 'entrySeason'], [], what);
+    return {
+      kind: rec.kind,
+      entrySeason: asSafeInt(
+        rec.entrySeason,
+        `${what}.entrySeason`,
+        1900,
+        3000,
+      ),
+    };
+  }
+  throw new ManifestFormatError(`${what}.kind is not recognized`);
+};
+
 const parsePlayer = (raw: unknown, what: string): SeedPlayer => {
   const rec = asRecord(raw, what);
   requireExactKeys(
     rec,
     ['personId', 'birthDate', 'primaryRole', 'roleTags', 'capabilities'],
-    [],
+    ['creditedSeasons', 'accruedSeasons', 'leagueEntry'],
     what,
   );
   const capabilities = arrayOf(
@@ -214,6 +267,34 @@ const parsePlayer = (raw: unknown, what: string): SeedPlayer => {
     primaryRole: parseSeedId(rec.primaryRole, `${what}.primaryRole`),
     roleTags: idList(rec.roleTags, `${what}.roleTags`),
     capabilities,
+    ...(rec.creditedSeasons === undefined
+      ? {}
+      : {
+          creditedSeasons: asSafeInt(
+            rec.creditedSeasons,
+            `${what}.creditedSeasons`,
+            0,
+            100,
+          ),
+        }),
+    ...(rec.accruedSeasons === undefined
+      ? {}
+      : {
+          accruedSeasons: asSafeInt(
+            rec.accruedSeasons,
+            `${what}.accruedSeasons`,
+            0,
+            100,
+          ),
+        }),
+    ...(rec.leagueEntry === undefined
+      ? {}
+      : {
+          leagueEntry: parsePlayerLeagueEntry(
+            rec.leagueEntry,
+            `${what}.leagueEntry`,
+          ),
+        }),
   };
 };
 
