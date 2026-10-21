@@ -1,4 +1,4 @@
-﻿import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { portraitPresentation } from '../src/identity/portraitModel';
@@ -45,6 +45,23 @@ describe('PersonPortrait contract', () => {
     expect(shown.accessibilityLabel).toBe('Player portrait');
   });
 
+  it('renders materially distinct facial DNA rather than a skin-tone-only placeholder', () => {
+    const source = readFileSync(
+      join(MOBILE, 'src', 'identity', 'PersonPortrait.tsx'),
+      'utf8',
+    );
+    for (const trait of [
+      'facePartId',
+      'hairPartId',
+      'facialHairPartId',
+      'eyeFamily',
+      'browFamily',
+      'noseFamily',
+      'mouthFamily',
+    ]) {
+      expect(source).toContain(trait);
+    }
+  });
   it('keeps the renderer behind one shared component and out of reference/latent truth', () => {
     const component = join(MOBILE, 'src', 'identity', 'PersonPortrait.tsx');
     expect(existsSync(component)).toBe(true);
