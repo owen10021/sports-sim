@@ -1,15 +1,15 @@
-# Sport Sim Recovery â€” Canon vs Code Ledger
+# Sport Sim Recovery Ã¢â‚¬â€ Canon vs Code Ledger
 
 **Audit date:** 2026-10-20
 **Purpose:** single recovery ledger reconciling the canonical product/research intent with the current `package-g-implementation` codebase. This file is a recovery aid; it does not supersede approved constitutional architecture or package specs.
 
 ## Status vocabulary
 
-- **BUILT** â€” authoritative implementation exists and is covered by tests/receipts.
-- **PARTIAL** â€” meaningful implementation exists, but the canonical experience or fidelity is incomplete.
-- **UI-ONLY** â€” truthful presentation exists without the later authoritative domain promised by canon.
-- **MISSING** â€” canonical requirement is not authoritatively implemented.
-- **SUPERSEDED** â€” prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
+- **BUILT** Ã¢â‚¬â€ authoritative implementation exists and is covered by tests/receipts.
+- **PARTIAL** Ã¢â‚¬â€ meaningful implementation exists, but the canonical experience or fidelity is incomplete.
+- **UI-ONLY** Ã¢â‚¬â€ truthful presentation exists without the later authoritative domain promised by canon.
+- **MISSING** Ã¢â‚¬â€ canonical requirement is not authoritatively implemented.
+- **SUPERSEDED** Ã¢â‚¬â€ prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
 
 ## Non-negotiable recovery rule
 
@@ -38,7 +38,7 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | GM firing / unemployment / interviews / job offers | MISSING | no authoritative career job-market lifecycle | R3 |
 | Career professional network / continuity | MISSING/PARTIAL | history/directory facts exist; career RPG network semantics do not | R3 |
 | Play-level football engine | BUILT foundation | game resolver, play resolver, football stats/actions/injuries/rules | Preserve / G |
-| Resumable live game authority | PARTIAL | Package G tasks 1â€“2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
+| Resumable live game authority | PARTIAL | Package G tasks 1Ã¢â‚¬â€œ2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
 | GameCast/postgame/Sunday Proof | PARTIAL | Package F read models and parity exist; presentation requires visual recovery | R1 + G |
 | Today / GM desk | PARTIAL WIP | current uncommitted R1 Today model/screen exists; not yet accepted/committed | R1 |
 | Team roster | PARTIAL WIP | current uncommitted performance/presentation recovery exists | R1 |
@@ -55,26 +55,26 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | Endogenous tactical/meta adaptation | MISSING | not found as canonical league-level adaptive ecology | R4 |
 | Long-save awards/Hall/legacy | PARTIAL/MISSING | history/records substrate exists; canonical long-save experience incomplete | R4 |
 | Visual world/club identity | PARTIAL WIP | R1 components/theme and visual recovery spec exist; still mixed/unaccepted | R1 |
-| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390Ã—844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
+| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390Ãƒâ€”844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
 | Physical iPhone acceptance | SUPERSEDED | Package F walkthrough is defect evidence; R1 acceptance must restart | R1 Task 11 |
 
 ## Scope fence
 
-### R1 â€” Product shell + first-hour identity
+### R1 Ã¢â‚¬â€ Product shell + first-hour identity
 
 Authorized recovery plan: `docs/superpowers/plans/2026-10-19-sport-sim-recovery-r1-implementation-plan.md`.
 
 R1 may recover visual language, Today/Team/League/Career shell, onboarding, roster performance, roster/player presentation, truthful Career shell, Front Office reachability and player-facing language. R1 **must not** fabricate owner pressure, reputation, conversations, promises, job offers, agent personalities or generated-league features.
 
-### R2 â€” Workbench + football-operations product
+### R2 Ã¢â‚¬â€ Workbench + football-operations product
 
 Owns Saved/search/notes/alerts/reminders and redesign of scouting/draft/contracts/free-agency/trade/staff/organization plus grounded league pulse. Existing authoritative primitives should be reused rather than replaced.
 
-### R3 â€” Career & people simulation
+### R3 Ã¢â‚¬â€ Career & people simulation
 
 Requires its own approved domain design before code. It owns personality, persistent-agent semantics, structured conversations, explicit promises, richer multidimensional relationships, owner mandate/reviews, GM firing/unemployment/interviews/offers and professional-network continuity.
 
-### R4 â€” Living league / authenticity / generated universe
+### R4 Ã¢â‚¬â€ Living league / authenticity / generated universe
 
 Owns 32-club calibration, dated reference snapshots/provenance, generated universe modes, staff/player career ecology, league tactical adaptation, long-horizon stress and legacy depth. NFL-authentic rules/data fidelity is a simulation/content target; presentation identity remains replaceable/rights-safe.
 
@@ -98,7 +98,7 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 
 ## Recovery infrastructure receipt - 2026-10-20 run 3
 
-- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390Ã—844 iPhone-class viewport.
+- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390Ãƒâ€”844 iPhone-class viewport.
 - Browser QA uses the same authoritative ProductSession/kernel with in-memory persistence only on web; iOS remains on SQLite. This prevents browser-only persistence limitations from creating a second simulation path.
 - Captured and visually inspected approved baselines for Welcome, guidance, club selection, Today, Team, League and Career. The harness now catches clipping/layout drift before physical-device review.
 - Verification: visual suite 1/1 green, seven screenshot baselines generated/inspected with the first four stable on immediate rerun; mobile TypeScript checks green; targeted diff check clean.
@@ -130,3 +130,12 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - R2 must advance **depth and presentation together**. Its workbench/front-office redesign must reuse the existing authoritative trade, contract, free-agency, scouting, draft, staff and organization primitives while adding a rights-safe visual-identity/portrait/media asset pipeline rather than another typography-only dashboard pass.
 - R2 interaction rule: keep the context needed for one football decision in the same workspace. Do not force repeated navigation between roster/depth/cap/contracts/market/scouting screens just to answer one football question.
 - Saved/search/notes/alerts/reminders remain product-side workbench concerns unless a future approved design proves that a datum changes authoritative football truth. They must not be smuggled into the deterministic world/replay chain merely for UI convenience.
+
+## R2A production-universe progress - 2026-10-21
+
+- Task 6 is committed at `cbc327f` (`feat(league-content): compile fictional preseason identities`). The rights-safe compiler is deterministic, insertion-order stable, produces opaque stable person IDs, rejects exact/duplicate names, keeps reference IDs out of commercial content, and emits development-only name-echo review data.
+- Task 7 is committed at `274892a` (`feat(identity): add persistent player visual dna`). `deriveVisualIdentity(personId, seedVersion)` now produces versioned deterministic visual DNA; 512 adversarial synthetic identities produced 512 unique fingerprints, and the shared mobile `PersonPortrait` proof keeps facial identity independent of affiliation and fails safely to fallback part IDs.
+- Task 7 RED evidence: the focused run began with 4/4 league-content tests failing because `deriveVisualIdentity` did not exist and the mobile suite failing because `portraitModel` did not exist. GREEN verification then passed 13/13 focused identity/compiler tests, league-content and mobile typechecks, Prettier/diff checks, and Package A-F golden checks unchanged.
+- Performance probe: 10,000 deterministic visual-profile derivations completed in 90.6 ms on the authorized Windows host. No cache was added because the pure derivation is not presently the roster-scroll bottleneck; real rendered-list profiling remains part of Task 9/10 acceptance.
+- Curated portrait-part art has not been invented or generated by this task. The renderer is intentionally a tiny swappable proof behind `PersonPortrait`; authored production art remains a later visual-content step.
+- R2A Task 8 is the next approved implementation frontier. The 32-club identity schema can proceed independently; production roster/contract seeding must remain fail-closed anywhere Task 5 acquisition/representability evidence is incomplete.
