@@ -45,6 +45,14 @@ export type ReferenceContractAuditDetailsV1 = {
     readonly ReferenceSeasonAmountV1[]
   >;
   /**
+   * Current/future bonus proration that was paid before the reference cutoff. The source must
+   * cover every remaining contract season exactly once; this is cap/dead-cap evidence, not
+   * future cash.
+   */
+  readonly prepaidBonusProrationBySeason?: ReferenceSourceFactV1<
+    readonly ReferenceSeasonAmountV1[]
+  >;
+  /**
    * Meaning of the source's aggregate `guaranteedAmount`. Established contract sources often
    * report total guarantees including signing bonus, while some fields are base-salary-only.
    * Mixed/unknown guarantees fail closed instead of being guessed into guaranteed base.
@@ -70,6 +78,8 @@ export type ContractRepresentabilityReasonCode =
   | 'base_salary_schedule_duplicate_season'
   | 'roster_bonus_schedule_duplicate_season'
   | 'guaranteed_base_schedule_duplicate_season'
+  | 'prepaid_bonus_proration_schedule_duplicate_season'
+  | 'prepaid_bonus_proration_schedule_incomplete'
   | 'guarantee_total_mismatch'
   | 'guaranteed_base_exceeds_base_salary'
   | 'aggregate_guarantee_scope_unknown'
@@ -95,7 +105,9 @@ export type ContractRepresentabilityReason = {
 };
 
 export type ContractRepresentabilityTransform = {
-  readonly code: 'aggregate_guarantee_to_single_season_base_guarantee';
+  readonly code:
+    | 'aggregate_guarantee_to_single_season_base_guarantee'
+    | 'historical_paid_bonus_proration_to_prepaid_schedule';
   readonly detail: string;
   readonly preserves: readonly ['cash', 'cap', 'release', 'trade'];
   readonly sourceIds: readonly string[];
@@ -126,6 +138,7 @@ const allContractSourceIds = (
     ...contract.guaranteedAmount.sourceIds,
     ...contract.auditDetails.rosterBonusBySeason.sourceIds,
     ...(contract.auditDetails.guaranteedBaseBySeason?.sourceIds ?? []),
+    ...(contract.auditDetails.prepaidBonusProrationBySeason?.sourceIds ?? []),
     ...(contract.auditDetails.salaryCapTreatment?.sourceIds ?? []),
     ...contract.auditDetails.structuralTerms.flatMap((term) => term.sourceIds),
   ]);
@@ -135,7 +148,8 @@ const scheduleMap = (
   duplicateCode:
     | 'base_salary_schedule_duplicate_season'
     | 'roster_bonus_schedule_duplicate_season'
-    | 'guaranteed_base_schedule_duplicate_season',
+    | 'guaranteed_base_schedule_duplicate_season'
+    | 'prepaid_bonus_proration_schedule_duplicate_season',
   sourceIds: readonly string[],
 ): {
   readonly bySeason: ReadonlyMap<number, number>;
@@ -236,6 +250,56 @@ export const auditContractRepresentability = (
       detail: `base salary must cover every contract season ${startSeason}..${endSeason} exactly once`,
       sourceIds: uniqueSorted(referenceContract.baseSalaryBySeason.sourceIds),
     });
+  }
+
+  const cutoffSeason = Number(PRESEASON_REFERENCE_CUTOFF.slice(0, 4));
+  const prepaidFact = details.prepaidBonusProrationBySeason;
+  let prepaidBonusProrationBySeason:
+    readonly ReferenceSeasonAmountV1[] | undefined;
+  let usesPrepaidProration = false;
+  if (prepaidFact !== undefined) {
+    const prepaid = scheduleMap(
+      prepaidFact.value,
+      'prepaid_bonus_proration_schedule_duplicate_season',
+      prepaidFact.sourceIds,
+    );
+    reasons.push(...prepaid.reasons);
+    const remainingSeasons = expectedSeasons.filter(
+      (season) => season >= cutoffSeason,
+    );
+    const suppliedSeasons = [...prepaid.bySeason.keys()];
+    const complete =
+      remainingSeasons.length > 0 &&
+      remainingSeasons.every((season) => prepaid.bySeason.has(season)) &&
+      suppliedSeasons.every(
+        (season) =>
+          season >= cutoffSeason &&
+          season >= startSeason &&
+          season <= endSeason,
+      );
+    if (!complete) {
+      reasons.push({
+        code: 'prepaid_bonus_proration_schedule_incomplete',
+        detail: `prepaid bonus proration must cover every remaining contract season ${Math.max(startSeason, cutoffSeason)}..${endSeason} exactly once and no other seasons`,
+        sourceIds: uniqueSorted(prepaidFact.sourceIds),
+      });
+    } else if (prepaid.reasons.length === 0) {
+      prepaidBonusProrationBySeason = remainingSeasons.map((season) => ({
+        season,
+        amount: prepaid.bySeason.get(season)!,
+      }));
+      usesPrepaidProration = true;
+      transforms.push({
+        code: 'historical_paid_bonus_proration_to_prepaid_schedule',
+        detail:
+          'sourced current/future bonus proration is already paid cash and is carried only as remaining cap/dead-cap proration',
+        preserves: ['cash', 'cap', 'release', 'trade'],
+        sourceIds: uniqueSorted([
+          ...prepaidFact.sourceIds,
+          ...referenceContract.signingBonus.sourceIds,
+        ]),
+      });
+    }
   }
 
   const signingBonus = referenceContract.signingBonus.value;
@@ -344,9 +408,9 @@ export const auditContractRepresentability = (
     }
   }
 
-  const cutoffSeason = Number(PRESEASON_REFERENCE_CUTOFF.slice(0, 4));
   if (
     signingBonus > 0 &&
+    !usesPrepaidProration &&
     expectedSeasons.some((season) => season > cutoffSeason) &&
     transactionRules.contracts.capAccounting?.version !==
       'nfl_2026_signing_bonus_v1'
@@ -386,7 +450,17 @@ export const auditContractRepresentability = (
 
   const candidateTerms: ContractTermsV1 = {
     startSeason,
-    signingBonus: moneyAmount(referenceContract.signingBonus.value),
+    signingBonus: moneyAmount(usesPrepaidProration ? 0 : signingBonus),
+    ...(prepaidBonusProrationBySeason === undefined
+      ? {}
+      : {
+          prepaidBonusProrationBySeason: prepaidBonusProrationBySeason.map(
+            (row) => ({
+              season: row.season,
+              amount: moneyAmount(row.amount),
+            }),
+          ),
+        }),
     years: expectedSeasons.map((season) => ({
       season,
       baseSalary: moneyAmount(base.bySeason.get(season) ?? 0),

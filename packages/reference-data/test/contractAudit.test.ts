@@ -149,6 +149,147 @@ describe('contract representability audit', () => {
     expect(result.simTerms?.signingBonus).toBe(40_000);
   });
 
+  it('documents a sourced historical paid-bonus proration schedule without re-paying sunk bonus cash', () => {
+    const contract = baseContract({
+      startSeason: fact(2024),
+      endSeason: fact(2027),
+      baseSalaryBySeason: fact([
+        { season: 2024, amount: 100_000 },
+        { season: 2025, amount: 105_000 },
+        { season: 2026, amount: 110_000 },
+        { season: 2027, amount: 120_000 },
+      ]),
+      signingBonus: fact(40_000),
+      guaranteedAmount: fact(40_000),
+      auditDetails: {
+        ...baseContract().auditDetails,
+        rosterBonusBySeason: fact([
+          { season: 2024, amount: 0 },
+          { season: 2025, amount: 0 },
+          { season: 2026, amount: 0 },
+          { season: 2027, amount: 0 },
+        ]),
+        guaranteedBaseBySeason: fact([
+          { season: 2024, amount: 0 },
+          { season: 2025, amount: 0 },
+          { season: 2026, amount: 0 },
+          { season: 2027, amount: 0 },
+        ]),
+        prepaidBonusProrationBySeason: fact([
+          { season: 2026, amount: 12_000 },
+          { season: 2027, amount: 8_000 },
+        ]),
+      },
+    });
+
+    const result = auditContractRepresentability(contract, productionRules());
+    expect(result.status).toBe('documented_transform');
+    expect(result.reasons).toEqual([]);
+    expect(result.transforms).toContainEqual({
+      code: 'historical_paid_bonus_proration_to_prepaid_schedule',
+      detail:
+        'sourced current/future bonus proration is already paid cash and is carried only as remaining cap/dead-cap proration',
+      preserves: ['cash', 'cap', 'release', 'trade'],
+      sourceIds: ['contract-source'],
+    });
+    expect(result.simTerms).toEqual({
+      startSeason: 2024,
+      signingBonus: 0,
+      prepaidBonusProrationBySeason: [
+        { season: 2026, amount: 12_000 },
+        { season: 2027, amount: 8_000 },
+      ],
+      years: [
+        {
+          season: 2024,
+          baseSalary: 100_000,
+          rosterBonus: 0,
+          guaranteedBase: 0,
+        },
+        {
+          season: 2025,
+          baseSalary: 105_000,
+          rosterBonus: 0,
+          guaranteedBase: 0,
+        },
+        {
+          season: 2026,
+          baseSalary: 110_000,
+          rosterBonus: 0,
+          guaranteedBase: 0,
+        },
+        {
+          season: 2027,
+          baseSalary: 120_000,
+          rosterBonus: 0,
+          guaranteedBase: 0,
+        },
+      ],
+    });
+  });
+
+  it('fails closed when historical paid-bonus proration does not cover every current/future contract season exactly once', () => {
+    const contract = baseContract({
+      signingBonus: fact(40_000),
+      guaranteedAmount: fact(40_000),
+      auditDetails: {
+        ...baseContract().auditDetails,
+        prepaidBonusProrationBySeason: fact([{ season: 2026, amount: 20_000 }]),
+      },
+    });
+    const duplicate = baseContract({
+      signingBonus: fact(40_000),
+      guaranteedAmount: fact(40_000),
+      auditDetails: {
+        ...baseContract().auditDetails,
+        prepaidBonusProrationBySeason: fact([
+          { season: 2026, amount: 20_000 },
+          { season: 2026, amount: 20_000 },
+          { season: 2027, amount: 0 },
+        ]),
+      },
+    });
+
+    const incomplete = auditContractRepresentability(
+      contract,
+      productionRules(),
+    );
+    expect(incomplete.status).toBe('not_representable');
+    expect(incomplete.reasons.map((reason) => reason.code)).toContain(
+      'prepaid_bonus_proration_schedule_incomplete',
+    );
+
+    const duplicateResult = auditContractRepresentability(
+      duplicate,
+      productionRules(),
+    );
+    expect(duplicateResult.status).toBe('not_representable');
+    expect(duplicateResult.reasons.map((reason) => reason.code)).toContain(
+      'prepaid_bonus_proration_schedule_duplicate_season',
+    );
+  });
+
+  it('does not let a prepaid-proration transform hide an unsupported structural term', () => {
+    const contract = baseContract({
+      signingBonus: fact(40_000),
+      guaranteedAmount: fact(40_000),
+      auditDetails: {
+        ...baseContract().auditDetails,
+        prepaidBonusProrationBySeason: fact([
+          { season: 2026, amount: 20_000 },
+          { season: 2027, amount: 20_000 },
+        ]),
+        structuralTerms: [term('workout_bonus')],
+      },
+    });
+
+    const result = auditContractRepresentability(contract, productionRules());
+    expect(result.status).toBe('not_representable');
+    expect(result.reasons.map((reason) => reason.code)).toContain(
+      'workout_bonus_unsupported',
+    );
+  });
+
   it('refuses future guaranteed base when the current domain cannot accelerate its cap consequence to the release season', () => {
     const contract = baseContract({
       guaranteedAmount: fact(80_000),
