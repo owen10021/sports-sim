@@ -4,8 +4,11 @@ import { useProductSurface } from '../design/ProductSurfaceProvider';
 import { useTeamTheme } from '../design/theme';
 import type { Tone } from '../design/tone';
 import { tokens } from '../design/tokens';
+import { PersonPortrait } from '../identity/PersonPortrait';
+import { R2A_VISUAL_IDENTITY_SEED_VERSION } from '../identity/identityConfig';
 
 export interface PlayerIdentityPanelProps {
+  readonly personId: string;
   readonly name: string;
   readonly role: string;
   readonly age: number;
@@ -17,6 +20,7 @@ export interface PlayerIdentityPanelProps {
 
 /** Compact broadcast-style player identity using only club-visible facts. */
 export function PlayerIdentityPanel({
+  personId,
   name,
   role,
   age,
@@ -50,6 +54,12 @@ export function PlayerIdentityPanel({
           paddingVertical: tokens.space.sm,
         }}
       >
+        <PersonPortrait
+          personId={personId}
+          seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}
+          affiliationKey={null}
+          size={68}
+        />
         <View style={{ flex: 1, gap: 3 }}>
           <Txt variant="headline">
             {role} · {name}

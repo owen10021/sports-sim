@@ -5,6 +5,8 @@ import { Txt } from '../design/components/Txt';
 import { useProductSurface } from '../design/ProductSurfaceProvider';
 import { useTeamTheme } from '../design/theme';
 import { tokens } from '../design/tokens';
+import { PersonPortrait } from '../identity/PersonPortrait';
+import { R2A_VISUAL_IDENTITY_SEED_VERSION } from '../identity/identityConfig';
 import { rosterRowPresentation } from './playerPresenter';
 
 export interface RosterRowProps {
@@ -62,6 +64,14 @@ export const RosterRow = memo(function RosterRow({
         })}
       >
         <View style={{ width: 42, alignItems: 'flex-start' }}>
+          <PersonPortrait
+            personId={row.playerId}
+            seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}
+            affiliationKey={null}
+            size={34}
+          />
+        </View>
+        <View style={{ width: 34, alignItems: 'flex-start' }}>
           <Txt variant="bodyStrong" tone="accent">
             {shown.role}
           </Txt>

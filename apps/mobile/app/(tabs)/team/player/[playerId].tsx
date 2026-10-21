@@ -164,6 +164,7 @@ export default function PlayerProfileRoute() {
 
       <View style={{ gap: tokens.space.sm }}>
         <PlayerIdentityPanel
+          personId={snapshot.playerId}
           name={name}
           role={role}
           age={snapshot.ageYears}
