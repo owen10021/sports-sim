@@ -5,6 +5,7 @@ export * from './reconcile';
 export * from './transactionReplay';
 export * from './reverseTransactionReplay';
 export * from './transactionDescriptionAdapter';
+export * from './transactionIdentityResolver';
 export * from './sourceManifest';
 export * from './contractAudit';
 export * from './preseasonCapAudit';
