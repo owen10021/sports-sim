@@ -30,6 +30,7 @@ export type ReverseMembershipState = {
   readonly anchorAsOf: string;
   readonly memberships: readonly HistoricalMembership[];
   readonly reversedTransactionIds: readonly string[];
+  readonly notReflectedTransactionIds: readonly string[];
   readonly ignoredTransactionIds: readonly string[];
   readonly unresolved: readonly ReverseMembershipUnresolved[];
 };
@@ -136,6 +137,7 @@ export const reverseMembershipFromAnchor = (
   }
 
   const reversedTransactionIds: string[] = [];
+  const notReflectedTransactionIds: string[] = [];
   const ignoredTransactionIds: string[] = [];
   const unresolved: ReverseMembershipUnresolved[] = [];
 
@@ -151,6 +153,10 @@ export const reverseMembershipFromAnchor = (
     const current = memberships.get(transaction.playerId);
     const observed = endpointOf(current);
     if (!endpointsEqual(observed, transaction.after)) {
+      if (endpointsEqual(observed, transaction.before)) {
+        notReflectedTransactionIds.push(transaction.transactionId);
+        continue;
+      }
       unresolved.push({
         transactionId: transaction.transactionId,
         playerId: transaction.playerId,
@@ -182,6 +188,7 @@ export const reverseMembershipFromAnchor = (
       compareText(a.playerId, b.playerId),
     ),
     reversedTransactionIds,
+    notReflectedTransactionIds: notReflectedTransactionIds.sort(compareText),
     ignoredTransactionIds: ignoredTransactionIds.sort(compareText),
     unresolved: unresolved.sort(
       (a, b) =>

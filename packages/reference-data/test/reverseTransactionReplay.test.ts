@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import {
   reverseMembershipFromAnchor,
   type ReverseMembershipTransaction,
@@ -133,6 +133,29 @@ describe('reverse membership reconstruction from a post-cutoff anchor', () => {
       clubId: 'club-a',
       status: 'active',
     });
+  });
+
+  it('records a transaction as not reflected when the anchor still matches its before-state', () => {
+    const result = reverseMembershipFromAnchor(
+      [membership('player-1', 'club-a')],
+      [
+        tx(
+          'reserve-a',
+          'player-1',
+          '2026-08-14',
+          1,
+          { clubId: 'club-a', status: 'active' },
+          { clubId: 'club-a', status: 'reserve' },
+        ),
+      ],
+      '2026-08-05T23:59:59-04:00',
+      '2026-08-15T15:42:10Z',
+    );
+
+    expect(result.memberships).toEqual([membership('player-1', 'club-a')]);
+    expect(result.reversedTransactionIds).toEqual([]);
+    expect(result.notReflectedTransactionIds).toEqual(['reserve-a']);
+    expect(result.unresolved).toEqual([]);
   });
 
   it('fails closed when the anchor does not prove the transaction after-state', () => {
