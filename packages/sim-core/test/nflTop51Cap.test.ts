@@ -5,6 +5,7 @@ import {
   SYNTHETIC_PACKAGE_C_RULESET,
   capCommitmentBreakdownAt,
   capPositionAt,
+  capPositionForSeasonAt,
   entityId,
   moneyAmount,
   recordId,
@@ -121,6 +122,21 @@ const minimumFor = (creditedSeasons: number): number => {
 };
 
 describe('2026 offseason Top-51 cap accounting', () => {
+  it('requires an explicit club cap-adjustment ledger even when the correct statement is empty', () => {
+    const missingLedger = world(tops(51));
+    expect('capAdjustments' in missingLedger.contracts).toBe(false);
+    expect(() => capPositionAt(missingLedger, TX, ORG, '2026-08-05')).toThrow(
+      /explicit.*cap adjustments|cap adjustments.*explicit/i,
+    );
+    expect(() =>
+      capPositionForSeasonAt(missingLedger, TX, ORG, '2026-08-05', 2027),
+    ).toThrow(/explicit.*cap adjustments|cap adjustments.*explicit/i);
+
+    const explicitEmpty = world(tops(51), []);
+    expect(capPositionAt(explicitEmpty, TX, ORG, '2026-08-05').cap).toBe(
+      301_200_000,
+    );
+  });
   it('handles 50/51/52 contracts and ranks a one-unit 51st/52nd boundary deterministically', () => {
     const top50 = tops(50, 3_000_000);
     const veteran: Row = {
@@ -373,7 +389,7 @@ describe('2026 offseason Top-51 cap accounting', () => {
       result.agreements.reduce((sum, item) => sum + item.committed, 0),
     );
 
-    const plainWorld = world(rows);
+    const plainWorld = world(rows, []);
     const deadCap = {
       id: recordId('termination-cap-test'),
       agreementId: recordId('agreement-old-cap-test'),

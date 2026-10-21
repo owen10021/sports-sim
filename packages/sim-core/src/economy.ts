@@ -526,6 +526,32 @@ const parseContracts = (v: unknown, path: string): ContractRules => {
   };
   if (out.minYears > out.maxYears)
     fail(path, 'minYears must not exceed maxYears');
+  if (out.capAccounting !== undefined) {
+    if (out.signingBonusProrationMaxYears !== 5) {
+      fail(
+        `${path}.signingBonusProrationMaxYears`,
+        'must be 5 for the nfl_2026_signing_bonus_v1 policy',
+      );
+    }
+    if (!out.guaranteedFutureBaseOnRelease) {
+      fail(
+        `${path}.guaranteedFutureBaseOnRelease`,
+        'must preserve future guaranteed base under the nfl_2026_signing_bonus_v1 policy',
+      );
+    }
+    if (!out.signingBonusStaysWithOriginalClubOnTrade) {
+      fail(
+        `${path}.signingBonusStaysWithOriginalClubOnTrade`,
+        'must keep signing-bonus proration with the original club under the nfl_2026_signing_bonus_v1 policy',
+      );
+    }
+    if (out.capAccounting.postJune1DesignationLimit !== 2) {
+      fail(
+        `${path}.capAccounting.postJune1DesignationLimit`,
+        'must be 2 for the nfl_2026_signing_bonus_v1 policy',
+      );
+    }
+  }
   return out;
 };
 

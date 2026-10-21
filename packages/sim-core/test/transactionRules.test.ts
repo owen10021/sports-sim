@@ -184,6 +184,33 @@ describe('opt-in NFL signing-bonus accounting policy', () => {
       };
     });
   });
+
+  it('rejects a production cap policy unless its fixed NFL contract semantics are exact', () => {
+    const rejectsProductionInvariant = (
+      mutate: (contracts: Record<string, any>) => void,
+    ) =>
+      rejects((tx) => {
+        tx.contracts.capAccounting = {
+          version: 'nfl_2026_signing_bonus_v1',
+          postJune1DesignationLimit: 2,
+        };
+        mutate(tx.contracts);
+      });
+
+    rejectsProductionInvariant(
+      (contracts) => (contracts.signingBonusProrationMaxYears = 4),
+    );
+    rejectsProductionInvariant(
+      (contracts) => (contracts.guaranteedFutureBaseOnRelease = false),
+    );
+    rejectsProductionInvariant(
+      (contracts) =>
+        (contracts.signingBonusStaysWithOriginalClubOnTrade = false),
+    );
+    rejectsProductionInvariant(
+      (contracts) => (contracts.capAccounting.postJune1DesignationLimit = 3),
+    );
+  });
 });
 
 describe('opt-in 2026 preseason cap declaration', () => {

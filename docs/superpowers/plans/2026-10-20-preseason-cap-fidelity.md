@@ -170,9 +170,13 @@
 - Update: `docs/superpowers/research/2026-10-20-nfl-cap-accounting-evidence-matrix.md`
 - Update: SDD progress/evidence receipts only
 
-- [ ] Re-read CBA/NFL evidence against every implemented constant and algorithm; record source + rule section for each.
-- [ ] Run hand-calculated oracle fixtures independent of implementation helpers.
-- [ ] Run deliberate mutation probes for Top-51 count, boundary date, credited-season tier and club adjustment sign; each probe must make an owning test fail.
-- [ ] Run complete project test suite, workspace typecheck, lint, Prettier, diff check, A-F goldens, Hermes parity if applicable, frozen Package F read-model parity and iOS export if shared code reaches mobile build.
-- [ ] Perform whole-diff adversarial review for hidden-truth access, duplicated accounting formulas, integer overflow/rounding, missing-fact fallbacks and legacy shape drift.
-- [ ] Commit only after fresh evidence is clean; do not push without explicit permission.
+- [x] Re-read CBA/NFL evidence against every implemented constant and algorithm; record source + rule section for each.
+- [x] Run hand-calculated oracle fixtures independent of implementation helpers.
+- [x] Run deliberate mutation probes for Top-51 count, boundary date, credited-season tier and club adjustment sign; each probe must make an owning test fail.
+- [x] Run complete project test suite, workspace typecheck, lint, Prettier, diff check, A-F goldens, Hermes parity if applicable, frozen Package F read-model parity and iOS export if shared code reaches mobile build.
+- [x] Perform whole-diff adversarial review for hidden-truth access, duplicated accounting formulas, integer overflow/rounding, missing-fact fallbacks and legacy shape drift.
+- [x] Commit only after fresh evidence is clean; do not push without explicit permission.
+
+**Task 7 acceptance receipt:** primary-source review revalidated CBA Article 13 §6(a)(i), §6(b)(i)-(ii), and §6(d)(iv), plus official 2026 cap/minimum/calendar facts. Independent oracle fixtures were green after four deliberate mutations proved their owning tests fail. Final adversarial review found and closed two production fail-closed classes: missing organization-adjustment ledgers could be treated as zero, and the named NFL signing-bonus policy could be paired with contradictory proration/assignment/guarantee/designation constants. Focused acceptance after those fixes was 20 files / 289 tests green.
+
+Complete acceptance: 213 discovered project test files passed in 71/71 fresh-process shards with normal assertions/timeouts; workspace typecheck passed; lint passed with zero errors and one unrelated pre-existing `Array<T>` style warning in `packages/reference-data/test/reconcile.test.ts`; A-F goldens all matched; Hermes D/E/F all matched; frozen Package F recovery/read-model parity was 1/1 exact; fresh iOS export produced the Hermes bundle successfully; `git diff --check` was clean. Full Prettier is re-run after formatting this final SDD receipt.

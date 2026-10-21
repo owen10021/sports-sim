@@ -128,6 +128,7 @@ const buildWorld = (includeIncomingContract = false): FootballWorld => {
     contracts: {
       agreements: rows.map(agreement),
       terminations: [],
+      capAdjustments: [],
     },
     roster: {
       ...base.roster,

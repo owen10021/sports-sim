@@ -277,6 +277,7 @@ export const capPositionAt = (
 ): CapPosition => {
   const season = seasonOf(logicalDate);
   productionPolicy(tx);
+  requireExplicitClubCapAdjustments(world);
   const baseCap = transactionSeasonRules(tx, season).salaryCap;
   const cap = adjustedSalaryCap(
     baseCap,
@@ -297,6 +298,14 @@ export const capPositionAt = (
 export const usesNfl2026PreseasonCap = (tx: TransactionRulesV1): boolean =>
   tx.contracts.capAccounting?.version === 'nfl_2026_signing_bonus_v1' &&
   tx.contracts.capAccounting.preseason !== undefined;
+
+const requireExplicitClubCapAdjustments = (world: FootballWorld): void => {
+  if (world.contracts.capAdjustments === undefined) {
+    throw new MoneyError(
+      'nfl_2026 preseason cap accounting requires explicit organization cap adjustments, including an empty ledger',
+    );
+  }
+};
 
 /**
  * Shared selector for transaction/read paths that need one season's cap position as of a
@@ -326,6 +335,7 @@ export const capPositionForSeasonAt = (
       `nfl_2026 preseason cap accounting only represents league season 2026, got ${currentSeason}`,
     );
   }
+  requireExplicitClubCapAdjustments(world);
   if (season === currentSeason) {
     return capPositionAt(world, tx, organizationId, logicalDate);
   }
