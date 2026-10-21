@@ -6,6 +6,7 @@ export type PreseasonContractAcquisitionCandidate = {
   readonly sourceResolution: 'resolved' | 'missing';
   readonly postCutoffRosterTouched: boolean;
   readonly activeContractTeams: readonly string[];
+  readonly guaranteeAllocationStatus?: 'resolved' | 'unresolved';
   readonly seasonEconomics: readonly HistoricalSeasonEconomics[];
 };
 
@@ -20,6 +21,7 @@ export type PreseasonContractAcquisitionReasonCode =
   | 'current_season_economics_missing'
   | 'ambiguous_current_season_economics'
   | 'current_season_economics_incomplete'
+  | 'guarantee_allocation_unresolved'
   | 'future_guarantee_present'
   | 'legacy_proration_present'
   | 'option_bonus_present'
@@ -121,6 +123,9 @@ export const auditPreseasonContractAcquisition = (
   }
   if (candidate.postCutoffRosterTouched) {
     sourceCodes.push('post_cutoff_contract_state_requires_rewind');
+  }
+  if (candidate.guaranteeAllocationStatus === 'unresolved') {
+    sourceCodes.push('guarantee_allocation_unresolved');
   }
   if (candidate.activeContractTeams.length > 1) {
     sourceCodes.push('ambiguous_active_contract_state');

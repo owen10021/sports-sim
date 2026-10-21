@@ -34,6 +34,7 @@ const candidate = (
   sourceResolution: 'resolved',
   postCutoffRosterTouched: false,
   activeContractTeams: ['DET/ATL'],
+  guaranteeAllocationStatus: 'resolved',
   seasonEconomics: [row(2026)],
   ...overrides,
 });
@@ -70,6 +71,16 @@ describe('preseason contract acquisition audit', () => {
       expect(result.reasons.map((reason) => reason.code)).toEqual([code]);
     },
   );
+
+  it('fails closed when aggregate guarantee dollars are known but their salary-year allocation is not', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({ guaranteeAllocationStatus: 'unresolved' }),
+    );
+    expect(result.status).toBe('source_blocked');
+    expect(result.reasons.map((reason) => reason.code)).toEqual([
+      'guarantee_allocation_unresolved',
+    ]);
+  });
 
   it('fails closed on multiple same-club current-season rows and incomplete material economics', () => {
     const ambiguous = auditPreseasonContractAcquisition(

@@ -13,3 +13,4 @@ export * from './preseasonAcquisition';
 export * from './historicalContractSource';
 export * from './preseasonContractAcquisitionAudit';
 export * from './liveOtcContractRecovery';
+export * from './spotracUdfaRecovery';
