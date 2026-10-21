@@ -72,6 +72,19 @@ describe('preseason contract acquisition audit', () => {
     },
   );
 
+  it('does not demand a contract rewind when post-cutoff roster activity is proven contract-neutral', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({
+        postCutoffRosterTouched: true,
+        postCutoffContractStatePreserved: true,
+      } as Partial<PreseasonContractAcquisitionCandidate> & {
+        postCutoffContractStatePreserved: boolean;
+      }),
+    );
+    expect(result.status).toBe('ready');
+    expect(result.reasons).toEqual([]);
+  });
+
   it('fails closed when aggregate guarantee dollars are known but their salary-year allocation is not', () => {
     const result = auditPreseasonContractAcquisition(
       candidate({ guaranteeAllocationStatus: 'unresolved' }),

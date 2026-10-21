@@ -5,6 +5,7 @@ export type PreseasonContractAcquisitionCandidate = {
   readonly referenceClubId: string;
   readonly sourceResolution: 'resolved' | 'missing';
   readonly postCutoffRosterTouched: boolean;
+  readonly postCutoffContractStatePreserved?: boolean;
   readonly activeContractTeams: readonly string[];
   readonly activeContractStartSeason?: number;
   readonly activeContractEndSeason?: number;
@@ -156,7 +157,10 @@ export const auditPreseasonContractAcquisition = (
       reasons: [reason('historical_contract_source_missing')],
     };
   }
-  if (candidate.postCutoffRosterTouched) {
+  if (
+    candidate.postCutoffRosterTouched &&
+    candidate.postCutoffContractStatePreserved !== true
+  ) {
     sourceCodes.push('post_cutoff_contract_state_requires_rewind');
   }
   if (candidate.guaranteeAllocationStatus === 'unresolved') {

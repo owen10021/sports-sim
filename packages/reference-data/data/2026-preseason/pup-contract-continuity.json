@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "policy": "active_pup_activation_preserves_contract_state",
+  "ruleEvidence": [
+    "https://www.nfl.com/news/nfl-training-camp-roster-faqs-defining-injured-reserve-pup-list-nfi-and-more",
+    "https://operations.nfl.com/media/dxfj3uak/2026-playing-rules-bylaw-and-resolution-proposals.pdf"
+  ],
+  "transactionLedgerSha256": "cd898a382e568b10902dc4dc06f7eb499dfbd6d87a32fa80e1ae059e630b69d5",
+  "identityReviewSha256": "9c3dc32030d0d229a58a00448bc7b015313a61ffeffa2950b66dec4ecbbaeb36",
+  "supersededAuditSha256": "c9505ac7aaa4a04b07c94b70defab30b04b50fcb7aab1f33e06e9f7fe06f67e4",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0030140",
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-was",
+      "before": {
+        "club": "source_team",
+        "status": "pup"
+      },
+      "after": {
+        "club": "source_team",
+        "status": "active"
+      },
+      "description": "Signed WR Stefon Diggs to a contract. Activated CB Trey Amos, DE Dorance Armstrong and P Tress Way from the PUP list. Released G Tyler Cooper.",
+      "sourceOrder": 115
+    },
+    {
+      "referencePlayerId": "gsis:00-0034373",
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-was",
+      "before": {
+        "club": "source_team",
+        "status": "pup"
+      },
+      "after": {
+        "club": "source_team",
+        "status": "active"
+      },
+      "description": "Signed WR Stefon Diggs to a contract. Activated CB Trey Amos, DE Dorance Armstrong and P Tress Way from the PUP list. Released G Tyler Cooper.",
+      "sourceOrder": 115
+    },
+    {
+      "referencePlayerId": "gsis:00-0035237",
+      "transactionRecordId": "espn:c77490566481e1445f84d3b1",
+      "effectiveAt": "2026-08-10T07:00Z",
+      "referenceClubId": "nfl-atl",
+      "before": {
+        "club": "source_team",
+        "status": "pup"
+      },
+      "after": {
+        "club": "source_team",
+        "status": "active"
+      },
+      "description": "Reinstated RT Jawaan Taylor from the active/PUP list. Signed DE Cameron Sample. Waived LS Phil Florenzo. Waived/injured OL Jack Nelson.",
+      "sourceOrder": 55
+    },
+    {
+      "referencePlayerId": "gsis:00-0040731",
+      "transactionRecordId": "espn:4587f716983d2ddabf2d3eff",
+      "effectiveAt": "2026-08-07T07:00Z",
+      "referenceClubId": "nfl-was",
+      "before": {
+        "club": "source_team",
+        "status": "pup"
+      },
+      "after": {
+        "club": "source_team",
+        "status": "active"
+      },
+      "description": "Signed WR Stefon Diggs to a contract. Activated CB Trey Amos, DE Dorance Armstrong and P Tress Way from the PUP list. Released G Tyler Cooper.",
+      "sourceOrder": 115
+    },
+    {
+      "referencePlayerId": "gsis:00-0040733",
+      "transactionRecordId": "espn:5defbc4f2e7ab5e1ca2bf3e4",
+      "effectiveAt": "2026-08-11T07:00Z",
+      "referenceClubId": "nfl-sea",
+      "before": {
+        "club": "source_team",
+        "status": "pup"
+      },
+      "after": {
+        "club": "source_team",
+        "status": "active"
+      },
+      "description": "Reinstated S Nick Emmanwori from the active/PUP list. Signed LB Aaron Smith. Placed FB Robbie Ouzts on injured reserve.",
+      "sourceOrder": 52
+    }
+  ]
+}
