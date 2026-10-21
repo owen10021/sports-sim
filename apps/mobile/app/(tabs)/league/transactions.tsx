@@ -5,6 +5,8 @@ import { Txt } from '../../../src/design/components/Txt';
 import { footballDisplayName } from '../../../src/design/footballLanguage';
 import { formatSimDate } from '../../../src/design/formatters';
 import { tokens } from '../../../src/design/tokens';
+import { R2A_VISUAL_IDENTITY_SEED_VERSION } from '../../../src/identity/identityConfig';
+import { PersonPortrait } from '../../../src/identity/PersonPortrait';
 import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
@@ -63,7 +65,7 @@ export default function TransactionsRoute() {
         <Txt variant="caption" tone="dim">
           {history === null
             ? 'League activity'
-            : `${history.total} move${history.total === 1 ? '' : 's'} · Page ${Math.floor(offset / PAGE) + 1}`}
+            : `${history.total} move${history.total === 1 ? '' : 's'} Â· Page ${Math.floor(offset / PAGE) + 1}`}
         </Txt>
       </View>
 
@@ -86,10 +88,28 @@ export default function TransactionsRoute() {
                 borderBottomColor: tokens.color.hairline,
               }}
             >
-              <Txt variant="bodyStrong">{label}</Txt>
-              <Txt variant="caption" tone="dim">
-                {formatSimDate(transaction.date, 'medium')}
-              </Txt>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: tokens.space.sm,
+                }}
+              >
+                {transaction.playerIds[0] !== undefined && (
+                  <PersonPortrait
+                    personId={transaction.playerIds[0]}
+                    seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}
+                    affiliationKey={transaction.organizationIds[0] ?? null}
+                    size={38}
+                  />
+                )}
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Txt variant="bodyStrong">{label}</Txt>
+                  <Txt variant="caption" tone="dim">
+                    {formatSimDate(transaction.date, 'medium')}
+                  </Txt>
+                </View>
+              </View>
             </View>
           );
         })

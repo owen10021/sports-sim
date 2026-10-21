@@ -24,6 +24,17 @@ describe('R2A identity surfaces', () => {
       /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
     );
   });
+  it('uses the same persistent portrait system on league transaction activity without reference identity', () => {
+    const transactions = read('app/(tabs)/league/transactions.tsx');
+    expect(transactions).toContain('PersonPortrait');
+    expect(transactions).toContain('personId={transaction.playerIds[0]}');
+    expect(transactions).toContain(
+      'seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}',
+    );
+    expect(transactions).not.toMatch(
+      /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
+    );
+  });
   it('derives identity only from stable football person id plus the frozen visual seed', () => {
     for (const source of [
       read('src/team/RosterRow.tsx'),
