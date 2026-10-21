@@ -7,6 +7,8 @@ import { Txt } from '../../../../src/design/components/Txt';
 import { footballDisplayName } from '../../../../src/design/footballLanguage';
 import { formatSimDate } from '../../../../src/design/formatters';
 import { tokens } from '../../../../src/design/tokens';
+import { ProductionClubMark } from '../../../../src/identity/ProductionClubMark';
+import { clubIdentityForOrganization } from '../../../../src/identity/clubIdentity';
 import { LeagueDetailHeader } from '../../../../src/league/LeagueDetailHeader';
 import {
   seasonFromDate,
@@ -77,6 +79,7 @@ export default function LeagueTeamRoute() {
   }
 
   const name = footballDisplayName(organization.name);
+  const clubIdentity = clubIdentityForOrganization(organization.organizationId);
   const record =
     standing === null
       ? '—'
@@ -92,6 +95,14 @@ export default function LeagueTeamRoute() {
       >
         <Txt tone="accent">‹ Teams</Txt>
       </Pressable>
+
+      {clubIdentity !== null ? (
+        <View
+          style={{ marginTop: tokens.space.sm, marginBottom: tokens.space.xs }}
+        >
+          <ProductionClubMark identity={clubIdentity} size={64} />
+        </View>
+      ) : null}
 
       <LeagueDetailHeader
         title={name}

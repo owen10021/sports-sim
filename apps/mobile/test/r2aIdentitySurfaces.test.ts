@@ -13,7 +13,7 @@ describe('R2A identity surfaces', () => {
       read('src/team/RosterRow.tsx'),
       read('src/team/PlayerIdentityPanel.tsx'),
     ]) {
-      expect(source).not.toMatch(/Â|Ã|â€™|â€“|ï¿½/);
+      expect(source).not.toMatch(/Ã‚|Ãƒ|Ã¢â‚¬â„¢|Ã¢â‚¬â€œ|Ã¯Â¿Â½/);
     }
   });
   it('uses the shared portrait on roster rows and player profiles', () => {
@@ -44,6 +44,14 @@ describe('R2A identity surfaces', () => {
     expect(transactions).not.toMatch(
       /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
     );
+  });
+  it('gives the real League teams surface club identity beyond recoloring', () => {
+    const teams = read('app/(tabs)/league/teams.tsx');
+    const detail = read('app/(tabs)/league/team/[organizationId].tsx');
+    expect(teams).toContain('ProductionClubMark');
+    expect(detail).toContain('ProductionClubMark');
+    expect(teams).toContain('clubIdentityForOrganization');
+    expect(detail).toContain('clubIdentityForOrganization');
   });
   it('derives identity only from stable football person id plus the frozen visual seed', () => {
     for (const source of [
