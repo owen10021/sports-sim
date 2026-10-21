@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "transactionEvidence": {
+    "sourceClass": "secondary_transaction_report",
+    "coverage": "supplemental_non_exhaustive",
+    "coveredDates": [
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-08",
+      "2026-08-09",
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-13",
+      "2026-08-14"
+    ],
+    "uncoveredDates": ["2026-08-12"],
+    "pages": [
+      {
+        "date": "2026-08-06",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-thursday-august-6-2026/",
+        "sha256": "7d3667ce711a3066857a9e13192f3c6f7ab478ad86a5f710c43838571abee880"
+      },
+      {
+        "date": "2026-08-07",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-friday-august-7-2026/",
+        "sha256": "3494f303baab96a04ad1594358b2d1710a7532a7e622cc6c4723b5ffaa5e95f7"
+      },
+      {
+        "date": "2026-08-08",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-saturday-august-8-2026/",
+        "sha256": "3a86686a87f15a64f32a10b4f2706437e47d55070b4fda24f0e90efca490b53a"
+      },
+      {
+        "date": "2026-08-09",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-sunday-august-9-2026/",
+        "sha256": "5ed7cd6ad0865f4219b57800520fe75f5c7d1d4189d2edf3133979b206c09601"
+      },
+      {
+        "date": "2026-08-10",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-monday-august-10-2026/",
+        "sha256": "b85a18a44bbd0528e7dfe994c5f7e41a78419196fb73124e3c9a62c281f9c518"
+      },
+      {
+        "date": "2026-08-11",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-tuesday-august-11-2026/",
+        "sha256": "e95b4294a44006895fed1ec574ff499af62ef0857e2306bd68b20fbe7344e4f8"
+      },
+      {
+        "date": "2026-08-13",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-thursday-august-13-2026/",
+        "sha256": "e3e14333ebd2826501626212018ca7d94a1825150a14369c2fc6dfa18a1d97da"
+      },
+      {
+        "date": "2026-08-14",
+        "locator": "https://sportsgamingjournal.com/nfl-team-transactions-report-for-friday-august-14-2026/",
+        "sha256": "075e35136ae3370c2904f0178ecd2d1ed82f54cd32ce0cddc8ecbe0f162f91f5"
+      }
+    ]
+  },
+  "archiveEvidence": {
+    "before": {
+      "archiveDate": "2026-07-15",
+      "sourceId": "nflverse-historical-contracts-2026-07-15",
+      "sha256": "73d3ac133a1c2987d73cc37e1af15b5140702c46a1e4f15c87a907eaf34625fe"
+    },
+    "after": {
+      "archiveDate": "2026-08-15",
+      "sourceId": "nflverse-historical-contracts-2026-08-15",
+      "sha256": "4ed22d3f4e342db984ec85a8d085e03cacc9917e9eb10bbd367d4a7c019a05dd"
+    }
+  },
+  "summary": {
+    "discoveredPlayerCount": 17,
+    "transactionEventCount": 22,
+    "preservedContinuityCount": 10,
+    "rewindRequiredCount": 7
+  },
+  "preserved": [
+    {
+      "referencePlayerId": "gsis:00-0033109",
+      "events": [
+        {
+          "date": "2026-08-09",
+          "section": "other_roster",
+          "referenceClubId": "nfl-gb",
+          "line": "Hargrave, Javon DT South Carolina State",
+          "displayName": "Javon Hargrave",
+          "position": "DT"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Javon Hargrave",
+          "team": "Packers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 23,
+          "apy": 11.5,
+          "guaranteed": 10.5,
+          "otc_id": 4802,
+          "gsis_id": "00-0033109"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Javon Hargrave",
+          "team": "Packers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 23,
+          "apy": 11.5,
+          "guaranteed": 10.5,
+          "otc_id": 4802,
+          "gsis_id": "00-0033109"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035686",
+      "events": [
+        {
+          "date": "2026-08-13",
+          "section": "reserve_addition",
+          "referenceClubId": "nfl-den",
+          "line": "Deiter, Michael C Wisconsin ΓÇô Reserve/Injured; Does Not Count Against 90 Limit ΓÇô Vested Veteran",
+          "displayName": "Michael Deiter",
+          "position": "C"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Michael Deiter",
+          "team": "Broncos",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.215,
+          "apy": 1.215,
+          "guaranteed": 0,
+          "otc_id": 7869,
+          "gsis_id": "00-0035686"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Michael Deiter",
+          "team": "Broncos",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.215,
+          "apy": 1.215,
+          "guaranteed": 0,
+          "otc_id": 7869,
+          "gsis_id": "00-0035686"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037321",
+      "events": [
+        {
+          "date": "2026-08-09",
+          "section": "reserve_addition",
+          "referenceClubId": "nfl-tb",
+          "line": "Lucas, Chase DB Arizona State ΓÇô Reserve/Injured; Does Not Count Against 90 Limit ΓÇô Vested Veteran",
+          "displayName": "Chase Lucas",
+          "position": "DB"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Chase Lucas",
+          "team": "Buccaneers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.145,
+          "apy": 1.145,
+          "guaranteed": 0,
+          "otc_id": 10282,
+          "gsis_id": "00-0037321"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Chase Lucas",
+          "team": "Buccaneers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.145,
+          "apy": 1.145,
+          "guaranteed": 0,
+          "otc_id": 10282,
+          "gsis_id": "00-0037321"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037753",
+      "events": [
+        {
+          "date": "2026-08-07",
+          "section": "other_roster",
+          "referenceClubId": "nfl-ind",
+          "line": "Taylor-Britt, Cam DB Nebraska",
+          "displayName": "Cam Taylor-Britt",
+          "position": "DB"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Cam Taylor-Britt",
+          "team": "Colts",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.4025,
+          "apy": 1.4025,
+          "guaranteed": 0.6875,
+          "otc_id": 10105,
+          "gsis_id": "00-0037753"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Cam Taylor-Britt",
+          "team": "Colts",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 1,
+          "value": 1.4025,
+          "apy": 1.4025,
+          "guaranteed": 0.6875,
+          "otc_id": 10105,
+          "gsis_id": "00-0037753"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037756",
+      "events": [
+        {
+          "date": "2026-08-11",
+          "section": "other_roster",
+          "referenceClubId": "nfl-bal",
+          "line": "Jones, Travis NT Connecticut",
+          "displayName": "Travis Jones",
+          "position": "NT"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Travis Jones",
+          "team": "Ravens",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 3,
+          "value": 40.5,
+          "apy": 13.5,
+          "guaranteed": 16.756889,
+          "otc_id": 10121,
+          "gsis_id": "00-0037756"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Travis Jones",
+          "team": "Ravens",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 3,
+          "value": 40.5,
+          "apy": 13.5,
+          "guaranteed": 16.756889,
+          "otc_id": 10121,
+          "gsis_id": "00-0037756"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038685",
+      "events": [
+        {
+          "date": "2026-08-09",
+          "section": "other_roster",
+          "referenceClubId": "nfl-gb",
+          "line": "Brooks, Christopher RB Brigham Young",
+          "displayName": "Christopher Brooks",
+          "position": "RB"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Christopher Brooks",
+          "team": "Packers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 4.85,
+          "apy": 2.425,
+          "guaranteed": 0.65,
+          "otc_id": 11433,
+          "gsis_id": "00-0038685"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Christopher Brooks",
+          "team": "Packers",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 4.85,
+          "apy": 2.425,
+          "guaranteed": 0.65,
+          "otc_id": 11433,
+          "gsis_id": "00-0038685"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038735",
+      "events": [
+        {
+          "date": "2026-08-06",
+          "section": "reserve_addition",
+          "referenceClubId": "nfl-dal",
+          "line": "Fant, Princeton TE Tennessee ΓÇô Reserve/Injured; Does Not Count Against 90 Limit",
+          "displayName": "Princeton Fant",
+          "position": "TE"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Princeton Fant",
+          "team": "Cowboys",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 2.125,
+          "apy": 1.0625,
+          "guaranteed": 0,
+          "otc_id": 11411,
+          "gsis_id": "00-0038735"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Princeton Fant",
+          "team": "Cowboys",
+          "is_active": true,
+          "year_signed": 2026,
+          "years": 2,
+          "value": 2.125,
+          "apy": 1.0625,
+          "guaranteed": 0,
+          "otc_id": 11411,
+          "gsis_id": "00-0038735"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039389",
+      "events": [
+        {
+          "date": "2026-08-13",
+          "section": "reserve_addition",
+          "referenceClubId": "nfl-pit",
+          "line": "Lee, Logan DT Iowa ΓÇô Reserve/Injured; Does Not Count Against 90 Limit",
+          "displayName": "Logan Lee",
+          "position": "DT"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Logan Lee",
+          "team": "Steelers",
+          "is_active": true,
+          "year_signed": 2024,
+          "years": 4,
+          "value": 4.240072,
+          "apy": 1.060018,
+          "guaranteed": 0.220072,
+          "otc_id": 11786,
+          "gsis_id": "00-0039389"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Logan Lee",
+          "team": "Steelers",
+          "is_active": true,
+          "year_signed": 2024,
+          "years": 4,
+          "value": 4.240072,
+          "apy": 1.060018,
+          "guaranteed": 0.220072,
+          "otc_id": 11786,
+          "gsis_id": "00-0039389"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040069",
+      "events": [
+        {
+          "date": "2026-08-14",
+          "section": "other_roster",
+          "referenceClubId": "nfl-bal",
+          "line": "Buchanan, Teddye LB California",
+          "displayName": "Teddye Buchanan",
+          "position": "LB"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Teddye Buchanan",
+          "team": "Ravens",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 4,
+          "value": 5.102896,
+          "apy": 1.275724,
+          "guaranteed": 0.902896,
+          "otc_id": 12489,
+          "gsis_id": "00-0040069"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Teddye Buchanan",
+          "team": "Ravens",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 4,
+          "value": 5.102896,
+          "apy": 1.275724,
+          "guaranteed": 0.902896,
+          "otc_id": 12489,
+          "gsis_id": "00-0040069"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040577",
+      "events": [
+        {
+          "date": "2026-08-06",
+          "section": "reserve_addition",
+          "referenceClubId": "nfl-atl",
+          "line": "Walker, Jalon LB Georgia ΓÇô Reserve/Injured; Does Not Count Against 90 Limit",
+          "displayName": "Jalon Walker",
+          "position": "LB"
+        }
+      ],
+      "beforeActiveContracts": [
+        {
+          "player": "Jalon Walker",
+          "team": "Falcons",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 4,
+          "value": 20.56237,
+          "apy": 5.140593,
+          "guaranteed": 20.56237,
+          "otc_id": 12375,
+          "gsis_id": "00-0040577"
+        }
+      ],
+      "afterActiveContracts": [
+        {
+          "player": "Jalon Walker",
+          "team": "Falcons",
+          "is_active": true,
+          "year_signed": 2025,
+          "years": 4,
+          "value": 20.56237,
+          "apy": 5.140593,
+          "guaranteed": 20.56237,
+          "otc_id": 12375,
+          "gsis_id": "00-0040577"
+        }
+      ]
+    }
+  ],
+  "requiresRewind": [
+    {
+      "referencePlayerId": "gsis:00-0036664",
+      "events": [
+        {
+          "date": "2026-08-07",
+          "section": "waiver_request",
+          "referenceClubId": "nfl-sf",
+          "line": "Bradley-King, William DE Baylor (0)* PS: STND ΓÇô From Reserve/Injured ΓÇô Injury Settlement",
+          "displayName": "William Bradley-King",
+          "position": "DE"
+        },
+        {
+          "date": "2026-08-08",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-sf",
+          "line": "Bradley-King, William DE Baylor (0)*",
+          "displayName": "William Bradley-King",
+          "position": "DE"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037041",
+      "events": [
+        {
+          "date": "2026-08-07",
+          "section": "waiver_request",
+          "referenceClubId": "nfl-tb",
+          "line": "Ndubuisi, Haggai Chisom DT No College (0)* PS: STND / INTL ΓÇô From Reserve/Physically Unable to Perform ΓÇô Injury Settlement",
+          "displayName": "Haggai Chisom Ndubuisi",
+          "position": "DT"
+        },
+        {
+          "date": "2026-08-08",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-tb",
+          "line": "Ndubuisi, Haggai Chisom DT No College (0)*",
+          "displayName": "Haggai Chisom Ndubuisi",
+          "position": "DT"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039416",
+      "events": [
+        {
+          "date": "2026-08-06",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-ari",
+          "line": "Davis, Jaden DB Miami (0)*",
+          "displayName": "Jaden Davis",
+          "position": "DB"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040054",
+      "events": [
+        {
+          "date": "2026-08-06",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-mia",
+          "line": "Coleman, Seth DE Illinois (0)*",
+          "displayName": "Seth Coleman",
+          "position": "DE"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040408",
+      "events": [
+        {
+          "date": "2026-08-06",
+          "section": "waiver_request",
+          "referenceClubId": "nfl-sea",
+          "line": "Weston, JaΓÇÖMarkis LB Florida (1)* PS: STND ΓÇô From Reserve/Injured ΓÇô Injury Settlement",
+          "displayName": "JaΓÇÖMarkis Weston",
+          "position": "LB"
+        },
+        {
+          "date": "2026-08-07",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-sea",
+          "line": "Weston, JaΓÇÖMarkis LB Florida (1)*",
+          "displayName": "JaΓÇÖMarkis Weston",
+          "position": "LB"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040450",
+      "events": [
+        {
+          "date": "2026-08-07",
+          "section": "waiver_request",
+          "referenceClubId": "nfl-den",
+          "line": "Robinson, Jaden DB Oregon State (0)* PS: STND ΓÇô Injury Waiver",
+          "displayName": "Jaden Robinson",
+          "position": "DB"
+        },
+        {
+          "date": "2026-08-08",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-den",
+          "line": "Robinson, Jaden DB Oregon State (0)*",
+          "displayName": "Jaden Robinson",
+          "position": "DB"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041311",
+      "events": [
+        {
+          "date": "2026-08-07",
+          "section": "waiver_request",
+          "referenceClubId": "nfl-nyj",
+          "line": "Walthall, Jalen WR Incarnate Word (0)* PS: STND ΓÇô From Reserve/Injured ΓÇô Injury Settlement",
+          "displayName": "Jalen Walthall",
+          "position": "WR"
+        },
+        {
+          "date": "2026-08-08",
+          "section": "waiver_termination",
+          "referenceClubId": "nfl-nyj",
+          "line": "Walthall, Jalen WR Incarnate Word (0)*",
+          "displayName": "Jalen Walthall",
+          "position": "WR"
+        }
+      ]
+    }
+  ]
+}
