@@ -75,6 +75,48 @@ const RESOLVERS: ReadonlySet<string> = new Set([
 const byId = <T extends { readonly id: string }>(a: T, b: T): number =>
   a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
 
+/**
+ * Whether terminating this player's contract on `today` enters waivers. Legacy rules retain
+ * their blanket all/none behavior. The opt-in 2026 policy uses only public credited-season
+ * facts and the declared veteran waiver window; it never infers from age, salary or ratings.
+ */
+export const releaseRequiresWaivers = (
+  world: Pick<FootballWorld, 'roster'>,
+  tx: TransactionRulesV1,
+  playerId: EntityId,
+  rosterStatus: RosterStatus,
+  today: string,
+): boolean => {
+  if (rosterStatus === 'practice_squad') return false;
+  const policy = tx.waivers.eligibility;
+  if (policy === undefined) {
+    return tx.waivers.releasedPlayerWaiverPolicy === 'all';
+  }
+  if (!SimDate.isValidISO(today)) {
+    throw new MoneyError(
+      `waiver eligibility date must be YYYY-MM-DD, got ${today}`,
+    );
+  }
+  const player = world.roster.players.find((row) => row.personId === playerId);
+  if (player === undefined) {
+    throw new MoneyError(
+      `waiver eligibility cannot find public player ${playerId}`,
+    );
+  }
+  if (player.creditedSeasons === undefined) {
+    throw new MoneyError(
+      `nfl_2026 waiver eligibility requires public credited seasons for ${playerId}`,
+    );
+  }
+  if (player.creditedSeasons < policy.veteranThresholdCreditedSeasons) {
+    return true;
+  }
+  return (
+    today >= policy.veteranWaiverWindow.startDate &&
+    today <= policy.veteranWaiverWindow.endDate
+  );
+};
+
 // --- opening a waiver ---------------------------------------------------------
 
 /**
@@ -154,10 +196,29 @@ export const openWaiver = (
 const routeWaive = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   const target = parseReleaseCommand(ctx, c, WAIVE_TERMS_TYPE, 'waivers');
   if (isFailure(target)) return target;
-  if (target.tx.waivers.releasedPlayerWaiverPolicy !== 'all')
+  if (
+    target.tx.waivers.eligibility === undefined &&
+    target.tx.waivers.releasedPlayerWaiverPolicy !== 'all'
+  )
     return bad('this ruleset does not waive released players');
   if (target.membership.status === 'practice_squad')
     return bad('practice-squad players are released, not waived');
+  try {
+    if (
+      !releaseRequiresWaivers(
+        ctx.world,
+        target.tx,
+        target.playerId,
+        target.membership.status,
+        target.today,
+      )
+    ) {
+      return bad(`player is not subject to waivers on ${target.today}`);
+    }
+  } catch (error) {
+    if (error instanceof MoneyError) return bad(error.message);
+    throw error;
+  }
   return openWaiver(ctx, target, WAIVE_TERMS_TYPE);
 };
 

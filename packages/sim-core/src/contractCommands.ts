@@ -3,7 +3,7 @@ import type { EventSpec, RouteContext, RouteOutcome } from './commandRouter';
 import { bad, isFailure, mintRecordId, spec, type Cmd } from './commandSupport';
 import { parseReleaseCommand, terminateAgreement } from './contractLifecycle';
 import { MoneyError } from './economy';
-import { openWaiver } from './waiverCommands';
+import { openWaiver, releaseRequiresWaivers } from './waiverCommands';
 import { commitAuthorizedDomainChange } from './transactionCommit';
 
 export const CONTRACT_COMMAND_TYPES = ['CommitReleaseProposal'] as const;
@@ -12,10 +12,10 @@ export type ContractCommandType = (typeof CONTRACT_COMMAND_TYPES)[number];
 export const RELEASE_TERMS_TYPE = 'release_player_v1';
 
 /**
- * Releases a player. Under a ruleset that waives every released player, an active or
- * reserve player enters the waiver path (the contract and rights stay with the club until
- * the waiver resolves). A practice-squad player, or any player under a no-waiver ruleset,
- * has the contract terminated immediately and becomes a free agent once the right ends.
+ * Releases a player. Legacy rules keep their blanket waiver policy; production rules may
+ * refine eligibility from public credited-season facts and the declared seasonal window.
+ * Waiver-eligible players keep the contract/right with the club until resolution; direct
+ * releases terminate the contract immediately. Practice-squad players remain direct-release.
  */
 const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   const target = parseReleaseCommand(ctx, c, RELEASE_TERMS_TYPE, 'releases');
@@ -23,9 +23,19 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   const { world } = ctx;
   const { proposal, by, tx, membership, agreement, today } = target;
 
-  const needsWaivers =
-    tx.waivers.releasedPlayerWaiverPolicy === 'all' &&
-    membership.status !== 'practice_squad';
+  let needsWaivers: boolean;
+  try {
+    needsWaivers = releaseRequiresWaivers(
+      world,
+      tx,
+      target.playerId,
+      membership.status,
+      today,
+    );
+  } catch (error) {
+    if (error instanceof MoneyError) return bad(error.message);
+    throw error;
+  }
   if (needsWaivers) return openWaiver(ctx, target, RELEASE_TERMS_TYPE);
 
   const minted = mintRecordId(world);

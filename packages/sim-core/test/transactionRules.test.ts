@@ -257,6 +257,63 @@ describe('opt-in 2026 preseason cap declaration', () => {
   });
 });
 
+describe('opt-in 2026 waiver eligibility policy', () => {
+  const declare = (tx: Record<string, any>): void => {
+    tx.waivers.releasedPlayerWaiverPolicy = 'all';
+    tx.waivers.eligibility = {
+      version: 'nfl_2026_credited_seasons_v1',
+      veteranThresholdCreditedSeasons: 4,
+      veteranWaiverWindow: {
+        startDate: '2026-11-11',
+        endDate: '2027-02-14',
+      },
+    };
+  };
+
+  it('accepts the exact credited-season threshold and 2026 veteran waiver window', () => {
+    const tx = validTx();
+    declare(tx as Record<string, any>);
+    const parsed = seal(tx);
+    expect((parsed.rules.transactions as any).waivers.eligibility).toEqual({
+      version: 'nfl_2026_credited_seasons_v1',
+      veteranThresholdCreditedSeasons: 4,
+      veteranWaiverWindow: {
+        startDate: '2026-11-11',
+        endDate: '2027-02-14',
+      },
+    });
+  });
+
+  it('rejects near-match dates, thresholds, versions and contradictory blanket policy', () => {
+    const rejectsEligibility = (mutate: (tx: Record<string, any>) => void) =>
+      rejects((tx) => {
+        declare(tx);
+        mutate(tx);
+      });
+
+    rejectsEligibility(
+      (tx) => (tx.waivers.eligibility.veteranThresholdCreditedSeasons = 3),
+    );
+    rejectsEligibility(
+      (tx) =>
+        (tx.waivers.eligibility.veteranWaiverWindow.startDate = '2026-11-10'),
+    );
+    rejectsEligibility(
+      (tx) =>
+        (tx.waivers.eligibility.veteranWaiverWindow.endDate = '2027-02-15'),
+    );
+    rejectsEligibility(
+      (tx) => (tx.waivers.eligibility.version = 'future_policy'),
+    );
+    rejectsEligibility((tx) => {
+      tx.waivers.eligibility.surprise = true;
+    });
+    rejectsEligibility((tx) => {
+      tx.waivers.releasedPlayerWaiverPolicy = 'none';
+    });
+  });
+});
+
 describe('transaction rules validation (fail closed)', () => {
   it('rejects duplicate, unordered and missing seasons', () => {
     rejects((tx) => tx.seasonRules.push({ ...tx.seasonRules[0] }));

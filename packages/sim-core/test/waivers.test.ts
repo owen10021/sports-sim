@@ -1,16 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
   SYNTHETIC_PACKAGE_C_RULESET,
+  WorldKernel,
   capChargeBySeason,
   capPosition,
   currentRightsHolder,
   currentRosterMembership,
   entityId,
   releaseImpactAt,
+  releaseRequiresWaivers,
   requireTransactionRules,
   rosterInvariantFindings,
   tradeImpactAt,
   type ExecuteResult,
+  type FootballWorld,
+  type TransactionRulesV1,
 } from '../src/index';
 import {
   NF,
@@ -19,6 +23,7 @@ import {
   newPackageCKernel,
   newVariantKernel,
   rulesOf,
+  rulesetOf,
 } from './support/packageCHarness';
 import {
   commitSigning,
@@ -37,6 +42,20 @@ import {
 } from './support/orgHarness';
 
 const TX = requireTransactionRules(SYNTHETIC_PACKAGE_C_RULESET);
+const NFL_WAIVER_TX = {
+  ...TX,
+  waivers: {
+    ...TX.waivers,
+    eligibility: {
+      version: 'nfl_2026_credited_seasons_v1',
+      veteranThresholdCreditedSeasons: 4,
+      veteranWaiverWindow: {
+        startDate: '2026-11-11',
+        endDate: '2027-02-14',
+      },
+    },
+  },
+} as TransactionRulesV1;
 const EB = { org: 'org-eastbrook', gm: 'person-eb-gm' };
 const WL = { org: 'org-westlake', gm: 'person-wl-gm' };
 const PLAYER = entityId('player-nf-01');
@@ -55,6 +74,39 @@ const nflFresh = (): Runner =>
       },
     })),
   );
+
+const nflEligibilityKernel = (creditedSeasons?: number): WorldKernel => {
+  const base = newVariantKernel((tx) => ({
+    ...tx,
+    waivers: {
+      ...tx.waivers,
+      releasedPlayerWaiverPolicy: 'all',
+      eligibility: {
+        version: 'nfl_2026_credited_seasons_v1',
+        veteranThresholdCreditedSeasons: 4,
+        veteranWaiverWindow: {
+          startDate: '2026-11-11',
+          endDate: '2027-02-14',
+        },
+      },
+    },
+  }));
+  const world: FootballWorld = {
+    ...base.world,
+    roster: {
+      ...base.world.roster,
+      players: base.world.roster.players.map((player) =>
+        player.personId !== PLAYER
+          ? player
+          : {
+              ...player,
+              ...(creditedSeasons === undefined ? {} : { creditedSeasons }),
+            },
+      ),
+    },
+  };
+  return WorldKernel.fromGenesis(world, rulesetOf(base));
+};
 
 const waive = (
   r: Runner,
@@ -122,6 +174,157 @@ const advanceTo = (r: Runner, target: string): void => {
 const resolve = (r: Runner) => r.run({ type: 'ResolveWaivers' });
 const types = (res: ExecuteResult) =>
   res.ok ? res.events.map((e) => e.type) : [];
+
+const eligibilityWorld = (
+  creditedSeasons: number | undefined,
+  simDate: string,
+): FootballWorld => {
+  const base = newPackageCKernel().world;
+  return {
+    ...base,
+    simDate,
+    roster: {
+      ...base.roster,
+      players: base.roster.players.map((player) =>
+        player.personId !== PLAYER
+          ? player
+          : {
+              ...player,
+              ...(creditedSeasons === undefined ? {} : { creditedSeasons }),
+            },
+      ),
+    },
+  };
+};
+
+describe('2026 experience-sensitive waiver eligibility', () => {
+  it('subjects players with fewer than four credited seasons to waivers at all tested dates', () => {
+    for (const date of [
+      '2026-08-05',
+      '2026-11-10',
+      '2026-11-11',
+      '2027-02-15',
+    ]) {
+      expect(
+        releaseRequiresWaivers(
+          eligibilityWorld(3, date),
+          NFL_WAIVER_TX,
+          PLAYER,
+          'active',
+          date,
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it('direct-releases four-plus veterans through Nov. 10, then waives them Nov. 11 through the Super Bowl', () => {
+    for (const date of ['2026-08-05', '2026-11-10']) {
+      expect(
+        releaseRequiresWaivers(
+          eligibilityWorld(4, date),
+          NFL_WAIVER_TX,
+          PLAYER,
+          'active',
+          date,
+        ),
+      ).toBe(false);
+    }
+    for (const date of ['2026-11-11', '2027-02-14']) {
+      expect(
+        releaseRequiresWaivers(
+          eligibilityWorld(4, date),
+          NFL_WAIVER_TX,
+          PLAYER,
+          'active',
+          date,
+        ),
+      ).toBe(true);
+    }
+    expect(
+      releaseRequiresWaivers(
+        eligibilityWorld(4, '2027-02-15'),
+        NFL_WAIVER_TX,
+        PLAYER,
+        'active',
+        '2027-02-15',
+      ),
+    ).toBe(false);
+  });
+
+  it('fails closed when production eligibility lacks the public credited-season fact', () => {
+    expect(() =>
+      releaseRequiresWaivers(
+        eligibilityWorld(undefined, '2026-08-05'),
+        NFL_WAIVER_TX,
+        PLAYER,
+        'active',
+        '2026-08-05',
+      ),
+    ).toThrow(/credited seasons/i);
+  });
+
+  it('preserves the legacy blanket policy and practice-squad direct release', () => {
+    expect(
+      releaseRequiresWaivers(
+        eligibilityWorld(undefined, '2027-02-15'),
+        TX,
+        PLAYER,
+        'active',
+        '2027-02-15',
+      ),
+    ).toBe(true);
+    expect(
+      releaseRequiresWaivers(
+        eligibilityWorld(1, '2026-08-05'),
+        NFL_WAIVER_TX,
+        PLAYER,
+        'practice_squad',
+        '2026-08-05',
+      ),
+    ).toBe(false);
+  });
+});
+
+describe('production release-command waiver routing', () => {
+  it('opens waivers for a sub-four-season player even after the veteran window ends', () => {
+    const r = runnerFor(nflEligibilityKernel(3));
+    expect(r.kernel.world.simDate).toBe('2027-02-15');
+    const res = okResult(waive(r));
+    expect(types(res)[0]).toBe('WaiverOpened');
+    expect(res.world.roster.waivers).toHaveLength(1);
+    expect(
+      res.world.contracts.agreements.find(
+        (agreement) => agreement.playerId === PLAYER,
+      )?.status,
+    ).toBe('active');
+  });
+
+  it('direct-releases a four-season veteran on the day after Super Bowl LXI', () => {
+    const r = runnerFor(nflEligibilityKernel(4));
+    const res = okResult(waive(r));
+    expect(types(res)).toContain('ContractTerminated');
+    expect(types(res)).toContain('PlayerReleased');
+    expect(res.world.roster.waivers).toHaveLength(0);
+    expect(
+      res.world.contracts.agreements.find(
+        (agreement) => agreement.playerId === PLAYER,
+      )?.status,
+    ).toBe('terminated');
+  });
+
+  it('fails the release commit closed when credited seasons are absent', () => {
+    const r = runnerFor(nflEligibilityKernel());
+    const res = waive(r);
+    expect(codeOf(res)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(res)).toMatch(/credited seasons/i);
+    expect(r.kernel.world.roster.waivers).toHaveLength(0);
+    expect(
+      r.kernel.world.contracts.agreements.find(
+        (agreement) => agreement.playerId === PLAYER,
+      )?.status,
+    ).toBe('active');
+  });
+});
 
 describe('opening a waiver', () => {
   it('takes the player off the roster, keeps the contract and right, and opens a one-day window', () => {

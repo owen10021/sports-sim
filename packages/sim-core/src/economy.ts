@@ -148,10 +148,25 @@ export type MarketRules = {
 
 export type WaiverPolicy = 'all' | 'none';
 
+export const NFL_2026_VETERAN_WAIVER_THRESHOLD_CREDITED_SEASONS = 4;
+export const NFL_2026_VETERAN_WAIVER_START = '2026-11-11';
+export const NFL_2026_VETERAN_WAIVER_END = '2027-02-14';
+
+export type Nfl2026WaiverEligibilityPolicy = {
+  readonly version: 'nfl_2026_credited_seasons_v1';
+  readonly veteranThresholdCreditedSeasons: 4;
+  readonly veteranWaiverWindow: {
+    readonly startDate: '2026-11-11';
+    readonly endDate: '2027-02-14';
+  };
+};
+
 export type WaiverRules = {
   readonly claimWindowDays: number;
   readonly releasedPlayerWaiverPolicy: WaiverPolicy;
   readonly claimWinnerMovesToEnd: boolean;
+  /** Optional production eligibility refinement. Omission preserves frozen blanket behavior. */
+  readonly eligibility?: Nfl2026WaiverEligibilityPolicy;
 };
 
 export type RookieContractRule = {
@@ -545,12 +560,76 @@ const parseMarket = (v: unknown, path: string): MarketRules => {
   };
 };
 
+const parseNfl2026WaiverEligibility = (
+  value: unknown,
+  path: string,
+): Nfl2026WaiverEligibilityPolicy => {
+  const row = asRecord(value, path);
+  requireExactKeys(
+    row,
+    ['version', 'veteranThresholdCreditedSeasons', 'veteranWaiverWindow'],
+    [],
+    path,
+  );
+  if (row.version !== 'nfl_2026_credited_seasons_v1') {
+    fail(`${path}.version`, 'unsupported waiver-eligibility policy');
+  }
+  const threshold = asSafeInt(
+    row.veteranThresholdCreditedSeasons,
+    `${path}.veteranThresholdCreditedSeasons`,
+    0,
+    100,
+  );
+  if (threshold !== NFL_2026_VETERAN_WAIVER_THRESHOLD_CREDITED_SEASONS) {
+    fail(
+      `${path}.veteranThresholdCreditedSeasons`,
+      `must be ${NFL_2026_VETERAN_WAIVER_THRESHOLD_CREDITED_SEASONS} for the 2026 policy`,
+    );
+  }
+  const window = asRecord(
+    row.veteranWaiverWindow,
+    `${path}.veteranWaiverWindow`,
+  );
+  requireExactKeys(
+    window,
+    ['startDate', 'endDate'],
+    [],
+    `${path}.veteranWaiverWindow`,
+  );
+  const startDate = asDate(
+    window.startDate,
+    `${path}.veteranWaiverWindow.startDate`,
+  );
+  const endDate = asDate(window.endDate, `${path}.veteranWaiverWindow.endDate`);
+  if (startDate !== NFL_2026_VETERAN_WAIVER_START) {
+    fail(
+      `${path}.veteranWaiverWindow.startDate`,
+      `must be ${NFL_2026_VETERAN_WAIVER_START} for the 2026 policy`,
+    );
+  }
+  if (endDate !== NFL_2026_VETERAN_WAIVER_END) {
+    fail(
+      `${path}.veteranWaiverWindow.endDate`,
+      `must be ${NFL_2026_VETERAN_WAIVER_END} for the 2026 policy`,
+    );
+  }
+  return {
+    version: 'nfl_2026_credited_seasons_v1',
+    veteranThresholdCreditedSeasons:
+      NFL_2026_VETERAN_WAIVER_THRESHOLD_CREDITED_SEASONS,
+    veteranWaiverWindow: {
+      startDate: NFL_2026_VETERAN_WAIVER_START,
+      endDate: NFL_2026_VETERAN_WAIVER_END,
+    },
+  };
+};
+
 const parseWaivers = (v: unknown, path: string): WaiverRules => {
   const r = asRecord(v, path);
   requireExactKeys(
     r,
     ['claimWindowDays', 'releasedPlayerWaiverPolicy', 'claimWinnerMovesToEnd'],
-    [],
+    ['eligibility'],
     path,
   );
   const policy = r.releasedPlayerWaiverPolicy;
@@ -559,6 +638,16 @@ const parseWaivers = (v: unknown, path: string): WaiverRules => {
       `${path}.releasedPlayerWaiverPolicy`,
       'unsupported policy (only "all" or "none")',
     );
+  const eligibility =
+    r.eligibility === undefined
+      ? undefined
+      : parseNfl2026WaiverEligibility(r.eligibility, `${path}.eligibility`);
+  if (eligibility !== undefined && policy !== 'all') {
+    fail(
+      `${path}.releasedPlayerWaiverPolicy`,
+      'the 2026 waiver-eligibility refinement requires legacy blanket policy "all"',
+    );
+  }
   return {
     claimWindowDays: asSafeInt(
       r.claimWindowDays,
@@ -571,6 +660,7 @@ const parseWaivers = (v: unknown, path: string): WaiverRules => {
       r.claimWinnerMovesToEnd,
       `${path}.claimWinnerMovesToEnd`,
     ),
+    ...(eligibility === undefined ? {} : { eligibility }),
   };
 };
 

@@ -126,7 +126,9 @@
 
 - Modify: `packages/sim-core/src/economy.ts`
 - Modify: `packages/sim-core/src/waiverCommands.ts`
+- Modify: `packages/sim-core/src/contractCommands.ts` (actual `CommitReleaseProposal` routing point)
 - Test: `packages/sim-core/test/waivers.test.ts`
+- Test: `packages/sim-core/test/transactionRules.test.ts`
 
 **Interfaces:**
 
