@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   SYNTHETIC_PACKAGE_C_RULESET,
   UnknownTransactionSeasonError,
+  assignedContractTerms,
   bonusProration,
   capChargeBySeason,
   capPosition,
@@ -9,6 +10,7 @@ import {
   cashBySeason,
   contractTermsProblems,
   entityId,
+  extensionRetainedBonus,
   moneyAmount,
   organizationCommitments,
   recordId,
@@ -108,6 +110,82 @@ describe('signing bonus proration', () => {
     expect(bonusProration(RULES, six)).toEqual([
       20_001, 20_001, 20_001, 20_000, 20_000, 0,
     ]);
+  });
+});
+
+describe('prepaid bonus proration on active seeded contracts', () => {
+  const prepaid = {
+    ...A,
+    signingBonus: m(0),
+    prepaidBonusProrationBySeason: [
+      { season: 2027, amount: m(40_000) },
+      { season: 2028, amount: m(30_000) },
+      { season: 2029, amount: m(20_000) },
+    ],
+  } as unknown as ContractTermsV1;
+
+  it('counts sourced prepaid proration in cap and dead-cap math but never as future cash', () => {
+    expect(bonusProration(RULES, prepaid)).toEqual([40_000, 30_000, 20_000]);
+    expect(capChargeBySeason(RULES, prepaid)).toEqual([
+      { season: 2027, amount: 250_000 },
+      { season: 2028, amount: 260_000 },
+      { season: 2029, amount: 260_000 },
+    ]);
+    expect(cashBySeason(prepaid)).toEqual([
+      { season: 2027, amount: 210_000 },
+      { season: 2028, amount: 230_000 },
+      { season: 2029, amount: 240_000 },
+    ]);
+    expect(extensionRetainedBonus(RULES, prepaid, 2028)).toEqual([
+      { season: 2028, amount: 30_000 },
+      { season: 2029, amount: 20_000 },
+    ]);
+    expect(releaseImpact(RULES, prepaid, 2028)).toEqual({
+      deadCapBySeason: [
+        { season: 2028, amount: 140_000 },
+        { season: 2029, amount: 20_000 },
+      ],
+      guaranteedCashDue: 110_000,
+    });
+  });
+
+  it('keeps prepaid proration with the original club on assignment', () => {
+    expect(assignedContractTerms(RULES, prepaid, 2028)).toEqual({
+      startSeason: 2028,
+      years: prepaid.years.slice(1),
+      signingBonus: 0,
+    });
+    expect(tradeImpact(RULES, prepaid, 2028)).toEqual({
+      receiverCapBySeason: [
+        { season: 2028, amount: 230_000 },
+        { season: 2029, amount: 240_000 },
+      ],
+      senderDeadCapBySeason: [
+        { season: 2028, amount: 30_000 },
+        { season: 2029, amount: 20_000 },
+      ],
+    });
+  });
+
+  it('fails closed on duplicate and out-of-contract prepaid proration seasons', () => {
+    const duplicate = {
+      ...prepaid,
+      prepaidBonusProrationBySeason: [
+        { season: 2027, amount: m(1) },
+        { season: 2027, amount: m(2) },
+      ],
+    } as unknown as ContractTermsV1;
+    const outside = {
+      ...prepaid,
+      prepaidBonusProrationBySeason: [{ season: 2030, amount: m(1) }],
+    } as unknown as ContractTermsV1;
+
+    expect(contractTermsProblems(TX, duplicate)).toContain(
+      'prepaid bonus proration has duplicate season 2027',
+    );
+    expect(contractTermsProblems(TX, outside)).toContain(
+      'prepaid bonus proration season 2030 is outside the contract years',
+    );
   });
 });
 

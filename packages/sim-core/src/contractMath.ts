@@ -68,15 +68,42 @@ export const contractTermsProblems = (
         `season ${y.season} guaranteed base ${y.guaranteedBase} exceeds base salary ${y.baseSalary}`,
       );
   });
+  const contractSeasons = new Set(terms.years.map((year) => year.season));
+  const prepaidSeasons = new Set<number>();
+  for (const row of terms.prepaidBonusProrationBySeason ?? []) {
+    if (prepaidSeasons.has(row.season))
+      problems.push(
+        `prepaid bonus proration has duplicate season ${row.season}`,
+      );
+    prepaidSeasons.add(row.season);
+    if (!contractSeasons.has(row.season))
+      problems.push(
+        `prepaid bonus proration season ${row.season} is outside the contract years`,
+      );
+  }
   return problems;
 };
 
-/** The signing bonus charge in each contract year (one entry per year, zeros included). */
+/** The bonus cap charge in each contract year (one entry per year, zeros included). */
 export const bonusProration = (
   rules: ContractRules,
   terms: ContractTermsV1,
-): readonly MoneyAmount[] =>
-  prorateSigningBonus(rules, terms.signingBonus, terms.years.length);
+): readonly MoneyAmount[] => {
+  const ordinary = prorateSigningBonus(
+    rules,
+    terms.signingBonus,
+    terms.years.length,
+  );
+  const prepaid = new Map(
+    (terms.prepaidBonusProrationBySeason ?? []).map((row) => [
+      row.season,
+      row.amount,
+    ]),
+  );
+  return terms.years.map((year, index) =>
+    addMoney(ordinary[index]!, prepaid.get(year.season) ?? ZERO_MONEY),
+  );
+};
 
 /**
  * The unamortized signing-bonus charge an extension leaves behind: the replaced

@@ -237,6 +237,55 @@ describe('createWorld populates Package C state from the seed', () => {
   });
 });
 
+describe('optional seeded prepaid bonus proration', () => {
+  const addPrepaid = (
+    s: Sub,
+    rows: readonly { season: number; amount: number }[],
+  ): void => {
+    (
+      s.contracts[0] as unknown as Record<string, unknown>
+    ).prepaidBonusProrationBySeason = rows;
+  };
+
+  it('preserves an explicit prepaid proration schedule from seed into authoritative contract terms', () => {
+    const base = sub().contracts[0]!;
+    const rows = base.years.map((year, index) => ({
+      season: year.season,
+      amount: 40_000 - index * 10_000,
+    }));
+    const seeded = reseal((s) => addPrepaid(s, rows));
+    expect(
+      validateForWorldCreation(seeded, SYNTHETIC_PACKAGE_C_RULESET),
+    ).toEqual({ ok: true });
+
+    const world = createWorld(seeded, SYNTHETIC_PACKAGE_C_RULESET, ids);
+    const agreement = world.contracts.agreements.find(
+      (row) => row.id === base.id,
+    )!;
+    expect(
+      (agreement.terms as unknown as Record<string, unknown>)
+        .prepaidBonusProrationBySeason,
+    ).toEqual(rows);
+  });
+
+  it('rejects duplicate and out-of-contract seeded proration seasons', () => {
+    const base = sub().contracts[0]!;
+    const season = base.years[0]!.season;
+    const duplicate = reseal((s) =>
+      addPrepaid(s, [
+        { season, amount: 1 },
+        { season, amount: 2 },
+      ]),
+    );
+    const outside = reseal((s) =>
+      addPrepaid(s, [{ season: base.years.at(-1)!.season + 1, amount: 1 }]),
+    );
+
+    expect(codes(duplicate)).toContain('SEED_C_CONTRACT_TERMS');
+    expect(codes(outside)).toContain('SEED_C_CONTRACT_TERMS');
+  });
+});
+
 describe('optional public player service facts', () => {
   const editPlayer = (
     s: Sub,

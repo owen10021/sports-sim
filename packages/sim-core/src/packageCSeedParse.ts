@@ -85,6 +85,11 @@ export type SeedContractYear = {
   readonly guaranteedBase: number;
 };
 
+export type SeedContractProration = {
+  readonly season: number;
+  readonly amount: number;
+};
+
 /** A seeded active contract. Its `id` is the `sourceRecordId` of the player's contract right. */
 export type SeedContract = {
   readonly id: string;
@@ -93,6 +98,7 @@ export type SeedContract = {
   readonly signedAt: string;
   readonly startSeason: number;
   readonly signingBonus: number;
+  readonly prepaidBonusProrationBySeason?: readonly SeedContractProration[];
   readonly years: readonly SeedContractYear[];
 };
 
@@ -392,6 +398,18 @@ const parseContractYear = (raw: unknown, what: string): SeedContractYear => {
   };
 };
 
+const parseContractProration = (
+  raw: unknown,
+  what: string,
+): SeedContractProration => {
+  const rec = asRecord(raw, what);
+  requireExactKeys(rec, ['season', 'amount'], [], what);
+  return {
+    season: asSafeInt(rec.season, `${what}.season`, 1900, 3000),
+    amount: money(rec.amount, `${what}.amount`),
+  };
+};
+
 const parseContract = (raw: unknown, what: string): SeedContract => {
   const rec = asRecord(raw, what);
   requireExactKeys(
@@ -405,7 +423,7 @@ const parseContract = (raw: unknown, what: string): SeedContract => {
       'signingBonus',
       'years',
     ],
-    [],
+    ['prepaidBonusProrationBySeason'],
     what,
   );
   return {
@@ -415,6 +433,15 @@ const parseContract = (raw: unknown, what: string): SeedContract => {
     signedAt: parseSeedDate(rec.signedAt, `${what}.signedAt`),
     startSeason: asSafeInt(rec.startSeason, `${what}.startSeason`, 1900, 3000),
     signingBonus: money(rec.signingBonus, `${what}.signingBonus`),
+    ...(rec.prepaidBonusProrationBySeason === undefined
+      ? {}
+      : {
+          prepaidBonusProrationBySeason: arrayOf(
+            rec.prepaidBonusProrationBySeason,
+            `${what}.prepaidBonusProrationBySeason`,
+            parseContractProration,
+          ),
+        }),
     years: arrayOf(rec.years, `${what}.years`, parseContractYear),
   };
 };
@@ -917,6 +944,15 @@ export const packageCIssues = (
       for (const problem of contractTermsProblems(tx, {
         startSeason: c.startSeason,
         signingBonus: moneyAmount(c.signingBonus),
+        ...(c.prepaidBonusProrationBySeason === undefined
+          ? {}
+          : {
+              prepaidBonusProrationBySeason:
+                c.prepaidBonusProrationBySeason.map((row) => ({
+                  season: row.season,
+                  amount: moneyAmount(row.amount),
+                })),
+            }),
         years: c.years.map((y) => ({
           season: y.season,
           baseSalary: moneyAmount(y.baseSalary),

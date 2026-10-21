@@ -28,6 +28,11 @@ export type ContractTermsV1 = {
   readonly startSeason: number;
   readonly years: readonly ContractYearTerms[];
   readonly signingBonus: MoneyAmount;
+  /**
+   * Sourced bonus proration already paid before the simulated contract state begins.
+   * It affects cap/dead-cap math but never future cash. Omitted for ordinary contracts.
+   */
+  readonly prepaidBonusProrationBySeason?: readonly SeasonAmount[];
 };
 
 export const CONTRACT_STATUSES = [
@@ -121,6 +126,15 @@ export const seededContractsState = (
         terms: {
           startSeason: c.startSeason,
           signingBonus: moneyAmount(c.signingBonus),
+          ...(c.prepaidBonusProrationBySeason === undefined
+            ? {}
+            : {
+                prepaidBonusProrationBySeason:
+                  c.prepaidBonusProrationBySeason.map((row) => ({
+                    season: row.season,
+                    amount: moneyAmount(row.amount),
+                  })),
+              }),
           years: c.years.map((y) => ({
             season: y.season,
             baseSalary: moneyAmount(y.baseSalary),
