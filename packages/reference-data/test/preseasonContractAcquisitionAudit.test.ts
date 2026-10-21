@@ -139,6 +139,49 @@ describe('preseason contract acquisition audit', () => {
     ]);
   });
 
+  it('accepts sourced prepaid proration when every remaining active-contract season is present exactly once', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({
+        activeContractStartSeason: 2025,
+        activeContractEndSeason: 2027,
+        seasonEconomics: [
+          row(2026, { proratedBonus: 20_000 }),
+          row(2027, {
+            proratedBonus: 10_000,
+            baseSalary: 1_300_000,
+            capNumber: 1_310_000,
+            cashPaid: 1_300_000,
+          }),
+        ],
+      }),
+    );
+
+    expect(result.status).toBe('ready');
+    expect(result.reasons).toEqual([]);
+  });
+
+  it('keeps legacy proration blocked when the remaining schedule is incomplete or contract bounds are unknown', () => {
+    const incomplete = auditPreseasonContractAcquisition(
+      candidate({
+        activeContractStartSeason: 2025,
+        activeContractEndSeason: 2027,
+        seasonEconomics: [row(2026, { proratedBonus: 20_000 })],
+      }),
+    );
+    const unbounded = auditPreseasonContractAcquisition(
+      candidate({ seasonEconomics: [row(2026, { proratedBonus: 20_000 })] }),
+    );
+
+    expect(incomplete.status).toBe('capability_blocked');
+    expect(incomplete.reasons.map((reason) => reason.code)).toContain(
+      'legacy_proration_present',
+    );
+    expect(unbounded.status).toBe('capability_blocked');
+    expect(unbounded.reasons.map((reason) => reason.code)).toContain(
+      'legacy_proration_present',
+    );
+  });
+
   it('does not mistake current-season guaranteed salary or supported roster bonus for a missing capability', () => {
     const result = auditPreseasonContractAcquisition(
       candidate({

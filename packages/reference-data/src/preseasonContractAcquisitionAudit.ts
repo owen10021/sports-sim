@@ -6,6 +6,8 @@ export type PreseasonContractAcquisitionCandidate = {
   readonly sourceResolution: 'resolved' | 'missing';
   readonly postCutoffRosterTouched: boolean;
   readonly activeContractTeams: readonly string[];
+  readonly activeContractStartSeason?: number;
+  readonly activeContractEndSeason?: number;
   readonly guaranteeAllocationStatus?: 'resolved' | 'unresolved';
   readonly seasonEconomics: readonly HistoricalSeasonEconomics[];
 };
@@ -109,6 +111,39 @@ const currentEconomicsComplete = (row: HistoricalSeasonEconomics): boolean =>
   // makes the source row incomplete.
   row.baseSalary !== null && row.capNumber !== null && row.cashPaid !== null;
 
+const hasCompletePrepaidProrationSchedule = (
+  candidate: PreseasonContractAcquisitionCandidate,
+  relevantEconomics: readonly HistoricalSeasonEconomics[],
+): boolean => {
+  const start = candidate.activeContractStartSeason;
+  const end = candidate.activeContractEndSeason;
+  if (
+    start === undefined ||
+    end === undefined ||
+    !Number.isSafeInteger(start) ||
+    !Number.isSafeInteger(end)
+  ) {
+    return false;
+  }
+  const first = Math.max(2026, start);
+  if (end < first) return false;
+
+  const rowsBySeason = new Map<number, HistoricalSeasonEconomics[]>();
+  for (const row of relevantEconomics) {
+    const rows = rowsBySeason.get(row.season) ?? [];
+    rows.push(row);
+    rowsBySeason.set(row.season, rows);
+  }
+  for (let season = first; season <= end; season += 1) {
+    const rows = rowsBySeason.get(season) ?? [];
+    if (rows.length !== 1 || rows[0]!.proratedBonus === null) return false;
+  }
+  return !relevantEconomics.some(
+    (row) =>
+      nonZero(row.proratedBonus) && (row.season < first || row.season > end),
+  );
+};
+
 export const auditPreseasonContractAcquisition = (
   candidate: PreseasonContractAcquisitionCandidate,
 ): PreseasonContractAcquisitionResult => {
@@ -173,7 +208,10 @@ export const auditPreseasonContractAcquisition = (
   ) {
     capabilityCodes.push('future_guarantee_present');
   }
-  if (relevantEconomics.some((row) => nonZero(row.proratedBonus))) {
+  if (
+    relevantEconomics.some((row) => nonZero(row.proratedBonus)) &&
+    !hasCompletePrepaidProrationSchedule(candidate, relevantEconomics)
+  ) {
     capabilityCodes.push('legacy_proration_present');
   }
   if (relevantEconomics.some((row) => nonZero(row.optionBonus))) {
