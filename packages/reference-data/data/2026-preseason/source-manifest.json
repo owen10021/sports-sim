@@ -4,7 +4,7 @@
   "timeZone": "America/New_York",
   "currentRosterProofAllowed": false,
   "clubAcquisition": {
-    "historicalStateMethod": "cutoff_material_plus_dated_transactions",
+    "historicalStateMethod": "post_cutoff_anchor_reverse_dated_transactions",
     "leagueTransactionSourceIds": [
       "nfl-transactions-signings-2026-08",
       "nfl-transactions-waivers-2026-08",
@@ -173,7 +173,8 @@
         "displayName": "Washington Commanders",
         "officialClubLocator": "https://www.commanders.com/"
       }
-    ]
+    ],
+    "historicalRosterAnchorSourceId": "nflverse-roster-archive-2026-08-15"
   },
   "sources": [
     {
@@ -236,6 +237,14 @@
       "locator": "https://overthecap.com/contracts",
       "retrievedAt": "2026-10-20T17:55:00-04:00",
       "effectiveAt": "2026-08-05T23:59:59-04:00"
+    },
+    {
+      "sourceId": "nflverse-roster-archive-2026-08-15",
+      "role": "historical_roster_anchor",
+      "kind": "stat_reference",
+      "locator": "https://github.com/nflverse/nflverse-data-archives/releases/download/archive-2026-08-15/roster_2026.rds",
+      "retrievedAt": "2026-10-21T09:08:00-04:00",
+      "effectiveAt": "2026-08-15T15:42:10Z"
     }
   ]
 }

@@ -18,6 +18,7 @@ export type PreseasonTransactionCategory =
 export type PreseasonAcquisitionSourceRole =
   | 'league_calendar'
   | 'league_transactions'
+  | 'historical_roster_anchor'
   | 'official_club_announcement'
   | 'contract_cross_check'
   | 'transaction_cross_check';
@@ -40,7 +41,8 @@ export type PreseasonClubAcquisitionV1 = {
 };
 
 export type PreseasonClubAcquisitionIndexV1 = {
-  readonly historicalStateMethod: 'cutoff_material_plus_dated_transactions';
+  readonly historicalStateMethod: 'post_cutoff_anchor_reverse_dated_transactions';
+  readonly historicalRosterAnchorSourceId: string;
   readonly clubs: readonly PreseasonClubAcquisitionV1[];
 };
 
@@ -64,6 +66,7 @@ const SOURCE_KINDS: readonly ReferenceSourceKind[] = [
 const SOURCE_ROLES: readonly PreseasonAcquisitionSourceRole[] = [
   'league_calendar',
   'league_transactions',
+  'historical_roster_anchor',
   'official_club_announcement',
   'contract_cross_check',
   'transaction_cross_check',
@@ -113,8 +116,19 @@ const parseSource = (
     throw new TypeError(`${path}.kind is not supported`);
   }
   const effectiveAt = asInstant(row.effectiveAt, `${path}.effectiveAt`);
-  if (Date.parse(effectiveAt) > Date.parse(PRESEASON_REFERENCE_CUTOFF)) {
+  if (
+    role !== 'historical_roster_anchor' &&
+    Date.parse(effectiveAt) > Date.parse(PRESEASON_REFERENCE_CUTOFF)
+  ) {
     throw new TypeError(`${path}.effectiveAt is after the preseason cutoff`);
+  }
+  if (
+    role === 'historical_roster_anchor' &&
+    Date.parse(effectiveAt) <= Date.parse(PRESEASON_REFERENCE_CUTOFF)
+  ) {
+    throw new TypeError(
+      `${path}.effectiveAt must be after the preseason cutoff for reverse reconstruction`,
+    );
   }
 
   const transactionCategory =
@@ -154,11 +168,27 @@ const parseSource = (
 const parseClubAcquisition = (
   value: unknown,
   transactionSources: readonly PreseasonAcquisitionSourceV1[],
+  sources: readonly PreseasonAcquisitionSourceV1[],
 ): PreseasonClubAcquisitionIndexV1 => {
   const row = asRecord(value, 'sourceManifest.clubAcquisition');
-  if (row.historicalStateMethod !== 'cutoff_material_plus_dated_transactions') {
+  if (
+    row.historicalStateMethod !==
+    'post_cutoff_anchor_reverse_dated_transactions'
+  ) {
     throw new TypeError(
-      'sourceManifest.clubAcquisition.historicalStateMethod must reconstruct cutoff material plus dated transactions',
+      'sourceManifest.clubAcquisition.historicalStateMethod must reverse dated transactions from a post-cutoff anchor',
+    );
+  }
+  const historicalRosterAnchorSourceId = asText(
+    row.historicalRosterAnchorSourceId,
+    'sourceManifest.clubAcquisition.historicalRosterAnchorSourceId',
+  );
+  const anchorSource = sources.find(
+    (source) => source.sourceId === historicalRosterAnchorSourceId,
+  );
+  if (anchorSource?.role !== 'historical_roster_anchor') {
+    throw new TypeError(
+      'club acquisition historical roster anchor must reference a historical_roster_anchor source',
     );
   }
   if (!Array.isArray(row.leagueTransactionSourceIds)) {
@@ -245,7 +275,8 @@ const parseClubAcquisition = (
   });
 
   return {
-    historicalStateMethod: 'cutoff_material_plus_dated_transactions',
+    historicalStateMethod: 'post_cutoff_anchor_reverse_dated_transactions',
+    historicalRosterAnchorSourceId,
     clubs,
   };
 };
@@ -322,9 +353,19 @@ export const parsePreseasonAcquisitionSourceManifestV1 = (
     throw new TypeError('contract reference cross-check source is required');
   }
 
+  const anchorSources = sources.filter(
+    (source) => source.role === 'historical_roster_anchor',
+  );
+  if (anchorSources.length !== 1) {
+    throw new TypeError(
+      'exactly one historical roster anchor source is required for reverse reconstruction',
+    );
+  }
+
   const clubAcquisition = parseClubAcquisition(
     row.clubAcquisition,
     transactionSources,
+    sources,
   );
 
   return {
