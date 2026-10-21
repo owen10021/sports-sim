@@ -49,6 +49,7 @@ export type ContractAgreement = {
 export const TERMINATION_REASONS = [
   'release',
   'waiver_unclaimed',
+  'waiver_retained_bonus',
   'trade_retained_bonus',
   'extension_retained_bonus',
 ] as const;

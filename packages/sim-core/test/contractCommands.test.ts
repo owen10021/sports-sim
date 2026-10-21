@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   SYNTHETIC_PACKAGE_C_RULESET,
+  buildPackageFContractWorkspace,
   capPosition,
   currentRightsHolder,
   currentRosterMembership,
@@ -14,7 +15,16 @@ import {
   SP,
   newNoWaiverKernel,
   newPackageCKernel,
+  newVariantKernel,
+  rulesetOf,
 } from './support/packageCHarness';
+import {
+  commitSigning,
+  latestOfferOf,
+  openMarket,
+  resolveMarket,
+  sendOffer,
+} from './support/freeAgencyHarness';
 import {
   codeOf,
   messageOf,
@@ -28,6 +38,20 @@ const TX = requireTransactionRules(SYNTHETIC_PACKAGE_C_RULESET);
 const TERMS_TYPE = 'release_player_v1';
 
 const fresh = (options = {}): Runner => runnerFor(newNoWaiverKernel(options));
+const nflNoWaiverFresh = (): Runner =>
+  runnerFor(
+    newVariantKernel((tx) => ({
+      ...tx,
+      waivers: { ...tx.waivers, releasedPlayerWaiverPolicy: 'none' },
+      contracts: {
+        ...(tx.contracts as Record<string, unknown>),
+        capAccounting: {
+          version: 'nfl_2026_signing_bonus_v1',
+          postJune1DesignationLimit: 2,
+        },
+      },
+    })),
+  );
 
 const submitRelease = (
   r: Runner,
@@ -80,6 +104,20 @@ const types = (res: ExecuteResult) =>
   res.ok ? res.events.map((e) => e.type) : [];
 
 const TODAY = '2027-02-15';
+const dayNumber = (iso: string): number =>
+  Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
+const advanceTo = (r: Runner, target: string): void => {
+  let remaining = dayNumber(target) - dayNumber(r.kernel.world.simDate);
+  if (!Number.isSafeInteger(remaining) || remaining < 0)
+    throw new Error(
+      `cannot advance from ${r.kernel.world.simDate} to ${target}`,
+    );
+  while (remaining > 0) {
+    const step = Math.min(30, remaining);
+    okResult(r.run({ type: 'AdvanceDays', days: step }));
+    remaining -= step;
+  }
+};
 
 describe('seeded contracts', () => {
   it('give every rostered player an active contract and keep every club under the cap', () => {
@@ -170,6 +208,54 @@ describe('CommitReleaseProposal', () => {
     expect(capPosition(TX, w.contracts, NF.org, 2028).committed).toBe(595_000);
     // A release never erases money: committed never drops below the dead cap it created.
     expect(capPosition(TX, w.contracts, NF.org, 2029).committed).toBe(0);
+  });
+
+  it('fails closed without throwing when NFL future-guarantee release semantics are not representable', () => {
+    const r = nflNoWaiverFresh();
+    openMarket(r);
+    okResult(
+      sendOffer(r, NF.org, NF.gm, 'player-nf-01', {
+        terms: { years: 2, base: 100_000, guaranteed: 100_000 },
+        role: 'rotation',
+        target: 'active',
+      }).res,
+    );
+    okResult(resolveMarket(r));
+    const offer = latestOfferOf(r, NF.org, 'player-nf-01');
+    expect(offer.status).toBe('accepted_pending_commit');
+    okResult(commitSigning(r, NF.gm, offer));
+    okResult(r.run({ type: 'AdvanceDays', days: 1 }));
+
+    submitRelease(r, NF.org, NF.gm, 'player-nf-01');
+    const before = snapshotOf(r.kernel);
+    let result: ExecuteResult | null = null;
+    expect(() => {
+      result = commit(r, NF.gm);
+    }).not.toThrow();
+    if (result === null) throw new Error('release command did not return');
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toMatch(/present value/i);
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('matches the front-office release preview to the committed NFL impact on both sides of June 1', () => {
+    for (const date of ['2027-05-31', '2027-06-02']) {
+      const r = nflNoWaiverFresh();
+      advanceTo(r, date);
+      const preview = buildPackageFContractWorkspace(
+        r.kernel.world,
+        { organizationId: entityId(NF.org), actorPersonId: entityId(NF.gm) },
+        entityId('player-nf-01'),
+        rulesetOf(r.kernel),
+      ).releaseConsequences;
+      expect(preview).not.toBeNull();
+
+      const committed = okResult(release(r, 'player-nf-01'));
+      const termination = committed.world.contracts.terminations.at(-1)!;
+      expect(termination.deadCapBySeason).toEqual(preview!.deadCapBySeason);
+      expect(termination.guaranteedCashDue).toBe(preview!.guaranteedCashDue);
+      expect(termination.terminatedAt).toBe(date);
+    }
   });
 
   it('owes nothing beyond the unguaranteed minimum for a practice-squad contract', () => {

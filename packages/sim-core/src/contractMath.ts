@@ -176,17 +176,30 @@ const afterJune1 = (
 
 /**
  * Date-aware production release accounting. Legacy rules delegate to `releaseImpact` exactly.
- * Under nfl_2026_v1, ordinary pre-June-2 terminations accelerate every remaining signing-bonus
- * proration and guaranteed base obligation into the current league year. Post-June-1 treatment
- * keeps current-year obligations current and accelerates future obligations into the next year.
+ * Under nfl_2026_signing_bonus_v1, ordinary pre-June-2 terminations accelerate remaining signing-bonus
+ * proration into the current league year; post-June-1 treatment keeps current proration current
+ * and accelerates future signing-bonus proration into the next year. Future guaranteed salary
+ * fails closed until its CBA present-value semantics are modeled exactly.
  */
 export const releaseImpactAt = (
   rules: ContractRules,
   terms: ContractTermsV1,
   disposition: ContractDisposition,
 ): ReleaseImpact => {
-  if (rules.capAccounting?.version !== 'nfl_2026_v1') {
+  if (rules.capAccounting?.version !== 'nfl_2026_signing_bonus_v1') {
     return releaseImpact(rules, terms, disposition.leagueSeason);
+  }
+
+  if (
+    rules.guaranteedFutureBaseOnRelease &&
+    terms.years.some(
+      (year) =>
+        year.season > disposition.leagueSeason && year.guaranteedBase > 0,
+    )
+  ) {
+    throw new MoneyError(
+      'nfl_2026_signing_bonus_v1 future guaranteed salary requires present value semantics that are not modeled',
+    );
   }
 
   const split = afterJune1(disposition, true);
@@ -203,11 +216,14 @@ export const releaseImpactAt = (
         ? year.guaranteedBase
         : ZERO_MONEY;
     cash.push(owed);
-    const obligation = addMoney(bonus[index]!, owed);
+    // CBA 13.6(d)(iv): future guaranteed salary covered by the release
+    // guarantee is included in Team Salary immediately at release. The
+    // June-1 split applies to future signing-bonus proration, not this cash.
+    currentDead = addMoney(currentDead, owed);
     if (split && year.season > disposition.leagueSeason) {
-      futureDead = addMoney(futureDead, obligation);
+      futureDead = addMoney(futureDead, bonus[index]!);
     } else {
-      currentDead = addMoney(currentDead, obligation);
+      currentDead = addMoney(currentDead, bonus[index]!);
     }
   });
 
@@ -217,6 +233,20 @@ export const releaseImpactAt = (
       { season: disposition.leagueSeason + 1, amount: futureDead },
     ]),
     guaranteedCashDue: sumMoney(cash),
+  };
+};
+
+export const assignedContractTerms = (
+  rules: ContractRules,
+  terms: ContractTermsV1,
+  assignmentSeason: number,
+): ContractTermsV1 => {
+  if (!rules.signingBonusStaysWithOriginalClubOnTrade) return terms;
+  const years = terms.years.filter((year) => year.season >= assignmentSeason);
+  return {
+    startSeason: years[0]?.season ?? terms.startSeason,
+    years,
+    signingBonus: ZERO_MONEY,
   };
 };
 
@@ -266,7 +296,7 @@ export const tradeImpactAt = (
   terms: ContractTermsV1,
   disposition: ContractDisposition,
 ): TradeImpact => {
-  if (rules.capAccounting?.version !== 'nfl_2026_v1') {
+  if (rules.capAccounting?.version !== 'nfl_2026_signing_bonus_v1') {
     return tradeImpact(rules, terms, disposition.leagueSeason);
   }
   if (!rules.signingBonusStaysWithOriginalClubOnTrade) {

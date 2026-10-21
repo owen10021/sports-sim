@@ -2,6 +2,7 @@ import type { CommandPayloadBase } from './audit';
 import type { EventSpec, RouteContext, RouteOutcome } from './commandRouter';
 import { bad, isFailure, mintRecordId, spec, type Cmd } from './commandSupport';
 import { parseReleaseCommand, terminateAgreement } from './contractLifecycle';
+import { MoneyError } from './economy';
 import { openWaiver } from './waiverCommands';
 import { commitAuthorizedDomainChange } from './transactionCommit';
 
@@ -28,15 +29,21 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   if (needsWaivers) return openWaiver(ctx, target, RELEASE_TERMS_TYPE);
 
   const minted = mintRecordId(world);
-  const result = terminateAgreement({
-    world,
-    agreement,
-    date: today,
-    reason: 'release',
-    tx,
-    endMembershipId: membership.id,
-    terminationId: minted.id,
-  });
+  let result;
+  try {
+    result = terminateAgreement({
+      world,
+      agreement,
+      date: today,
+      reason: 'release',
+      tx,
+      endMembershipId: membership.id,
+      terminationId: minted.id,
+    });
+  } catch (error) {
+    if (error instanceof MoneyError) return bad(error.message);
+    throw error;
+  }
   const termination = result.termination;
   const events: EventSpec[] = [
     spec('ContractTerminated', {

@@ -197,6 +197,16 @@ export default function ContractsRoute() {
           <Txt tone="dim">Staff are aligned here.</Txt>
         )}
 
+        {detail.releaseConsequencesUnavailableReason !== undefined && (
+          <>
+            <WorkspacePanel title="Release blocked" />
+            <StatusLine
+              tone="warning"
+              label="Release impact isn't available for this contract yet. The move stays blocked rather than guessing at the cap hit."
+            />
+          </>
+        )}
+
         {detail.releaseConsequences !== null && (
           <>
             <WorkspacePanel title="If Released Today" />

@@ -249,10 +249,10 @@ describe('release consequences', () => {
   });
 });
 
-describe('nfl_2026_v1 date-aware acceleration', () => {
+describe('nfl_2026_signing_bonus_v1 date-aware acceleration', () => {
   const NFL_RULES = withTx({
     capAccounting: {
-      version: 'nfl_2026_v1',
+      version: 'nfl_2026_signing_bonus_v1',
       postJune1DesignationLimit: 2,
     },
   });
@@ -265,42 +265,58 @@ describe('nfl_2026_v1 date-aware acceleration', () => {
     ],
   };
 
-  it('accelerates all remaining release obligations into the current league year before June 1', () => {
+  it('accelerates all remaining signing-bonus proration before June 1 for a representable release', () => {
     expect(
-      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+      releaseImpactAt(NFL_RULES, A, {
         logicalDate: '2028-05-31',
         leagueSeason: 2028,
       }),
     ).toEqual({
-      deadCapBySeason: [{ season: 2028, amount: 226_666 }],
-      guaranteedCashDue: 160_000,
+      deadCapBySeason: [{ season: 2028, amount: 176_666 }],
+      guaranteedCashDue: 110_000,
     });
   });
 
-  it('splits current and future release obligations after June 1', () => {
+  it('splits only future signing-bonus proration after June 1 for a representable release', () => {
     expect(
-      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+      releaseImpactAt(NFL_RULES, A, {
         logicalDate: '2028-06-02',
         leagueSeason: 2028,
       }),
     ).toEqual({
       deadCapBySeason: [
         { season: 2028, amount: 143_333 },
-        { season: 2029, amount: 83_333 },
+        { season: 2029, amount: 33_333 },
       ],
-      guaranteedCashDue: 160_000,
+      guaranteedCashDue: 110_000,
     });
   });
 
-  it('lets an explicit post-June-1 designation use the split before June 1', () => {
+  it('fails closed on future guaranteed salary until present-value semantics are modeled', () => {
+    for (const disposition of [
+      { logicalDate: '2028-05-31', leagueSeason: 2028 },
+      { logicalDate: '2028-06-02', leagueSeason: 2028 },
+      {
+        logicalDate: '2028-05-31',
+        leagueSeason: 2028,
+        postJune1Designation: true,
+      },
+    ] as const) {
+      expect(() =>
+        releaseImpactAt(NFL_RULES, futureGuaranteed, disposition),
+      ).toThrow(/future guaranteed salary.*present value/i);
+    }
+  });
+
+  it('lets an explicit post-June-1 designation use the split before June 1 for representable terms', () => {
     expect(
-      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+      releaseImpactAt(NFL_RULES, A, {
         logicalDate: '2028-05-31',
         leagueSeason: 2028,
         postJune1Designation: true,
       }),
     ).toEqual(
-      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+      releaseImpactAt(NFL_RULES, A, {
         logicalDate: '2028-06-02',
         leagueSeason: 2028,
       }),

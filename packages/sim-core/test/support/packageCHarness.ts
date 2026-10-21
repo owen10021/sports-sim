@@ -127,8 +127,11 @@ export const submitDomain = (
 const RULESETS = new WeakMap<WorldKernel, LeagueRulesetManifest>();
 
 /** The sealed ruleset a kernel built by this harness runs under. */
+export const rulesetOf = (kernel: WorldKernel): LeagueRulesetManifest =>
+  RULESETS.get(kernel) ?? SYNTHETIC_PACKAGE_C_RULESET;
+
 export const rulesOf = (kernel: WorldKernel) =>
-  requireTransactionRules(RULESETS.get(kernel) ?? SYNTHETIC_PACKAGE_C_RULESET);
+  requireTransactionRules(rulesetOf(kernel));
 
 type TxBody = Record<string, unknown> & {
   waivers: Record<string, unknown>;

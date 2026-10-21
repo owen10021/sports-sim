@@ -18,7 +18,11 @@ import {
   type TradePackageV1,
   type TradeProblem,
 } from './assets';
-import { capPosition, releaseImpact, type ReleaseImpact } from './contractMath';
+import {
+  capPosition,
+  releaseImpactAt,
+  type ReleaseImpact,
+} from './contractMath';
 import type { ContractTermsV1, SeasonAmount } from './contracts';
 import type { EntityId, RecordId } from './ids';
 import { isUndraftedProspect } from './draft';
@@ -41,7 +45,7 @@ import {
   type RosterCapacity,
   type RosterStatus,
 } from './roster';
-import { transactionSeasonRules } from './economy';
+import { MoneyError, transactionSeasonRules } from './economy';
 import type { LeagueRulesetManifest } from './ruleset';
 import type { FootballWorld } from './world';
 import {
@@ -187,6 +191,7 @@ export interface PackageFContractWorkspaceView {
   readonly ownOffers: readonly PackageFContractOfferView[];
   readonly communications: readonly PackageFContractCommunicationView[];
   readonly releaseConsequences: ReleaseImpact | null;
+  readonly releaseConsequencesUnavailableReason?: string;
   readonly allowedActions: readonly PackageFFrontOfficeAction[];
 }
 
@@ -569,6 +574,26 @@ export const buildPackageFContractWorkspace = (
       agreement.organizationId === viewer.organizationId &&
       agreement.status === 'active',
   );
+  let releaseConsequences: ReleaseImpact | null = null;
+  let releaseConsequencesUnavailableReason: string | undefined;
+  if (activeAgreement !== undefined) {
+    try {
+      releaseConsequences = releaseImpactAt(
+        transactionRules(ruleset).contracts,
+        activeAgreement.terms,
+        {
+          logicalDate: world.simDate,
+          leagueSeason: seasonOfDate(world.simDate),
+        },
+      );
+    } catch (error) {
+      if (error instanceof MoneyError) {
+        releaseConsequencesUnavailableReason = error.message;
+      } else {
+        throw error;
+      }
+    }
+  }
   return {
     meta,
     player: {
@@ -583,14 +608,10 @@ export const buildPackageFContractWorkspace = (
     offerRules: contractOfferRules(world, ruleset),
     ownOffers: offers.map((offer) => offerView(world, ruleset, offer)),
     communications: ownContractCommunications(world, offers),
-    releaseConsequences:
-      activeAgreement === undefined
-        ? null
-        : releaseImpact(
-            transactionRules(ruleset).contracts,
-            activeAgreement.terms,
-            seasonOfDate(world.simDate),
-          ),
+    releaseConsequences,
+    ...(releaseConsequencesUnavailableReason === undefined
+      ? {}
+      : { releaseConsequencesUnavailableReason }),
     allowedActions: [
       frontOfficeAction(
         world,

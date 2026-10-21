@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   SYNTHETIC_PACKAGE_C_RULESET,
   activeRightsFor,
+  applyTradePackage,
   capPosition,
+  previewAcquisitionImpact,
   entityId,
   recordId,
   requireTransactionRules,
   rosterInvariantFindings,
+  tradeImpactAt,
   type AcquisitionAssetRef,
   type ExecuteResult,
   type TradePackageV1,
@@ -17,6 +20,7 @@ import {
   newKernelWith,
   newPackageCKernel,
   newVariantKernel,
+  rulesOf,
   submitTradeProposal,
 } from './support/packageCHarness';
 import {
@@ -141,6 +145,19 @@ const commit = (
   });
 
 const fresh = () => runnerFor(newPackageCKernel());
+const nflFresh = () =>
+  runnerFor(
+    newVariantKernel((tx) => ({
+      ...tx,
+      contracts: {
+        ...(tx.contracts as Record<string, unknown>),
+        capAccounting: {
+          version: 'nfl_2026_signing_bonus_v1',
+          postJune1DesignationLimit: 2,
+        },
+      },
+    })),
+  );
 const standard = (r: Runner) =>
   pkg(
     [rights(r, 'player-nf-01'), pick('pick-2027-r1-s4')],
@@ -312,6 +329,52 @@ describe('CommitTradeAgreement', () => {
     expect(capPosition(TX, w.contracts, EB.org, 2027).committed).toBe(
       1_060_000 - 290_000 + 30_000 + 195_000,
     );
+  });
+
+  it('uses the same NFL date-aware assignment split in preview and applied trade on both sides of June 1', () => {
+    for (const date of ['2027-05-31', '2027-06-02']) {
+      const r = nflFresh();
+      const tx = rulesOf(r.kernel);
+      const p = standard(r);
+      const before = r.kernel.world;
+      const outgoingAgreement = before.contracts.agreements.find(
+        (agreement) =>
+          agreement.playerId === 'player-nf-01' &&
+          agreement.organizationId === NF.org &&
+          agreement.status === 'active',
+      )!;
+      const expected = tradeImpactAt(tx.contracts, outgoingAgreement.terms, {
+        logicalDate: date,
+        leagueSeason: 2027,
+      });
+      const preview = previewAcquisitionImpact(
+        before,
+        tx,
+        p,
+        date,
+        entityId(NF.org),
+      );
+      const beforeCommitments = new Map(
+        preview.capDeltaBySeason.map((delta) => [
+          delta.season,
+          capPosition(tx, before.contracts, entityId(NF.org), delta.season)
+            .committed,
+        ]),
+      );
+
+      const after = applyTradePackage(before, tx, p, date);
+      expect(
+        after.contracts.terminations.find(
+          (termination) => termination.agreementId === outgoingAgreement.id,
+        )?.deadCapBySeason,
+      ).toEqual(expected.senderDeadCapBySeason);
+      for (const delta of preview.capDeltaBySeason) {
+        expect(
+          capPosition(tx, after.contracts, entityId(NF.org), delta.season)
+            .committed - beforeCommitments.get(delta.season)!,
+        ).toBe(delta.delta);
+      }
+    }
   });
 
   it('executes once: repeating the same accepted request does nothing', () => {

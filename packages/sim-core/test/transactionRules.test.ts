@@ -125,8 +125,8 @@ describe('the synthetic Package C profile', () => {
   });
 });
 
-describe('opt-in NFL cap-accounting policy', () => {
-  it('accepts nfl_2026_v1 while legacy rules omit the field entirely', () => {
+describe('opt-in NFL signing-bonus accounting policy', () => {
+  it('accepts the narrowly-scoped signing-bonus policy while legacy rules omit the field entirely', () => {
     const legacy = seal(validTx());
     expect(
       'capAccounting' in
@@ -138,32 +138,34 @@ describe('opt-in NFL cap-accounting policy', () => {
 
     const tx = validTx();
     (tx as any).contracts.capAccounting = {
-      version: 'nfl_2026_v1',
+      version: 'nfl_2026_signing_bonus_v1',
       postJune1DesignationLimit: 2,
     };
     const parsed = seal(tx);
     expect((parsed.rules.transactions as any).contracts.capAccounting).toEqual({
-      version: 'nfl_2026_v1',
+      version: 'nfl_2026_signing_bonus_v1',
       postJune1DesignationLimit: 2,
     });
   });
 
-  it('rejects malformed cap-accounting policy declarations', () => {
+  it('rejects misleading generic and malformed cap-accounting policy declarations', () => {
+    for (const version of ['nfl_2026_v1', 'future_policy']) {
+      rejects((tx) => {
+        tx.contracts.capAccounting = {
+          version,
+          postJune1DesignationLimit: 2,
+        };
+      });
+    }
     rejects((tx) => {
       tx.contracts.capAccounting = {
-        version: 'future_policy',
-        postJune1DesignationLimit: 2,
-      };
-    });
-    rejects((tx) => {
-      tx.contracts.capAccounting = {
-        version: 'nfl_2026_v1',
+        version: 'nfl_2026_signing_bonus_v1',
         postJune1DesignationLimit: -1,
       };
     });
     rejects((tx) => {
       tx.contracts.capAccounting = {
-        version: 'nfl_2026_v1',
+        version: 'nfl_2026_signing_bonus_v1',
         postJune1DesignationLimit: 2,
         surprise: true,
       };

@@ -2,7 +2,7 @@ import { effectiveRightsAt } from './authority';
 import {
   agreementCapCharge,
   capPosition,
-  tradeImpact,
+  tradeImpactAt,
   type CapPosition,
 } from './contractMath';
 import {
@@ -196,22 +196,26 @@ export const buildAcquisitionDecisionView = (
 
   const contracts: PublicContractFact[] = world.contracts.agreements
     .filter((a) => a.status === 'active')
-    .map((a) => ({
-      playerId: a.playerId,
-      organizationId: a.organizationId,
-      agreementId: a.id,
-      finalSeason: a.terms.years[a.terms.years.length - 1]!.season,
-      capChargeBySeason: a.terms.years
-        .filter((y) => y.season >= season)
-        .map((y) => ({
-          season: y.season,
-          amount: agreementCapCharge(tx.contracts, a, y.season),
-        })),
-      receiverChargeBySeason: tradeImpact(tx.contracts, a.terms, season)
-        .receiverCapBySeason,
-      retainedDeadCapBySeason: tradeImpact(tx.contracts, a.terms, season)
-        .senderDeadCapBySeason,
-    }))
+    .map((a) => {
+      const assignment = tradeImpactAt(tx.contracts, a.terms, {
+        logicalDate: today,
+        leagueSeason: season,
+      });
+      return {
+        playerId: a.playerId,
+        organizationId: a.organizationId,
+        agreementId: a.id,
+        finalSeason: a.terms.years[a.terms.years.length - 1]!.season,
+        capChargeBySeason: a.terms.years
+          .filter((y) => y.season >= season)
+          .map((y) => ({
+            season: y.season,
+            amount: agreementCapCharge(tx.contracts, a, y.season),
+          })),
+        receiverChargeBySeason: assignment.receiverCapBySeason,
+        retainedDeadCapBySeason: assignment.senderDeadCapBySeason,
+      };
+    })
     .sort((a, b) => byText(a.agreementId, b.agreementId));
 
   const capBySeason: CapPosition[] = [];

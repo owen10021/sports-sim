@@ -19,9 +19,22 @@ import {
   terminateAgreement,
   type ReleaseTarget,
 } from './contractLifecycle';
-import { capChargeBySeason, capPosition } from './contractMath';
-import type { ContractAgreement, SeasonAmount } from './contracts';
-import { UnknownTransactionSeasonError, moneyAmount } from './economy';
+import {
+  assignedContractTerms,
+  capChargeBySeason,
+  capPosition,
+  tradeImpactAt,
+} from './contractMath';
+import type {
+  ContractAgreement,
+  ContractTermination,
+  SeasonAmount,
+} from './contracts';
+import {
+  MoneyError,
+  UnknownTransactionSeasonError,
+  moneyAmount,
+} from './economy';
 import type { TransactionRulesV1 } from './economy';
 import { entityId, isValidId, type EntityId, type RecordId } from './ids';
 import { reservedCap, reservedSlots, type Reservation } from './market';
@@ -152,10 +165,18 @@ const claimCharges = (
   tx: TransactionRulesV1,
   agreement: ContractAgreement,
   today: string,
-): readonly SeasonAmount[] =>
-  capChargeBySeason(tx.contracts, agreement.terms).filter(
-    (x) => x.season >= seasonOfDate(today),
-  );
+): readonly SeasonAmount[] => {
+  const season = seasonOfDate(today);
+  if (tx.contracts.capAccounting?.version !== 'nfl_2026_signing_bonus_v1') {
+    return capChargeBySeason(tx.contracts, agreement.terms).filter(
+      (x) => x.season >= season,
+    );
+  }
+  return tradeImpactAt(tx.contracts, agreement.terms, {
+    logicalDate: today,
+    leagueSeason: season,
+  }).receiverCapBySeason;
+};
 
 /**
  * Why a club cannot take on this contract and roster slot now, or `null` when it can.
@@ -386,12 +407,21 @@ const resolveOne = (
   const events: EventSpec[] = [];
 
   if (winning !== undefined) {
-    const minted = mintRecordIds(world, 3);
-    const [agreementId, rightId, membershipId] = minted.ids as [
-      RecordId,
-      RecordId,
-      RecordId,
-    ];
+    const nflAssignment =
+      tx.contracts.capAccounting?.version === 'nfl_2026_signing_bonus_v1';
+    const assignmentImpact = nflAssignment
+      ? tradeImpactAt(tx.contracts, agreement.terms, {
+          logicalDate: today,
+          leagueSeason: seasonOfDate(today),
+        })
+      : null;
+    const retainedDeadCap = assignmentImpact?.senderDeadCapBySeason ?? [];
+    const minted = mintRecordIds(world, retainedDeadCap.length > 0 ? 4 : 3);
+    const agreementId = minted.ids[0]!;
+    const rightId = minted.ids[1]!;
+    const membershipId = minted.ids[2]!;
+    const retainedTerminationId =
+      retainedDeadCap.length > 0 ? minted.ids[3]! : null;
     const oldRight = activeRightsFor(world.roster, waiver.playerId, today).find(
       (r) =>
         r.holderOrganizationId === waiver.waivingOrganizationId &&
@@ -402,7 +432,13 @@ const resolveOne = (
       id: agreementId,
       playerId: waiver.playerId,
       organizationId: winner,
-      terms: agreement.terms,
+      terms: nflAssignment
+        ? assignedContractTerms(
+            tx.contracts,
+            agreement.terms,
+            seasonOfDate(today),
+          )
+        : agreement.terms,
       signedAt: agreement.signedAt,
       sourceOfferId: null,
       sourceProposalId: null,
@@ -418,6 +454,19 @@ const resolveOne = (
       effectiveUntil: null,
       sourceRecordId: agreementId,
     };
+    const retainedTermination: ContractTermination | null =
+      retainedTerminationId === null
+        ? null
+        : {
+            id: retainedTerminationId,
+            agreementId: agreement.id,
+            organizationId: waiver.waivingOrganizationId,
+            playerId: waiver.playerId,
+            terminatedAt: today,
+            reason: 'waiver_retained_bonus',
+            deadCapBySeason: retainedDeadCap,
+            guaranteedCashDue: 0 as ContractTermination['guaranteedCashDue'],
+          };
     const roster: RosterState = {
       ...world.roster,
       rights: [
@@ -464,6 +513,12 @@ const resolveOne = (
             ),
             assumed,
           ].sort(byId),
+          terminations:
+            retainedTermination === null
+              ? world.contracts.terminations
+              : [...world.contracts.terminations, retainedTermination].sort(
+                  byId,
+                ),
         },
         nextIds: { ...world.nextIds, record: minted.next },
       },
@@ -478,6 +533,9 @@ const resolveOne = (
         claimId: winning.id,
         supersededAgreementId: agreement.id,
         assumedAgreementId: agreementId,
+        ...(retainedTerminationId === null
+          ? {}
+          : { retainedBonusTerminationId: retainedTerminationId }),
         endedRightsId: oldRight.id,
         newRightsId: rightId,
         membershipId,
@@ -552,10 +610,15 @@ const routeResolve = (ctx: RouteContext): RouteOutcome => {
   if (due.length === 0) return bad('no waiver is due');
   let world = ctx.world;
   const events: EventSpec[] = [];
-  for (const waiver of due) {
-    const step = resolveOne(world, waiver, tx);
-    world = step.world;
-    events.push(...step.events);
+  try {
+    for (const waiver of due) {
+      const step = resolveOne(world, waiver, tx);
+      world = step.world;
+      events.push(...step.events);
+    }
+  } catch (error) {
+    if (error instanceof MoneyError) return bad(error.message);
+    throw error;
   }
   return {
     ok: true,

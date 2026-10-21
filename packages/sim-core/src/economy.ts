@@ -74,8 +74,8 @@ export type TransactionSeasonRules = RosterLimits & {
   readonly draftDate: string;
 };
 
-export type Nfl2026CapAccountingPolicy = {
-  readonly version: 'nfl_2026_v1';
+export type Nfl2026SigningBonusAccountingPolicy = {
+  readonly version: 'nfl_2026_signing_bonus_v1';
   readonly postJune1DesignationLimit: number;
 };
 
@@ -87,7 +87,7 @@ export type ContractRules = {
   readonly guaranteedFutureBaseOnRelease: boolean;
   readonly signingBonusStaysWithOriginalClubOnTrade: boolean;
   /** Optional production cap-accounting semantics. Omission preserves frozen legacy behavior. */
-  readonly capAccounting?: Nfl2026CapAccountingPolicy;
+  readonly capAccounting?: Nfl2026SigningBonusAccountingPolicy;
 };
 
 export type MarketRules = {
@@ -287,14 +287,14 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
 const parseCapAccounting = (
   value: unknown,
   path: string,
-): Nfl2026CapAccountingPolicy => {
+): Nfl2026SigningBonusAccountingPolicy => {
   const row = asRecord(value, path);
   requireExactKeys(row, ['version', 'postJune1DesignationLimit'], [], path);
-  if (row.version !== 'nfl_2026_v1') {
+  if (row.version !== 'nfl_2026_signing_bonus_v1') {
     fail(`${path}.version`, 'unsupported cap-accounting policy');
   }
   return {
-    version: 'nfl_2026_v1',
+    version: 'nfl_2026_signing_bonus_v1',
     postJune1DesignationLimit: asSafeInt(
       row.postJune1DesignationLimit,
       `${path}.postJune1DesignationLimit`,

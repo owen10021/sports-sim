@@ -1,6 +1,6 @@
 import type { CanonicalValue } from './audit';
 import { dayBefore, mintRecordIds } from './commandSupport';
-import { tradeImpact } from './contractMath';
+import { assignedContractTerms, tradeImpactAt } from './contractMath';
 import type { ContractAgreement, ContractTermination } from './contracts';
 import type { TransactionRulesV1 } from './economy';
 import type { EntityId, RecordId } from './ids';
@@ -150,25 +150,6 @@ export const tradePackageProblems = (
   return out;
 };
 
-/**
- * What the receiving club owes. When the signing bonus stays with the original club, the
- * successor carries only the seasons still to be played and no bonus, so the receiver is
- * charged exactly base salary plus roster bonus; otherwise it takes the terms whole.
- */
-const successorTerms = (
-  tx: TransactionRulesV1,
-  terms: ContractAgreement['terms'],
-  tradeSeason: number,
-): ContractAgreement['terms'] => {
-  if (!tx.contracts.signingBonusStaysWithOriginalClubOnTrade) return terms;
-  const years = terms.years.filter((y) => y.season >= tradeSeason);
-  return {
-    startSeason: years[0]?.season ?? terms.startSeason,
-    years,
-    signingBonus: 0 as ContractAgreement['terms']['signingBonus'],
-  };
-};
-
 // --- post-trade state ---------------------------------------------------------
 
 const byId = <T extends { readonly id: string }>(a: T, b: T): number =>
@@ -244,8 +225,10 @@ export const applyTradePackage = (
       (x.agreement !== undefined ? 1 : 0) +
       (x.membership !== undefined ? 1 : 0) +
       (x.agreement !== undefined &&
-      tradeImpact(tx.contracts, x.agreement.terms, tradeSeason)
-        .senderDeadCapBySeason.length > 0
+      tradeImpactAt(tx.contracts, x.agreement.terms, {
+        logicalDate: date,
+        leagueSeason: tradeSeason,
+      }).senderDeadCapBySeason.length > 0
         ? 1
         : 0),
     0,
@@ -274,7 +257,11 @@ export const applyTradePackage = (
         id: newAgreementId,
         playerId: agreement.playerId,
         organizationId: m.to,
-        terms: successorTerms(tx, agreement.terms, tradeSeason),
+        terms: assignedContractTerms(
+          tx.contracts,
+          agreement.terms,
+          tradeSeason,
+        ),
         signedAt: agreement.signedAt,
         sourceOfferId: null,
         sourceProposalId: null,
@@ -285,7 +272,10 @@ export const applyTradePackage = (
         a.id === agreement.id ? { ...a, status: 'superseded' as const } : a,
       );
       agreements.push(successor);
-      const impact = tradeImpact(tx.contracts, agreement.terms, tradeSeason);
+      const impact = tradeImpactAt(tx.contracts, agreement.terms, {
+        logicalDate: date,
+        leagueSeason: tradeSeason,
+      });
       if (impact.senderDeadCapBySeason.length > 0)
         terminations.push({
           id: next(),

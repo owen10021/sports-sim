@@ -8,6 +8,7 @@ import {
   canonicalString,
   fingerprintWorld,
   entityId,
+  moneyAmount,
   recordId,
   type ContractOfferRecord,
   type FootballWorld,
@@ -22,6 +23,64 @@ import {
 
 const RULESET = SYNTHETIC_PACKAGE_D_RULESET;
 const OWN_PLAYER_ID = entityId(OWN_PLAYER);
+const NFL_SIGNING_BONUS_RULESET = {
+  ...RULESET,
+  rules: {
+    ...RULESET.rules,
+    transactions:
+      RULESET.rules.transactions === undefined
+        ? undefined
+        : {
+            ...RULESET.rules.transactions,
+            contracts: {
+              ...RULESET.rules.transactions.contracts,
+              capAccounting: {
+                version: 'nfl_2026_signing_bonus_v1' as const,
+                postJune1DesignationLimit: 2,
+              },
+            },
+          },
+  },
+};
+
+const withUnsupportedFutureGuarantee = (
+  world: FootballWorld,
+): FootballWorld => {
+  const currentSeason = Number(world.simDate.slice(0, 4));
+  return {
+    ...world,
+    contracts: {
+      ...world.contracts,
+      agreements: world.contracts.agreements.map((agreement) =>
+        agreement.playerId === OWN_PLAYER_ID &&
+        agreement.organizationId === GM_VIEWER.organizationId &&
+        agreement.status === 'active'
+          ? {
+              ...agreement,
+              terms: {
+                startSeason: currentSeason,
+                signingBonus: moneyAmount(100_000),
+                years: [
+                  {
+                    season: currentSeason,
+                    baseSalary: moneyAmount(100_000),
+                    rosterBonus: moneyAmount(0),
+                    guaranteedBase: moneyAmount(0),
+                  },
+                  {
+                    season: currentSeason + 1,
+                    baseSalary: moneyAmount(100_000),
+                    rosterBonus: moneyAmount(0),
+                    guaranteedBase: moneyAmount(100_000),
+                  },
+                ],
+              },
+            }
+          : agreement,
+      ),
+    },
+  };
+};
 
 const tradeDraft = (world: FootballWorld): TradePackageV1 => {
   const nf = activeRightsFor(world.roster, OWN_PLAYER_ID, world.simDate)[0]!;
@@ -226,6 +285,35 @@ describe('Package F front-office knowledge boundary', () => {
         buildPackageFTradeWorkspace(altered, GM_VIEWER, RULESET, draft),
       ),
     );
+  });
+});
+
+describe('Package F release consequence availability', () => {
+  it('keeps the legacy view shape unchanged when release math is representable', () => {
+    const { world } = medicalFixture();
+    const view = buildPackageFContractWorkspace(
+      world,
+      GM_VIEWER,
+      OWN_PLAYER_ID,
+      RULESET,
+    );
+    expect(view).not.toHaveProperty('releaseConsequencesUnavailableReason');
+  });
+
+  it('fails closed instead of throwing when NFL future-guarantee release math is not representable', () => {
+    const { world } = medicalFixture();
+    const altered = withUnsupportedFutureGuarantee(world);
+    const build = () =>
+      buildPackageFContractWorkspace(
+        altered,
+        GM_VIEWER,
+        OWN_PLAYER_ID,
+        NFL_SIGNING_BONUS_RULESET,
+      );
+    expect(build).not.toThrow();
+    const view = build();
+    expect(view.releaseConsequences).toBeNull();
+    expect(view.releaseConsequencesUnavailableReason).toMatch(/present value/i);
   });
 });
 

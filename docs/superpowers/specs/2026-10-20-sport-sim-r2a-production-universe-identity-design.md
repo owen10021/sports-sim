@@ -110,6 +110,26 @@ Before production seeding, the domain must be audited for:
 
 A missing rule becomes an explicit sim-core design task. It must not be faked in the UI or pre-resolved by the content importer.
 
+### 6.1 Preseason salary-cap fidelity is a production gate
+
+The August 5 start occurs inside the NFL offseason accounting window. Production cap space therefore cannot be computed by summing every camp contract against one league-wide cap number.
+
+Before the 2026 production seed may claim accurate club cap room, the authoritative domain must represent and prove:
+
+- the 2026 league base cap of **$301,200,000**;
+- club-specific adjusted-cap changes, including sourced carryover from 2025 and any other imported adjustment the production snapshot relies on;
+- the offseason **Top-51** accounting window through the first day of the regular season;
+- correct treatment of signing-bonus proration outside the Top 51;
+- separate public `creditedSeasons` and `accruedSeasons` facts rather than one generic experience field;
+- entry/acquisition facts needed to distinguish drafted players from undrafted free agents when the CBA treatment differs;
+- the 2026 credited-season minimum-salary schedule;
+- veteran salary-benefit treatment for any imported contract that uses it, or an explicit representability blocker for that contract;
+- experience-sensitive waiver eligibility before production waivers claim NFL fidelity.
+
+The production-facing cap API must be date-aware. The existing legacy `capPosition` behavior remains valid only for frozen synthetic rules that omit the production policy. A production path may not silently call that legacy function and label the result NFL-accurate.
+
+If any required public service/acquisition/carryover fact is unavailable for a player or club, exact preseason cap space fails closed for that entity rather than inferring from age, roster status or remembered football knowledge.
+
 ## 7. Contract representability audit
 
 Reference fidelity must not be faked by flattening contract details that the current simulation cannot express.
@@ -123,6 +143,10 @@ Each imported contract is classified as:
 `not representable` is a design finding. Material gaps trigger a separate sim-core task before production import relies on them.
 
 No importer may silently collapse a complex contract into an apparently exact simple contract.
+
+Future guaranteed salary is specifically fail-closed until the domain can preserve the CBA's release consequence at **present value**, including the applicable league-year Discount Rate and sufficient payment-timing detail. Moving the nominal guaranteed amount into the release year is not considered exact representation. The `nfl_2026_signing_bonus_v1` signing-bonus acceleration work does not by itself unlock this contract class.
+
+Likewise, veteran salary-benefit contracts, option/void structures, LTBE/NLTBE incentives, workout/per-game bonuses and other unsupported cap mechanisms remain blocked unless a separately reviewed rule package proves their management consequences.
 
 ## 8. Reference, football and presentation identity stay separate
 

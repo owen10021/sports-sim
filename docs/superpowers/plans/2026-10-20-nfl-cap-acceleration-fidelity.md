@@ -4,7 +4,7 @@
 
 **Goal:** Add versioned, date-aware NFL-style signing-bonus and guaranteed-salary acceleration so imported contracts can preserve release/trade cap consequences without changing frozen Package A-F behavior.
 
-**Architecture:** Keep the existing contract math as the legacy path when no new cap-accounting policy is declared. Add an opt-in `nfl_2026_v1` cap-accounting policy to transaction rules, pure date-aware impact functions, then route release/trade/waiver and product previews through that policy. Old synthetic rules omit the field and must remain byte-identical.
+**Architecture:** Keep the existing contract math as the legacy path when no new cap-accounting policy is declared. Add an opt-in `nfl_2026_signing_bonus_v1` cap-accounting policy to transaction rules, pure date-aware impact functions, then route release/trade/waiver and product previews through that policy. Old synthetic rules omit the field and must remain byte-identical.
 
 **Tech Stack:** TypeScript, Vitest, deterministic sim-core pure functions, existing `TransactionRulesV1`/contract lifecycle.
 
@@ -27,11 +27,12 @@
 
 ## Review Focus
 
-- A release on May 31 versus June 2 must produce different dead-cap timing under `nfl_2026_v1`, while legacy rules remain unchanged.
+- A release on May 31 versus June 2 must produce different dead-cap timing under `nfl_2026_signing_bonus_v1`, while legacy rules remain unchanged.
 - A multi-year signing bonus traded after June 1 must not remain spread across all original future seasons.
-- Future guaranteed base must survive release and land in the correct acceleration season rather than silently disappearing or remaining scheduled.
-- Post-June-1 designation accounting must enforce the per-club limit and remain auditable/atomic.
+- Future guaranteed base must remain **production-blocked** until CBA present-value semantics and payment timing are representable; nominal immediate acceleration is not enough to claim exactness.
+- Post-June-1 designation accounting must enforce the per-club limit, remain auditable/atomic, and preserve the player's pre-designation cap treatment until June 2 rather than granting cap relief immediately.
 - Front-office previews must exactly match the cap/cash consequences eventually committed by release, waiver, or trade.
+- This package does **not** establish exact August preseason cap space: Top-51 accounting, credited/accrued service facts, experience-indexed minimums and organization-specific adjusted cap/carryover are a separate prerequisite plan.
 
 ---
 
@@ -45,10 +46,10 @@
 
 **Interfaces:**
 
-- Add optional `ContractRules.capAccounting?: { version: 'nfl_2026_v1'; postJune1DesignationLimit: number }`.
+- Add optional `ContractRules.capAccounting?: { version: 'nfl_2026_signing_bonus_v1'; postJune1DesignationLimit: number }`.
 - Omitted field means the exact legacy scheduled-dead-cap behavior.
 
-- [ ] Write RED parser tests proving `nfl_2026_v1` is accepted, malformed policy is rejected, and omitted policy normalizes with no added serialized field.
+- [ ] Write RED parser tests proving `nfl_2026_signing_bonus_v1` is accepted, malformed policy is rejected, and omitted policy normalizes with no added serialized field.
 - [ ] Implement optional parsing/typing only; do not route commands yet.
 - [ ] Run transaction-rule tests and frozen Package F parity.
 - [ ] Commit `feat(sim-core): declare nfl cap accounting policy`.
@@ -68,8 +69,8 @@
 - Existing `releaseImpact` and `tradeImpact` remain the legacy functions used when policy is omitted.
 
 - [ ] Write RED tests for May 31, June 2, final contract year, future guaranteed base, trade assignment, and integer conservation of all bonus proration.
-- [ ] Implement `nfl_2026_v1` acceleration: pre-June-1 unamortized signing bonus accelerates to the current league year; post-June-1 current-year proration remains current and future proration accelerates to the next league year; future guaranteed salary acceleration follows the policy evidence.
-- [ ] Prove cap/cash conservation and deterministic insertion-order independence.
+- [ ] Implement `nfl_2026_signing_bonus_v1` signing-bonus acceleration: pre-June-1 unamortized signing bonus accelerates to the current league year; post-June-1 current-year proration remains current and future signing-bonus proration accelerates to the next league year. If a release would trigger guaranteed salary in a future season, **fail closed** until present-value/payment-timing semantics exist.
+- [ ] Prove cap/cash conservation and deterministic insertion-order independence; retain RED/GREEN receipts for both the initially incorrect post-June-1 guarantee timing assumption and the final fail-closed present-value boundary.
 - [ ] Commit `feat(sim-core): add date aware nfl contract impacts`.
 
 ### Task 3: Route releases, waivers, trades, and previews through one accounting path
@@ -126,10 +127,10 @@
 
 **Interfaces:**
 
-- `auditContractRepresentability` may remove `signing_bonus_acceleration_timing_unsupported` and/or `future_guarantee_acceleration_timing_unsupported` only when the supplied transaction rules declare the proven `nfl_2026_v1` behavior.
+- `auditContractRepresentability` may remove `signing_bonus_acceleration_timing_unsupported` and/or `future_guarantee_acceleration_timing_unsupported` only when the supplied transaction rules declare the proven `nfl_2026_signing_bonus_v1` behavior.
 - Option years, void years, incentives, option bonuses, workout bonuses, per-game bonuses, and guaranteed roster bonuses remain blocked until separately modeled.
 
-- [ ] Write RED audit tests demonstrating that legacy rules remain blocked and `nfl_2026_v1` unlocks only covered contract structures.
+- [ ] Write RED audit tests demonstrating that legacy rules remain blocked and `nfl_2026_signing_bonus_v1` unlocks only covered contract structures.
 - [ ] Implement policy-aware audit classification.
 - [ ] Run all reference-data tests, whole workspace typecheck, A-F goldens, frozen Package F parity, and diff checks.
 - [ ] Commit `feat(reference-data): recognize nfl cap fidelity policy`.

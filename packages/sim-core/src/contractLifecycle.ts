@@ -9,7 +9,7 @@ import {
   type Cmd,
   type Failure,
 } from './commandSupport';
-import { releaseImpact } from './contractMath';
+import { releaseImpactAt } from './contractMath';
 import {
   activeAgreementFor,
   type ContractAgreement,
@@ -182,11 +182,10 @@ export const terminateAgreement = (
   input: TerminationInput,
 ): TerminationResult => {
   const { world, agreement, date } = input;
-  const impact = releaseImpact(
-    input.tx.contracts,
-    agreement.terms,
-    seasonOfDate(date),
-  );
+  const impact = releaseImpactAt(input.tx.contracts, agreement.terms, {
+    logicalDate: date,
+    leagueSeason: seasonOfDate(date),
+  });
   const right = activeRightsFor(world.roster, agreement.playerId, date).find(
     (r) =>
       r.holderOrganizationId === agreement.organizationId &&

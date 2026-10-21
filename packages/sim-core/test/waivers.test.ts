@@ -6,8 +6,10 @@ import {
   currentRightsHolder,
   currentRosterMembership,
   entityId,
+  releaseImpactAt,
   requireTransactionRules,
   rosterInvariantFindings,
+  tradeImpactAt,
   type ExecuteResult,
 } from '../src/index';
 import {
@@ -15,7 +17,16 @@ import {
   SP,
   newCapKernel,
   newPackageCKernel,
+  newVariantKernel,
+  rulesOf,
 } from './support/packageCHarness';
+import {
+  commitSigning,
+  latestOfferOf,
+  openMarket,
+  resolveMarket,
+  sendOffer,
+} from './support/freeAgencyHarness';
 import {
   codeOf,
   messageOf,
@@ -31,6 +42,19 @@ const WL = { org: 'org-westlake', gm: 'person-wl-gm' };
 const PLAYER = entityId('player-nf-01');
 
 const fresh = (): Runner => runnerFor(newPackageCKernel());
+const nflFresh = (): Runner =>
+  runnerFor(
+    newVariantKernel((tx) => ({
+      ...tx,
+      contracts: {
+        ...(tx.contracts as Record<string, unknown>),
+        capAccounting: {
+          version: 'nfl_2026_signing_bonus_v1',
+          postJune1DesignationLimit: 2,
+        },
+      },
+    })),
+  );
 
 const waive = (
   r: Runner,
@@ -81,6 +105,20 @@ const claim = (
 
 const advance = (r: Runner, days = 1) =>
   okResult(r.run({ type: 'AdvanceDays', days }));
+const dayNumber = (iso: string): number =>
+  Date.parse(`${iso}T00:00:00Z`) / 86_400_000;
+const advanceTo = (r: Runner, target: string): void => {
+  let remaining = dayNumber(target) - dayNumber(r.kernel.world.simDate);
+  if (!Number.isSafeInteger(remaining) || remaining < 0)
+    throw new Error(
+      `cannot advance from ${r.kernel.world.simDate} to ${target}`,
+    );
+  while (remaining > 0) {
+    const step = Math.min(30, remaining);
+    advance(r, step);
+    remaining -= step;
+  }
+};
 const resolve = (r: Runner) => r.run({ type: 'ResolveWaivers' });
 const types = (res: ExecuteResult) =>
   res.ok ? res.events.map((e) => e.type) : [];
@@ -350,6 +388,107 @@ describe('ResolveWaivers', () => {
       ].sort(),
     );
     expect(rosterInvariantFindings(w.roster, TX, '2027-02-16')).toEqual([]);
+  });
+
+  it('uses the same NFL assignment split for waiver reservation and award on both sides of June 1', () => {
+    for (const date of ['2027-05-31', '2027-06-02']) {
+      const r = nflFresh();
+      advanceTo(r, date);
+      const tx = rulesOf(r.kernel);
+      const agreement = r.kernel.world.contracts.agreements.find(
+        (candidate) => candidate.playerId === PLAYER,
+      )!;
+      const expectedClaim = tradeImpactAt(tx.contracts, agreement.terms, {
+        logicalDate: date,
+        leagueSeason: 2027,
+      });
+
+      okResult(waive(r));
+      okResult(claim(r, WL));
+      expect(r.kernel.world.market.reservations.at(-1)!.capBySeason).toEqual(
+        expectedClaim.receiverCapBySeason,
+      );
+
+      advance(r);
+      const resolutionDate = r.kernel.world.simDate;
+      const expectedAward = tradeImpactAt(tx.contracts, agreement.terms, {
+        logicalDate: resolutionDate,
+        leagueSeason: 2027,
+      });
+      okResult(resolve(r));
+      const w = r.kernel.world;
+      const retained = w.contracts.terminations.find(
+        (termination) => termination.agreementId === agreement.id,
+      );
+      expect(retained).toMatchObject({
+        organizationId: NF.org,
+        playerId: PLAYER,
+        reason: 'waiver_retained_bonus',
+        deadCapBySeason: expectedAward.senderDeadCapBySeason,
+        guaranteedCashDue: 0,
+      });
+      const assumed = w.contracts.agreements.find(
+        (candidate) =>
+          candidate.playerId === PLAYER &&
+          candidate.organizationId === WL.org &&
+          candidate.status === 'active',
+      )!;
+      expect(
+        capChargeBySeason(tx.contracts, assumed.terms).filter(
+          (charge) => charge.season >= 2027,
+        ),
+      ).toEqual(expectedAward.receiverCapBySeason);
+    }
+  });
+
+  it('uses NFL release acceleration when a waiver goes unclaimed', () => {
+    const r = nflFresh();
+    const tx = rulesOf(r.kernel);
+    const agreement = r.kernel.world.contracts.agreements.find(
+      (candidate) => candidate.playerId === PLAYER,
+    )!;
+    const expected = releaseImpactAt(tx.contracts, agreement.terms, {
+      logicalDate: '2027-02-16',
+      leagueSeason: 2027,
+    });
+
+    okResult(waive(r));
+    advance(r);
+    okResult(resolve(r));
+    expect(r.kernel.world.contracts.terminations[0]).toMatchObject({
+      reason: 'waiver_unclaimed',
+      deadCapBySeason: expected.deadCapBySeason,
+      guaranteedCashDue: expected.guaranteedCashDue,
+    });
+  });
+
+  it('fails closed atomically when an unclaimed NFL waiver reaches unsupported future guarantees', () => {
+    const r = nflFresh();
+    openMarket(r);
+    okResult(
+      sendOffer(r, NF.org, NF.gm, PLAYER, {
+        terms: { years: 2, base: 100_000, guaranteed: 100_000 },
+        role: 'rotation',
+        target: 'active',
+      }).res,
+    );
+    okResult(resolveMarket(r));
+    const offer = latestOfferOf(r, NF.org, PLAYER);
+    expect(offer.status).toBe('accepted_pending_commit');
+    okResult(commitSigning(r, NF.gm, offer));
+    advance(r);
+    okResult(waive(r));
+    advance(r);
+
+    const before = snapshotOf(r.kernel);
+    let result: ExecuteResult | null = null;
+    expect(() => {
+      result = resolve(r);
+    }).not.toThrow();
+    if (result === null) throw new Error('waiver resolution did not return');
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toMatch(/present value/i);
+    expect(snapshotOf(r.kernel)).toEqual(before);
   });
 
   it('is independent of the order claims were submitted in', () => {

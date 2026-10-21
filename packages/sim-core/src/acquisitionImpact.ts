@@ -3,7 +3,7 @@ import {
   type AcquisitionAssetRef,
   type TradePackageV1,
 } from './assets';
-import { capPosition, tradeImpact, agreementCapCharge } from './contractMath';
+import { agreementCapCharge, capPosition, tradeImpactAt } from './contractMath';
 import type { SeasonAmount } from './contracts';
 import { UnknownTransactionSeasonError } from './economy';
 import type { TransactionRulesV1 } from './economy';
@@ -66,7 +66,10 @@ const incomingCharges = (
   const status = membership?.status ?? null;
   if (agreement === undefined) return { charges: [], status };
   const season = seasonOfDate(date);
-  const impact = tradeImpact(tx.contracts, agreement.terms, season);
+  const impact = tradeImpactAt(tx.contracts, agreement.terms, {
+    logicalDate: date,
+    leagueSeason: season,
+  });
   if (receiving) return { charges: [...impact.receiverCapBySeason], status };
   // The sender sheds the whole charge and keeps any retained bonus as dead cap.
   const shed: SeasonAmount[] = agreement.terms.years

@@ -77,10 +77,15 @@ export default function RosterMovesRoute() {
     selected === null ? null : product.contractWorkspace(selected.playerId);
   const releaseSummary = (() => {
     if (
+      contract?.releaseConsequencesUnavailableReason !== null &&
+      contract?.releaseConsequencesUnavailableReason !== undefined
+    )
+      return "Release impact isn't available for this contract yet. The move stays blocked rather than guessing at the cap hit.";
+    if (
       contract?.releaseConsequences === null ||
       contract?.releaseConsequences === undefined
     )
-      return 'No active release consequence record is available.';
+      return 'No active contract release impact is available.';
     const dead = contract.releaseConsequences.deadCapBySeason
       .map((item) => `${item.season}: ${money(item.amount)} dead cap`)
       .join('\n');
