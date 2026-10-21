@@ -1,0 +1,16 @@
+{
+  "name": "@sport-sim/league-content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@sport-sim/reference-data": "*",
+    "@sport-sim/sim-core": "*"
+  }
+}
