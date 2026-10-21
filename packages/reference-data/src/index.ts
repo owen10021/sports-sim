@@ -10,3 +10,5 @@ export * from './sourceManifest';
 export * from './contractAudit';
 export * from './preseasonCapAudit';
 export * from './preseasonAcquisition';
+export * from './historicalContractSource';
+export * from './preseasonContractAcquisitionAudit';
