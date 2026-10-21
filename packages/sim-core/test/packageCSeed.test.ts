@@ -327,6 +327,103 @@ describe('optional public player service facts', () => {
   });
 });
 
+describe('optional organization cap adjustments', () => {
+  const addAdjustments = (
+    s: Sub,
+    rows: readonly Record<string, unknown>[],
+  ): void => {
+    (s as unknown as Record<string, unknown>).organizationCapAdjustments = rows;
+  };
+
+  it('preserves sourced club cap credits and debits while legacy state omits the field', () => {
+    const base = fixtureSeed();
+    const organizationId =
+      base.packageCSubstrate!.memberships[0]!.organizationId;
+    const seeded = reseal((s) => {
+      addAdjustments(s, [
+        {
+          id: 'cap-adjustment-credit-2026',
+          organizationId,
+          season: 2026,
+          direction: 'credit',
+          amount: 1_250_000,
+          reason: '2025 carryover',
+          sourceRecordId: 'cap-source-credit-2026',
+        },
+        {
+          id: 'cap-adjustment-debit-2026',
+          organizationId,
+          season: 2026,
+          direction: 'debit',
+          amount: 250_000,
+          reason: '2026 adjustment',
+          sourceRecordId: 'cap-source-debit-2026',
+        },
+      ]);
+    });
+    const w = createWorld(seeded, SYNTHETIC_PACKAGE_C_RULESET, ids);
+    expect(w.contracts.capAdjustments).toEqual([
+      {
+        id: 'cap-adjustment-credit-2026',
+        organizationId,
+        season: 2026,
+        direction: 'credit',
+        amount: 1_250_000,
+        reason: '2025 carryover',
+        sourceRecordId: 'cap-source-credit-2026',
+      },
+      {
+        id: 'cap-adjustment-debit-2026',
+        organizationId,
+        season: 2026,
+        direction: 'debit',
+        amount: 250_000,
+        reason: '2026 adjustment',
+        sourceRecordId: 'cap-source-debit-2026',
+      },
+    ]);
+
+    const legacy = createWorld(
+      PACKAGE_C_SEED,
+      SYNTHETIC_PACKAGE_C_RULESET,
+      ids,
+    );
+    expect('capAdjustments' in legacy.contracts).toBe(false);
+  });
+
+  it('rejects malformed, duplicate and foreign adjustment records', () => {
+    const organizationId = sub().memberships[0]!.organizationId;
+    const base = {
+      id: 'cap-adjustment-2026',
+      organizationId,
+      season: 2026,
+      direction: 'credit',
+      amount: 1,
+      reason: 'test adjustment',
+      sourceRecordId: 'cap-source-2026',
+    };
+    const malformed = (patch: Record<string, unknown>) =>
+      expect(() =>
+        reseal((s) => addAdjustments(s, [{ ...base, ...patch }])),
+      ).toThrow(ManifestFormatError);
+
+    malformed({ direction: 'increase' });
+    malformed({ amount: -1 });
+    malformed({ amount: 1.5 });
+    malformed({ reason: '' });
+    malformed({ season: 1800 });
+    malformed({ surprise: true });
+
+    const duplicate = reseal((s) => addAdjustments(s, [base, { ...base }]));
+    expect(codes(duplicate)).toContain('SEED_C_DUPLICATE_ID');
+
+    const foreign = reseal((s) =>
+      addAdjustments(s, [{ ...base, organizationId: 'org-ghost' }]),
+    );
+    expect(codes(foreign)).toContain('SEED_C_UNKNOWN_ENTITY');
+  });
+});
+
 describe('seed validation: structure (fail closed)', () => {
   const rejects = (edit: (s: Sub) => Sub | void) =>
     expect(() => reseal(edit)).toThrow(ManifestFormatError);

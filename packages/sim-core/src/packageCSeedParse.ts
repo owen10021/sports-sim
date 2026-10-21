@@ -2,6 +2,7 @@ import {
   ManifestFormatError,
   asRecord,
   asSafeInt,
+  asString,
   requireExactKeys,
   type ValidationIssue,
 } from './provenance';
@@ -95,6 +96,16 @@ export type SeedContract = {
   readonly years: readonly SeedContractYear[];
 };
 
+export type SeedOrganizationCapAdjustment = {
+  readonly id: string;
+  readonly organizationId: string;
+  readonly season: number;
+  readonly direction: 'credit' | 'debit';
+  readonly amount: number;
+  readonly reason: string;
+  readonly sourceRecordId: string;
+};
+
 export type SeedAgentClient = {
   readonly id: string;
   readonly agentPersonId: string;
@@ -140,6 +151,7 @@ export type PackageCSubstrateSeed = {
   readonly rights: readonly SeedRight[];
   readonly memberships: readonly SeedMembership[];
   readonly contracts: readonly SeedContract[];
+  readonly organizationCapAdjustments?: readonly SeedOrganizationCapAdjustment[];
   readonly agentClients: readonly SeedAgentClient[];
   readonly playerPreferences: readonly SeedPlayerPreference[];
   readonly evaluatorProfiles: readonly SeedEvaluator[];
@@ -407,6 +419,39 @@ const parseContract = (raw: unknown, what: string): SeedContract => {
   };
 };
 
+const parseOrganizationCapAdjustment = (
+  raw: unknown,
+  what: string,
+): SeedOrganizationCapAdjustment => {
+  const rec = asRecord(raw, what);
+  requireExactKeys(
+    rec,
+    [
+      'id',
+      'organizationId',
+      'season',
+      'direction',
+      'amount',
+      'reason',
+      'sourceRecordId',
+    ],
+    [],
+    what,
+  );
+  if (rec.direction !== 'credit' && rec.direction !== 'debit') {
+    throw new ManifestFormatError(`${what}.direction is not recognized`);
+  }
+  return {
+    id: parseSeedId(rec.id, `${what}.id`),
+    organizationId: parseSeedId(rec.organizationId, `${what}.organizationId`),
+    season: asSafeInt(rec.season, `${what}.season`, 1900, 3000),
+    direction: rec.direction,
+    amount: money(rec.amount, `${what}.amount`),
+    reason: asString(rec.reason, `${what}.reason`, 256),
+    sourceRecordId: parseSeedId(rec.sourceRecordId, `${what}.sourceRecordId`),
+  };
+};
+
 const parseAgentClient = (raw: unknown, what: string): SeedAgentClient => {
   const rec = asRecord(raw, what);
   requireExactKeys(
@@ -537,7 +582,7 @@ export const parsePackageCSubstrate = (
 ): PackageCSubstrateSeed => {
   const what = 'seed.packageCSubstrate';
   const rec = asRecord(value, what);
-  requireExactKeys(rec, BLOCK_KEYS, [], what);
+  requireExactKeys(rec, BLOCK_KEYS, ['organizationCapAdjustments'], what);
   return {
     players: arrayOf(rec.players, `${what}.players`, parsePlayer),
     rights: arrayOf(rec.rights, `${what}.rights`, parseRight),
@@ -547,6 +592,15 @@ export const parsePackageCSubstrate = (
       parseMembership,
     ),
     contracts: arrayOf(rec.contracts, `${what}.contracts`, parseContract),
+    ...(rec.organizationCapAdjustments === undefined
+      ? {}
+      : {
+          organizationCapAdjustments: arrayOf(
+            rec.organizationCapAdjustments,
+            `${what}.organizationCapAdjustments`,
+            parseOrganizationCapAdjustment,
+          ),
+        }),
     agentClients: arrayOf(
       rec.agentClients,
       `${what}.agentClients`,
@@ -670,6 +724,21 @@ export const packageCIssues = (
       add('DUPLICATE_ID', `${where} is listed twice`);
     seenPlayers.add(p.personId);
     requireKind(p.personId, 'person', where);
+  }
+
+  for (const adjustment of sub.organizationCapAdjustments ?? []) {
+    const where = `cap adjustment "${adjustment.id}"`;
+    claim(adjustment.id, where);
+    requireKind(adjustment.organizationId, 'organization', where);
+    if (
+      tx !== undefined &&
+      !tx.seasonRules.some((season) => season.season === adjustment.season)
+    ) {
+      add(
+        'CAP_ADJUSTMENT_OUT_OF_RULES',
+        `${where} is for season ${adjustment.season}, which the ruleset does not declare`,
+      );
+    }
   }
 
   for (const r of sub.rights) {

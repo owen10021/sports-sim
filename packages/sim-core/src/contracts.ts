@@ -1,4 +1,10 @@
-import { moneyAmount, type MoneyAmount } from './economy';
+import {
+  addMoney,
+  moneyAmount,
+  subtractMoney,
+  sumMoney,
+  type MoneyAmount,
+} from './economy';
 import { entityId, recordId, type EntityId, type RecordId } from './ids';
 import type { PackageCSubstrateSeed } from './packageCSeedParse';
 
@@ -77,9 +83,21 @@ export type ContractTermination = {
   readonly guaranteedCashDue: MoneyAmount;
 };
 
+export type OrganizationCapAdjustment = {
+  readonly id: RecordId;
+  readonly organizationId: EntityId;
+  readonly season: number;
+  readonly direction: 'credit' | 'debit';
+  readonly amount: MoneyAmount;
+  readonly reason: string;
+  readonly sourceRecordId: RecordId;
+};
+
 export type ContractsState = {
   readonly agreements: readonly ContractAgreement[];
   readonly terminations: readonly ContractTermination[];
+  /** Sourced club-specific cap changes; absent in frozen legacy worlds. */
+  readonly capAdjustments?: readonly OrganizationCapAdjustment[];
 };
 
 export const emptyContractsState = (): ContractsState => ({
@@ -118,7 +136,47 @@ export const seededContractsState = (
       }))
       .sort((a, b) => byText(a.id, b.id)),
     terminations: [],
+    ...(sub.organizationCapAdjustments === undefined
+      ? {}
+      : {
+          capAdjustments: sub.organizationCapAdjustments
+            .map((adjustment): OrganizationCapAdjustment => ({
+              id: recordId(adjustment.id),
+              organizationId: entityId(adjustment.organizationId),
+              season: adjustment.season,
+              direction: adjustment.direction,
+              amount: moneyAmount(adjustment.amount),
+              reason: adjustment.reason,
+              sourceRecordId: recordId(adjustment.sourceRecordId),
+            }))
+            .sort((a, b) => byText(a.id, b.id)),
+        }),
   };
+};
+
+/** League base cap after sourced club-specific credits and debits for one season. */
+export const adjustedSalaryCap = (
+  baseCap: MoneyAmount,
+  contracts: Pick<ContractsState, 'capAdjustments'>,
+  organizationId: EntityId,
+  season: number,
+): MoneyAmount => {
+  const relevant = (contracts.capAdjustments ?? []).filter(
+    (adjustment) =>
+      adjustment.organizationId === organizationId &&
+      adjustment.season === season,
+  );
+  const credits = sumMoney(
+    relevant
+      .filter((adjustment) => adjustment.direction === 'credit')
+      .map((adjustment) => adjustment.amount),
+  );
+  const debits = sumMoney(
+    relevant
+      .filter((adjustment) => adjustment.direction === 'debit')
+      .map((adjustment) => adjustment.amount),
+  );
+  return subtractMoney(addMoney(baseCap, credits), debits);
 };
 
 /** The active agreement binding a player to an organization, if any. */

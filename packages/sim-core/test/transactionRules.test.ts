@@ -34,6 +34,19 @@ const validTx = (): Record<string, unknown> =>
     JSON.stringify(SYNTHETIC_PACKAGE_C_RULESET.rules.transactions),
   ) as Record<string, unknown>;
 
+const NFL_2026_PRESEASON = {
+  offseasonTopContractCount: 51,
+  regularSeasonStart: '2026-09-09',
+  minimumBaseSalaryByCreditedSeasons: [
+    { minCreditedSeasons: 0, maxCreditedSeasons: 0, amount: 885_000 },
+    { minCreditedSeasons: 1, maxCreditedSeasons: 1, amount: 1_005_000 },
+    { minCreditedSeasons: 2, maxCreditedSeasons: 2, amount: 1_075_000 },
+    { minCreditedSeasons: 3, maxCreditedSeasons: 3, amount: 1_145_000 },
+    { minCreditedSeasons: 4, maxCreditedSeasons: 6, amount: 1_215_000 },
+    { minCreditedSeasons: 7, maxCreditedSeasons: null, amount: 1_300_000 },
+  ],
+} as const;
+
 const seal = (tx: unknown) =>
   sealRuleset({
     schemaVersion: SCHEMA_VERSION,
@@ -169,6 +182,77 @@ describe('opt-in NFL signing-bonus accounting policy', () => {
         postJune1DesignationLimit: 2,
         surprise: true,
       };
+    });
+  });
+});
+
+describe('opt-in 2026 preseason cap declaration', () => {
+  const declarePreseason = (tx: Record<string, any>): void => {
+    tx.contracts.capAccounting = {
+      version: 'nfl_2026_signing_bonus_v1',
+      postJune1DesignationLimit: 2,
+      preseason: JSON.parse(JSON.stringify(NFL_2026_PRESEASON)),
+    };
+    const season2026 = tx.seasonRules.find(
+      (season: Record<string, unknown>) => season.season === 2026,
+    );
+    if (season2026 === undefined)
+      throw new Error('synthetic rules need season 2026');
+    season2026.salaryCap = 301_200_000;
+  };
+
+  it('accepts only the exact 2026 Top-51 boundary, regime date, minimum table and base cap', () => {
+    const tx = validTx();
+    declarePreseason(tx as Record<string, any>);
+    const parsed = seal(tx);
+    const contracts = (parsed.rules.transactions as any).contracts;
+    expect(contracts.capAccounting.preseason).toEqual(NFL_2026_PRESEASON);
+    expect(
+      (parsed.rules.transactions as any).seasonRules.find(
+        (season: Record<string, unknown>) => season.season === 2026,
+      ).salaryCap,
+    ).toBe(301_200_000);
+  });
+
+  it('rejects malformed or non-2026 preseason declarations instead of accepting near matches', () => {
+    const rejectsPreseason = (mutate: (tx: Record<string, any>) => void) =>
+      rejects((tx) => {
+        declarePreseason(tx);
+        mutate(tx);
+      });
+
+    rejectsPreseason(
+      (tx) =>
+        (tx.contracts.capAccounting.preseason.offseasonTopContractCount = 50),
+    );
+    rejectsPreseason(
+      (tx) =>
+        (tx.contracts.capAccounting.preseason.regularSeasonStart =
+          '2026-09-08'),
+    );
+    rejectsPreseason(
+      (tx) =>
+        (tx.contracts.capAccounting.preseason.minimumBaseSalaryByCreditedSeasons[0].amount = 885_001),
+    );
+    rejectsPreseason((tx) =>
+      tx.contracts.capAccounting.preseason.minimumBaseSalaryByCreditedSeasons.pop(),
+    );
+    rejectsPreseason(
+      (tx) =>
+        (tx.contracts.capAccounting.preseason.minimumBaseSalaryByCreditedSeasons[4].maxCreditedSeasons = 7),
+    );
+    rejectsPreseason((tx) => {
+      tx.contracts.capAccounting.preseason.surprise = true;
+    });
+    rejectsPreseason((tx) => {
+      tx.seasonRules.find(
+        (season: Record<string, unknown>) => season.season === 2026,
+      ).salaryCap = 301_199_999;
+    });
+    rejectsPreseason((tx) => {
+      tx.seasonRules = tx.seasonRules.filter(
+        (season: Record<string, unknown>) => season.season !== 2026,
+      );
     });
   });
 });

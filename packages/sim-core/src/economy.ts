@@ -74,9 +74,59 @@ export type TransactionSeasonRules = RosterLimits & {
   readonly draftDate: string;
 };
 
+export type CreditedSeasonMinimumSalaryTier = {
+  readonly minCreditedSeasons: number;
+  readonly maxCreditedSeasons: number | null;
+  readonly amount: MoneyAmount;
+};
+
+export const NFL_2026_BASE_SALARY_CAP = moneyAmount(301_200_000);
+export const NFL_2026_OFFSEASON_TOP_CONTRACT_COUNT = 51;
+export const NFL_2026_REGULAR_SEASON_START = '2026-09-09';
+export const NFL_2026_MINIMUM_BASE_SALARY_BY_CREDITED_SEASONS = [
+  {
+    minCreditedSeasons: 0,
+    maxCreditedSeasons: 0,
+    amount: moneyAmount(885_000),
+  },
+  {
+    minCreditedSeasons: 1,
+    maxCreditedSeasons: 1,
+    amount: moneyAmount(1_005_000),
+  },
+  {
+    minCreditedSeasons: 2,
+    maxCreditedSeasons: 2,
+    amount: moneyAmount(1_075_000),
+  },
+  {
+    minCreditedSeasons: 3,
+    maxCreditedSeasons: 3,
+    amount: moneyAmount(1_145_000),
+  },
+  {
+    minCreditedSeasons: 4,
+    maxCreditedSeasons: 6,
+    amount: moneyAmount(1_215_000),
+  },
+  {
+    minCreditedSeasons: 7,
+    maxCreditedSeasons: null,
+    amount: moneyAmount(1_300_000),
+  },
+] as const satisfies readonly CreditedSeasonMinimumSalaryTier[];
+
+export type Nfl2026PreseasonCapPolicy = {
+  readonly offseasonTopContractCount: number;
+  readonly regularSeasonStart: string;
+  readonly minimumBaseSalaryByCreditedSeasons: readonly CreditedSeasonMinimumSalaryTier[];
+};
+
 export type Nfl2026SigningBonusAccountingPolicy = {
   readonly version: 'nfl_2026_signing_bonus_v1';
   readonly postJune1DesignationLimit: number;
+  /** Full 2026 offseason accounting declaration; omission means signing-bonus semantics only. */
+  readonly preseason?: Nfl2026PreseasonCapPolicy;
 };
 
 export type ContractRules = {
@@ -284,12 +334,114 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
   return { ...base, rosterLimitWindows: windows };
 };
 
+const parseNfl2026MinimumSalaryTable = (
+  value: unknown,
+  path: string,
+): readonly CreditedSeasonMinimumSalaryTier[] => {
+  const rows = asArray(value, path);
+  if (rows.length !== NFL_2026_MINIMUM_BASE_SALARY_BY_CREDITED_SEASONS.length) {
+    fail(
+      path,
+      'must contain the exact 2026 credited-season minimum salary tiers',
+    );
+  }
+  return rows.map((value, index) => {
+    const row = asRecord(value, `${path}[${index}]`);
+    requireExactKeys(
+      row,
+      ['minCreditedSeasons', 'maxCreditedSeasons', 'amount'],
+      [],
+      `${path}[${index}]`,
+    );
+    const expected = NFL_2026_MINIMUM_BASE_SALARY_BY_CREDITED_SEASONS[index]!;
+    const minCreditedSeasons = asSafeInt(
+      row.minCreditedSeasons,
+      `${path}[${index}].minCreditedSeasons`,
+      0,
+      100,
+    );
+    const maxCreditedSeasons =
+      row.maxCreditedSeasons === null
+        ? null
+        : asSafeInt(
+            row.maxCreditedSeasons,
+            `${path}[${index}].maxCreditedSeasons`,
+            0,
+            100,
+          );
+    const amount = asMoney(row.amount, `${path}[${index}].amount`);
+    if (
+      minCreditedSeasons !== expected.minCreditedSeasons ||
+      maxCreditedSeasons !== expected.maxCreditedSeasons ||
+      amount !== expected.amount
+    ) {
+      fail(
+        path,
+        'must match the exact 2026 credited-season minimum salary table',
+      );
+    }
+    return { minCreditedSeasons, maxCreditedSeasons, amount };
+  });
+};
+
+const parseNfl2026PreseasonCap = (
+  value: unknown,
+  path: string,
+): Nfl2026PreseasonCapPolicy => {
+  const row = asRecord(value, path);
+  requireExactKeys(
+    row,
+    [
+      'offseasonTopContractCount',
+      'regularSeasonStart',
+      'minimumBaseSalaryByCreditedSeasons',
+    ],
+    [],
+    path,
+  );
+  const offseasonTopContractCount = asSafeInt(
+    row.offseasonTopContractCount,
+    `${path}.offseasonTopContractCount`,
+    1,
+    1000,
+  );
+  if (offseasonTopContractCount !== NFL_2026_OFFSEASON_TOP_CONTRACT_COUNT) {
+    fail(
+      `${path}.offseasonTopContractCount`,
+      `must be ${NFL_2026_OFFSEASON_TOP_CONTRACT_COUNT} for the 2026 policy`,
+    );
+  }
+  const regularSeasonStart = asDate(
+    row.regularSeasonStart,
+    `${path}.regularSeasonStart`,
+  );
+  if (regularSeasonStart !== NFL_2026_REGULAR_SEASON_START) {
+    fail(
+      `${path}.regularSeasonStart`,
+      `must be ${NFL_2026_REGULAR_SEASON_START} for the 2026 policy`,
+    );
+  }
+  return {
+    offseasonTopContractCount,
+    regularSeasonStart,
+    minimumBaseSalaryByCreditedSeasons: parseNfl2026MinimumSalaryTable(
+      row.minimumBaseSalaryByCreditedSeasons,
+      `${path}.minimumBaseSalaryByCreditedSeasons`,
+    ),
+  };
+};
+
 const parseCapAccounting = (
   value: unknown,
   path: string,
 ): Nfl2026SigningBonusAccountingPolicy => {
   const row = asRecord(value, path);
-  requireExactKeys(row, ['version', 'postJune1DesignationLimit'], [], path);
+  requireExactKeys(
+    row,
+    ['version', 'postJune1DesignationLimit'],
+    ['preseason'],
+    path,
+  );
   if (row.version !== 'nfl_2026_signing_bonus_v1') {
     fail(`${path}.version`, 'unsupported cap-accounting policy');
   }
@@ -301,6 +453,14 @@ const parseCapAccounting = (
       0,
       100,
     ),
+    ...(row.preseason === undefined
+      ? {}
+      : {
+          preseason: parseNfl2026PreseasonCap(
+            row.preseason,
+            `${path}.preseason`,
+          ),
+        }),
   };
 };
 
@@ -513,6 +673,20 @@ export const parseTransactionRulesV1 = (
       fail(`${path}.seasonRules`, 'seasons must be listed in ascending order');
   }
   const contracts = parseContracts(r.contracts, `${path}.contracts`);
+  if (contracts.capAccounting?.preseason !== undefined) {
+    const season2026 =
+      seasonRules.find((season) => season.season === 2026) ??
+      fail(
+        `${path}.seasonRules`,
+        'the 2026 preseason cap policy requires a declared 2026 season',
+      );
+    if (season2026.salaryCap !== NFL_2026_BASE_SALARY_CAP) {
+      fail(
+        `${path}.seasonRules`,
+        `the 2026 preseason cap policy requires the ${NFL_2026_BASE_SALARY_CAP} league base salary cap`,
+      );
+    }
+  }
   return {
     moneyUnit: 'synthetic-unit',
     seasonRules,
