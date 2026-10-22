@@ -6,6 +6,7 @@ export type PreseasonContractAcquisitionCandidate = {
   readonly sourceResolution: 'resolved' | 'missing';
   readonly postCutoffRosterTouched: boolean;
   readonly postCutoffContractStatePreserved?: boolean;
+  readonly postCutoffContractStateRewound?: boolean;
   readonly activeContractTeams: readonly string[];
   readonly activeContractStartSeason?: number;
   readonly activeContractEndSeason?: number;
@@ -159,7 +160,8 @@ export const auditPreseasonContractAcquisition = (
   }
   if (
     candidate.postCutoffRosterTouched &&
-    candidate.postCutoffContractStatePreserved !== true
+    candidate.postCutoffContractStatePreserved !== true &&
+    candidate.postCutoffContractStateRewound !== true
   ) {
     sourceCodes.push('post_cutoff_contract_state_requires_rewind');
   }

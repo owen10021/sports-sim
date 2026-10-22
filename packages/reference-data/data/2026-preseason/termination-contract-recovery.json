@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "precutoff_wayback_otc_schedule_plus_july_active_contract_fingerprint",
+  "julyArchive": {
+    "archiveDate": "2026-07-15",
+    "sourceId": "nflverse-historical-contracts-2026-07-15",
+    "sha256": "73d3ac133a1c2987d73cc37e1af15b5140702c46a1e4f15c87a907eaf34625fe"
+  },
+  "wireContinuityReceiptSha256": "d629fd9280fdcd4d3f8b62275b575585a3342e56ffe6a5e68fa6bad6fc570538",
+  "summary": {
+    "targetCount": 7,
+    "recoveredCount": 3,
+    "unresolvedCount": 4
+  },
+  "recovered": [
+    {
+      "referencePlayerId": "gsis:00-0039416",
+      "displayName": "Jaden Davis",
+      "referenceClubId": "nfl-ari",
+      "otcId": 11834,
+      "sourceUrl": "https://overthecap.com/player/jaden-davis/11834",
+      "archiveUrl": "https://web.archive.org/web/20260122142707id_/https://overthecap.com/player/jaden-davis/11834",
+      "captureTimestamp": "20260122142707",
+      "captureDigest": "6RIBVUR3EMIRA42ZCCNEPYFCAABFMBGN",
+      "pageSha256": "a2bd420f434d90651d4013d762046f518d7072670fb920de8bd467e6b17ef162",
+      "expectedFingerprint": {
+        "team": "Cardinals",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 1005000,
+        "averagePerYear": 1005000,
+        "guarantees": 0
+      },
+      "julyActiveContract": {
+        "team": "Cardinals",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 1005000,
+        "averagePerYear": 1005000,
+        "guarantees": 0,
+        "otcId": 11834,
+        "gsisId": "00-0039416"
+      },
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Cardinals",
+          "baseSalary": 1005000,
+          "proratedBonus": null,
+          "optionBonus": null,
+          "rosterBonus": null,
+          "guaranteedSalary": null,
+          "capNumber": 1005000,
+          "cashPaid": 1005000,
+          "workoutBonus": null,
+          "perGameRosterBonus": null,
+          "otherBonus": null
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040054",
+      "displayName": "Seth Coleman",
+      "referenceClubId": "nfl-mia",
+      "otcId": 12665,
+      "sourceUrl": "https://overthecap.com/player/seth-coleman/12665",
+      "archiveUrl": "https://web.archive.org/web/20260203075858id_/https://overthecap.com/player/seth-coleman/12665",
+      "captureTimestamp": "20260203075858",
+      "captureDigest": "SAPCXYQQAHLIRI4SXEKERAOZASLACQJT",
+      "pageSha256": "6034923a73ccb65026dd3b4b21cf784d01e101a3ac44c777c96034e67f210369",
+      "expectedFingerprint": {
+        "team": "Dolphins",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 2,
+        "totalValue": 1935000,
+        "averagePerYear": 967500,
+        "guarantees": 0
+      },
+      "julyActiveContract": {
+        "team": "Dolphins",
+        "signedSeason": 2026,
+        "years": 2,
+        "totalValue": 1935000,
+        "averagePerYear": 967500,
+        "guarantees": 0,
+        "otcId": 12665,
+        "gsisId": "00-0040054"
+      },
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Dolphins",
+          "baseSalary": 885000,
+          "proratedBonus": null,
+          "optionBonus": null,
+          "rosterBonus": null,
+          "guaranteedSalary": null,
+          "capNumber": 885000,
+          "cashPaid": 885000,
+          "workoutBonus": null,
+          "perGameRosterBonus": null,
+          "otherBonus": null
+        },
+        {
+          "season": 2027,
+          "team": "Dolphins",
+          "baseSalary": 1050000,
+          "proratedBonus": null,
+          "optionBonus": null,
+          "rosterBonus": null,
+          "guaranteedSalary": null,
+          "capNumber": 1050000,
+          "cashPaid": 1050000,
+          "workoutBonus": null,
+          "perGameRosterBonus": null,
+          "otherBonus": null
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040450",
+      "displayName": "Jaden Robinson",
+      "referenceClubId": "nfl-den",
+      "otcId": 12843,
+      "sourceUrl": "https://overthecap.com/player/jaden-robinson/12843",
+      "archiveUrl": "https://web.archive.org/web/20260415101700id_/https://overthecap.com/player/jaden-robinson/12843",
+      "captureTimestamp": "20260415101700",
+      "captureDigest": "TUED73VGZ3DPO6UOLOPNZRPV2KHBVVV4",
+      "pageSha256": "f50ddd9285989d913fa24efad46cd428ab6a8cdf877a0d1fe25329d41410f96b",
+      "expectedFingerprint": {
+        "team": "Broncos",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 885000,
+        "averagePerYear": 885000,
+        "guarantees": 0
+      },
+      "julyActiveContract": {
+        "team": "Broncos",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 885000,
+        "averagePerYear": 885000,
+        "guarantees": 0,
+        "otcId": 12843,
+        "gsisId": "00-0040450"
+      },
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Broncos",
+          "baseSalary": 885000,
+          "proratedBonus": null,
+          "optionBonus": null,
+          "rosterBonus": null,
+          "guaranteedSalary": null,
+          "capNumber": 885000,
+          "cashPaid": 885000,
+          "workoutBonus": null,
+          "perGameRosterBonus": null,
+          "otherBonus": null
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "referencePlayerId": "gsis:00-0036664",
+      "displayName": "William Bradley-King",
+      "referenceClubId": "nfl-sf",
+      "otcId": 9704,
+      "sourceUrl": "https://overthecap.com/player/william-bradley-king/9704",
+      "expectedFingerprint": {
+        "team": "49ers",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 1005000,
+        "averagePerYear": 1005000,
+        "guarantees": 0
+      },
+      "julyActiveContractObserved": true,
+      "recoveryStatus": "no_capture",
+      "attempts": []
+    },
+    {
+      "referencePlayerId": "gsis:00-0037041",
+      "displayName": "Haggai Chisom Ndubuisi",
+      "referenceClubId": "nfl-tb",
+      "otcId": 10045,
+      "sourceUrl": "https://overthecap.com/player/haggai-chisom-ndubuisi/10045",
+      "expectedFingerprint": {
+        "team": "Buccaneers",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 885000,
+        "averagePerYear": 885000,
+        "guarantees": 0
+      },
+      "julyActiveContractObserved": true,
+      "recoveryStatus": "not_recovered",
+      "attempts": [
+        {
+          "timestamp": "20260209143047",
+          "result": "active_contract_fingerprint_missing"
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040408",
+      "displayName": "Ja'Markis Weston",
+      "referenceClubId": "nfl-sea",
+      "otcId": 12894,
+      "sourceUrl": "https://overthecap.com/player/ja%27markis-weston/12894",
+      "expectedFingerprint": {
+        "team": "Seahawks",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 1005000,
+        "averagePerYear": 1005000,
+        "guarantees": 0
+      },
+      "julyActiveContractObserved": true,
+      "recoveryStatus": "no_capture",
+      "attempts": []
+    },
+    {
+      "referencePlayerId": "gsis:00-0041311",
+      "displayName": "Jalen Walthall",
+      "referenceClubId": "nfl-nyj",
+      "otcId": 13508,
+      "sourceUrl": "https://overthecap.com/player/jalen-walthall/13508",
+      "expectedFingerprint": {
+        "team": "Jets",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 885000,
+        "averagePerYear": 885000,
+        "guarantees": 0
+      },
+      "julyActiveContractObserved": false,
+      "recoveryStatus": "no_capture",
+      "attempts": []
+    }
+  ]
+}

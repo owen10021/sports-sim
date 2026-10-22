@@ -302,4 +302,15 @@ describe('preseason contract acquisition audit', () => {
     expect(result.status).toBe('ready');
     expect(result.reasons).toEqual([]);
   });
+
+  it('accepts an explicitly rewound post-cutoff contract state', () => {
+    const result = auditPreseasonContractAcquisition(
+      candidate({
+        postCutoffRosterTouched: true,
+        postCutoffContractStateRewound: true,
+      }),
+    );
+    expect(result.status).toBe('ready');
+    expect(result.reasons).toEqual([]);
+  });
 });
