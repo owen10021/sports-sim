@@ -44,6 +44,47 @@ const zeroCreditedSeasonMinimum = Number(
   )?.amount,
 );
 
+export type PreseasonAbsoluteFloorSfaSummary = Omit<
+  PreseasonMinimumSfaSummary,
+  'leagueEntrySeason'
+>;
+
+export type PreseasonAbsoluteFloorSfaRejectReason =
+  | 'wrong_contract_shape'
+  | 'cutoff_not_preseason'
+  | 'value_not_absolute_floor'
+  | 'guarantees_nonzero';
+
+export type PreseasonAbsoluteFloorSfaRecoveryResult =
+  | {
+      readonly status: 'recovered';
+      readonly transform: '2026_absolute_floor_minimum_sfa';
+      readonly seasonEconomics: readonly HistoricalSeasonEconomics[];
+    }
+  | {
+      readonly status: 'rejected';
+      readonly reason: PreseasonAbsoluteFloorSfaRejectReason;
+    };
+
+const exactFloorEconomics = (
+  team: string,
+): readonly HistoricalSeasonEconomics[] => [
+  {
+    season: 2026,
+    team: team.trim(),
+    baseSalary: zeroCreditedSeasonMinimum,
+    proratedBonus: 0,
+    optionBonus: 0,
+    rosterBonus: 0,
+    guaranteedSalary: 0,
+    capNumber: zeroCreditedSeasonMinimum,
+    cashPaid: zeroCreditedSeasonMinimum,
+    workoutBonus: 0,
+    perGameRosterBonus: 0,
+    otherBonus: 0,
+  },
+];
+
 export const recoverPreseasonMinimumSfaEconomics = (
   summary: PreseasonMinimumSfaSummary,
 ): PreseasonMinimumSfaRecoveryResult => {
@@ -84,26 +125,50 @@ export const recoverPreseasonMinimumSfaEconomics = (
     };
   }
 
-  const baseSalary = zeroCreditedSeasonMinimum;
   return {
     status: 'recovered',
     transform: '2026_first_season_zero_cs_minimum_sfa',
     creditedSeasonsAtCutoff: 0,
-    seasonEconomics: [
-      {
-        season: 2026,
-        team: summary.team.trim(),
-        baseSalary,
-        proratedBonus: 0,
-        optionBonus: 0,
-        rosterBonus: 0,
-        guaranteedSalary: 0,
-        capNumber: baseSalary,
-        cashPaid: baseSalary,
-        workoutBonus: 0,
-        perGameRosterBonus: 0,
-        otherBonus: 0,
-      },
-    ],
+    seasonEconomics: exactFloorEconomics(summary.team),
+  };
+};
+
+export const recoverPreseasonAbsoluteFloorSfaEconomics = (
+  summary: PreseasonAbsoluteFloorSfaSummary,
+): PreseasonAbsoluteFloorSfaRecoveryResult => {
+  if (
+    summary.team.trim().length === 0 ||
+    summary.contractType !== 'SFA' ||
+    summary.signedSeason !== 2026 ||
+    summary.years !== 1 ||
+    !safeMoney(summary.totalValue) ||
+    !safeMoney(summary.averagePerYear) ||
+    !safeMoney(summary.guarantees)
+  ) {
+    return { status: 'rejected', reason: 'wrong_contract_shape' };
+  }
+
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(summary.cutoff) ||
+    summary.cutoff >= NFL_2026_REGULAR_SEASON_START
+  ) {
+    return { status: 'rejected', reason: 'cutoff_not_preseason' };
+  }
+
+  if (summary.guarantees !== 0) {
+    return { status: 'rejected', reason: 'guarantees_nonzero' };
+  }
+
+  if (
+    summary.totalValue !== zeroCreditedSeasonMinimum ||
+    summary.averagePerYear !== zeroCreditedSeasonMinimum
+  ) {
+    return { status: 'rejected', reason: 'value_not_absolute_floor' };
+  }
+
+  return {
+    status: 'recovered',
+    transform: '2026_absolute_floor_minimum_sfa',
+    seasonEconomics: exactFloorEconomics(summary.team),
   };
 };
