@@ -1,0 +1,88 @@
+{
+  "version": 4,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "published_team_udfa_exact_split_cross_check",
+  "sources": [
+    {
+      "key": "nyg",
+      "locator": "https://nfltraderumors.co/new-york-giants-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "ef093d65167039db6037872fb15a366b9114d1467f3c0fe1c42e6066a0500989"
+    },
+    {
+      "key": "car",
+      "locator": "https://nfltraderumors.co/carolina-panthers-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "55d0c0905ffd79a462817301048427382a1ff647ba71e7529d07570c92c6a6b5"
+    },
+    {
+      "key": "ind",
+      "locator": "https://nfltraderumors.co/indianapolis-colts-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "30126a169c2d5e2f0e5182c8720cfac5174c4eb9f5e0553591b506c90a425503"
+    },
+    {
+      "key": "buf",
+      "locator": "https://nfltraderumors.co/buffalo-bills-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "2ccf3c41f195e7a6656f266b85008b5523aba092a343c4d12932a5f0e714457b"
+    },
+    {
+      "key": "hou",
+      "locator": "https://nfltraderumors.co/houston-texans-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "d187d97a141d93fbd2281f245b8e9b1655fd9a0f7bfde3392f06a0a97564ef4d"
+    }
+  ],
+  "provenanceNote": "Contemporaneous team-by-team 2026 UDFA tables compiled from Over The Cap. Accepted only exact total/signing/base splits whose total guarantee and signing bonus independently agree with already-frozen Spotrac recovery evidence. Contradictory rows remain blocked.",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041139",
+      "displayName": "Damon Bankston",
+      "sourceKey": "nyg",
+      "aggregateGuarantee": 115000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 100000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041146",
+      "displayName": "Isaia Glass",
+      "sourceKey": "car",
+      "aggregateGuarantee": 262500,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041234",
+      "displayName": "Geno VanDeMark",
+      "sourceKey": "ind",
+      "aggregateGuarantee": 240000,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 210000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041236",
+      "displayName": "West Weeks",
+      "sourceKey": "ind",
+      "aggregateGuarantee": 286500,
+      "signingBonus": 39000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041270",
+      "displayName": "Bruno Fina",
+      "sourceKey": "buf",
+      "aggregateGuarantee": 50000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 35000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041304",
+      "displayName": "Stephen Hall",
+      "sourceKey": "hou",
+      "aggregateGuarantee": 190000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 175000
+    }
+  ]
+}
