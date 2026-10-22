@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "contemporaneous_team_udfa_guarantee_split_plus_spotrac_signed_terms_and_cba_floor_proration",
+  "sources": [
+    {
+      "kind": "contemporaneous_team_guarantee_table",
+      "locator": "https://nfltraderumors.co/tennessee-titans-2026-undrafted-free-agent-guarantees/",
+      "retrievalUrl": "https://r.jina.ai/https://nfltraderumors.co/tennessee-titans-2026-undrafted-free-agent-guarantees/",
+      "publishedOn": "2026-05-21",
+      "acquiredOn": "2026-10-22",
+      "sha256": "915357969d324feaa94a4685ca035bdd95febfca1c9e2caa20ec2ef772a4b36d"
+    },
+    {
+      "kind": "signed_contract_fingerprint",
+      "displayName": "Hank Beatty",
+      "locator": "https://www.spotrac.com/nfl/player/_/id/107838/hank-beatty",
+      "retrievalUrl": "https://r.jina.ai/https://www.spotrac.com/nfl/player/_/id/107838/hank-beatty",
+      "acquiredOn": "2026-10-22",
+      "sha256": "fcbdfa422ab6c8f8e23a0564cb27766eb902145776e71905321dcbad4d9c39ca"
+    },
+    {
+      "kind": "signed_contract_fingerprint",
+      "displayName": "Sean Brown",
+      "locator": "https://www.spotrac.com/nfl/player/_/id/107545/sean-brown",
+      "retrievalUrl": "https://r.jina.ai/https://www.spotrac.com/nfl/player/_/id/107545/sean-brown",
+      "acquiredOn": "2026-10-22",
+      "sha256": "2956dff439f81896bb1a486157120b82dd3ff06c38e8dad842c1ac6340df96c2"
+    },
+    {
+      "kind": "signed_contract_fingerprint",
+      "displayName": "Bishop Fitzgerald",
+      "locator": "https://www.spotrac.com/nfl/player/_/id/107544/bishop-fitzgerald",
+      "retrievalUrl": "https://r.jina.ai/https://www.spotrac.com/nfl/player/_/id/107544/bishop-fitzgerald",
+      "acquiredOn": "2026-10-22",
+      "sha256": "60746fb94413154d9cde83fbf66cc8b3f9766cb94ca2085f553a052d99c1ad92"
+    },
+    {
+      "kind": "signed_contract_fingerprint",
+      "displayName": "Aamil Wagner",
+      "locator": "https://www.spotrac.com/nfl/player/contracts/_/id/107846/aamil-wagner",
+      "retrievalUrl": "https://r.jina.ai/https://www.spotrac.com/nfl/player/contracts/_/id/107846/aamil-wagner",
+      "acquiredOn": "2026-10-22",
+      "sha256": "7c20c32e15c4499898239243b09fafea99c649281e5a93ed5c506e69ec16e91a"
+    }
+  ],
+  "provenanceNote": "The May 21, 2026 Titans UDFA guarantee table is pre-cutoff and supplies total value, signing bonus, total guarantee, and base guarantee. Current Spotrac pages are used only to cross-check the immutable original signed-contract fingerprint (three-year term/value, signing bonus, total guarantee); post-cutoff waivers, practice-squad moves, later teams, earnings, and current cap state are explicitly ignored. Season salaries and signing-bonus proration use the same 2026 UDFA CBA-floor reconstruction already accepted by spotrac-udfa-recovery.json.",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040912",
+      "displayName": "Hank Beatty",
+      "referenceClubId": "nfl-ten",
+      "years": 3,
+      "totalValue": 3125000,
+      "aggregateGuarantee": 272500,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Titans",
+          "baseSalary": 885000,
+          "proratedBonus": 8333,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 247500,
+          "capNumber": 893333,
+          "cashPaid": 910000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2027,
+          "team": "Titans",
+          "baseSalary": 1050000,
+          "proratedBonus": 8333,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1058333,
+          "cashPaid": 1050000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2028,
+          "team": "Titans",
+          "baseSalary": 1165000,
+          "proratedBonus": 8334,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1173334,
+          "cashPaid": 1165000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040913",
+      "displayName": "Sean Brown",
+      "referenceClubId": "nfl-ten",
+      "years": 3,
+      "totalValue": 3120000,
+      "aggregateGuarantee": 120000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 100000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Titans",
+          "baseSalary": 885000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 100000,
+          "capNumber": 891666,
+          "cashPaid": 905000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2027,
+          "team": "Titans",
+          "baseSalary": 1050000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1056666,
+          "cashPaid": 1050000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2028,
+          "team": "Titans",
+          "baseSalary": 1165000,
+          "proratedBonus": 6667,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1171667,
+          "cashPaid": 1165000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040914",
+      "displayName": "Bishop Fitzgerald",
+      "referenceClubId": "nfl-ten",
+      "years": 3,
+      "totalValue": 3120000,
+      "aggregateGuarantee": 267500,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Titans",
+          "baseSalary": 885000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 247500,
+          "capNumber": 891666,
+          "cashPaid": 905000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2027,
+          "team": "Titans",
+          "baseSalary": 1050000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1056666,
+          "cashPaid": 1050000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2028,
+          "team": "Titans",
+          "baseSalary": 1165000,
+          "proratedBonus": 6667,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1171667,
+          "cashPaid": 1165000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040921",
+      "displayName": "Aamil Wagner",
+      "referenceClubId": "nfl-ten",
+      "years": 3,
+      "totalValue": 3120000,
+      "aggregateGuarantee": 267500,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Titans",
+          "baseSalary": 885000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 247500,
+          "capNumber": 891666,
+          "cashPaid": 905000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2027,
+          "team": "Titans",
+          "baseSalary": 1050000,
+          "proratedBonus": 6666,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1056666,
+          "cashPaid": 1050000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        },
+        {
+          "season": 2028,
+          "team": "Titans",
+          "baseSalary": 1165000,
+          "proratedBonus": 6667,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 1171667,
+          "cashPaid": 1165000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        }
+      ]
+    }
+  ]
+}
