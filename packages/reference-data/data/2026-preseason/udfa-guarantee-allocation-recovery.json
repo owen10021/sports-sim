@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "published_udfa_guarantee_table_exact_base_allocation",
+  "source": {
+    "locator": "https://nfltraderumors.co/tennessee-titans-2026-undrafted-free-agent-guarantees/",
+    "acquiredOn": "2026-10-22",
+    "htmlSha256": "14b8b2468bf7bf0de7e93c13e6880647b6d8e8475761e0d7f68b83b63f1b5622",
+    "provenanceNote": "Published team UDFA guarantee table explicitly separates total guaranteed, signing bonus, and base guarantee; used only to allocate the already-frozen aggregate guarantees."
+  },
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040919",
+      "displayName": "Tyren Montgomery",
+      "aggregateGuarantee": 175000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 160000
+    },
+    {
+      "referencePlayerId": "gsis:00-0040920",
+      "displayName": "Mani Powell",
+      "aggregateGuarantee": 140000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 125000
+    }
+  ]
+}
