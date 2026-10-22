@@ -99,6 +99,22 @@ describe('ReferenceSnapshotV1 contract', () => {
     expect(new Set(parsed.clubs.map((club) => club.slot)).size).toBe(32);
   });
 
+  it('accepts practice-squad and practice-squad reserve membership statuses', () => {
+    const practiceSquad = completeSnapshot();
+    practiceSquad.memberships[0]!.status.value = 'practice_squad';
+    expect(
+      parseReferenceSnapshotV1(practiceSquad).memberships[0]!.status.value,
+    ).toBe('practice_squad');
+
+    const practiceSquadReserve = completeSnapshot();
+    practiceSquadReserve.memberships[0]!.status.value =
+      'practice_squad_reserve';
+    expect(
+      parseReferenceSnapshotV1(practiceSquadReserve).memberships[0]!.status
+        .value,
+    ).toBe('practice_squad_reserve');
+  });
+
   it('rejects snapshots that move the canonical cutoff', () => {
     const snapshot = completeSnapshot();
     snapshot.effectiveAt = '2026-08-06T00:00:00-04:00';

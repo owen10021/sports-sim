@@ -80,7 +80,15 @@ export type ReferencePlayerV1 = {
 };
 
 export type ReferenceMembershipStatus =
-  'active' | 'reserve' | 'pup' | 'nfi' | 'exempt' | 'suspended' | 'other';
+  | 'active'
+  | 'reserve'
+  | 'pup'
+  | 'nfi'
+  | 'exempt'
+  | 'suspended'
+  | 'practice_squad'
+  | 'practice_squad_reserve'
+  | 'other';
 
 export type ReferenceMembershipV1 = {
   readonly playerId: string;

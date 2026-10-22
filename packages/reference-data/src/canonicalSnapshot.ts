@@ -23,6 +23,8 @@ const MEMBERSHIP_STATUSES: readonly ReferenceMembershipStatus[] = [
   'nfi',
   'exempt',
   'suspended',
+  'practice_squad',
+  'practice_squad_reserve',
   'other',
 ];
 

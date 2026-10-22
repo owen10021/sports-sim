@@ -2,6 +2,8 @@ export type TransactionIdentityCandidate = {
   readonly referencePlayerId: string;
   readonly displayName: string;
   readonly position: string;
+  /** Additional positions explicitly observed for this same stable identity. */
+  readonly knownPositions?: readonly string[];
   /** Optional club evidence. This is a tie-breaker, never a substitute for name/position. */
   readonly clubId?: string;
 };
@@ -67,6 +69,7 @@ const POSITION_COMPATIBILITY: Readonly<Record<string, readonly string[]>> = {
   C: ['C', 'OL'],
   OL: ['OT', 'T', 'RT', 'LT', 'G', 'OG', 'C', 'OL'],
   DE: ['DE', 'EDGE', 'DL', 'OLB'],
+  EDGE: ['EDGE', 'DE', 'OLB', 'LB', 'DL'],
   DT: ['DT', 'DL', 'NT'],
   DL: ['DE', 'DT', 'DL', 'NT'],
   LB: ['LB', 'ILB', 'OLB'],
@@ -92,6 +95,28 @@ const compatiblePosition = (
   );
 };
 
+const normalizedKnownPositions = (
+  candidate: TransactionIdentityCandidate,
+): readonly string[] => {
+  const positions = candidate.knownPositions ?? [];
+  if (positions.some((position) => !position.trim())) {
+    throw new TypeError(
+      `candidate knownPositions must be non-empty for ${candidate.referencePlayerId}`,
+    );
+  }
+  return [
+    ...new Set(positions.map((position) => position.trim().toUpperCase())),
+  ].sort(compareText);
+};
+
+const candidateHasCompatiblePosition = (
+  transactionPosition: string,
+  candidate: TransactionIdentityCandidate,
+): boolean =>
+  [candidate.position, ...normalizedKnownPositions(candidate)].some(
+    (position) => compatiblePosition(transactionPosition, position),
+  );
+
 const uniqueCandidates = (
   candidates: readonly TransactionIdentityCandidate[],
 ): readonly TransactionIdentityCandidate[] => {
@@ -100,18 +125,25 @@ const uniqueCandidates = (
     if (!candidate.referencePlayerId.trim()) {
       throw new TypeError('candidate referencePlayerId must be non-empty');
     }
+    const knownPositions = normalizedKnownPositions(candidate);
+    const normalizedCandidate =
+      knownPositions.length === 0
+        ? candidate
+        : { ...candidate, knownPositions };
     const existing = byId.get(candidate.referencePlayerId);
     if (
       existing !== undefined &&
-      (existing.displayName !== candidate.displayName ||
-        existing.position !== candidate.position ||
-        existing.clubId !== candidate.clubId)
+      (existing.displayName !== normalizedCandidate.displayName ||
+        existing.position !== normalizedCandidate.position ||
+        existing.clubId !== normalizedCandidate.clubId ||
+        JSON.stringify(normalizedKnownPositions(existing)) !==
+          JSON.stringify(normalizedKnownPositions(normalizedCandidate)))
     ) {
       throw new TypeError(
         `conflicting candidate facts for ${candidate.referencePlayerId}`,
       );
     }
-    byId.set(candidate.referencePlayerId, candidate);
+    byId.set(candidate.referencePlayerId, normalizedCandidate);
   }
   return [...byId.values()].sort((a, b) =>
     compareText(a.referencePlayerId, b.referencePlayerId),
@@ -140,7 +172,7 @@ const chooseExact = (
   if (sameName.length === 0) return null;
 
   const positionMatches = sameName.filter((candidate) =>
-    compatiblePosition(participant.position, candidate.position),
+    candidateHasCompatiblePosition(participant.position, candidate),
   );
   if (positionMatches.length === 0) return null;
   if (positionMatches.length === 1) {
@@ -231,7 +263,7 @@ export const resolveTransactionParticipantIdentity = (
   );
   const compatibleAliasTargets = matchingAliases.filter((alias) => {
     const target = candidateById.get(alias.referencePlayerId)!;
-    return compatiblePosition(participant.position, target.position);
+    return candidateHasCompatiblePosition(participant.position, target);
   });
   const targetIds = [
     ...new Set(compatibleAliasTargets.map((alias) => alias.referencePlayerId)),

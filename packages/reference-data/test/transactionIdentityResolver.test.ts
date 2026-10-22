@@ -100,6 +100,46 @@ describe('transaction participant identity resolution', () => {
     });
   });
 
+  it('accepts an explicitly sourced historical position for the same stable identity', () => {
+    const result = resolveTransactionParticipantIdentity(
+      { displayName: 'Saahdiq Charles', position: 'G', clubId: 'nfl-car' },
+      [
+        {
+          ...candidate('gsis:00-0036334', 'Saahdiq Charles', 'OT', 'nfl-car'),
+          knownPositions: ['OL', 'G'],
+        },
+      ],
+      [],
+    );
+
+    expect(result).toMatchObject({
+      status: 'resolved',
+      referencePlayerId: 'gsis:00-0036334',
+      resolution: 'exact_name_position',
+    });
+  });
+
+  it('uses EDGE compatibility only for the defensive-front role family', () => {
+    expect(
+      resolveTransactionParticipantIdentity(
+        { displayName: 'Edge Player', position: 'EDGE' },
+        [candidate('player-edge', 'Edge Player', 'DE')],
+        [],
+      ),
+    ).toMatchObject({ status: 'resolved', referencePlayerId: 'player-edge' });
+
+    expect(
+      resolveTransactionParticipantIdentity(
+        { displayName: 'Edge Player', position: 'EDGE' },
+        [candidate('player-edge', 'Edge Player', 'WR')],
+        [],
+      ),
+    ).toEqual({
+      status: 'unresolved',
+      reason: 'no_exact_or_reviewed_alias_match',
+    });
+  });
+
   it('does not fuzzy-correct a misspelled source name without reviewed alias evidence', () => {
     expect(
       resolveTransactionParticipantIdentity(
