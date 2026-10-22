@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "published_udfa_guarantee_table_exact_base_allocation",
+  "sources": [
+    {
+      "locator": "https://www.yardbarker.com/nfl/articles/green_bay_packers_2026_undrafted_free_agent_guarantees/s1_17039_43864995",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "e6c1c0ac94fb616055d8c9033d8d84bc616be32c2750f52e54db59d400dfac00"
+    },
+    {
+      "locator": "https://nfltraderumors.co/atlanta-falcons-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "b11ad2a562ab01636260d3a5b7e7509a499268005cab01916003a1e150d40a6f"
+    }
+  ],
+  "provenanceNote": "Published 2026 team UDFA guarantee tables explicitly separate total guaranteed, signing bonus, and base guarantee; used only when all three agree with the already-frozen Spotrac aggregate/signing evidence. Le'Meke Brockington is intentionally excluded because no matching frozen Spotrac recovery row exists.",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040943",
+      "displayName": "Josh Gesky",
+      "aggregateGuarantee": 215000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 200000
+    },
+    {
+      "referencePlayerId": "gsis:00-0040944",
+      "displayName": "Nyjalik Kelly",
+      "aggregateGuarantee": 262500,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0040947",
+      "displayName": "T.J. Quinn",
+      "aggregateGuarantee": 165000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 150000
+    },
+    {
+      "referencePlayerId": "gsis:00-0040949",
+      "displayName": "Dillon Wade",
+      "aggregateGuarantee": 215000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 200000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041186",
+      "displayName": "James Brockermeyer",
+      "aggregateGuarantee": 230000,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 200000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041191",
+      "displayName": "Cash Jones",
+      "aggregateGuarantee": 235000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 220000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041192",
+      "displayName": "Riley Mahlman",
+      "aggregateGuarantee": 115000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 100000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041276",
+      "displayName": "Kam Dewberry",
+      "aggregateGuarantee": 262500,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 247500
+    }
+  ]
+}
