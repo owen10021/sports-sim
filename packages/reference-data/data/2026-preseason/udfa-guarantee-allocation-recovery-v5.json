@@ -1,0 +1,141 @@
+{
+  "version": 5,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "published_team_udfa_exact_split_cross_check",
+  "sources": [
+    {
+      "key": "nyj",
+      "locator": "https://nfltraderumors.co/new-york-jets-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "b00d4771a4715407d5d96602b1514f9efd2c4a6d9641c8e4f9cb2670f2a9bb03"
+    },
+    {
+      "key": "den",
+      "locator": "https://nfltraderumors.co/denver-broncos-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "242107b977ded126300d145cf809fdaf10c1d49ed36545812b762c29da9a8e88"
+    },
+    {
+      "key": "chi",
+      "locator": "https://nfltraderumors.co/chicago-bears-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "2589481fae69e218622d946fd4dfed2d8972427b6ad8b23df2b0abe702dac41e"
+    },
+    {
+      "key": "tb",
+      "locator": "https://nfltraderumors.co/tampa-bay-buccaneers-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "a12601d38721122b62d33bd0a0ee28eb55d285c2ac924205448a2aa89df1a694"
+    },
+    {
+      "key": "det",
+      "locator": "https://nfltraderumors.co/detroit-lions-2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "8d84f29e6bb9917531d1d59b76fdf2e490dd6b8e1e4808b2641ef28e866469dc"
+    }
+  ],
+  "provenanceNote": "Contemporaneous team-by-team 2026 UDFA tables compiled from Over The Cap. Accepted only exact total/signing/base splits whose total guarantee and signing bonus independently agree with already-frozen Spotrac recovery evidence. Conflicting Bears/Buccaneers/Lions rows remain blocked.",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041196",
+      "displayName": "Mory Bamba",
+      "sourceKey": "nyj",
+      "aggregateGuarantee": 21250,
+      "signingBonus": 7500,
+      "guaranteedBaseSalary": 13750
+    },
+    {
+      "referencePlayerId": "gsis:00-0041199",
+      "displayName": "Caullin Lacy",
+      "sourceKey": "nyj",
+      "aggregateGuarantee": 262500,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041290",
+      "displayName": "Luke Basso",
+      "sourceKey": "den",
+      "aggregateGuarantee": 27500,
+      "signingBonus": 7500,
+      "guaranteedBaseSalary": 20000
+    }
+  ],
+  "blockedEvidenceConflicts": [
+    {
+      "referencePlayerId": "gsis:00-0041169",
+      "displayName": "Jaren Kump",
+      "sourceKey": "chi",
+      "published": {
+        "aggregateGuarantee": 115000,
+        "signingBonus": 1500,
+        "guaranteedBaseSalary": 113500
+      },
+      "frozenSpotrac": {
+        "aggregateGuarantee": 115000,
+        "signingBonus": 15000
+      },
+      "conflict": "signing_bonus_disagrees"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041255",
+      "displayName": "Henry Lutovsky",
+      "sourceKey": "tb",
+      "published": {
+        "aggregateGuarantee": 0,
+        "signingBonus": 0,
+        "guaranteedBaseSalary": 0
+      },
+      "frozenSpotrac": {
+        "aggregateGuarantee": 262500,
+        "signingBonus": 15000
+      },
+      "conflict": "aggregate_and_signing_disagree"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041424",
+      "displayName": "Javin Wright",
+      "sourceKey": "tb",
+      "published": {
+        "aggregateGuarantee": 0,
+        "signingBonus": 0,
+        "guaranteedBaseSalary": 0
+      },
+      "frozenSpotrac": {
+        "aggregateGuarantee": 115000,
+        "signingBonus": 15000
+      },
+      "conflict": "aggregate_and_signing_disagree"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041454",
+      "displayName": "Aamaris Brown",
+      "sourceKey": "det",
+      "published": {
+        "aggregateGuarantee": 0,
+        "signingBonus": 0,
+        "guaranteedBaseSalary": 0
+      },
+      "frozenSpotrac": {
+        "aggregateGuarantee": 105000,
+        "signingBonus": 15000
+      },
+      "conflict": "aggregate_and_signing_disagree"
+    },
+    {
+      "referencePlayerId": "gsis:00-0041458",
+      "displayName": "Anthony Lucas",
+      "sourceKey": "det",
+      "published": {
+        "aggregateGuarantee": 0,
+        "signingBonus": 0,
+        "guaranteedBaseSalary": 0
+      },
+      "frozenSpotrac": {
+        "aggregateGuarantee": 115000,
+        "signingBonus": 15000
+      },
+      "conflict": "aggregate_and_signing_disagree"
+    }
+  ]
+}
