@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "transform": "2026_first_season_zero_cs_minimum_sfa",
+  "sourceEvidence": {
+    "historicalContracts": {
+      "sourceId": "nflverse-historical-contracts-2026-08-15",
+      "locator": "https://github.com/nflverse/nflverse-data-archives/releases/download/archive-2026-08-15/historical_contracts.rds",
+      "sha256": "4ed22d3f4e342db984ec85a8d085e03cacc9917e9eb10bbd367d4a7c019a05dd"
+    },
+    "preCutoffTransactionFixtureSha256": "e00e5efb4a30bc904be71a4aece0837741f0d99692fa9c9da6b7f5c9ee7f86f7"
+  },
+  "summary": {
+    "targetCount": 1,
+    "recoveredCount": 1,
+    "rejectedCount": 0
+  },
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041311",
+      "displayName": "Jalen Walthall",
+      "referenceClubId": "nfl-nyj",
+      "membershipAtCutoff": {
+        "clubId": "nfl-nyj",
+        "status": "active"
+      },
+      "leagueEntrySeason": 2026,
+      "creditedSeasonsAtCutoff": 0,
+      "contractFingerprint": {
+        "team": "Jets",
+        "contractType": "SFA",
+        "signedSeason": 2026,
+        "years": 1,
+        "totalValue": 885000,
+        "averagePerYear": 885000,
+        "guarantees": 0,
+        "otcId": 13508
+      },
+      "preCutoffTransactions": [
+        {
+          "transactionRecordId": "espn:71037d6598381704c6a20619",
+          "effectiveAt": "2026-05-08T07:00Z",
+          "referenceClubId": "nfl-hou",
+          "description": "Signed DT Dominic Bailey, OL Sam Hagen and James Neal III, CBs Stephen Hall and Collin Wright, DE Sabastian Harsh, RBs Joshua Pitsenberger and Noah Whittington, WRs Treyvhon Saunders, Daniel Sobkowicz and Jalen Walthall and P Jack Stonehouse to UDFA contracts.",
+          "sourceOrder": 701
+        },
+        {
+          "transactionRecordId": "espn:4659be45f67e22e36d5046f8",
+          "effectiveAt": "2026-07-30T07:00Z",
+          "referenceClubId": "nfl-nyj",
+          "description": "Signed WR Quincy Skinner Jr. to a contract. Waived WR Jalen Walthall.",
+          "sourceOrder": 857
+        },
+        {
+          "transactionRecordId": "espn:3f94b68e00b468554490c0cb",
+          "effectiveAt": "2026-07-31T07:00Z",
+          "referenceClubId": "nfl-nyj",
+          "description": "Reverted WR Jalen Walthall to injured reserve after clearing waivers. Signed WR Cam Camper. Waived WR Gee Scott Jr..",
+          "sourceOrder": 845
+        }
+      ],
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "team": "Jets",
+          "baseSalary": 885000,
+          "proratedBonus": 0,
+          "optionBonus": 0,
+          "rosterBonus": 0,
+          "guaranteedSalary": 0,
+          "capNumber": 885000,
+          "cashPaid": 885000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0
+        }
+      ]
+    }
+  ]
+}

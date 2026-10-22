@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { recoverPreseasonMinimumSfaEconomics } from '../src/index';
+
+const summary = (overrides = {}) => ({
+  team: 'Jets',
+  contractType: 'SFA',
+  signedSeason: 2026,
+  years: 1,
+  totalValue: 885_000,
+  averagePerYear: 885_000,
+  guarantees: 0,
+  leagueEntrySeason: 2026,
+  cutoff: '2026-08-05',
+  ...overrides,
+});
+
+describe('preseason minimum SFA recovery', () => {
+  it('recovers an exact one-year first-season SFA at the zero-credited-season minimum', () => {
+    expect(recoverPreseasonMinimumSfaEconomics(summary())).toEqual({
+      status: 'recovered',
+      transform: '2026_first_season_zero_cs_minimum_sfa',
+      creditedSeasonsAtCutoff: 0,
+      seasonEconomics: [
+        {
+          season: 2026,
+          team: 'Jets',
+          baseSalary: 885_000,
+          proratedBonus: 0,
+          optionBonus: 0,
+          rosterBonus: 0,
+          guaranteedSalary: 0,
+          capNumber: 885_000,
+          cashPaid: 885_000,
+          workoutBonus: 0,
+          perGameRosterBonus: 0,
+          otherBonus: 0,
+        },
+      ],
+    });
+  });
+
+  it.each([
+    ['wrong_contract_shape', { contractType: 'UDFA' }],
+    ['wrong_contract_shape', { years: 2 }],
+    ['league_entry_not_same_season', { leagueEntrySeason: 2025 }],
+    ['cutoff_not_preseason', { cutoff: '2026-09-09' }],
+    [
+      'value_not_exact_zero_cs_minimum',
+      { totalValue: 900_000, averagePerYear: 900_000 },
+    ],
+    ['value_not_exact_zero_cs_minimum', { averagePerYear: 880_000 }],
+    ['guarantees_nonzero', { guarantees: 1 }],
+  ] as const)('fails closed with %s', (reason, overrides) => {
+    expect(recoverPreseasonMinimumSfaEconomics(summary(overrides))).toEqual({
+      status: 'rejected',
+      reason,
+    });
+  });
+});

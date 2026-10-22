@@ -15,3 +15,4 @@ export * from './preseasonContractAcquisitionAudit';
 export * from './preseasonContractContinuity';
 export * from './liveOtcContractRecovery';
 export * from './spotracUdfaRecovery';
+export * from './minimumSfaRecovery';

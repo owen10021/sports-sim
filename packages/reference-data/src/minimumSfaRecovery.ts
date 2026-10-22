@@ -1,0 +1,109 @@
+import {
+  NFL_2026_MINIMUM_BASE_SALARY_BY_CREDITED_SEASONS,
+  NFL_2026_REGULAR_SEASON_START,
+} from '@sport-sim/sim-core';
+import type { HistoricalSeasonEconomics } from './historicalContractSource';
+
+export type PreseasonMinimumSfaSummary = {
+  readonly team: string;
+  readonly contractType: string;
+  readonly signedSeason: number;
+  readonly years: number;
+  readonly totalValue: number;
+  readonly averagePerYear: number;
+  readonly guarantees: number;
+  readonly leagueEntrySeason: number;
+  readonly cutoff: string;
+};
+
+export type PreseasonMinimumSfaRejectReason =
+  | 'wrong_contract_shape'
+  | 'league_entry_not_same_season'
+  | 'cutoff_not_preseason'
+  | 'value_not_exact_zero_cs_minimum'
+  | 'guarantees_nonzero';
+
+export type PreseasonMinimumSfaRecoveryResult =
+  | {
+      readonly status: 'recovered';
+      readonly transform: '2026_first_season_zero_cs_minimum_sfa';
+      readonly creditedSeasonsAtCutoff: 0;
+      readonly seasonEconomics: readonly HistoricalSeasonEconomics[];
+    }
+  | {
+      readonly status: 'rejected';
+      readonly reason: PreseasonMinimumSfaRejectReason;
+    };
+
+const safeMoney = (value: number): boolean =>
+  Number.isSafeInteger(value) && value >= 0;
+
+const zeroCreditedSeasonMinimum = Number(
+  NFL_2026_MINIMUM_BASE_SALARY_BY_CREDITED_SEASONS.find(
+    (tier) => tier.minCreditedSeasons === 0 && tier.maxCreditedSeasons === 0,
+  )?.amount,
+);
+
+export const recoverPreseasonMinimumSfaEconomics = (
+  summary: PreseasonMinimumSfaSummary,
+): PreseasonMinimumSfaRecoveryResult => {
+  if (
+    summary.team.trim().length === 0 ||
+    summary.contractType !== 'SFA' ||
+    summary.signedSeason !== 2026 ||
+    summary.years !== 1 ||
+    !safeMoney(summary.totalValue) ||
+    !safeMoney(summary.averagePerYear) ||
+    !safeMoney(summary.guarantees)
+  ) {
+    return { status: 'rejected', reason: 'wrong_contract_shape' };
+  }
+
+  if (summary.leagueEntrySeason !== summary.signedSeason) {
+    return { status: 'rejected', reason: 'league_entry_not_same_season' };
+  }
+
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(summary.cutoff) ||
+    summary.cutoff >= NFL_2026_REGULAR_SEASON_START
+  ) {
+    return { status: 'rejected', reason: 'cutoff_not_preseason' };
+  }
+
+  if (summary.guarantees !== 0) {
+    return { status: 'rejected', reason: 'guarantees_nonzero' };
+  }
+
+  if (
+    summary.totalValue !== zeroCreditedSeasonMinimum ||
+    summary.averagePerYear !== zeroCreditedSeasonMinimum
+  ) {
+    return {
+      status: 'rejected',
+      reason: 'value_not_exact_zero_cs_minimum',
+    };
+  }
+
+  const baseSalary = zeroCreditedSeasonMinimum;
+  return {
+    status: 'recovered',
+    transform: '2026_first_season_zero_cs_minimum_sfa',
+    creditedSeasonsAtCutoff: 0,
+    seasonEconomics: [
+      {
+        season: 2026,
+        team: summary.team.trim(),
+        baseSalary,
+        proratedBonus: 0,
+        optionBonus: 0,
+        rosterBonus: 0,
+        guaranteedSalary: 0,
+        capNumber: baseSalary,
+        cashPaid: baseSalary,
+        workoutBonus: 0,
+        perGameRosterBonus: 0,
+        otherBonus: 0,
+      },
+    ],
+  };
+};
