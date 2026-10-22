@@ -1,0 +1,99 @@
+{
+  "version": 3,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "published_2026_udfa_aggregate_table_exact_cross_check",
+  "sources": [
+    {
+      "locator": "https://nfltraderumors.co/2026-undrafted-free-agent-guarantees/",
+      "acquiredOn": "2026-10-22",
+      "htmlSha256": "76cd1c9696c8dddde887c2e4db69d4912add5d22e166b7f2e5cb886ab62cd5e8"
+    }
+  ],
+  "provenanceNote": "Aggregate 2026 UDFA table compiled from Over The Cap. Accepted only rows whose total guarantee and signing bonus exactly agree with already-frozen Spotrac recovery evidence; contradictory rows (including Jaren Kump and Javin Wright) and name/evidence ambiguities are excluded.",
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041164",
+      "displayName": "Caden Barnett",
+      "aggregateGuarantee": 277500,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041187",
+      "displayName": "Le'Meke Brockington",
+      "aggregateGuarantee": 115000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 100000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041211",
+      "displayName": "Jalen Hunt",
+      "aggregateGuarantee": 215000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 200000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041217",
+      "displayName": "J'mari Taylor",
+      "aggregateGuarantee": 277500,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041256",
+      "displayName": "Jack Pyburn",
+      "aggregateGuarantee": 115000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 100000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041277",
+      "displayName": "Davon Booth",
+      "aggregateGuarantee": 165000,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 150000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041297",
+      "displayName": "Gavin Ortega",
+      "aggregateGuarantee": 142500,
+      "signingBonus": 7500,
+      "guaranteedBaseSalary": 135000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041336",
+      "displayName": "Alex Wollschlaeger",
+      "aggregateGuarantee": 277500,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041348",
+      "displayName": "Tristan Leigh",
+      "aggregateGuarantee": 262500,
+      "signingBonus": 15000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041349",
+      "displayName": "Delby Lemieux",
+      "aggregateGuarantee": 82500,
+      "signingBonus": 7500,
+      "guaranteedBaseSalary": 75000
+    },
+    {
+      "referencePlayerId": "gsis:00-0041361",
+      "displayName": "Will Pauling",
+      "aggregateGuarantee": 277500,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 247500
+    },
+    {
+      "referencePlayerId": "gsis:00-0041583",
+      "displayName": "Paul Rubelt",
+      "aggregateGuarantee": 277500,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 247500
+    }
+  ]
+}
