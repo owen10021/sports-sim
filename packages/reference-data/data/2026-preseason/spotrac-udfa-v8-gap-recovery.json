@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "spotrac_2026_udfa_exact_v8_gap_match_plus_cba_forced_floor_even_proration",
+  "source": {
+    "locator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+    "acquiredOn": "2026-10-21",
+    "htmlSha256": "679478dce2fecec28c5ac828beb121dcf00b08e7864b0d81667be465d10ae56e",
+    "parsedRows": 456,
+    "auditV8Sha256": "c16d23e23a4dfb5468edb04e1068fb017e048ef4322fd70a3d9f82921df0b8ea"
+  },
+  "summary": {
+    "recovered": 5,
+    "guaranteeAllocationResolved": 4,
+    "guaranteeAllocationUnresolved": 1
+  },
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040945",
+      "displayName": "R.J. Maryland",
+      "referenceClubId": "nfl-gb",
+      "frozenContractFingerprint": {
+        "team": "Packers",
+        "signedSeason": 2026,
+        "years": 3,
+        "totalValue": 3115000,
+        "guarantees": 15000,
+        "otcId": 13698
+      },
+      "spotracEvidence": {
+        "displayName": "R.J. Maryland",
+        "canonicalName": "rj maryland",
+        "team": "GB",
+        "years": 3,
+        "totalValue": 3115000,
+        "signingBonus": 15000,
+        "practicalGuarantee": 15000,
+        "playerLocator": "https://www.spotrac.com/nfl/player/_/id/107707/rj-maryland"
+      },
+      "recovery": {
+        "status": "recovered",
+        "transform": "2026_udfa_cba_floor_plus_even_signing_proration",
+        "aggregateGuarantee": 15000,
+        "guaranteedBaseUnallocated": 0,
+        "guaranteeAllocation": "signing_only",
+        "seasonEconomics": [
+          {
+            "season": 2026,
+            "team": "Packers",
+            "baseSalary": 885000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 890000,
+            "cashPaid": 900000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2027,
+            "team": "Packers",
+            "baseSalary": 1050000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1055000,
+            "cashPaid": 1050000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2028,
+            "team": "Packers",
+            "baseSalary": 1165000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1170000,
+            "cashPaid": 1165000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          }
+        ]
+      }
+    },
+    {
+      "referencePlayerId": "gsis:00-0041152",
+      "displayName": "Kobe Prentice",
+      "referenceClubId": "nfl-car",
+      "frozenContractFingerprint": {
+        "team": "Patriots",
+        "signedSeason": 2026,
+        "years": 3,
+        "totalValue": 3115000,
+        "guarantees": 15000,
+        "otcId": 13746
+      },
+      "spotracEvidence": {
+        "displayName": "Kobe Prentice",
+        "canonicalName": "kobe prentice",
+        "team": "CAR",
+        "years": 3,
+        "totalValue": 3115000,
+        "signingBonus": 15000,
+        "practicalGuarantee": 15000,
+        "playerLocator": "https://www.spotrac.com/nfl/player/_/id/107881/kobe-prentice"
+      },
+      "recovery": {
+        "status": "recovered",
+        "transform": "2026_udfa_cba_floor_plus_even_signing_proration",
+        "aggregateGuarantee": 15000,
+        "guaranteedBaseUnallocated": 0,
+        "guaranteeAllocation": "signing_only",
+        "seasonEconomics": [
+          {
+            "season": 2026,
+            "team": "Panthers",
+            "baseSalary": 885000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 890000,
+            "cashPaid": 900000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2027,
+            "team": "Panthers",
+            "baseSalary": 1050000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1055000,
+            "cashPaid": 1050000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2028,
+            "team": "Panthers",
+            "baseSalary": 1165000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1170000,
+            "cashPaid": 1165000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          }
+        ]
+      }
+    },
+    {
+      "referencePlayerId": "gsis:00-0041166",
+      "displayName": "K.C. Eziomume",
+      "referenceClubId": "nfl-chi",
+      "frozenContractFingerprint": {
+        "team": "Bears",
+        "signedSeason": 2026,
+        "years": 3,
+        "totalValue": 3109000,
+        "guarantees": 9000,
+        "otcId": 13685
+      },
+      "spotracEvidence": {
+        "displayName": "KC Eziomume",
+        "canonicalName": "kc eziomume",
+        "team": "CHI",
+        "years": 3,
+        "totalValue": 3109000,
+        "signingBonus": 9000,
+        "practicalGuarantee": 9000,
+        "playerLocator": "https://www.spotrac.com/nfl/player/_/id/107897/kc-eziomume"
+      },
+      "recovery": {
+        "status": "recovered",
+        "transform": "2026_udfa_cba_floor_plus_even_signing_proration",
+        "aggregateGuarantee": 9000,
+        "guaranteedBaseUnallocated": 0,
+        "guaranteeAllocation": "signing_only",
+        "seasonEconomics": [
+          {
+            "season": 2026,
+            "team": "Bears",
+            "baseSalary": 885000,
+            "proratedBonus": 3000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 888000,
+            "cashPaid": 894000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2027,
+            "team": "Bears",
+            "baseSalary": 1050000,
+            "proratedBonus": 3000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1053000,
+            "cashPaid": 1050000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2028,
+            "team": "Bears",
+            "baseSalary": 1165000,
+            "proratedBonus": 3000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1168000,
+            "cashPaid": 1165000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          }
+        ]
+      }
+    },
+    {
+      "referencePlayerId": "gsis:00-0041187",
+      "displayName": "Le'Meke Brockington",
+      "referenceClubId": "nfl-atl",
+      "frozenContractFingerprint": {
+        "team": "Falcons",
+        "signedSeason": 2026,
+        "years": 3,
+        "totalValue": 3115000,
+        "guarantees": 115000,
+        "otcId": 13737
+      },
+      "spotracEvidence": {
+        "displayName": "Le’Meke Brockington",
+        "canonicalName": "le'meke brockington",
+        "team": "ATL",
+        "years": 3,
+        "totalValue": 3115000,
+        "signingBonus": 15000,
+        "practicalGuarantee": 115000,
+        "playerLocator": "https://www.spotrac.com/nfl/player/_/id/107889/lemeke-brockington"
+      },
+      "recovery": {
+        "status": "recovered",
+        "transform": "2026_udfa_cba_floor_plus_even_signing_proration",
+        "aggregateGuarantee": 115000,
+        "guaranteedBaseUnallocated": 100000,
+        "guaranteeAllocation": "base_allocation_unknown",
+        "seasonEconomics": [
+          {
+            "season": 2026,
+            "team": "Falcons",
+            "baseSalary": 885000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": null,
+            "capNumber": 890000,
+            "cashPaid": 900000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2027,
+            "team": "Falcons",
+            "baseSalary": 1050000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": null,
+            "capNumber": 1055000,
+            "cashPaid": 1050000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2028,
+            "team": "Falcons",
+            "baseSalary": 1165000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": null,
+            "capNumber": 1170000,
+            "cashPaid": 1165000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          }
+        ]
+      }
+    },
+    {
+      "referencePlayerId": "gsis:00-0041246",
+      "displayName": "Josh Kattus",
+      "referenceClubId": "nfl-cin",
+      "frozenContractFingerprint": {
+        "team": "Bengals",
+        "signedSeason": 2026,
+        "years": 3,
+        "totalValue": 3115000,
+        "guarantees": 15000,
+        "otcId": 13496
+      },
+      "spotracEvidence": {
+        "displayName": "Josh Kattus",
+        "canonicalName": "josh kattus",
+        "team": "CIN",
+        "years": 3,
+        "totalValue": 3115000,
+        "signingBonus": 15000,
+        "practicalGuarantee": 15000,
+        "playerLocator": "https://www.spotrac.com/nfl/player/_/id/107975/josh-kattus"
+      },
+      "recovery": {
+        "status": "recovered",
+        "transform": "2026_udfa_cba_floor_plus_even_signing_proration",
+        "aggregateGuarantee": 15000,
+        "guaranteedBaseUnallocated": 0,
+        "guaranteeAllocation": "signing_only",
+        "seasonEconomics": [
+          {
+            "season": 2026,
+            "team": "Bengals",
+            "baseSalary": 885000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 890000,
+            "cashPaid": 900000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2027,
+            "team": "Bengals",
+            "baseSalary": 1050000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1055000,
+            "cashPaid": 1050000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          },
+          {
+            "season": 2028,
+            "team": "Bengals",
+            "baseSalary": 1165000,
+            "proratedBonus": 5000,
+            "optionBonus": 0,
+            "rosterBonus": 0,
+            "guaranteedSalary": 0,
+            "capNumber": 1170000,
+            "cashPaid": 1165000,
+            "workoutBonus": 0,
+            "perGameRosterBonus": 0,
+            "otherBonus": 0
+          }
+        ]
+      }
+    }
+  ]
+}
