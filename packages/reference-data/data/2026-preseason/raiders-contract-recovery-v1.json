@@ -1,0 +1,768 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "raiders_2026_rookie_exact_source_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/2026-nfl-undrafted-free-agent-contracts-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "6c04c2a10ea073019c5151c4f4aa45ddef94a38a9eeec795bd9aa7e0a938cbbd"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    },
+    {
+      "sourceName": "OverTheCap",
+      "sourceLocator": "https://overthecap.com/player/fernando-mendoza/14627",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "91741ab621440427de76786c3ced056c57c558da1da5e5ad8ba4e69e1188f899"
+    }
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040996",
+      "displayName": "Jacob Clark",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 10000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040997",
+      "displayName": "Tyler Duzansky",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 110000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 100000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 100000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040998",
+      "displayName": "Roman Hemby",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 220000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 200000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 200000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040999",
+      "displayName": "Isaiah Jatta",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 120000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 100000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 100000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041000",
+      "displayName": "Devin Lafayette",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3105000,
+      "totalGuaranteed": 16000,
+      "signingBonus": 5000,
+      "guaranteedBaseSalary": 11000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 1666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 11000,
+          "capCharge": 886666,
+          "cash": 890000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 1666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1051666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 1668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1166668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041002",
+      "displayName": "Caleb Offord",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3107000,
+      "totalGuaranteed": 19000,
+      "signingBonus": 7000,
+      "guaranteedBaseSalary": 12000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 2333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 12000,
+          "capCharge": 887333,
+          "cash": 892000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 2333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1052333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 2334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1167334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041004",
+      "displayName": "Chase Roberts",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 267500,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041006",
+      "displayName": "Cian Slone",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 272500,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041014",
+      "displayName": "Niklas Henning",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041016",
+      "displayName": "Patrick Gurd",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041017",
+      "displayName": "Kamar Missouri",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041018",
+      "displayName": "Devyn Perkins",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041562",
+      "displayName": "Fernando Mendoza",
+      "clubId": "LV",
+      "contractKind": "drafted_rookie",
+      "contractYears": 4,
+      "totalValue": 57270598,
+      "totalGuaranteed": 57270598,
+      "signingBonus": 38111344,
+      "guaranteedBaseSalary": 4380000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 9527836,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 885000,
+          "capCharge": 10412836,
+          "cash": 38996344
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 9527836,
+          "rosterBonus": 2438209,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 3488209,
+          "capCharge": 13016045,
+          "cash": 3488209
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 9527836,
+          "rosterBonus": 4926418,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 6091418,
+          "capCharge": 15619254,
+          "cash": 6091418
+        },
+        {
+          "season": 2029,
+          "baseSalary": 1280000,
+          "proratedSigningBonus": 9527836,
+          "rosterBonus": 7414627,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 8694627,
+          "capCharge": 18222463,
+          "cash": 8694627
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041582",
+      "displayName": "Kansei Matsuzawa",
+      "clubId": "LV",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 25000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 15000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 15000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
