@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "fortyniners_2026_evidence_clean_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/san-francisco-49ers-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "9891d0641b59ef0a5b7eb6e20198813c7298c907a6fc588c7155fbaa35ee6ed4"
+    },
+    {
+      "sourceName": "San Francisco 49ers",
+      "sourceLocator": "https://www.49ers.com/news/49ers-sign-six-draft-picks-seven-undrafted-rookie-free-agents",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "66d4ca4f4115a374eeb269f1bb3e8a381a7c697dafa835a9e8884c6e2ff5d3eb"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Bryson Eason and Jalen Stroman are in the 49ers official signed UDFA class and have exact agreeing original contract fingerprints in the contemporaneous 49ers guarantee table and frozen Spotrac aggregate. Wesley Grimes remains blocked because the official class confirms membership but the contemporaneous guarantee table does not publish his split, while Spotrac carries a nonzero aggregate guarantee."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041358",
+      "displayName": "Bryson Eason",
+      "clubId": "SF",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 272500,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041362",
+      "displayName": "Jalen Stroman",
+      "clubId": "SF",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 60000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 50000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 50000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
