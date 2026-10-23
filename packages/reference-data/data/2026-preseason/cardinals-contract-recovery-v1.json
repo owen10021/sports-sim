@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "cardinals_2026_evidence_clean_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/arizona-cardinals-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "f6405f574e1dfa463044c9d14bcc04e24498cea76f724c41dfb9e822a5863a23"
+    },
+    {
+      "sourceName": "Arizona Cardinals",
+      "sourceLocator": "https://www.azcardinals.com/news/cardinals-agree-to-terms-with-7-undrafted-rookie-free-agents",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "4b0cfb1fd7f23fc79c5d9df3b44530fbc58f52f290718fe794b8d56738bcaba7"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Elijah Culp, Cameron Robertson, and Damonic Williams are named in the Cardinals official UDFA class and have exact agreeing total value, signing bonus, and aggregate guarantee fingerprints in the contemporaneous Cardinals guarantee table and frozen Spotrac 2026 UDFA aggregate."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041364",
+      "displayName": "Elijah Culp",
+      "clubId": "ARI",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 272500,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041367",
+      "displayName": "Cameron Robertson",
+      "clubId": "ARI",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 265000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 245000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 245000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041369",
+      "displayName": "Damonic Williams",
+      "clubId": "ARI",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3140000,
+      "totalGuaranteed": 215000,
+      "signingBonus": 40000,
+      "guaranteedBaseSalary": 175000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 13333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 175000,
+          "capCharge": 898333,
+          "cash": 925000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 13333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1063333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 13334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1178334,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
