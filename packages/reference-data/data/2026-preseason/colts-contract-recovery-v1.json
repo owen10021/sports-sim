@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "colts_2026_evidence_clean_rookie_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/indianapolis-colts-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "68978f101467154e23e6ef21cb1e1a07393740276a16cc5e1330eef918f38ef9"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Seven Colts rows use the contemporaneous May 21 guarantee table for exact total/signing/base splits. Anderson Castle and Josh Kreutz are recovered only because the frozen Spotrac 2026 UDFA aggregate identifies both as three-year $3.1M Indianapolis UDFAs with zero signing bonus and zero practical guarantee. No drafted-rookie assumptions or later roster state are used."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040787",
+      "displayName": "Devin Veresuk",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 185000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 175000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 175000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040790",
+      "displayName": "Rob Carter",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041225",
+      "displayName": "Cameron Ball",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 272500,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041229",
+      "displayName": "E.J. Horton",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041230",
+      "displayName": "Mitchell Melton",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 130000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 110000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 110000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041232",
+      "displayName": "Nolan Rucci",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 210000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 190000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 190000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041233",
+      "displayName": "Raylen Sharpe",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 10000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041486",
+      "displayName": "Anderson Castle",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041513",
+      "displayName": "Josh Kreutz",
+      "clubId": "IND",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
