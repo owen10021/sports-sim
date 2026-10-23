@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "patriots_2026_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/new-england-patriots-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "b5cbfb34c7ebfea115f37e26793e6f3afdf9b89214dc3bb839a1d0a59b7bb9f3"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "All seven recovered Patriots rows are standard three-year 2026 UDFAs with agreeing contemporaneous guarantee-table and frozen Spotrac aggregate fingerprints. Jam Miller is explicitly excluded because he is a drafted seventh-round rookie and requires drafted-rookie economics rather than the UDFA reconstruction."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041317",
+      "displayName": "Nick DeGennaro",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 35000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 25000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 25000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041318",
+      "displayName": "Kyle Dixon",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3117500,
+      "totalGuaranteed": 252500,
+      "signingBonus": 17500,
+      "guaranteedBaseSalary": 235000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 5833,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 235000,
+          "capCharge": 890833,
+          "cash": 902500
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 5833,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1055833,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 5834,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1170834,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041319",
+      "displayName": "Cameron Dorner",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 40000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 30000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 30000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041322",
+      "displayName": "Jimmy Kibble",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041325",
+      "displayName": "Jacob Rizy",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 85000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 75000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 75000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041405",
+      "displayName": "Peter Manuma",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041412",
+      "displayName": "Xavier Holmes",
+      "clubId": "NE",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
