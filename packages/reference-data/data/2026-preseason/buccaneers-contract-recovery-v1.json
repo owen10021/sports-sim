@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "buccaneers_2026_evidence_clean_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/tampa-bay-buccaneers-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "0d818455e33155d637a6cc095ff8a798a7d5dc921ebbee9b27162af0adbb74bb"
+    },
+    {
+      "sourceName": "Tampa Bay Buccaneers",
+      "sourceLocator": "https://www.buccaneers.com/news/bucs-add-13-more-rookies-after-2026-draft",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "49134074ede72a2441fd45512ac1a72f9c0a02ed86e364d3283ce897c7e63747"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Only Eric Rivers is recovered. His contemporaneous team guarantee table and frozen Spotrac aggregate agree on total value, signing bonus, and aggregate guarantee. Six other remaining Tampa Bay rookie rows stay blocked because the frozen sources contradict each other; no convenient source is selected."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041257",
+      "displayName": "Eric Rivers",
+      "clubId": "TB",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 250000,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 225000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 225000,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
