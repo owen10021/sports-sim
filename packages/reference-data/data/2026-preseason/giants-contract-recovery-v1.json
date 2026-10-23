@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "giants_2026_evidence_clean_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/new-york-giants-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "8a15b67b267d3d036505c8e667563d5455e2573eaf6044bf54be2708ac0ca7bc"
+    },
+    {
+      "sourceName": "New York Giants",
+      "sourceLocator": "https://www.giants.com/news/giants-sign-six-undrafted-rookie-free-agents-2026-rookie-minicamp-thaddeus-dixon-ben-barten-dominic-zvada",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "fc6751614c0d34cc0025ff76ee855a28788105bcd6cd3caf74c4ca018d46d8a2"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Anquin Barnes and Ryan Schernecke are in the Giants signed UDFA class and have exact agreeing original contract fingerprints in the contemporaneous Giants guarantee table and frozen Spotrac aggregate. Jarrod Gray is not recovered by this receipt; his Giants international/exempt signing is documented after the Aug. 5 cutoff."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041140",
+      "displayName": "Anquin Barnes",
+      "clubId": "NYG",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3130000,
+      "totalGuaranteed": 130000,
+      "signingBonus": 30000,
+      "guaranteedBaseSalary": 100000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 10000,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 100000,
+          "capCharge": 895000,
+          "cash": 915000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 10000,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1060000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 10000,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1175000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041144",
+      "displayName": "Ryan Schernecke",
+      "clubId": "NYG",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3135000,
+      "totalGuaranteed": 282500,
+      "signingBonus": 35000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 11666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 896666,
+          "cash": 920000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 11666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1061666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 11668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1176668,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
