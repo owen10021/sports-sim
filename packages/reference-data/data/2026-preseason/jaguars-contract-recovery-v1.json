@@ -1,0 +1,492 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "jaguars_2026_udfa_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/jacksonville-jaguars-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "e0bf42244f3a0b4541c40c50f9c92502f0bfbbadbf878c5d691e1aa387b6ca8c"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "All nine remaining Jacksonville rookie rows are standard three-year 2026 UDFAs. The contemporaneous May 21 guarantee table supplies exact total/signing/base guarantee splits; the frozen Spotrac 2026 UDFA aggregate independently agrees on the immutable aggregate/signing fingerprints, including Trebor Pe?a under the accented source spelling. Later roster movement and current cap state are excluded."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041203",
+      "displayName": "Joey Aguilar",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 247500,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041204",
+      "displayName": "T.J. Bollers",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 257500,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 247500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 247500,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041205",
+      "displayName": "Brady Boyd",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 10000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041209",
+      "displayName": "Quindarius Dunnigan",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3100000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 0,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165000,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041210",
+      "displayName": "Preston Hodge",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 67500,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 57500,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 57500,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041212",
+      "displayName": "Devon Marshall",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 160000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 150000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 150000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041214",
+      "displayName": "Jimto Obidegwu",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 210000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 200000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 200000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041216",
+      "displayName": "Trebor Pena",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3120000,
+      "totalGuaranteed": 120000,
+      "signingBonus": 20000,
+      "guaranteedBaseSalary": 100000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 100000,
+          "capCharge": 891666,
+          "cash": 905000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 6666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1056666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 6668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1171668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041220",
+      "displayName": "Michael Wortham",
+      "clubId": "JAX",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 120000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 110000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 110000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    }
+  ]
+}
