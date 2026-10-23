@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "dolphins_2026_mixed_rookie_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NFLTradeRumors",
+      "sourceLocator": "https://nfltraderumors.co/miami-dolphins-2026-undrafted-free-agent-guarantees/",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "8e00277976711add54b9eac29393c33da8db76b3c22813c5b659b819f78572f2"
+    },
+    {
+      "sourceName": "Miami Dolphins",
+      "sourceLocator": "https://www.miamidolphins.com/news/dolphins-sign-10-draft-picks",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "a1dbfb13dbce33370583efed3f42920a90b17a98006ed581760c4e1c377da922"
+    },
+    {
+      "sourceName": "Over The Cap",
+      "sourceLocator": "https://overthecap.com/player/max-llewellyn/13382",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "aeb667044ff1f64219b8333b22c0aabb8cb1a68c20325351b2be8873c927f932"
+    },
+    {
+      "sourceName": "Spotrac",
+      "sourceLocator": "https://www.spotrac.com/nfl/undrafted/_/year/2026",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "47679275621fa71b1478dcc4055896ef6fac4ef788c14ebedc118b7d2ae59b2e"
+    }
+  ],
+  "notes": [
+    "Six Dolphins rows are standard three-year 2026 UDFAs and use the contemporaneous May 19 guarantee table plus frozen Spotrac aggregate. Max Llewellyn is structurally separate: Miami officially identifies him as its seventh-round pick, and frozen Over The Cap contract history pins the original four-year $4,513,556 drafted deal with $133,556 guarantees. The four rookie-minimum base salaries plus the $133,556 signing amount exactly equal the total contract value, so no extra cash component is inferred. Post-cutoff practice-squad/current-state data is ignored."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041137",
+      "displayName": "Kevin Cline",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3102000,
+      "totalGuaranteed": 2000,
+      "signingBonus": 2000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 885666,
+          "cash": 887000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1050666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1165668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041155",
+      "displayName": "Jim Bonifas",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 35000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 25000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 25000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041158",
+      "displayName": "Donaven McCulley",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 60000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 50000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 50000,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041159",
+      "displayName": "Rodney McGraw",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3110000,
+      "totalGuaranteed": 10000,
+      "signingBonus": 10000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 888333,
+          "cash": 895000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 3333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1053333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 3334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1168334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041160",
+      "displayName": "Louis Moore",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3105000,
+      "totalGuaranteed": 5000,
+      "signingBonus": 5000,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 1666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 886666,
+          "cash": 890000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 1666,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1051666,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 1668,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1166668,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041162",
+      "displayName": "Mason Reiger",
+      "clubId": "MIA",
+      "contractKind": "undrafted_free_agent",
+      "contractYears": 3,
+      "totalValue": 3125000,
+      "totalGuaranteed": 175000,
+      "signingBonus": 25000,
+      "guaranteedBaseSalary": 150000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 150000,
+          "capCharge": 893333,
+          "cash": 910000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 8333,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1058333,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 8334,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1173334,
+          "cash": 1165000
+        }
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041531",
+      "displayName": "Max Llewellyn",
+      "clubId": "MIA",
+      "contractKind": "drafted_rookie",
+      "contractYears": 4,
+      "totalValue": 4513556,
+      "totalGuaranteed": 133556,
+      "signingBonus": 133556,
+      "guaranteedBaseSalary": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 33389,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 918389,
+          "cash": 1018556
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 33389,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1083389,
+          "cash": 1050000
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 33389,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1198389,
+          "cash": 1165000
+        },
+        {
+          "season": 2029,
+          "baseSalary": 1280000,
+          "proratedSigningBonus": 33389,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 0,
+          "capCharge": 1313389,
+          "cash": 1280000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2064 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "input": {
+    "audit": "contract-acquisition-audit-v28.json",
+    "auditSha256": "da1281e36d5ab58590cd5c02243ed8fd74975a76b7d8ed0a68393c19bc8e746b"
+  },
+  "summary": {
+    "sourceBlocked": 381,
+    "partitioned": 381,
+    "pureCurrentSeasonEconomicsMissing": 117,
+    "purePostCutoffRewind": 36,
+    "historicalSourceMissing": 69,
+    "guaranteeEvidenceConflict": 5
+  },
+  "reasonSetCounts": [
+    {
+      "reasonSet": "active_contract_club_mismatch+current_season_economics_missing",
+      "count": 93
+    },
+    {
+      "reasonSet": "active_contract_club_mismatch+current_season_economics_missing+post_cutoff_contract_state_requires_rewind",
+      "count": 26
+    },
+    {
+      "reasonSet": "active_contract_club_mismatch+post_cutoff_contract_state_requires_rewind",
+      "count": 23
+    },
+    {
+      "reasonSet": "current_season_economics_missing",
+      "count": 117
+    },
+    {
+      "reasonSet": "current_season_economics_missing+post_cutoff_contract_state_requires_rewind",
+      "count": 12
+    },
+    {
+      "reasonSet": "guarantee_allocation_unresolved",
+      "count": 5
+    },
+    {
+      "reasonSet": "historical_contract_source_missing",
+      "count": 69
+    },
+    {
+      "reasonSet": "post_cutoff_contract_state_requires_rewind",
+      "count": 36
+    }
+  ],
+  "players": [
+    {
+      "referencePlayerId": "espn:4430632",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "espn:4431158",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "espn:4431461",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "espn:4594337",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "espn:4683119",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "espn:4683174",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0028292",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0030035",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0031237",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0031921",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0032918",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0033455",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0033783",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0033862",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0034968",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035020",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035235",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035248",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035251",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035317",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035542",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035633",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035639",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035646",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0035992",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036032",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036166",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036221",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036232",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036289",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036334",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036510",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036561",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036567",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036619",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036664",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036711",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036856",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036881",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036948",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036967",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036977",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0036983",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037051",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037141",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037203",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037260",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037272",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037298",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037300",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037303",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037317",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037327",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037381",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037387",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037395",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037412",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037516",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037618",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037810",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0037831",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038105",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038152",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038382",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038397",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038401",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038403",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038413",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038513",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038581",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038612",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038632",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038636",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038678",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038696",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038748",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038795",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038958",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038980",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038981",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0038995",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039042",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039076",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039177",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039291",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039332",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039379",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039394",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039397",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039415",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039475",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039517",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039566",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039567",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039655",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039696",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039747",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039757",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039800",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039863",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0039903",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040027",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040033",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040036",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040038",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040053",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040055",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040086",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040088",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040099",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040106",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040110",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040138",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040224",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040247",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040250",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040258",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040271",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040292",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040293",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040298",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040319",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040320",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040341",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040349",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040370",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040388",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040395",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040406",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040408",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040432",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040454",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040475",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040517",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040528",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040533",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040554",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040571",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040601",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040603",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040634",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040649",
+      "reasonCodes": ["post_cutoff_contract_state_requires_rewind"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040659",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040684",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040697",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040762",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040770",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040788",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040789",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040859",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040871",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040878",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040886",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040911",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040916",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040924",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040927",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040935",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040937",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040939",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040942",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040960",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040962",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040965",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040968",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040970",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040972",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040973",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040974",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040975",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040979",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040982",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040983",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040985",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040986",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040987",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040991",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040992",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040993",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0040995",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041003",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041007",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041008",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041009",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041011",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041022",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041040",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041047",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041063",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041075",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041077",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041089",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041090",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041096",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041098",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041112",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041115",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041120",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041124",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041129",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041130",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041134",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041135",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041138",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041140",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041141",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041144",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041147",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041150",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041151",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041153",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041154",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041156",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041157",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041161",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041165",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041167",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041168",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041169",
+      "reasonCodes": ["guarantee_allocation_unresolved"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041172",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041173",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041174",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041175",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041176",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041177",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041178",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041179",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041180",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041181",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041184",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041185",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041188",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041189",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041193",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041195",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041198",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041201",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041202",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041206",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041208",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041213",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041215",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041218",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041219",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041221",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041222",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041223",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041226",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041231",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041240",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041244",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041245",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041247",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041248",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041252",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041254",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041255",
+      "reasonCodes": ["guarantee_allocation_unresolved"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041257",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041259",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041260",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041261",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041263",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041265",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041266",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041268",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041271",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041273",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041275",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041278",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041279",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041282",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041284",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041285",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041286",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041287",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041288",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041296",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041302",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041306",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041307",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041308",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041309",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041310",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041312",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041313",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041315",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041323",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041324",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041328",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041331",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041333",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041334",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041337",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041338",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041339",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041340",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041341",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041344",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041345",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041347",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041350",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041352",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041356",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041357",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041358",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041359",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041362",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041363",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041364",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041365",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041367",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041368",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041369",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041370",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041376",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041389",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041400",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041403",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041406",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041407",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041408",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041409",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041411",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041413",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041415",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041416",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041419",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041420",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041421",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041424",
+      "reasonCodes": ["guarantee_allocation_unresolved"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041428",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041429",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041430",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041433",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041434",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041435",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041437",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041440",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041445",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041448",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041449",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041450",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041453",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041454",
+      "reasonCodes": ["guarantee_allocation_unresolved"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041455",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041456",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041457",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041458",
+      "reasonCodes": ["guarantee_allocation_unresolved"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041460",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041461",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041467",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041473",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041474",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041476",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041479",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041485",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041487",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041488",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041491",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041492",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041493",
+      "reasonCodes": [
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041500",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041514",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041516",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041519",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041529",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041530",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041532",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041533",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041534",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041535",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041537",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041538",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041540",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041542",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041547",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041548",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041549",
+      "reasonCodes": ["historical_contract_source_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041560",
+      "reasonCodes": [
+        "active_contract_club_mismatch",
+        "current_season_economics_missing",
+        "post_cutoff_contract_state_requires_rewind"
+      ]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041578",
+      "reasonCodes": ["current_season_economics_missing"]
+    },
+    {
+      "referencePlayerId": "gsis:00-0041580",
+      "reasonCodes": ["current_season_economics_missing"]
+    }
+  ]
+}
