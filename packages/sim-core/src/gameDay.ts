@@ -9,7 +9,11 @@ import {
 import type { FootballFixture } from './football';
 import { isValidId } from './ids';
 import { medicalWorkloadCap } from './medical';
-import { activeRightsFor, currentRosterMembership } from './roster';
+import {
+  activeRightsFor,
+  currentRosterMembership,
+  isFootballEligibleRosterMembership,
+} from './roster';
 import type { FootballWorld } from './world';
 
 /** Terms type of a `game_day_activation` proposal and of its domain commit. */
@@ -177,6 +181,10 @@ export const gameDayProblems = (
       if (membership.status !== 'active')
         problems.push(
           `${who} is ${membership.status}, not on the active roster`,
+        );
+      else if (!isFootballEligibleRosterMembership(membership))
+        problems.push(
+          `${who} is on ${membership.designation!.toUpperCase()} and cannot be game-day active`,
         );
       if (inactivePlayers.has(who))
         problems.push(`${who} is already designated inactive for this game`);

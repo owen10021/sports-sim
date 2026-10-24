@@ -133,6 +133,37 @@ describe('game-day activation: eligibility fails before any change', () => {
     expect(snapshotOf(runner.kernel)).toEqual(before);
   };
 
+  it('rejects PUP and NFI players from game-day active status but keeps international-exempt players eligible', () => {
+    const designated = (designation: 'pup' | 'nfi' | 'international_exempt') =>
+      mutated((world) => ({
+        ...world,
+        roster: {
+          ...world.roster,
+          memberships: world.roster.memberships.map((membership) =>
+            membership.playerId === nf(1) && membership.effectiveUntil === null
+              ? { ...membership, designation }
+              : membership,
+          ),
+        },
+      }));
+
+    rejected(
+      [active(nf(1), 'offense', 'quarterback')],
+      'PUP',
+      designated('pup'),
+    );
+    rejected(
+      [active(nf(1), 'offense', 'quarterback')],
+      'NFI',
+      designated('nfi'),
+    );
+    okResult(
+      commit(designated('international_exempt'), [
+        active(nf(1), 'offense', 'quarterback'),
+      ]).res,
+    );
+  });
+
   it('rejects a player from the wrong organization', () => {
     rejected([active(sp(1), 'offense', 'quarterback')], 'not rostered');
   });

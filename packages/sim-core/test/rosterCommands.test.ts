@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   SYNTHETIC_PACKAGE_C_RULESET,
+  WorldKernel,
   requireTransactionRules,
   rosterInvariantFindings,
   type ExecuteResult,
@@ -118,6 +119,33 @@ describe('CommitRosterStatusProposal', () => {
       move(r, 'player-sp-05', 'practice_squad_to_reserve', SP.org, SP.gm),
     );
     expect(statusOf(r, 'player-sp-05')).toBe('reserve');
+  });
+
+  it('refuses generic roster-status moves for a list-designated membership without mutation', () => {
+    const base = newPackageCKernel().world;
+    const world = {
+      ...base,
+      roster: {
+        ...base.roster,
+        memberships: base.roster.memberships.map((membership) =>
+          membership.playerId === 'player-nf-01' &&
+          membership.effectiveUntil === null
+            ? { ...membership, designation: 'pup' as const }
+            : membership,
+        ),
+      },
+    };
+    const r = runnerFor(
+      WorldKernel.fromGenesis(world, SYNTHETIC_PACKAGE_C_RULESET),
+    );
+    submitStatus(r, NF.org, NF.gm, 'player-nf-01', 'active_to_reserve');
+    const before = snapshotOf(r.kernel);
+    const res = commit(r, NF.gm);
+
+    expect(codeOf(res)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(res)).toContain('PUP');
+    expect(messageOf(res)).toContain('list transition');
+    expect(snapshotOf(r.kernel)).toEqual(before);
   });
 
   it('never demotes an active or reserve player straight to the practice squad', () => {

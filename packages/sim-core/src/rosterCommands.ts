@@ -121,6 +121,10 @@ const routeCommitStatus = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     return bad(
       `${terms.playerId} has status ${membership.status}, not ${from}`,
     );
+  if (membership.designation !== undefined)
+    return bad(
+      `${terms.playerId} has ${membership.designation.toUpperCase()} designation; generic roster status changes require a list transition`,
+    );
   if (membership.effectiveFrom >= today)
     return bad(
       `${terms.playerId} membership began today; its status can change from tomorrow`,

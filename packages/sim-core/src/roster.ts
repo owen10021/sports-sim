@@ -280,6 +280,14 @@ export const currentRosterMembership = (
 ): RosterMembership | undefined =>
   activeMembershipsFor(roster, playerId, date)[0];
 
+/** PUP/NFI are active-list designations but do not permit football participation. */
+export const isFootballEligibleRosterMembership = (
+  membership: Pick<RosterMembership, 'status' | 'designation'>,
+): boolean =>
+  membership.status === 'active' &&
+  membership.designation !== 'pup' &&
+  membership.designation !== 'nfi';
+
 export type GroupedRoster = {
   readonly [S in RosterStatus]: readonly RosterMembership[];
 };
