@@ -16,6 +16,14 @@ describe('R2A identity surfaces', () => {
       expect(source).not.toMatch(/Ã‚|Ãƒ|Ã¢â‚¬â„¢|Ã¢â‚¬â€œ|Ã¯Â¿Â½/);
     }
   });
+  it('carries the selected club identity into the Today masthead', () => {
+    const today = read('src/screens/TodayScreen.tsx');
+    const hero = read('src/design/components/FranchiseHero.tsx');
+    expect(today).toContain('clubIdentityForOrganization');
+    expect(today).toContain('identity={clubIdentity ?? undefined}');
+    expect(hero).toContain('ProductionClubMark');
+    expect(hero).toContain('identity?: ProductionClubIdentityV1');
+  });
   it('uses the shared portrait on roster rows and player profiles', () => {
     const roster = read('src/team/RosterRow.tsx');
     const profile = read('src/team/PlayerIdentityPanel.tsx');

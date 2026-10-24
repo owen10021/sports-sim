@@ -1,5 +1,7 @@
+import type { ProductionClubIdentityV1 } from '@sport-sim/league-content';
 import { View } from 'react-native';
 import { tokens } from '../tokens';
+import { ProductionClubMark } from '../../identity/ProductionClubMark';
 import { Txt } from './Txt';
 
 export interface FranchiseHeroFact {
@@ -12,6 +14,7 @@ export interface FranchiseHeroProps {
   readonly detail?: string;
   readonly facts?: readonly FranchiseHeroFact[];
   readonly compact?: boolean;
+  readonly identity?: ProductionClubIdentityV1;
 }
 
 /** Broadcast front-office masthead: identity and club facts, not a dashboard card. */
@@ -20,6 +23,7 @@ export function FranchiseHero({
   detail,
   facts = [],
   compact = false,
+  identity,
 }: FranchiseHeroProps) {
   const separator = ' | ';
   const factLine = facts
@@ -41,12 +45,27 @@ export function FranchiseHero({
           {detail.toUpperCase()}
         </Txt>
       )}
-      <Txt
-        variant="headline"
-        style={{ fontSize: compact ? 28 : 30, lineHeight: compact ? 32 : 34 }}
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: tokens.space.sm,
+        }}
       >
-        {clubName.toUpperCase()}
-      </Txt>
+        {identity !== undefined && (
+          <ProductionClubMark identity={identity} size={compact ? 42 : 48} />
+        )}
+        <Txt
+          variant="headline"
+          style={{
+            fontSize: compact ? 28 : 30,
+            lineHeight: compact ? 32 : 34,
+            flex: 1,
+          }}
+        >
+          {clubName.toUpperCase()}
+        </Txt>
+      </View>
       {factLine.length > 0 && (
         <Txt variant="bodyStrong" tone="accent">
           {factLine}

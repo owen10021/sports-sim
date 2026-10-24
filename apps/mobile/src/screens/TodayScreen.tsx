@@ -7,6 +7,7 @@ import { Screen } from '../design/components/Screen';
 import { StickyActionBar } from '../design/components/StickyActionBar';
 import { Txt } from '../design/components/Txt';
 import { tokens } from '../design/tokens';
+import { clubIdentityForOrganization } from '../identity/clubIdentity';
 import { describeContinue } from '../navigation/continueAction';
 import { describeRecovery } from '../product/recoveryNotice';
 import { useProduct } from '../product/ProductProvider';
@@ -130,6 +131,7 @@ export function TodayScreen() {
           season,
         );
 
+  const clubIdentity = clubIdentityForOrganization(preferences.organizationId);
   const action = describeContinue(boundary);
   const recovery = recoveryDismissed ? null : describeRecovery(view.recovery);
   const openPrimary =
@@ -151,6 +153,7 @@ export function TodayScreen() {
     >
       <FranchiseHero
         clubName={model.masthead.clubName}
+        identity={clubIdentity ?? undefined}
         detail={model.masthead.date}
         compact
         facts={[
