@@ -75,6 +75,21 @@ test('first-hour shell renders deterministically from onboarding through primary
   await openTab(page, 'League', '/league');
   await stableShot(page, '06-league.png');
 
+  // R2A identity review must exercise the real club and persistent-person surfaces,
+  // not only the League overview shell.
+  await page.getByRole('tab', { name: 'Teams' }).click();
+  await expect(page).toHaveURL(/\/league\/teams(?:$|\?)/);
+  await stableShot(page, '06b-league-teams.png');
+
+  await page.getByRole('button', { name: 'More League sections' }).click();
+  await page.getByRole('tab', { name: 'People' }).click();
+  await expect(page).toHaveURL(/\/league\/people(?:$|\?)/);
+  await stableShot(page, '06c-league-people.png');
+
+  await page.getByRole('tab', { name: 'Transactions' }).click();
+  await expect(page).toHaveURL(/\/league\/transactions(?:$|\?)/);
+  await stableShot(page, '06d-league-transactions.png');
+
   await openTab(page, 'Career', '/career');
   await stableShot(page, '07-career.png');
   expect(
