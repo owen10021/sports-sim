@@ -12,6 +12,7 @@ describe('R2A visual journey contract', () => {
     expect(source).toContain("'06b-league-teams.png'");
     expect(source).toContain("'06c-league-people.png'");
     expect(source).toContain("'06d-league-transactions.png'");
+    expect(source).toContain("'06e-league-team-detail.png'");
     expect(source).toContain("getByRole('tab', { name: 'Teams' })");
     expect(source).toContain("getByRole('tab', { name: 'People' })");
     expect(source).toContain("getByRole('tab', { name: 'Transactions' })");

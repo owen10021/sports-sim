@@ -81,6 +81,13 @@ test('first-hour shell renders deterministically from onboarding through primary
   await expect(page).toHaveURL(/\/league\/teams(?:$|\?)/);
   await stableShot(page, '06b-league-teams.png');
 
+  // Open a real club detail so human review covers mark + club presentation together.
+  await page.getByRole('button').filter({ hasText: /.+/ }).first().click();
+  await expect(page).toHaveURL(/\/league\/team\//);
+  await stableShot(page, '06e-league-team-detail.png');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/league\/teams(?:$|\?)/);
+
   await page.getByRole('button', { name: 'More League sections' }).click();
   await page.getByRole('tab', { name: 'People' }).click();
   await expect(page).toHaveURL(/\/league\/people(?:$|\?)/);
