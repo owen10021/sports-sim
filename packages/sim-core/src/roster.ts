@@ -73,11 +73,19 @@ export type PlayerRightsRecord = {
 export const ROSTER_STATUSES = ['active', 'reserve', 'practice_squad'] as const;
 export type RosterStatus = (typeof ROSTER_STATUSES)[number];
 
+export const ROSTER_DESIGNATIONS = [
+  'pup',
+  'nfi',
+  'international_exempt',
+] as const;
+export type RosterDesignation = (typeof ROSTER_DESIGNATIONS)[number];
+
 export type RosterMembership = {
   readonly id: RecordId;
   readonly playerId: EntityId;
   readonly organizationId: EntityId;
   readonly status: RosterStatus;
+  readonly designation?: RosterDesignation;
   readonly effectiveFrom: string;
   readonly effectiveUntil: string | null;
   readonly sourceRecordId: RecordId;
@@ -186,6 +194,7 @@ export const seededRosterState = (
         playerId: entityId(m.playerId),
         organizationId: entityId(m.organizationId),
         status: m.status,
+        ...(m.designation === undefined ? {} : { designation: m.designation }),
         effectiveFrom: m.effectiveFrom,
         effectiveUntil: m.effectiveUntil,
         sourceRecordId: recordId(m.sourceRecordId),
@@ -301,12 +310,28 @@ export type StatusCapacity = {
 };
 export type RosterCapacity = { readonly [S in RosterStatus]: StatusCapacity };
 
-const limitFor = (limits: RosterLimits, status: RosterStatus): number =>
+type EffectiveRosterLimits = RosterLimits & {
+  readonly internationalExemptCountsAgainstActive?: boolean;
+};
+
+const limitFor = (
+  limits: EffectiveRosterLimits,
+  status: RosterStatus,
+): number =>
   status === 'active'
     ? limits.activeRosterLimit
     : status === 'reserve'
       ? limits.reserveRosterLimit
       : limits.practiceSquadLimit;
+
+/** Whether one membership consumes a slot in its roster-status bucket. */
+export const countsAgainstRosterLimit = (
+  membership: Pick<RosterMembership, 'status' | 'designation'>,
+  limits: EffectiveRosterLimits,
+): boolean =>
+  membership.status !== 'active' ||
+  membership.designation !== 'international_exempt' ||
+  limits.internationalExemptCountsAgainstActive !== false;
 
 /** Roster counts against the ruleset limits effective on `date`. Throws on an uncovered season. */
 export const rosterCapacity = (
@@ -318,7 +343,9 @@ export const rosterCapacity = (
   const limits = rosterLimitsForDate(tx, date);
   const grouped = organizationRoster(roster, organizationId, date);
   const one = (status: RosterStatus): StatusCapacity => {
-    const count = grouped[status].length;
+    const count = grouped[status].filter((membership) =>
+      countsAgainstRosterLimit(membership, limits),
+    ).length;
     const limit = limitFor(limits, status);
     return { count, limit, room: Math.max(0, limit - count) };
   };

@@ -60,6 +60,8 @@ export type RosterLimitWindow = RosterLimits & {
   /** Inclusive timezone-free logical dates `YYYY-MM-DD`. */
   readonly startDate: string;
   readonly endDate: string;
+  /** Whether an offseason international roster exemption consumes an active slot in this window. */
+  readonly internationalExemptCountsAgainstActive?: boolean;
 };
 
 export type TransactionSeasonRules = RosterLimits & {
@@ -236,7 +238,7 @@ const parseRosterLimitWindow = (
       'reserveRosterLimit',
       'practiceSquadLimit',
     ],
-    [],
+    ['internationalExemptCountsAgainstActive'],
     path,
   );
   const startDate = asDate(row.startDate, `${path}.startDate`);
@@ -271,6 +273,14 @@ const parseRosterLimitWindow = (
       0,
       1000,
     ),
+    ...(row.internationalExemptCountsAgainstActive === undefined
+      ? {}
+      : {
+          internationalExemptCountsAgainstActive: asBool(
+            row.internationalExemptCountsAgainstActive,
+            `${path}.internationalExemptCountsAgainstActive`,
+          ),
+        }),
   };
 };
 
@@ -859,7 +869,9 @@ export const transactionSeasonRules = (
 export const rosterLimitsForDate = (
   tx: TransactionRulesV1,
   date: string,
-): RosterLimits => {
+): RosterLimits & {
+  readonly internationalExemptCountsAgainstActive?: boolean;
+} => {
   const parsed = SimDate.parse(date);
   const season = transactionSeasonRules(tx, parsed.year);
   const window = season.rosterLimitWindows?.find(
@@ -875,6 +887,12 @@ export const rosterLimitsForDate = (
         activeRosterLimit: window.activeRosterLimit,
         reserveRosterLimit: window.reserveRosterLimit,
         practiceSquadLimit: window.practiceSquadLimit,
+        ...(window.internationalExemptCountsAgainstActive === undefined
+          ? {}
+          : {
+              internationalExemptCountsAgainstActive:
+                window.internationalExemptCountsAgainstActive,
+            }),
       };
 };
 

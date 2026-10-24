@@ -13,8 +13,10 @@ import { moneyAmount } from './economy';
 import { DRAFT_PICK_STATUSES, type DraftPickStatus } from './draft';
 import {
   RIGHTS_KINDS,
+  ROSTER_DESIGNATIONS,
   ROSTER_STATUSES,
   type RightsKind,
+  type RosterDesignation,
   type RosterStatus,
 } from './roster';
 import { parseSeedDate, parseSeedId, parseSeedInterval } from './seedParsing';
@@ -73,6 +75,7 @@ export type SeedMembership = {
   readonly playerId: string;
   readonly organizationId: string;
   readonly status: RosterStatus;
+  readonly designation?: RosterDesignation;
   readonly effectiveFrom: string;
   readonly effectiveUntil: string | null;
   readonly sourceRecordId: string;
@@ -362,17 +365,25 @@ const parseMembership = (raw: unknown, what: string): SeedMembership => {
       'effectiveUntil',
       'sourceRecordId',
     ],
-    [],
+    ['designation'],
     what,
   );
   if (!(ROSTER_STATUSES as readonly unknown[]).includes(rec.status))
     throw new ManifestFormatError(`${what}.status is not recognized`);
+  if (
+    rec.designation !== undefined &&
+    !(ROSTER_DESIGNATIONS as readonly unknown[]).includes(rec.designation)
+  )
+    throw new ManifestFormatError(`${what}.designation is not recognized`);
   const span = parseSeedInterval(rec.effectiveFrom, rec.effectiveUntil, what);
   return {
     id: parseSeedId(rec.id, `${what}.id`),
     playerId: parseSeedId(rec.playerId, `${what}.playerId`),
     organizationId: parseSeedId(rec.organizationId, `${what}.organizationId`),
     status: rec.status as RosterStatus,
+    ...(rec.designation === undefined
+      ? {}
+      : { designation: rec.designation as RosterDesignation }),
     effectiveFrom: span.from,
     effectiveUntil: span.until,
     sourceRecordId: parseSeedId(rec.sourceRecordId, `${what}.sourceRecordId`),
