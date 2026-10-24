@@ -426,3 +426,58 @@ describe('2026 offseason Top-51 cap accounting', () => {
     ).toThrow(MoneyError);
   });
 });
+
+describe('post-June-1 designation cap timing', () => {
+  it('keeps ordinary accelerated dead cap through June 1 and applies designated relief on June 2', () => {
+    const base = world([], []);
+    const endedAgreement: ContractAgreement = {
+      ...agreement({ id: 'designated', base: 1_000_000 }),
+      status: 'terminated',
+      terms: {
+        startSeason: 2026,
+        signingBonus: moneyAmount(300_000),
+        years: [2026, 2027, 2028].map((season) => ({
+          season,
+          baseSalary: moneyAmount(1_000_000),
+          rosterBonus: moneyAmount(0),
+          guaranteedBase: moneyAmount(0),
+        })),
+      },
+    };
+    const termination: ContractTermination = {
+      id: recordId('termination-designated'),
+      agreementId: endedAgreement.id,
+      organizationId: ORG,
+      playerId: endedAgreement.playerId,
+      terminatedAt: '2026-05-31',
+      reason: 'release',
+      capTreatment: 'post_june_1_designated',
+      deadCapBySeason: [
+        { season: 2026, amount: moneyAmount(100_000) },
+        { season: 2027, amount: moneyAmount(200_000) },
+      ],
+      guaranteedCashDue: moneyAmount(0),
+    };
+    const designatedWorld: FootballWorld = {
+      ...base,
+      contracts: {
+        ...base.contracts,
+        agreements: [endedAgreement],
+        terminations: [termination],
+      },
+      roster: {
+        ...base.roster,
+        players: [player({ id: 'designated', base: 1_000_000 })],
+      },
+    };
+
+    expect(
+      capCommitmentBreakdownAt(designatedWorld, TX, ORG, '2026-06-01')
+        .deadCapCommitted,
+    ).toBe(300_000);
+    expect(
+      capCommitmentBreakdownAt(designatedWorld, TX, ORG, '2026-06-02')
+        .deadCapCommitted,
+    ).toBe(100_000);
+  });
+});

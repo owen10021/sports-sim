@@ -53,22 +53,44 @@ export interface ReleaseTarget {
   readonly membership: RosterMembership;
   readonly agreement: ContractAgreement;
   readonly right: PlayerRightsRecord;
+  readonly postJune1Designation: boolean;
 }
 
 const parsePlayerTerms = (
   ctx: RouteContext,
   terms: CanonicalValue,
   termsType: string,
-): EntityId | Failure => {
+):
+  | { readonly playerId: EntityId; readonly postJune1Designation: boolean }
+  | Failure => {
   if (!isPlainObject(terms)) return bad('terms must be an object');
-  if (Object.keys(terms).join(',') !== 'playerId')
-    return bad(`${termsType} terms must be exactly { playerId }`);
+  const keys = Object.keys(terms).sort().join(',');
+  if (keys !== 'playerId' && keys !== 'playerId,postJune1Designation')
+    return bad(
+      termsType +
+        ' terms must be { playerId } or { playerId, postJune1Designation }',
+    );
+  if (
+    keys === 'playerId,postJune1Designation' &&
+    termsType !== 'release_player_v1'
+  )
+    return bad(
+      'postJune1Designation is only valid for release_player_v1 terms',
+    );
+  if (
+    terms.postJune1Designation !== undefined &&
+    typeof terms.postJune1Designation !== 'boolean'
+  )
+    return bad('postJune1Designation must be boolean when provided');
   if (
     !isValidId(terms.playerId) ||
     !ctx.world.roster.players.some((p) => p.personId === terms.playerId)
   )
     return bad('playerId must name a player');
-  return entityId(terms.playerId);
+  return {
+    playerId: entityId(terms.playerId),
+    postJune1Designation: terms.postJune1Designation === true,
+  };
 };
 
 /**
@@ -105,8 +127,9 @@ export const parseReleaseCommand = (
     return bad(
       `proposal is ${proposal.state}; only an authorized proposal commits`,
     );
-  const playerId = parsePlayerTerms(ctx, proposal.terms, termsType);
-  if (isFailure(playerId)) return playerId;
+  const parsedTerms = parsePlayerTerms(ctx, proposal.terms, termsType);
+  if (isFailure(parsedTerms)) return parsedTerms;
+  const { playerId, postJune1Designation } = parsedTerms;
 
   const organizationId = proposal.organizationId;
   const today = world.simDate;
@@ -149,6 +172,7 @@ export const parseReleaseCommand = (
     membership,
     agreement,
     right,
+    postJune1Designation,
   };
 };
 
@@ -161,6 +185,7 @@ export interface TerminationInput {
   /** The membership to end now; `null` when it already ended (a waived player). */
   readonly endMembershipId: RecordId | null;
   readonly terminationId: RecordId;
+  readonly postJune1Designation?: boolean;
 }
 
 export interface TerminationResult {
@@ -185,6 +210,9 @@ export const terminateAgreement = (
   const impact = releaseImpactAt(input.tx.contracts, agreement.terms, {
     logicalDate: date,
     leagueSeason: seasonOfDate(date),
+    ...(input.postJune1Designation === true
+      ? { postJune1Designation: true }
+      : {}),
   });
   const right = activeRightsFor(world.roster, agreement.playerId, date).find(
     (r) =>
@@ -201,11 +229,21 @@ export const terminateAgreement = (
     playerId: agreement.playerId,
     terminatedAt: date,
     reason: input.reason,
+    ...(input.tx.contracts.capAccounting?.version ===
+    'nfl_2026_signing_bonus_v1'
+      ? {
+          capTreatment:
+            input.postJune1Designation === true
+              ? ('post_june_1_designated' as const)
+              : ('ordinary' as const),
+        }
+      : {}),
     deadCapBySeason: impact.deadCapBySeason,
     guaranteedCashDue: impact.guaranteedCashDue,
   };
   return {
     contracts: {
+      ...world.contracts,
       agreements: world.contracts.agreements.map((a) =>
         a.id === agreement.id ? { ...a, status: 'terminated' as const } : a,
       ),

@@ -22,6 +22,29 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   if (isFailure(target)) return target;
   const { world } = ctx;
   const { proposal, by, tx, membership, agreement, today } = target;
+  const capPolicy = tx.contracts.capAccounting;
+  if (
+    target.postJune1Designation &&
+    capPolicy?.version !== 'nfl_2026_signing_bonus_v1'
+  )
+    return bad('post-June-1 designation requires nfl_2026_signing_bonus_v1');
+  const leagueSeason = Number(today.slice(0, 4));
+  const usesDesignation =
+    target.postJune1Designation &&
+    capPolicy?.version === 'nfl_2026_signing_bonus_v1' &&
+    today <= `${leagueSeason}-06-01`;
+  if (usesDesignation) {
+    const used = world.contracts.terminations.filter(
+      (termination) =>
+        termination.organizationId === target.organizationId &&
+        termination.capTreatment === 'post_june_1_designated' &&
+        termination.terminatedAt.startsWith(`${leagueSeason}-`),
+    ).length;
+    if (used >= capPolicy.postJune1DesignationLimit)
+      return bad(
+        'club has already used its two post-June-1 designations this league year',
+      );
+  }
 
   let needsWaivers: boolean;
   try {
@@ -36,7 +59,11 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     if (error instanceof MoneyError) return bad(error.message);
     throw error;
   }
-  if (needsWaivers) return openWaiver(ctx, target, RELEASE_TERMS_TYPE);
+  if (needsWaivers) {
+    if (usesDesignation)
+      return bad('post-June-1 designation applies only to a direct release');
+    return openWaiver(ctx, target, RELEASE_TERMS_TYPE);
+  }
 
   const minted = mintRecordId(world);
   let result;
@@ -49,6 +76,7 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
       tx,
       endMembershipId: membership.id,
       terminationId: minted.id,
+      ...(usesDesignation ? { postJune1Designation: true } : {}),
     });
   } catch (error) {
     if (error instanceof MoneyError) return bad(error.message);
@@ -93,7 +121,12 @@ const routeRelease = (ctx: RouteContext, c: Cmd): RouteOutcome => {
         expectedCategory: 'roster',
         executedTerms: {
           termsType: RELEASE_TERMS_TYPE,
-          terms: { playerId: target.playerId },
+          terms: {
+            playerId: target.playerId,
+            ...(target.postJune1Designation
+              ? { postJune1Designation: true }
+              : {}),
+          },
         },
         beliefIds: c.beliefIds as string[],
         evidenceClaimIds: c.evidenceClaimIds as string[],

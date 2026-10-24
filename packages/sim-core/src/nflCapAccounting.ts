@@ -3,6 +3,7 @@ import {
   bonusProration,
   capPosition,
   organizationCommitments,
+  releaseImpactAt,
   type CapPosition,
 } from './contractMath';
 import {
@@ -252,11 +253,32 @@ export const capCommitmentBreakdownAt = (
   const deadCapCommitted = sumMoney(
     world.contracts.terminations
       .filter((termination) => termination.organizationId === organizationId)
-      .map(
-        (termination) =>
+      .map((termination) => {
+        if (
+          termination.capTreatment === 'post_june_1_designated' &&
+          logicalDate <= `${season}-06-01`
+        ) {
+          const agreement = world.contracts.agreements.find(
+            (candidate) => candidate.id === termination.agreementId,
+          );
+          if (agreement === undefined) {
+            throw new MoneyError(
+              `designated termination ${termination.id} is missing agreement ${termination.agreementId}`,
+            );
+          }
+          return (
+            releaseImpactAt(tx.contracts, agreement.terms, {
+              logicalDate: termination.terminatedAt,
+              leagueSeason: season,
+            }).deadCapBySeason.find((row) => row.season === season)?.amount ??
+            ZERO_MONEY
+          );
+        }
+        return (
           termination.deadCapBySeason.find((row) => row.season === season)
-            ?.amount ?? ZERO_MONEY,
-      ),
+            ?.amount ?? ZERO_MONEY
+        );
+      }),
   );
   return {
     logicalDate,

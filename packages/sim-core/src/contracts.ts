@@ -84,6 +84,7 @@ export type ContractTermination = {
   readonly playerId: EntityId;
   readonly terminatedAt: string;
   readonly reason: TerminationReason;
+  readonly capTreatment?: 'ordinary' | 'post_june_1_designated';
   readonly deadCapBySeason: readonly SeasonAmount[];
   readonly guaranteedCashDue: MoneyAmount;
 };

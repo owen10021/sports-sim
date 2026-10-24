@@ -397,3 +397,61 @@ describe('CommitReleaseProposal', () => {
     expect(r.kernel.world.contracts.terminations).toHaveLength(1);
   });
 });
+
+describe('NFL post-June-1 release designations', () => {
+  it('persists designated treatment and rejects a third pre-June-2 designation from authoritative history', () => {
+    const r = nflNoWaiverFresh();
+    advanceTo(r, '2027-05-31');
+    for (const playerId of ['player-nf-01', 'player-nf-02']) {
+      submitRelease(r, NF.org, NF.gm, playerId, {
+        terms: { playerId, postJune1Designation: true },
+      });
+      const res = okResult(commit(r, NF.gm));
+      expect(res.world.contracts.terminations.at(-1)).toMatchObject({
+        playerId,
+        capTreatment: 'post_june_1_designated',
+      });
+    }
+
+    submitRelease(r, NF.org, NF.gm, 'player-nf-03', {
+      terms: { playerId: 'player-nf-03', postJune1Designation: true },
+    });
+    const before = snapshotOf(r.kernel);
+    const third = commit(r, NF.gm);
+    expect(codeOf(third)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(third)).toMatch(/two post-june-1 designations/i);
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+});
+
+describe('NFL post-June-1 designation boundaries', () => {
+  it('does not consume a designation when the release already occurs after June 1', () => {
+    const r = nflNoWaiverFresh();
+    advanceTo(r, '2027-06-02');
+    submitRelease(r, NF.org, NF.gm, 'player-nf-01', {
+      terms: { playerId: 'player-nf-01', postJune1Designation: true },
+    });
+    const res = okResult(commit(r, NF.gm));
+    expect(res.world.contracts.terminations.at(-1)).toMatchObject({
+      playerId: 'player-nf-01',
+      capTreatment: 'ordinary',
+    });
+    expect(
+      res.world.contracts.terminations.filter(
+        (row) => row.capTreatment === 'post_june_1_designated',
+      ),
+    ).toHaveLength(0);
+  });
+
+  it('rejects designation terms under legacy cap rules without mutating state', () => {
+    const r = fresh();
+    submitRelease(r, NF.org, NF.gm, 'player-nf-01', {
+      terms: { playerId: 'player-nf-01', postJune1Designation: true },
+    });
+    const before = snapshotOf(r.kernel);
+    const res = commit(r, NF.gm);
+    expect(codeOf(res)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(res)).toMatch(/requires nfl_2026_signing_bonus_v1/i);
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+});
