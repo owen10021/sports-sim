@@ -1,15 +1,15 @@
-# Sport Sim Recovery Ã¢â‚¬â€ Canon vs Code Ledger
+# Sport Sim Recovery ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Canon vs Code Ledger
 
 **Audit date:** 2026-10-20
 **Purpose:** single recovery ledger reconciling the canonical product/research intent with the current `package-g-implementation` codebase. This file is a recovery aid; it does not supersede approved constitutional architecture or package specs.
 
 ## Status vocabulary
 
-- **BUILT** Ã¢â‚¬â€ authoritative implementation exists and is covered by tests/receipts.
-- **PARTIAL** Ã¢â‚¬â€ meaningful implementation exists, but the canonical experience or fidelity is incomplete.
-- **UI-ONLY** Ã¢â‚¬â€ truthful presentation exists without the later authoritative domain promised by canon.
-- **MISSING** Ã¢â‚¬â€ canonical requirement is not authoritatively implemented.
-- **SUPERSEDED** Ã¢â‚¬â€ prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
+- **BUILT** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â authoritative implementation exists and is covered by tests/receipts.
+- **PARTIAL** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â meaningful implementation exists, but the canonical experience or fidelity is incomplete.
+- **UI-ONLY** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â truthful presentation exists without the later authoritative domain promised by canon.
+- **MISSING** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â canonical requirement is not authoritatively implemented.
+- **SUPERSEDED** ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â prior implementation/evidence remains historical evidence but is no longer the product acceptance target.
 
 ## Non-negotiable recovery rule
 
@@ -38,7 +38,7 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | GM firing / unemployment / interviews / job offers | MISSING | no authoritative career job-market lifecycle | R3 |
 | Career professional network / continuity | MISSING/PARTIAL | history/directory facts exist; career RPG network semantics do not | R3 |
 | Play-level football engine | BUILT foundation | game resolver, play resolver, football stats/actions/injuries/rules | Preserve / G |
-| Resumable live game authority | PARTIAL | Package G tasks 1Ã¢â‚¬â€œ2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
+| Resumable live game authority | PARTIAL | Package G tasks 1ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“2 committed; remaining G intentionally paused for product recovery | Resume after R1 |
 | GameCast/postgame/Sunday Proof | PARTIAL | Package F read models and parity exist; presentation requires visual recovery | R1 + G |
 | Today / GM desk | PARTIAL WIP | current uncommitted R1 Today model/screen exists; not yet accepted/committed | R1 |
 | Team roster | PARTIAL WIP | current uncommitted performance/presentation recovery exists | R1 |
@@ -55,26 +55,26 @@ Do not fill a missing domain with fake UI. R1 may only reorganize knowledge-safe
 | Endogenous tactical/meta adaptation | MISSING | not found as canonical league-level adaptive ecology | R4 |
 | Long-save awards/Hall/legacy | PARTIAL/MISSING | history/records substrate exists; canonical long-save experience incomplete | R4 |
 | Visual world/club identity | PARTIAL WIP | R1 components/theme and visual recovery spec exist; still mixed/unaccepted | R1 |
-| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390Ãƒâ€”844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
+| Visual QA automation | PARTIAL | Playwright browser harness now captures deterministic first-hour onboarding + Today/Team/League/Career baselines at 390ÃƒÆ’Ã¢â‚¬â€844; broader route matrix and native iPhone acceptance remain | Recovery infrastructure |
 | Physical iPhone acceptance | SUPERSEDED | Package F walkthrough is defect evidence; R1 acceptance must restart | R1 Task 11 |
 
 ## Scope fence
 
-### R1 Ã¢â‚¬â€ Product shell + first-hour identity
+### R1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Product shell + first-hour identity
 
 Authorized recovery plan: `docs/superpowers/plans/2026-10-19-sport-sim-recovery-r1-implementation-plan.md`.
 
 R1 may recover visual language, Today/Team/League/Career shell, onboarding, roster performance, roster/player presentation, truthful Career shell, Front Office reachability and player-facing language. R1 **must not** fabricate owner pressure, reputation, conversations, promises, job offers, agent personalities or generated-league features.
 
-### R2 Ã¢â‚¬â€ Workbench + football-operations product
+### R2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Workbench + football-operations product
 
 Owns Saved/search/notes/alerts/reminders and redesign of scouting/draft/contracts/free-agency/trade/staff/organization plus grounded league pulse. Existing authoritative primitives should be reused rather than replaced.
 
-### R3 Ã¢â‚¬â€ Career & people simulation
+### R3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Career & people simulation
 
 Requires its own approved domain design before code. It owns personality, persistent-agent semantics, structured conversations, explicit promises, richer multidimensional relationships, owner mandate/reviews, GM firing/unemployment/interviews/offers and professional-network continuity.
 
-### R4 Ã¢â‚¬â€ Living league / authenticity / generated universe
+### R4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Living league / authenticity / generated universe
 
 Owns 32-club calibration, dated reference snapshots/provenance, generated universe modes, staff/player career ecology, league tactical adaptation, long-horizon stress and legacy depth. NFL-authentic rules/data fidelity is a simulation/content target; presentation identity remains replaceable/rights-safe.
 
@@ -98,7 +98,7 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 
 ## Recovery infrastructure receipt - 2026-10-20 run 3
 
-- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390Ãƒâ€”844 iPhone-class viewport.
+- Added a deterministic Expo Web QA target on port 8090 and a Playwright screenshot-regression harness at a 390ÃƒÆ’Ã¢â‚¬â€844 iPhone-class viewport.
 - Browser QA uses the same authoritative ProductSession/kernel with in-memory persistence only on web; iOS remains on SQLite. This prevents browser-only persistence limitations from creating a second simulation path.
 - Captured and visually inspected approved baselines for Welcome, guidance, club selection, Today, Team, League and Career. The harness now catches clipping/layout drift before physical-device review.
 - Verification: visual suite 1/1 green, seven screenshot baselines generated/inspected with the first four stable on immediate rerun; mobile TypeScript checks green; targeted diff check clean.
@@ -146,7 +146,7 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Task 9 independent identity-surface lane advanced at `e85a991` (`feat(mobile): extend persistent identity to league people`). The real League > People surface now uses the same `PersonPortrait` contract and frozen R2A visual seed as roster/profile, keyed only by stable football person ID plus current affiliation context. RED was 1/3 failing before integration; focused GREEN passed 6/6 across the R2A surface and portrait contracts. Mobile typecheck, zero-warning targeted ESLint, Prettier, diff checks and Package A-F golden checks all passed unchanged.
 - Human art acceptance remains intentionally open: the renderer is still the primitive proof previously rejected as production-quality portrait art, so no visual baseline was normalized by this slice. Task 9 remains partial pending credible authored portrait presentation, broader Today/league-pulse identity use, and performance/visual acceptance.
 - Task 9 identity-surface lane advanced at `7993cb7` (`feat(mobile): add identity to league transactions`). League transaction/news-style activity now renders the same stable `PersonPortrait` for the first legitimately exposed transaction player, keyed only by football person ID, frozen R2A visual seed and current organization context; transactions without a visible player remain portrait-free rather than inventing an actor. RED was 1/4 failing before integration; focused GREEN passed 18/18 across identity-surface, league-cleanup and transaction-humanization contracts. Mobile typecheck, zero-warning targeted ESLint, Prettier and diff checks passed.
-- Adversarial review caught a UTF-8 mojibake regression introduced by the editing shell (`Â·` in the transaction page label) before acceptance. A new encoding guard was proved RED 1/5, the source was repaired without changing semantics, and commit `126da64` (`test(r2a): guard identity surface encoding`) keeps R2A-owned identity surfaces fail-fast against common mojibake markers. Fresh focused verification passed 14/14; mobile typecheck/lint/Prettier/diff checks passed; Package A-F golden checks all matched unchanged, including Package F read-model hash `2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39`.
+- Adversarial review caught a UTF-8 mojibake regression introduced by the editing shell (`Ã‚Â·` in the transaction page label) before acceptance. A new encoding guard was proved RED 1/5, the source was repaired without changing semantics, and commit `126da64` (`test(r2a): guard identity surface encoding`) keeps R2A-owned identity surfaces fail-fast against common mojibake markers. Fresh focused verification passed 14/14; mobile typecheck/lint/Prettier/diff checks passed; Package A-F golden checks all matched unchanged, including Package F read-model hash `2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39`.
 - Task 9 remains partial: Today currently exposes club/game/decision/result facts but no legitimate person actor in its knowledge-safe model, so no portrait was fabricated there merely to satisfy a visual requirement. Human art acceptance also remains open because the primitive portrait renderer is still proof-quality rather than credible production portrait art. Task 8 production seed and Task 10 provenance acceptance remain blocked on the missing acquired Task 5 32-club reference snapshot/contract audit.
 - Task 9 portrait-quality lane advanced at `60ecbb9` (`feat(identity): render deterministic facial dna`). A new contract was proved RED 1/4 against the former skin-tone-only face disc; the shared renderer now materially consumes stable face/hair/facial-hair/eye/brow/nose/mouth visual DNA without reference or latent football truth. Focused R2A identity tests are 10/10 green, mobile typecheck, zero-warning targeted ESLint, Prettier and diff checks pass, and Package A-F goldens all match unchanged (Package F read-model hash `2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39`).
 - Visual QA exposed and fixed a pre-existing UTF-8 BOM in `apps/mobile/package.json` that prevented Expo from parsing the workspace at all; the fix is included in `60ecbb9`. The real 390x844 Team render now shows differentiated layered faces rather than blank face discs. The visual test still fails honestly at `05-team.png` by 3% because the accepted baseline predates portrait integration; the baseline remains intentionally unmodified pending final human acceptance. Current rendered portraits are a meaningful proof improvement but still not being declared production-art complete.
@@ -156,7 +156,7 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - V12 verification: genuine RED on the absent receipt; adversarial agreement checks require published total = frozen aggregate, published signing bonus = frozen signing evidence, and signing + base = aggregate. Focused V12 test 1/1 green; full reference-data suite 38 files / 247 tests green; reference-data and root workspace typechecks green; Prettier and `git diff --check` clean.
 
 - 2026-10-22 R2A contract audit V13: froze aggregate 2026 UDFA guarantee-table evidence (HTML SHA-256 76cd1c9696c8dddde887c2e4db69d4912add5d22e166b7f2e5cb886ab62cd5e8) and cross-checked it against frozen Spotrac totals/signing bonuses. Exactly 12 previously unresolved allocations advanced; contradictory/ambiguous rows remain blocked. V13 = 2,927 total / 1,471 ready / 499 source-blocked / 957 capability-blocked; guarantee_allocation_unresolved = 14; production seed remains blocked. Verification: focused 1/1, reference-data 39 files / 248 tests, package + root typecheck, Prettier, diff-check green.
-### 2026-10-22 — R2A contract acquisition V14
+### 2026-10-22 â€” R2A contract acquisition V14
 - Froze `udfa-guarantee-allocation-recovery-v4.json` from five contemporaneous team UDFA tables (Giants, Panthers, Colts, Bills, Texans), each acquired and SHA-256 pinned. Six rows advance only where published total/signing/base guarantee splits exactly agree with the frozen Spotrac aggregate/signing evidence: Damon Bankston, Isaia Glass, Geno VanDeMark, West Weeks, Bruno Fina, and Stephen Hall.
 - `contract-acquisition-audit-v14.json` supersedes V13 deterministically: 2,927 total / 1,477 ready / 493 source-blocked / 957 capability-blocked; `guarantee_allocation_unresolved` falls 14 -> 8. Contradictory or unsupported allocations remain blocked; production seed remains fail-closed.
 - Receipt SHA-256: `66bee96017e4bf7974c58a263aa74ba3a3acfdeab318a87afe2cacc025135c35`; V14 SHA-256: `d4ddc42eff815c4267c9d74c7293037b3c0c9d6b6aab61f2f0c90d2735c0541a`.
@@ -366,3 +366,11 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - TDD caught the delayed-relief hazard explicitly: a May 31 designated termination initially exposed the stored split immediately (100,000 current dead cap) instead of the ordinary 300,000 current acceleration through June 1. `capCommitmentBreakdownAt` now derives ordinary treatment through June 1 and transitions to the persisted designated split on June 2.
 - `terminateAgreement` now preserves optional club cap-adjustment state instead of reconstructing a contracts object that could drop it.
 - Verification before commit: focused contract/Top-51/transaction suites 54/54; waivers 27/27; sim-core typecheck and whole-workspace typecheck green; Package A-F goldens exact, Package F readModelHash `2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39`. The known memory-heavy monolithic sim-core run was stopped rather than weakening test timeouts; focused owning suites and frozen deterministic gates are green.
+
+### 2026-10-24 - R2A Task 8: rights-safe production seed adapter
+- Added a deterministic `packages/league-content` adapter from the audited August 5 reference state + fictional identity pack into the existing sealed sim-core `WorldSeedManifest`. The runtime seed uses fictional club/person ids, opaque derived record ids, exact audited contract economics, organization cap adjustments, contract rights and preseason membership; it validates through the existing world-creation gate rather than introducing a second authority model.
+- Commercial runtime provenance is derived only from the rights-safe league-content hash. Development reference source ids, source names and reference entity ids are not carried into the seed. Exact original contract `signedAt` is now an optional sourced audit-detail fact and is mandatory at seed compile time; no date is inferred from signed year or current roster state.
+- The adapter fails closed on any upstream production-readiness blocker, missing exact audited contract terms, missing sourced signing date, identity-coverage mismatch, or roster status not exactly representable by sim-core. Active/reserve/practice-squad map exactly; PUP/NFI/exempt/suspended/practice-squad-reserve/other remain explicit domain gaps rather than being flattened to `reserve`.
+- R2A still does not own final empirical latent-capability calibration. The adapter therefore does not derive hidden ratings/OVR/potential from public reference data; that remains a separately approved calibration package.
+- TDD/verification: initial RED was 5/5 new tests failing on absent `compileProductionLeagueSeed`. Final focused production-seed = 6/6; full league-content = 4 files / 19 tests; full reference-data = 96 files / 328 tests; root workspace typecheck = 0; targeted ESLint = 0; Package A-F goldens all exact; Package F readModelHash remains `2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39`.
+- Production seed emission remains fail-closed. V42 still has 336 source-blocked and 957 capability-blocked rows, and the new adapter additionally requires exact sourced signing dates plus exact roster-status representation before the real August 5 seed can materialize.

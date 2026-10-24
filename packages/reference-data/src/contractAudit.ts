@@ -38,6 +38,8 @@ export type ReferenceSalaryCapTreatment =
   'standard' | 'veteran_salary_benefit' | 'four_year_qualifying_contract';
 
 export type ReferenceContractAuditDetailsV1 = {
+  /** Exact original signing date required by the production world seed adapter. */
+  readonly signedAt?: ReferenceSourceFactV1<string>;
   readonly rosterBonusBySeason: ReferenceSourceFactV1<
     readonly ReferenceSeasonAmountV1[]
   >;
@@ -137,6 +139,7 @@ const allContractSourceIds = (
     ...contract.signingBonus.sourceIds,
     ...contract.guaranteedAmount.sourceIds,
     ...contract.auditDetails.rosterBonusBySeason.sourceIds,
+    ...(contract.auditDetails.signedAt?.sourceIds ?? []),
     ...(contract.auditDetails.guaranteedBaseBySeason?.sourceIds ?? []),
     ...(contract.auditDetails.prepaidBonusProrationBySeason?.sourceIds ?? []),
     ...(contract.auditDetails.salaryCapTreatment?.sourceIds ?? []),

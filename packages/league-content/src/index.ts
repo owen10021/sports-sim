@@ -5,3 +5,5 @@ export * from './fictionalize';
 export * from './visualIdentity';
 
 export * from './clubs';
+
+export * from './productionSeed';
