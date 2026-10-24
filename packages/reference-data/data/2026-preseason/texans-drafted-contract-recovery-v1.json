@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "texans_2026_exact_drafted_rookie_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "OverTheCap",
+      "sourceLocator": "https://overthecap.com/player/keylan-rutledge/13170",
+      "retrievedAt": "2026-10-23",
+      "sourceSha256": "4295ce2ca0f564ec286ac49daf26dce4a1125fb7778b4c4daaeaf4859b60a782"
+    }
+  ],
+  "notes": [
+    "Keylan Rutledge is recovered from the exact frozen Over The Cap drafted-rookie schedule. Kayden McDonald, Aiden Fisher, and Lewis Bond remain blocked because current OTC/Spotrac source results disagree by small but real dollar amounts on original rookie economics; those discrepancies are not normalized away."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0041532",
+      "displayName": "Keylan Rutledge",
+      "clubId": "HOU",
+      "contractKind": "drafted_rookie",
+      "contractYears": 4,
+      "totalValue": 19276448,
+      "totalGuaranteed": 19276448,
+      "signingBonus": 10479236,
+      "guaranteedBaseSalary": 4826606,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "proratedSigningBonus": 2619809,
+          "rosterBonus": 0,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 885000,
+          "capCharge": 3504809,
+          "cash": 11364236
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "proratedSigningBonus": 2619809,
+          "rosterBonus": 711202,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 1761202,
+          "capCharge": 4381011,
+          "cash": 1761202
+        },
+        {
+          "season": 2028,
+          "baseSalary": 1165000,
+          "proratedSigningBonus": 2619809,
+          "rosterBonus": 1472404,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 2637404,
+          "capCharge": 5257213,
+          "cash": 2637404
+        },
+        {
+          "season": 2029,
+          "baseSalary": 1726606,
+          "proratedSigningBonus": 2619809,
+          "rosterBonus": 1787000,
+          "workoutBonus": 0,
+          "perGameRosterBonus": 0,
+          "otherBonus": 0,
+          "optionBonus": 0,
+          "guaranteedSalary": 3513606,
+          "capCharge": 6133415,
+          "cash": 3513606
+        }
+      ]
+    }
+  ]
+}
