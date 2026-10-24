@@ -7,6 +7,8 @@ import { formatSimDate } from '../../../src/design/formatters';
 import { tokens } from '../../../src/design/tokens';
 import { R2A_VISUAL_IDENTITY_SEED_VERSION } from '../../../src/identity/identityConfig';
 import { PersonPortrait } from '../../../src/identity/PersonPortrait';
+import { ProductionClubMark } from '../../../src/identity/ProductionClubMark';
+import { clubIdentityForOrganization } from '../../../src/identity/clubIdentity';
 import { LeagueShellHeader } from '../../../src/league/LeagueShellHeader';
 import {
   DEFAULT_LEAGUE_STATE,
@@ -78,6 +80,9 @@ export default function TransactionsRoute() {
             organizationName,
             playerName,
           );
+          const clubIdentity = transaction.organizationIds[0]
+            ? clubIdentityForOrganization(transaction.organizationIds[0])
+            : null;
           return (
             <View
               key={transaction.id}
@@ -95,6 +100,9 @@ export default function TransactionsRoute() {
                   gap: tokens.space.sm,
                 }}
               >
+                {clubIdentity !== null && (
+                  <ProductionClubMark identity={clubIdentity} size={34} />
+                )}
                 {transaction.playerIds[0] !== undefined && (
                   <PersonPortrait
                     personId={transaction.playerIds[0]}

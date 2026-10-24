@@ -45,6 +45,8 @@ describe('R2A identity surfaces', () => {
   it('uses the same persistent portrait system on league transaction activity without reference identity', () => {
     const transactions = read('app/(tabs)/league/transactions.tsx');
     expect(transactions).toContain('PersonPortrait');
+    expect(transactions).toContain('ProductionClubMark');
+    expect(transactions).toContain('clubIdentityForOrganization');
     expect(transactions).toContain('personId={transaction.playerIds[0]}');
     expect(transactions).toContain(
       'seedVersion={R2A_VISUAL_IDENTITY_SEED_VERSION}',
