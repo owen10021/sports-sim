@@ -32,6 +32,7 @@ export function FranchiseHero({
 
   return (
     <View
+      testID="franchise-hero"
       accessibilityRole="header"
       style={{
         gap: compact ? tokens.space.xxs : tokens.space.xs,

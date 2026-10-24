@@ -9,6 +9,7 @@ const visualJourney = () =>
 describe('R2A visual journey contract', () => {
   it('captures the real league identity surfaces needed for human R2A review', () => {
     const source = visualJourney();
+    expect(source).toContain("'04b-today-club-identity.png'");
     expect(source).toContain("'06b-league-teams.png'");
     expect(source).toContain("'06c-league-people.png'");
     expect(source).toContain("'06d-league-transactions.png'");

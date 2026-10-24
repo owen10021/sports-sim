@@ -49,6 +49,9 @@ test('first-hour shell renders deterministically from onboarding through primary
 
   await expect(page).toHaveURL(/\/today(?:$|\?)/, { timeout: 30_000 });
   await stableShot(page, '04-today.png');
+  await expect(page.getByTestId('franchise-hero')).toHaveScreenshot(
+    '04b-today-club-identity.png',
+  );
 
   await openTab(page, 'Team', '/team');
   await stableShot(page, '05-team.png');
