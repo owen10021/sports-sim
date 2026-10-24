@@ -199,13 +199,46 @@ describe('production preseason world seed adapter', () => {
     expect(() => compile(source, audits)).toThrow(/signedAt/i);
   });
 
-  it('fails closed instead of flattening a roster status the sim cannot represent exactly', () => {
+  it('maps the proven August 5 PUP, NFI and international-exempt states without flattening', () => {
+    const source = snapshot();
+    const altered: ReferenceSnapshotV1 = {
+      ...source,
+      memberships: source.memberships.map((membership, index) => {
+        if (index === 0) return { ...membership, status: fact('pup' as const) };
+        if (index === 1) return { ...membership, status: fact('nfi' as const) };
+        if (index === 2)
+          return { ...membership, status: fact('exempt' as const) };
+        return membership;
+      }),
+    };
+    const seed = compile(altered, auditableContracts(altered));
+    const memberships = seed.packageCSubstrate?.memberships ?? [];
+
+    expect(
+      memberships.filter((membership) => membership.designation === 'pup'),
+    ).toHaveLength(1);
+    expect(
+      memberships.filter((membership) => membership.designation === 'nfi'),
+    ).toHaveLength(1);
+    expect(
+      memberships.filter(
+        (membership) => membership.designation === 'international_exempt',
+      ),
+    ).toHaveLength(1);
+    expect(
+      memberships
+        .filter((membership) => membership.designation !== undefined)
+        .every((membership) => membership.status === 'active'),
+    ).toBe(true);
+  });
+
+  it('still fails closed on a roster status outside the proven production mapping', () => {
     const source = snapshot();
     const altered: ReferenceSnapshotV1 = {
       ...source,
       memberships: source.memberships.map((membership, index) =>
         index === 0
-          ? { ...membership, status: fact('pup' as const) }
+          ? { ...membership, status: fact('suspended' as const) }
           : membership,
       ),
     };

@@ -11,6 +11,7 @@ import {
   sealSeed,
   validateForWorldCreation,
   type LeagueRulesetManifest,
+  type RosterDesignation,
   type RosterStatus,
   type WorldSeedManifest,
 } from '@sport-sim/sim-core';
@@ -43,17 +44,30 @@ const opaqueRecordId = (
 ): string =>
   `${kind}-${hashCanonical([kind, identitySeedVersion, referenceId]).slice(0, 16)}`;
 
-const rosterStatus = (status: ReferenceMembershipStatus): RosterStatus => {
-  if (
-    status === 'active' ||
-    status === 'reserve' ||
-    status === 'practice_squad'
-  ) {
-    return status;
+type ProductionRosterState = {
+  readonly status: RosterStatus;
+  readonly designation?: RosterDesignation;
+};
+
+const rosterMembershipState = (
+  status: ReferenceMembershipStatus,
+): ProductionRosterState => {
+  switch (status) {
+    case 'active':
+    case 'reserve':
+    case 'practice_squad':
+      return { status };
+    case 'pup':
+      return { status: 'active', designation: 'pup' };
+    case 'nfi':
+      return { status: 'active', designation: 'nfi' };
+    case 'exempt':
+      return { status: 'active', designation: 'international_exempt' };
+    default:
+      throw new ProductionSeedCompileError(
+        `unsupported roster status "${status}" cannot be represented exactly in the current production roster model`,
+      );
   }
-  throw new ProductionSeedCompileError(
-    `unsupported roster status "${status}" cannot be flattened into the current sim roster model`,
-  );
 };
 
 const requireSigningDate = (
@@ -265,6 +279,7 @@ export const compileProductionLeagueSeed = (
           `membership for ${membership.playerId} has no representable active contract with its club`,
         );
       }
+      const rosterState = rosterMembershipState(membership.status.value);
       return {
         id: opaqueRecordId(
           'membership',
@@ -273,7 +288,7 @@ export const compileProductionLeagueSeed = (
         ),
         playerId: personId,
         organizationId: clubId,
-        status: rosterStatus(membership.status.value),
+        ...rosterState,
         effectiveFrom: startDate,
         effectiveUntil: null,
         sourceRecordId: contract.id,
