@@ -53,6 +53,20 @@ describe('R2A identity surfaces', () => {
       /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
     );
   });
+  it('carries both clubs through the Today league pulse into shared production marks', () => {
+    const today = read('src/screens/TodayScreen.tsx');
+    const wire = read('src/screens/LeagueWire.tsx');
+    expect(today).toContain('commandCenter!.aroundLeague');
+    expect(today).toContain('homeOrganizationId');
+    expect(today).toContain('awayOrganizationId');
+    expect(wire).toContain('clubIdentityForOrganization');
+    expect(wire).toContain('ProductionClubMark');
+    expect(wire).toContain('identityRow.homeOrganizationId');
+    expect(wire).toContain('identityRow.awayOrganizationId');
+    expect(wire).not.toMatch(
+      /referencePlayerId|referenceDisplayName|capabilit|overall|potential/i,
+    );
+  });
   it('gives the real League teams surface club identity beyond recoloring', () => {
     const teams = read('app/(tabs)/league/teams.tsx');
     const detail = read('app/(tabs)/league/team/[organizationId].tsx');

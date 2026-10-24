@@ -213,7 +213,14 @@ export function TodayScreen() {
       <FrontOfficeQuickActions rosterCount={model.masthead.rosterCount} />
 
       <ModuleTitle>Around the league</ModuleTitle>
-      <LeagueWire rows={model.leaguePulse} />
+      <LeagueWire
+        rows={model.leaguePulse}
+        identityRows={commandCenter!.aroundLeague.map((entry) => ({
+          id: entry.id,
+          homeOrganizationId: entry.homeOrganizationId,
+          awayOrganizationId: entry.awayOrganizationId,
+        }))}
+      />
 
       <View
         style={{
