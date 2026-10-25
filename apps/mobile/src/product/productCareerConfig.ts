@@ -1,4 +1,8 @@
 import {
+  PRODUCTION_CLUB_IDENTITIES,
+  productionGmPersonId,
+} from '@sport-sim/league-content';
+import {
   PACKAGE_E_SEED,
   SYNTHETIC_PACKAGE_E_RULESET,
   entityId,
@@ -35,3 +39,17 @@ export const PACKAGE_F_PLAYABLE_FRANCHISES: readonly PlayableFranchise[] = [
     colors: { primary: '#6FB3F2', secondary: '#A9C6DF' },
   },
 ];
+
+/** Rights-safe 32-club catalog for the production universe. The app keeps the
+ * accepted synthetic default until the real Aug. 5 population can materialize. */
+export const PRODUCTION_PLAYABLE_FRANCHISES: readonly PlayableFranchise[] =
+  PRODUCTION_CLUB_IDENTITIES.map((club) => ({
+    organizationId: entityId(club.clubId),
+    gmPersonId: entityId(productionGmPersonId(club.clubId)),
+    displayName: club.displayName,
+    abbreviation: club.abbreviation,
+    colors: {
+      primary: club.palette.primary,
+      secondary: club.palette.secondary,
+    },
+  }));

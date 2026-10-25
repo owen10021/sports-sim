@@ -9,10 +9,15 @@ import {
   worldId,
 } from '@sport-sim/sim-core';
 import {
+  PRODUCTION_CLUB_IDENTITIES,
+  productionGmPersonId,
+} from '@sport-sim/league-content';
+import {
   PACKAGE_F_CAREER_RULESET,
   PACKAGE_F_CAREER_SEED,
   PACKAGE_F_PLAYABLE_FRANCHISES,
   PACKAGE_F_PRODUCT_DATABASE,
+  PRODUCTION_PLAYABLE_FRANCHISES,
 } from '../src/product/productCareerConfig';
 
 describe('Package F product career configuration', () => {
@@ -38,6 +43,33 @@ describe('Package F product career configuration', () => {
         colors: { primary: '#6FB3F2', secondary: '#A9C6DF' },
       },
     ]);
+  });
+
+  it('exposes the 32 rights-safe production franchises without replacing the current default seed', () => {
+    expect(PRODUCTION_PLAYABLE_FRANCHISES).toHaveLength(32);
+    expect(
+      new Set(
+        PRODUCTION_PLAYABLE_FRANCHISES.map((club) => club.organizationId),
+      ),
+    ).toHaveLength(32);
+    expect(
+      new Set(PRODUCTION_PLAYABLE_FRANCHISES.map((club) => club.gmPersonId)),
+    ).toHaveLength(32);
+
+    expect(PRODUCTION_PLAYABLE_FRANCHISES).toEqual(
+      PRODUCTION_CLUB_IDENTITIES.map((club) => ({
+        organizationId: club.clubId,
+        gmPersonId: productionGmPersonId(club.clubId),
+        displayName: club.displayName,
+        abbreviation: club.abbreviation,
+        colors: {
+          primary: club.palette.primary,
+          secondary: club.palette.secondary,
+        },
+      })),
+    );
+    expect(PACKAGE_F_PLAYABLE_FRANCHISES).toHaveLength(2);
+    expect(PACKAGE_F_CAREER_SEED.seedId).toBe('synthetic-package-e-world');
   });
 
   it('maps every playable franchise to an active seeded general-manager role', () => {
