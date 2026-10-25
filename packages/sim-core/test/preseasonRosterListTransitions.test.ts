@@ -88,7 +88,9 @@ type TransitionAction =
   | 'nfi_to_reserve'
   | 'international_exempt_clear'
   | 'pup_reserve_to_active'
-  | 'nfi_reserve_to_active';
+  | 'nfi_reserve_to_active'
+  | 'pup_reserve_begin_practice'
+  | 'nfi_reserve_begin_practice';
 
 const designationRunner = (
   designation: RosterDesignation,
@@ -311,6 +313,49 @@ describe('CommitRosterDesignationTransitionProposal', () => {
       expect(r.kernel.world.medical).toBe(medicalBefore);
     },
   );
+
+  it.each([
+    ['pup', 'pup_reserve_begin_practice'],
+    ['nfi', 'nfi_reserve_begin_practice'],
+  ] as const)(
+    'opens the 21-day Reserve/%s practice window only after game two',
+    (designation, action) => {
+      const r = designationRunner(
+        designation,
+        '2026-09-25',
+        undefined,
+        true,
+        'reserve',
+        2,
+      );
+      const before = currentMembership(r);
+      okResult(commitTransition(r, action));
+      const after = currentMembership(r);
+      expect(after).toMatchObject({
+        status: 'reserve',
+        designation,
+        effectiveFrom: '2026-09-25',
+      });
+      expect(after.id).not.toBe(before.id);
+    },
+  );
+
+  it('rejects opening the Reserve/PUP practice window before game two without mutation', () => {
+    const r = designationRunner(
+      'pup',
+      '2026-09-18',
+      undefined,
+      true,
+      'reserve',
+      1,
+    );
+    submitTransition(r, 'pup_reserve_begin_practice');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('two completed');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
 
   it('rejects Reserve/PUP activation before four completed club games without mutation', () => {
     const r = designationRunner(

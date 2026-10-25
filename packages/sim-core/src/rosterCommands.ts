@@ -106,6 +106,20 @@ export const ROSTER_DESIGNATION_ACTIONS = {
     toDesignation: undefined,
     requiresFinalReduction: false,
   },
+  pup_reserve_begin_practice: {
+    designation: 'pup',
+    fromStatus: 'reserve',
+    toStatus: 'reserve',
+    toDesignation: 'pup',
+    requiresFinalReduction: false,
+  },
+  nfi_reserve_begin_practice: {
+    designation: 'nfi',
+    fromStatus: 'reserve',
+    toStatus: 'reserve',
+    toDesignation: 'nfi',
+    requiresFinalReduction: false,
+  },
 } as const satisfies Record<
   string,
   {
@@ -405,7 +419,12 @@ const routeCommitDesignationTransition = (
       organizationId,
       transition.designation,
     );
-    if (!eligibility.canActivate)
+    const beginningPractice = terms.action.endsWith('_begin_practice');
+    if (beginningPractice && !eligibility.canBeginPractice)
+      return bad(
+        `${terms.action} requires two completed club games; only ${eligibility.gamesCompleted} are final`,
+      );
+    if (!beginningPractice && !eligibility.canActivate)
       return bad(
         `${terms.action} requires four completed club games; only ${eligibility.gamesCompleted} are final`,
       );
@@ -423,7 +442,10 @@ const routeCommitDesignationTransition = (
       );
   }
 
-  if (transition.toStatus === 'reserve') {
+  if (
+    transition.toStatus === 'reserve' &&
+    transition.fromStatus !== 'reserve'
+  ) {
     const capacity = rosterCapacity(world.roster, tx, organizationId, today);
     if (capacity.reserve.room < 1)
       return bad(
