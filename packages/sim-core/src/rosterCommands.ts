@@ -27,6 +27,7 @@ import {
   type RosterMembership,
   type RosterStatus,
 } from './roster';
+import { reserveDesignationReturnEligibility } from './rosterCalendar';
 import { commitAuthorizedDomainChange } from './transactionCommit';
 
 export const ROSTER_COMMAND_TYPES = [
@@ -58,38 +59,58 @@ export const ROSTER_DESIGNATION_TERMS_TYPE = 'roster_designation_transition_v1';
 export const ROSTER_DESIGNATION_ACTIONS = {
   pup_clear_to_active: {
     designation: 'pup',
+    fromStatus: 'active',
     toStatus: 'active',
     toDesignation: undefined,
     requiresFinalReduction: false,
   },
   nfi_clear_to_active: {
     designation: 'nfi',
+    fromStatus: 'active',
     toStatus: 'active',
     toDesignation: undefined,
     requiresFinalReduction: false,
   },
   pup_to_reserve: {
     designation: 'pup',
+    fromStatus: 'active',
     toStatus: 'reserve',
     toDesignation: 'pup',
     requiresFinalReduction: true,
   },
   nfi_to_reserve: {
     designation: 'nfi',
+    fromStatus: 'active',
     toStatus: 'reserve',
     toDesignation: 'nfi',
     requiresFinalReduction: true,
   },
   international_exempt_clear: {
     designation: 'international_exempt',
+    fromStatus: 'active',
     toStatus: 'active',
     toDesignation: undefined,
     requiresFinalReduction: true,
+  },
+  pup_reserve_to_active: {
+    designation: 'pup',
+    fromStatus: 'reserve',
+    toStatus: 'active',
+    toDesignation: undefined,
+    requiresFinalReduction: false,
+  },
+  nfi_reserve_to_active: {
+    designation: 'nfi',
+    fromStatus: 'reserve',
+    toStatus: 'active',
+    toDesignation: undefined,
+    requiresFinalReduction: false,
   },
 } as const satisfies Record<
   string,
   {
     readonly designation: RosterDesignation;
+    readonly fromStatus: RosterStatus;
     readonly toStatus: RosterStatus;
     readonly toDesignation: RosterDesignation | undefined;
     readonly requiresFinalReduction: boolean;
@@ -363,9 +384,9 @@ const routeCommitDesignationTransition = (
     return bad(
       `${terms.playerId} membership began today; its list state can change from tomorrow`,
     );
-  if (membership.status !== 'active')
+  if (membership.status !== transition.fromStatus)
     return bad(
-      `${terms.playerId} has status ${membership.status}; this transition requires active status`,
+      `${terms.playerId} has status ${membership.status}; this transition requires ${transition.fromStatus} status`,
     );
   if (membership.designation !== transition.designation)
     return bad(
@@ -375,10 +396,32 @@ const routeCommitDesignationTransition = (
     return bad(
       `${terms.action} is not legal before final reduction on ${policy.finalReductionDate}`,
     );
+  if (
+    transition.fromStatus === 'reserve' &&
+    (transition.designation === 'pup' || transition.designation === 'nfi')
+  ) {
+    const eligibility = reserveDesignationReturnEligibility(
+      world,
+      organizationId,
+      transition.designation,
+    );
+    if (!eligibility.canActivate)
+      return bad(
+        `${terms.action} requires four completed club games; only ${eligibility.gamesCompleted} are final`,
+      );
+  }
   if (!holdsContractRight(world.roster, terms.playerId, organizationId, today))
     return bad(
       `${organizationId} holds no contract right to ${terms.playerId}`,
     );
+
+  if (transition.toStatus === 'active' && transition.fromStatus !== 'active') {
+    const capacity = rosterCapacity(world.roster, tx, organizationId, today);
+    if (capacity.active.room < 1)
+      return bad(
+        `active capacity is full (${capacity.active.count}/${capacity.active.limit})`,
+      );
+  }
 
   if (transition.toStatus === 'reserve') {
     const capacity = rosterCapacity(world.roster, tx, organizationId, today);

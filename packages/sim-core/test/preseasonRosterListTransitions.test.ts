@@ -86,13 +86,17 @@ type TransitionAction =
   | 'nfi_clear_to_active'
   | 'pup_to_reserve'
   | 'nfi_to_reserve'
-  | 'international_exempt_clear';
+  | 'international_exempt_clear'
+  | 'pup_reserve_to_active'
+  | 'nfi_reserve_to_active';
 
 const designationRunner = (
   designation: RosterDesignation,
   date = '2026-08-30',
   reserveLimit?: number,
   includePolicy = true,
+  status: 'active' | 'reserve' = 'active',
+  completedGames = 0,
 ): Runner => {
   const base = newVariantKernel((tx) => ({
     ...tx,
@@ -144,7 +148,7 @@ const designationRunner = (
         membership.playerId === TARGET && membership.effectiveUntil === null
           ? {
               ...membership,
-              status: 'active' as const,
+              status,
               designation,
               effectiveFrom: '2026-08-01',
             }
@@ -152,7 +156,26 @@ const designationRunner = (
       ),
     },
   };
-  return runnerFor(WorldKernel.fromGenesis(world, rulesetOf(base)));
+  const opponent =
+    baseWorld.entities.find(
+      (entity) => entity.kind === 'organization' && entity.id !== NF.org,
+    )?.id ?? ('org-return-opponent' as never);
+  const worldWithGames: FootballWorld = {
+    ...world,
+    football: {
+      ...world.football,
+      fixtures: Array.from({ length: completedGames }, (_, index) => ({
+        id: `rec-return-${index + 1}` as never,
+        fixtureDate: `2026-09-${String(9 + index * 7).padStart(2, '0')}`,
+        homeOrganizationId: NF.org as never,
+        awayOrganizationId: opponent,
+        rulesProfileKey: 'nfl',
+        status: 'final' as const,
+        finalGameId: `rec-return-final-${index + 1}` as never,
+      })),
+    },
+  };
+  return runnerFor(WorldKernel.fromGenesis(worldWithGames, rulesetOf(base)));
 };
 
 const submitTransition = (
@@ -262,6 +285,49 @@ describe('CommitRosterDesignationTransitionProposal', () => {
     okResult(commitTransition(r, 'international_exempt_clear'));
     expect(currentMembership(r)).toMatchObject({ status: 'active' });
     expect(currentMembership(r).designation).toBeUndefined();
+  });
+  it.each([
+    ['pup', 'pup_reserve_to_active'],
+    ['nfi', 'nfi_reserve_to_active'],
+  ] as const)(
+    'activates Reserve/%s only after the club has completed four regular-season games',
+    (designation, action) => {
+      const r = designationRunner(
+        designation,
+        '2026-10-10',
+        undefined,
+        true,
+        'reserve',
+        4,
+      );
+      const rightsBefore = r.kernel.world.roster.rights;
+      const medicalBefore = r.kernel.world.medical;
+
+      okResult(commitTransition(r, action));
+
+      expect(currentMembership(r)).toMatchObject({ status: 'active' });
+      expect(currentMembership(r).designation).toBeUndefined();
+      expect(r.kernel.world.roster.rights).toBe(rightsBefore);
+      expect(r.kernel.world.medical).toBe(medicalBefore);
+    },
+  );
+
+  it('rejects Reserve/PUP activation before four completed club games without mutation', () => {
+    const r = designationRunner(
+      'pup',
+      '2026-10-01',
+      undefined,
+      true,
+      'reserve',
+      3,
+    );
+    submitTransition(r, 'pup_reserve_to_active');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('four completed');
+    expect(snapshotOf(r.kernel)).toEqual(before);
   });
 
   it.each([

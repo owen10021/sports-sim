@@ -210,3 +210,28 @@ export const buildRosterCutdownDecisionInput = (
       .sort((a, b) => byText(a.playerId, b.playerId)),
   };
 };
+
+export type ReserveDesignationReturnEligibility = {
+  readonly gamesCompleted: number;
+  readonly canBeginPractice: boolean;
+  readonly canActivate: boolean;
+};
+
+/** 2026 Reserve/PUP and Reserve/NFI game-count gates; medical clearance remains separate. */
+export const reserveDesignationReturnEligibility = (
+  world: Pick<FootballWorld, 'football'>,
+  organizationId: EntityId,
+  _designation: Extract<RosterDesignation, 'pup' | 'nfi'>,
+): ReserveDesignationReturnEligibility => {
+  const gamesCompleted = world.football.fixtures.filter(
+    (fixture) =>
+      fixture.status === 'final' &&
+      (fixture.homeOrganizationId === organizationId ||
+        fixture.awayOrganizationId === organizationId),
+  ).length;
+  return {
+    gamesCompleted,
+    canBeginPractice: gamesCompleted >= 2,
+    canActivate: gamesCompleted >= 4,
+  };
+};
