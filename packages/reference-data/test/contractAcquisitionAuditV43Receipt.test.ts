@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import v42 from '../data/2026-preseason/contract-acquisition-audit-v42.json';
 import v43 from '../data/2026-preseason/contract-acquisition-audit-v43.json';
 
@@ -17,8 +17,8 @@ describe('contract acquisition audit V43 simplified bonus policy', () => {
       sourceBlocked: 336,
       capabilityBlocked: 616,
     });
-    expect(v43.reasonCounts.workout_bonus_present).toBeUndefined();
-    expect(v43.reasonCounts.per_game_roster_bonus_present).toBeUndefined();
+    expect('workout_bonus_present' in v43.reasonCounts).toBe(false);
+    expect('per_game_roster_bonus_present' in v43.reasonCounts).toBe(false);
     expect(v43.productionSeedBlocked).toBe(true);
 
     const before = new Map(v42.results.map((r) => [r.referencePlayerId, r]));

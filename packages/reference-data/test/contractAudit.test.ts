@@ -310,7 +310,7 @@ describe('contract representability audit', () => {
     expect(result.simTerms).toBeUndefined();
   });
 
-  it('keeps future guaranteed base blocked even under the production signing-bonus policy', () => {
+  it('represents sourced future guaranteed base with nominal Madden-clear release consequences', () => {
     const contract = baseContract({
       guaranteedAmount: fact(80_000),
       auditDetails: {
@@ -323,11 +323,14 @@ describe('contract representability audit', () => {
     });
 
     const result = auditContractRepresentability(contract, productionRules());
-    expect(result.status).toBe('not_representable');
-    expect(result.reasons.map((reason) => reason.code)).toContain(
-      'future_guarantee_acceleration_timing_unsupported',
+    expect(result.status).toBe('documented_transform');
+    expect(result.reasons).toEqual([]);
+    expect(result.transforms.map((transform) => transform.code)).toContain(
+      'future_guarantee_to_nominal_guaranteed_base',
     );
-    expect(result.simTerms).toBeUndefined();
+    expect(result.simTerms?.years.map((year) => year.guaranteedBase)).toEqual([
+      20_000, 60_000,
+    ]);
   });
 
   it('refuses future guarantees when the ruleset would erase them on an early release', () => {

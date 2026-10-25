@@ -205,8 +205,8 @@ const afterJune1 = (
  * Date-aware production release accounting. Legacy rules delegate to `releaseImpact` exactly.
  * Under nfl_2026_signing_bonus_v1, ordinary pre-June-2 terminations accelerate remaining signing-bonus
  * proration into the current league year; post-June-1 treatment keeps current proration current
- * and accelerates future signing-bonus proration into the next year. Future guaranteed salary
- * fails closed until its CBA present-value semantics are modeled exactly.
+ * and accelerates future signing-bonus proration into the next year. Guaranteed future base uses
+ * nominal dollars so the game preserves cash/dead-cap consequences without CBA present-value paperwork.
  */
 export const releaseImpactAt = (
   rules: ContractRules,
@@ -215,18 +215,6 @@ export const releaseImpactAt = (
 ): ReleaseImpact => {
   if (rules.capAccounting?.version !== 'nfl_2026_signing_bonus_v1') {
     return releaseImpact(rules, terms, disposition.leagueSeason);
-  }
-
-  if (
-    rules.guaranteedFutureBaseOnRelease &&
-    terms.years.some(
-      (year) =>
-        year.season > disposition.leagueSeason && year.guaranteedBase > 0,
-    )
-  ) {
-    throw new MoneyError(
-      'nfl_2026_signing_bonus_v1 future guaranteed salary requires present value semantics that are not modeled',
-    );
   }
 
   const split = afterJune1(disposition, true);

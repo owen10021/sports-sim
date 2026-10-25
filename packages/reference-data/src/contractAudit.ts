@@ -110,7 +110,8 @@ export type ContractRepresentabilityTransform = {
   readonly code:
     | 'aggregate_guarantee_to_single_season_base_guarantee'
     | 'historical_paid_bonus_proration_to_prepaid_schedule'
-    | 'fixed_noncore_bonus_to_roster_bonus';
+    | 'fixed_noncore_bonus_to_roster_bonus'
+    | 'future_guarantee_to_nominal_guaranteed_base';
   readonly detail: string;
   readonly preserves: readonly ['cash', 'cap', 'release', 'trade'];
   readonly sourceIds: readonly string[];
@@ -454,13 +455,27 @@ export const auditContractRepresentability = (
     ([season, guaranteed]) => season > cutoffSeason && guaranteed > 0,
   );
   if (hasFutureGuaranteedBase) {
-    reasons.push({
-      code: 'future_guarantee_acceleration_timing_unsupported',
-      detail:
-        'future guaranteed salary requires CBA present-value Team Salary semantics that the current contract schema cannot represent exactly',
-      sourceIds:
-        details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
-    });
+    if (
+      transactionRules.contracts.capAccounting?.version ===
+      'nfl_2026_signing_bonus_v1'
+    ) {
+      transforms.push({
+        code: 'future_guarantee_to_nominal_guaranteed_base',
+        detail:
+          'sourced future guaranteed base is carried in nominal dollars so release cash/dead-cap consequences stay clear without exposing CBA present-value accounting',
+        preserves: ['cash', 'cap', 'release', 'trade'],
+        sourceIds:
+          details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
+      });
+    } else {
+      reasons.push({
+        code: 'future_guarantee_acceleration_timing_unsupported',
+        detail:
+          'future guaranteed salary requires the production date-aware cap policy',
+        sourceIds:
+          details.guaranteedBaseBySeason?.sourceIds ?? guaranteeSourceIds,
+      });
+    }
   }
   if (
     hasFutureGuaranteedBase &&

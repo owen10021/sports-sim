@@ -370,9 +370,17 @@ describe('nfl_2026_signing_bonus_v1 date-aware acceleration', () => {
     });
   });
 
-  it('fails closed on future guaranteed salary until present-value semantics are modeled', () => {
+  it('uses Madden-clear nominal future guarantees while preserving release consequences', () => {
+    expect(
+      releaseImpactAt(NFL_RULES, futureGuaranteed, {
+        logicalDate: '2028-05-31',
+        leagueSeason: 2028,
+      }),
+    ).toEqual({
+      deadCapBySeason: [{ season: 2028, amount: 226_666 }],
+      guaranteedCashDue: 160_000,
+    });
     for (const disposition of [
-      { logicalDate: '2028-05-31', leagueSeason: 2028 },
       { logicalDate: '2028-06-02', leagueSeason: 2028 },
       {
         logicalDate: '2028-05-31',
@@ -380,9 +388,15 @@ describe('nfl_2026_signing_bonus_v1 date-aware acceleration', () => {
         postJune1Designation: true,
       },
     ] as const) {
-      expect(() =>
-        releaseImpactAt(NFL_RULES, futureGuaranteed, disposition),
-      ).toThrow(/future guaranteed salary.*present value/i);
+      expect(releaseImpactAt(NFL_RULES, futureGuaranteed, disposition)).toEqual(
+        {
+          deadCapBySeason: [
+            { season: 2028, amount: 193_333 },
+            { season: 2029, amount: 33_333 },
+          ],
+          guaranteedCashDue: 160_000,
+        },
+      );
     }
   });
 
