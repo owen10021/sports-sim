@@ -224,6 +224,7 @@ const ROUTABLE_TYPES: Readonly<Record<RoutableCommand['type'], true>> = {
   ExpireProposal: true,
   CommitPlanProposal: true,
   CommitRosterStatusProposal: true,
+  CommitRosterDesignationTransitionProposal: true,
   CommitReleaseProposal: true,
   CommitWaivePlayerProposal: true,
   SubmitWaiverClaim: true,
@@ -395,6 +396,7 @@ export const routeCommand = (ctx: RouteContext): RouteOutcome => {
     case 'CommitPlanProposal':
       return routePlanCommand(ctx, command);
     case 'CommitRosterStatusProposal':
+    case 'CommitRosterDesignationTransitionProposal':
       return routeRosterCommand(ctx, command);
     case 'CommitReleaseProposal':
       return routeContractCommand(ctx, command);

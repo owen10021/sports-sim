@@ -1,10 +1,23 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import {
   ManifestFormatError,
   SYNTHETIC_PACKAGE_C_RULESET,
+  WorldKernel,
   parseTransactionRulesV1,
   rosterDesignationPolicyForDate,
+  type ExecuteResult,
+  type FootballWorld,
+  type RosterDesignation,
 } from '../src/index';
+import { NF, newVariantKernel, rulesetOf } from './support/packageCHarness';
+import {
+  codeOf,
+  messageOf,
+  okResult,
+  runnerFor,
+  snapshotOf,
+  type Runner,
+} from './support/orgHarness';
 
 const rawTransactions = (): Record<string, any> =>
   JSON.parse(
@@ -62,5 +75,280 @@ describe('2026 preseason roster designation transition policy', () => {
 
     expect('rosterDesignationPolicy' in season).toBe(false);
     expect(rosterDesignationPolicyForDate(tx, '2026-08-05')).toBeUndefined();
+  });
+});
+
+const TERMS_TYPE = 'roster_designation_transition_v1';
+const TARGET = 'player-nf-01';
+
+type TransitionAction =
+  | 'pup_clear_to_active'
+  | 'nfi_clear_to_active'
+  | 'pup_to_reserve'
+  | 'nfi_to_reserve'
+  | 'international_exempt_clear';
+
+const designationRunner = (
+  designation: RosterDesignation,
+  date = '2026-08-30',
+  reserveLimit?: number,
+  includePolicy = true,
+): Runner => {
+  const base = newVariantKernel((tx) => ({
+    ...tx,
+    seasonRules: tx.seasonRules.map((season) =>
+      Number(season.season) === 2026
+        ? {
+            ...season,
+            ...(reserveLimit === undefined
+              ? {}
+              : { reserveRosterLimit: reserveLimit }),
+            ...(includePolicy
+              ? {
+                  rosterDesignationPolicy: {
+                    version: 'nfl_2026_preseason_designations_v1',
+                    finalReductionDate: '2026-08-30',
+                  },
+                }
+              : {}),
+          }
+        : season,
+    ),
+  }));
+  const baseWorld = base.world;
+  const world: FootballWorld = {
+    ...baseWorld,
+    simDate: date,
+    people: {
+      ...baseWorld.people,
+      roleEpisodes: baseWorld.people.roleEpisodes.map((episode) => ({
+        ...episode,
+        startDate: '2026-01-01',
+      })),
+    },
+    authority: {
+      ...baseWorld.authority,
+      grants: baseWorld.authority.grants.map((grant) => ({
+        ...grant,
+        effectiveFrom: '2026-01-01',
+      })),
+    },
+    roster: {
+      ...baseWorld.roster,
+      rights: baseWorld.roster.rights.map((right) =>
+        right.playerId === TARGET
+          ? { ...right, effectiveFrom: '2026-08-01' }
+          : right,
+      ),
+      memberships: baseWorld.roster.memberships.map((membership) =>
+        membership.playerId === TARGET && membership.effectiveUntil === null
+          ? {
+              ...membership,
+              status: 'active' as const,
+              designation,
+              effectiveFrom: '2026-08-01',
+            }
+          : membership,
+      ),
+    },
+  };
+  return runnerFor(WorldKernel.fromGenesis(world, rulesetOf(base)));
+};
+
+const submitTransition = (
+  r: Runner,
+  action: TransitionAction,
+  extra: Record<string, unknown> = {},
+) =>
+  okResult(
+    r.run({
+      type: 'SubmitProposal',
+      organizationId: NF.org,
+      actingPersonId: NF.gm,
+      category: 'roster',
+      subjects: [{ kind: 'entity', id: TARGET }],
+      termsType: TERMS_TYPE,
+      terms: { playerId: TARGET, action },
+      requiredApproverPersonIds: [],
+      expiresAt: null,
+      contingencies: {},
+      ...extra,
+    }),
+  );
+
+const lastProposalId = (r: Runner): string =>
+  r.kernel.world.decisions.proposals.at(-1)!.id;
+
+const executeLatestTransition = (
+  r: Runner,
+  extra: Record<string, unknown> = {},
+): ExecuteResult =>
+  r.run({
+    type: 'CommitRosterDesignationTransitionProposal',
+    actingPersonId: NF.gm,
+    proposalId: lastProposalId(r),
+    expectedRevision: 1,
+    beliefIds: [],
+    evidenceClaimIds: [],
+    rationale: { note: 'resolve preseason list status' },
+    ...extra,
+  });
+
+const commitTransition = (
+  r: Runner,
+  action: TransitionAction,
+  extra: Record<string, unknown> = {},
+): ExecuteResult => {
+  submitTransition(r, action);
+  return executeLatestTransition(r, extra);
+};
+
+const currentMembership = (r: Runner) =>
+  r.kernel.world.roster.memberships.find(
+    (membership) =>
+      membership.playerId === TARGET && membership.effectiveUntil === null,
+  )!;
+
+const eventTypes = (result: ExecuteResult): readonly string[] =>
+  result.ok ? result.events.map((event) => event.type) : [];
+
+describe('CommitRosterDesignationTransitionProposal', () => {
+  it.each([
+    ['pup', 'pup_clear_to_active'],
+    ['nfi', 'nfi_clear_to_active'],
+  ] as const)(
+    'clears Active/%s without manufacturing medical state',
+    (designation, action) => {
+      const r = designationRunner(designation, '2026-08-20');
+      const rightsBefore = r.kernel.world.roster.rights;
+      const medicalBefore = r.kernel.world.medical;
+      const result = okResult(commitTransition(r, action));
+
+      expect(currentMembership(r)).toMatchObject({ status: 'active' });
+      expect(currentMembership(r).designation).toBeUndefined();
+      expect(result.world.roster.rights).toBe(rightsBefore);
+      expect(result.world.medical).toBe(medicalBefore);
+      expect(eventTypes(result)).toEqual([
+        'RosterDesignationTransitioned',
+        'ProposalCommitted',
+        'DecisionReceiptRecorded',
+      ]);
+    },
+  );
+
+  it.each([
+    ['pup', 'pup_to_reserve'],
+    ['nfi', 'nfi_to_reserve'],
+  ] as const)(
+    'moves Active/%s to the matching reserve list at final reduction',
+    (designation, action) => {
+      const r = designationRunner(designation);
+      const old = currentMembership(r);
+      const result = okResult(commitTransition(r, action));
+      const next = currentMembership(r);
+
+      expect(next).toMatchObject({ status: 'reserve', designation });
+      expect(old.id).not.toBe(next.id);
+      expect(
+        result.world.roster.memberships.find((row) => row.id === old.id)
+          ?.effectiveUntil,
+      ).toBe('2026-08-29');
+      expect(next.effectiveFrom).toBe('2026-08-30');
+    },
+  );
+
+  it('clears the international offseason exemption at final reduction', () => {
+    const r = designationRunner('international_exempt');
+    okResult(commitTransition(r, 'international_exempt_clear'));
+    expect(currentMembership(r)).toMatchObject({ status: 'active' });
+    expect(currentMembership(r).designation).toBeUndefined();
+  });
+
+  it.each([
+    ['pup', 'pup_to_reserve'],
+    ['nfi', 'nfi_to_reserve'],
+    ['international_exempt', 'international_exempt_clear'],
+  ] as const)(
+    'rejects %s final-reduction action before August 30 without mutation',
+    (designation, action) => {
+      const r = designationRunner(designation, '2026-08-29');
+      submitTransition(r, action as TransitionAction);
+      const before = snapshotOf(r.kernel);
+      const result = executeLatestTransition(r);
+
+      expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+      expect(messageOf(result)).toContain('2026-08-30');
+      expect(snapshotOf(r.kernel)).toEqual(before);
+    },
+  );
+
+  it('rejects the command when the ruleset omits designation-transition policy', () => {
+    const r = designationRunner('pup', '2026-08-20', undefined, false);
+    submitTransition(r, 'pup_clear_to_active');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain(
+      'no roster designation transition policy',
+    );
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('rejects the wrong action for the current designation without mutation', () => {
+    const r = designationRunner('nfi');
+    submitTransition(r, 'pup_to_reserve');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('nfi');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('rejects reserve placement when reserve capacity is full', () => {
+    const r = designationRunner('pup', '2026-08-30', 0);
+    submitTransition(r, 'pup_to_reserve');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('reserve capacity');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('refuses a second transition for a membership that began today', () => {
+    const r = designationRunner('pup');
+    okResult(commitTransition(r, 'pup_to_reserve'));
+    submitTransition(r, 'pup_clear_to_active');
+    const beforeSecond = snapshotOf(r.kernel);
+    const second = executeLatestTransition(r);
+
+    expect(codeOf(second)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(second)).toContain('began today');
+    expect(snapshotOf(r.kernel)).toEqual(beforeSecond);
+  });
+
+  it('honors an exact protected roster-designation constraint', () => {
+    const r = designationRunner('pup');
+    okResult(
+      r.run({
+        type: 'CreateProtectedConstraint',
+        organizationId: NF.org,
+        actingPersonId: NF.owner,
+        subject: { playerId: TARGET },
+        prohibitedChange: {
+          kind: 'roster_designation',
+          action: 'pup_to_reserve',
+        },
+        amendableByPersonIds: [NF.owner],
+      }),
+    );
+    submitTransition(r, 'pup_to_reserve');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('PROTECTED_CONSTRAINT');
+    expect(snapshotOf(r.kernel)).toEqual(before);
   });
 });

@@ -16,18 +16,23 @@ import {
   MissingTransactionRulesError,
   UnknownTransactionSeasonError,
   requireTransactionRules,
+  rosterDesignationPolicyForDate,
 } from './economy';
 import { entityId, isValidId, type EntityId } from './ids';
 import {
   currentRosterMembership,
   holdsContractRight,
   rosterCapacity,
+  type RosterDesignation,
   type RosterMembership,
   type RosterStatus,
 } from './roster';
 import { commitAuthorizedDomainChange } from './transactionCommit';
 
-export const ROSTER_COMMAND_TYPES = ['CommitRosterStatusProposal'] as const;
+export const ROSTER_COMMAND_TYPES = [
+  'CommitRosterStatusProposal',
+  'CommitRosterDesignationTransitionProposal',
+] as const;
 export type RosterCommandType = (typeof ROSTER_COMMAND_TYPES)[number];
 
 export const ROSTER_STATUS_TERMS_TYPE = 'roster_status_v1';
@@ -47,6 +52,50 @@ export const ROSTER_STATUS_ACTIONS = {
   { readonly from: RosterStatus; readonly to: RosterStatus }
 >;
 export type RosterStatusAction = keyof typeof ROSTER_STATUS_ACTIONS;
+
+export const ROSTER_DESIGNATION_TERMS_TYPE = 'roster_designation_transition_v1';
+
+export const ROSTER_DESIGNATION_ACTIONS = {
+  pup_clear_to_active: {
+    designation: 'pup',
+    toStatus: 'active',
+    toDesignation: undefined,
+    requiresFinalReduction: false,
+  },
+  nfi_clear_to_active: {
+    designation: 'nfi',
+    toStatus: 'active',
+    toDesignation: undefined,
+    requiresFinalReduction: false,
+  },
+  pup_to_reserve: {
+    designation: 'pup',
+    toStatus: 'reserve',
+    toDesignation: 'pup',
+    requiresFinalReduction: true,
+  },
+  nfi_to_reserve: {
+    designation: 'nfi',
+    toStatus: 'reserve',
+    toDesignation: 'nfi',
+    requiresFinalReduction: true,
+  },
+  international_exempt_clear: {
+    designation: 'international_exempt',
+    toStatus: 'active',
+    toDesignation: undefined,
+    requiresFinalReduction: true,
+  },
+} as const satisfies Record<
+  string,
+  {
+    readonly designation: RosterDesignation;
+    readonly toStatus: RosterStatus;
+    readonly toDesignation: RosterDesignation | undefined;
+    readonly requiresFinalReduction: boolean;
+  }
+>;
+export type RosterDesignationAction = keyof typeof ROSTER_DESIGNATION_ACTIONS;
 
 const isAction = (v: unknown): v is RosterStatusAction =>
   typeof v === 'string' &&
@@ -68,6 +117,37 @@ const parseTerms = (
   if (!isAction(terms.action))
     return bad(
       `action must be one of ${Object.keys(ROSTER_STATUS_ACTIONS).join(', ')}`,
+    );
+  if (
+    !isValidId(terms.playerId) ||
+    !ctx.world.roster.players.some((p) => p.personId === terms.playerId)
+  )
+    return bad('playerId must name a player');
+  return { playerId: entityId(terms.playerId), action: terms.action };
+};
+
+const isDesignationAction = (v: unknown): v is RosterDesignationAction =>
+  typeof v === 'string' &&
+  Object.prototype.hasOwnProperty.call(ROSTER_DESIGNATION_ACTIONS, v);
+
+type DesignationTerms = {
+  readonly playerId: EntityId;
+  readonly action: RosterDesignationAction;
+};
+
+const parseDesignationTerms = (
+  ctx: RouteContext,
+  terms: CanonicalValue,
+): DesignationTerms | Failure => {
+  if (!isPlainObject(terms)) return bad('terms must be an object');
+  const keys = Object.keys(terms).sort();
+  if (keys.join(',') !== 'action,playerId')
+    return bad(
+      'roster_designation_transition_v1 terms must be exactly { playerId, action }',
+    );
+  if (!isDesignationAction(terms.action))
+    return bad(
+      `action must be one of ${Object.keys(ROSTER_DESIGNATION_ACTIONS).join(', ')}`,
     );
   if (
     !isValidId(terms.playerId) ||
@@ -211,6 +291,168 @@ const routeCommitStatus = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   });
 };
 
+const routeCommitDesignationTransition = (
+  ctx: RouteContext,
+  c: Cmd,
+): RouteOutcome => {
+  const { world } = ctx;
+  const by = parseActingPerson(ctx, c);
+  if (isFailure(by)) return by;
+  if (!isValidId(c.proposalId)) return bad('proposalId must be a valid id');
+  const proposal = latestProposal(world.decisions, c.proposalId);
+  if (proposal === undefined) return bad('proposalId does not name a proposal');
+  if (typeof c.expectedRevision !== 'number')
+    return bad('expectedRevision must be the proposal revision');
+  if (c.expectedRevision !== proposal.revision)
+    return bad(
+      `proposal revision is stale: expected ${c.expectedRevision}, latest is ${proposal.revision}`,
+    );
+  if (proposal.termsType !== ROSTER_DESIGNATION_TERMS_TYPE)
+    return bad(
+      `only ${ROSTER_DESIGNATION_TERMS_TYPE} proposals commit as roster designation transitions`,
+    );
+  if (proposal.category !== 'roster')
+    return bad(
+      'roster designation transitions commit under the roster category',
+    );
+  if (!Array.isArray(c.beliefIds) || !Array.isArray(c.evidenceClaimIds))
+    return bad('beliefIds and evidenceClaimIds must be arrays');
+  if (!isPlainObject(c.rationale)) return bad('rationale must be an object');
+  if (proposal.state !== 'authorized')
+    return bad(
+      `proposal is ${proposal.state}; only an authorized proposal commits`,
+    );
+
+  const terms = parseDesignationTerms(ctx, proposal.terms);
+  if (isFailure(terms)) return terms;
+  const transition = ROSTER_DESIGNATION_ACTIONS[terms.action];
+  const organizationId = proposal.organizationId;
+  const today = world.simDate;
+
+  let tx;
+  try {
+    tx = requireTransactionRules(ctx.ruleset);
+  } catch (e) {
+    if (
+      e instanceof MissingTransactionRulesError ||
+      e instanceof UnknownTransactionSeasonError
+    )
+      return bad(e.message);
+    throw e;
+  }
+  let policy;
+  try {
+    policy = rosterDesignationPolicyForDate(tx, today);
+  } catch (e) {
+    if (e instanceof UnknownTransactionSeasonError) return bad(e.message);
+    throw e;
+  }
+  if (policy === undefined)
+    return bad(
+      `no roster designation transition policy is defined for ${today}`,
+    );
+
+  const membership = currentRosterMembership(
+    world.roster,
+    terms.playerId,
+    today,
+  );
+  if (membership === undefined || membership.organizationId !== organizationId)
+    return bad(`${terms.playerId} is not on the roster of ${organizationId}`);
+  if (membership.effectiveFrom >= today)
+    return bad(
+      `${terms.playerId} membership began today; its list state can change from tomorrow`,
+    );
+  if (membership.status !== 'active')
+    return bad(
+      `${terms.playerId} has status ${membership.status}; this transition requires active status`,
+    );
+  if (membership.designation !== transition.designation)
+    return bad(
+      `${terms.playerId} has ${membership.designation ?? 'no'} designation, not ${transition.designation}`,
+    );
+  if (transition.requiresFinalReduction && today < policy.finalReductionDate)
+    return bad(
+      `${terms.action} is not legal before final reduction on ${policy.finalReductionDate}`,
+    );
+  if (!holdsContractRight(world.roster, terms.playerId, organizationId, today))
+    return bad(
+      `${organizationId} holds no contract right to ${terms.playerId}`,
+    );
+
+  if (transition.toStatus === 'reserve') {
+    const capacity = rosterCapacity(world.roster, tx, organizationId, today);
+    if (capacity.reserve.room < 1)
+      return bad(
+        `reserve capacity is full (${capacity.reserve.count}/${capacity.reserve.limit})`,
+      );
+  }
+
+  const minted = mintRecordId(world);
+  const next: RosterMembership = {
+    id: minted.id,
+    playerId: terms.playerId,
+    organizationId,
+    status: transition.toStatus,
+    ...(transition.toDesignation === undefined
+      ? {}
+      : { designation: transition.toDesignation }),
+    effectiveFrom: today,
+    effectiveUntil: null,
+    sourceRecordId: proposal.id,
+  };
+  const memberships = [
+    ...world.roster.memberships.map((m) =>
+      m.id === membership.id ? { ...m, effectiveUntil: dayBefore(today) } : m,
+    ),
+    next,
+  ].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const events: EventSpec[] = [
+    spec('RosterDesignationTransitioned', {
+      organizationId,
+      playerId: terms.playerId,
+      action: terms.action,
+      fromStatus: membership.status,
+      toStatus: next.status,
+      fromDesignation: membership.designation ?? null,
+      toDesignation: next.designation ?? null,
+      supersededMembershipId: membership.id,
+      membershipId: next.id,
+      proposalId: proposal.id,
+      proposalRevision: proposal.revision,
+    }),
+  ];
+
+  return commitAuthorizedDomainChange(ctx, {
+    nextWorld: {
+      ...world,
+      roster: { ...world.roster, memberships },
+      nextIds: { ...world.nextIds, record: minted.next },
+    },
+    domainEvents: events,
+    requests: [
+      {
+        organizationId,
+        actorPersonId: by,
+        proposalId: proposal.id,
+        expectedRevision: proposal.revision,
+        expectedCategory: 'roster',
+        executedTerms: {
+          termsType: ROSTER_DESIGNATION_TERMS_TYPE,
+          terms: { playerId: terms.playerId, action: terms.action },
+        },
+        beliefIds: c.beliefIds as string[],
+        evidenceClaimIds: c.evidenceClaimIds as string[],
+        rationale: c.rationale,
+        protectedChange: {
+          subject: { playerId: terms.playerId },
+          change: { kind: 'roster_designation', action: terms.action },
+        },
+      },
+    ],
+  });
+};
+
 export const routeRosterCommand = (
   ctx: RouteContext,
   command: CommandPayloadBase & { readonly type: RosterCommandType },
@@ -219,6 +461,8 @@ export const routeRosterCommand = (
   switch (command.type) {
     case 'CommitRosterStatusProposal':
       return routeCommitStatus(ctx, c);
+    case 'CommitRosterDesignationTransitionProposal':
+      return routeCommitDesignationTransition(ctx, c);
     default: {
       const unreachable: never = command.type;
       throw new Error(`unroutable roster command: ${String(unreachable)}`);
