@@ -5,15 +5,18 @@ import {
   type ReferenceSnapshotV1,
 } from '@sport-sim/reference-data';
 import {
+  createWorld,
   hashCanonical,
   requireTransactionRules,
   rulesetRefOf,
   sealSeed,
   validateForWorldCreation,
+  type FootballWorld,
   type LeagueRulesetManifest,
   type RosterDesignation,
   type RosterStatus,
   type WorldSeedManifest,
+  worldId,
 } from '@sport-sim/sim-core';
 import { PRODUCTION_CLUB_IDENTITIES } from './clubs';
 import type { FictionalIdentityCompileResult } from './types';
@@ -357,4 +360,31 @@ export const compileProductionLeagueSeed = (
     );
   }
   return seed;
+};
+
+export type ProductionLeagueBoot = {
+  readonly seed: WorldSeedManifest;
+  readonly world: FootballWorld;
+};
+
+/** Compile and boot the rights-safe production universe through the same authoritative
+ * world-creation path used by every career. This is deliberately thin: production
+ * content does not get a second bootstrap model or hidden mutation path. */
+export const compileAndBootProductionLeague = (
+  snapshot: ReferenceSnapshotV1,
+  auditableContracts: readonly AuditableReferenceContractV1[],
+  identity: FictionalIdentityCompileResult,
+  config: ProductionSeedCompileConfig,
+  productionWorldId: string,
+): ProductionLeagueBoot => {
+  const seed = compileProductionLeagueSeed(
+    snapshot,
+    auditableContracts,
+    identity,
+    config,
+  );
+  const world = createWorld(seed, config.ruleset, {
+    newWorldId: () => worldId(productionWorldId),
+  });
+  return { seed, world };
 };
