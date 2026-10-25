@@ -6,8 +6,10 @@ import {
   type ReferenceSnapshotV1,
 } from '@sport-sim/reference-data';
 import {
+  MemoryCareerStore,
   SYNTHETIC_PACKAGE_C_RULESET,
   validateForWorldCreation,
+  verifyCareerReplay,
 } from '@sport-sim/sim-core';
 import {
   compileFictionalIdentityWithReview,
@@ -174,6 +176,46 @@ describe('production preseason world seed adapter', () => {
     expect(result.snapshot.revision).toBe(0);
     expect(result.snapshot.eventCount).toBe(0);
     expect(result.snapshot.knownCommandIds).toEqual([]);
+  });
+
+  it('persists, reloads and replay-verifies the sealed production genesis', async () => {
+    const source = snapshot();
+    const identity = compileFictionalIdentityWithReview(source, CONFIG);
+    const result = compileBootAndSealProductionLeague(
+      source,
+      auditableContracts(source),
+      identity,
+      {
+        seedId: 'production-preseason-v1',
+        seedVersion: 1,
+        rngSeed32: 0x12345678,
+        ruleset: SYNTHETIC_PACKAGE_C_RULESET,
+        compiledAt: '2026-10-24T12:00:00Z',
+      },
+      'world-production-persistence-roundtrip',
+    );
+
+    const store = new MemoryCareerStore();
+    await store.initialize();
+    await store.saveCommit({
+      snapshot: result.snapshot,
+      commands: [],
+      events: [],
+    });
+
+    const restarted = MemoryCareerStore.fromState(store.exportState());
+    await restarted.initialize();
+    const loaded = await restarted.loadLatest();
+    expect(loaded).toEqual(result.snapshot);
+
+    const replay = await verifyCareerReplay(
+      restarted,
+      SYNTHETIC_PACKAGE_C_RULESET,
+    );
+    expect(replay.ok).toBe(true);
+    expect(replay.reasons).toEqual([]);
+    expect(replay.fingerprint).toBe(result.snapshot.worldFingerprint);
+    expect(replay.chainHead).toBe(result.snapshot.chainHead);
   });
   it('builds a deterministic 32-club seed accepted by the existing world validator without reference ids or names', () => {
     const source = snapshot();
