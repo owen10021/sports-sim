@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "input": {
+    "audit": "contract-acquisition-audit-v44.json",
+    "auditSha256": "2d64865413e2600c8c4d9dd80063e91acfa857396e229d5ff0b499e6256ae582"
+  },
+  "summary": {
+    "capabilityBlocked": 380,
+    "pureLegacyProration": 115,
+    "pureOtherBonus": 35,
+    "consequentialOptionOrVoid": 221
+  },
+  "reasonSetCounts": [
+    {
+      "reasonSet": "legacy_proration_present",
+      "count": 115
+    },
+    {
+      "reasonSet": "legacy_proration_present+void_year_economics_present",
+      "count": 78
+    },
+    {
+      "reasonSet": "legacy_proration_present+option_bonus_present+void_year_economics_present",
+      "count": 77
+    },
+    {
+      "reasonSet": "other_bonus_present",
+      "count": 35
+    },
+    {
+      "reasonSet": "legacy_proration_present+option_bonus_present",
+      "count": 33
+    },
+    {
+      "reasonSet": "legacy_proration_present+other_bonus_present",
+      "count": 9
+    },
+    {
+      "reasonSet": "option_bonus_present+void_year_economics_present",
+      "count": 9
+    },
+    {
+      "reasonSet": "legacy_proration_present+other_bonus_present+void_year_economics_present",
+      "count": 8
+    },
+    {
+      "reasonSet": "void_year_economics_present",
+      "count": 7
+    },
+    {
+      "reasonSet": "legacy_proration_present+option_bonus_present+other_bonus_present+void_year_economics_present",
+      "count": 5
+    },
+    {
+      "reasonSet": "option_bonus_present",
+      "count": 3
+    },
+    {
+      "reasonSet": "legacy_proration_present+option_bonus_present+other_bonus_present",
+      "count": 1
+    }
+  ],
+  "policy": {
+    "legacyProration": "preserve_blocker_without_complete_sourced_prepaid_proration_schedule",
+    "optionBonus": "preserve_blocker_due_to_exercise_and_cap_consequences",
+    "voidYearEconomics": "preserve_blocker_due_to_dead_cap_and_release_consequences",
+    "otherBonus": "preserve_blocker_until_semantics_are_classified; do_not_flatten_ambiguous_other_bonus"
+  }
+}
