@@ -418,3 +418,11 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - TDD evidence: after correcting an invalid test-file generation artifact, the valid focused suite was genuine 2/2 RED because `reserveInjuredReturnEligigibility` did not exist. Fresh post-format verification: IR + PUP/NFI clock suites = 3 files / 8 tests green; sim-core TypeScript and `git diff --check` green.
 
 - 2026-10-25 Reserve/IR state-contract slice: added explicit `injured` roster designation so production/reference data can preserve Reserve/Injured instead of flattening it to generic reserve. Genuine RED: new designation-contract test failed because `ROSTER_DESIGNATIONS` lacked `injured`; GREEN after the additive vocabulary change. Existing four-game IR return clock remains separate. Focused IR gate 2 files / 3 tests green; sim-core typecheck green. Next: authoritative IR placement/designated-to-return/practice-window transitions and return-slot accounting.
+
+### 2026-10-25 - R2A simplified fixed-bonus contract transform
+- Tightened R2A to the approved Madden-clear contract scope: sourced fixed workout/per-game bonus amounts no longer require bespoke NFL accounting mechanics. They deterministically compile into that season's roster bonus while preserving the sourced cash/cap amount and cut/trade-visible contract consequence in the supported model.
+- The transform is fail-closed: it applies only to non-negative finite sourced amounts attached to an actual contract season. Missing/ambiguous amounts, option/void/incentive semantics, guaranteed roster bonuses and other unsupported structures remain blockers rather than being guessed.
+- Genuine RED: 2 focused tests failed because fixed workout/per-game bonuses were still 
+ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targeted Prettier; git diff check all green.
+- Next R2A frontier: measure the V42 blocker set against the simplified transform policy and remove capability blockers that are presentation/accounting trivia without weakening true source-conflict fail-closed behavior.
+

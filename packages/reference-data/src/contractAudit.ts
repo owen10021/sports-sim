@@ -109,7 +109,8 @@ export type ContractRepresentabilityReason = {
 export type ContractRepresentabilityTransform = {
   readonly code:
     | 'aggregate_guarantee_to_single_season_base_guarantee'
-    | 'historical_paid_bonus_proration_to_prepaid_schedule';
+    | 'historical_paid_bonus_proration_to_prepaid_schedule'
+    | 'fixed_noncore_bonus_to_roster_bonus';
   readonly detail: string;
   readonly preserves: readonly ['cash', 'cap', 'release', 'trade'];
   readonly sourceIds: readonly string[];
@@ -215,7 +216,30 @@ export const auditContractRepresentability = (
     });
   }
 
+  const simplifiedFixedBonusBySeason = new Map<number, number>();
   for (const term of details.structuralTerms) {
+    const isSimplifiableFixedBonus =
+      (term.kind === 'workout_bonus' || term.kind === 'per_game_bonus') &&
+      term.season !== null &&
+      term.amount !== undefined &&
+      Number.isFinite(term.amount) &&
+      term.amount >= 0 &&
+      referenceContract.baseSalaryBySeason.value.some(
+        (row) => row.season === term.season,
+      );
+    if (isSimplifiableFixedBonus) {
+      simplifiedFixedBonusBySeason.set(
+        term.season!,
+        (simplifiedFixedBonusBySeason.get(term.season!) ?? 0) + term.amount!,
+      );
+      transforms.push({
+        code: 'fixed_noncore_bonus_to_roster_bonus',
+        detail: `${term.kind} is represented as a fixed season roster bonus so the player-facing contract stays Madden-clear while retaining its sourced cash/cap amount`,
+        preserves: ['cash', 'cap', 'release', 'trade'],
+        sourceIds: uniqueSorted(term.sourceIds),
+      });
+      continue;
+    }
     reasons.push({
       code: unsupportedReasonCode(term.kind),
       detail: `${term.kind} has no authoritative equivalent in ContractTermsV1`,
@@ -467,7 +491,10 @@ export const auditContractRepresentability = (
     years: expectedSeasons.map((season) => ({
       season,
       baseSalary: moneyAmount(base.bySeason.get(season) ?? 0),
-      rosterBonus: moneyAmount(roster.bySeason.get(season) ?? 0),
+      rosterBonus: moneyAmount(
+        (roster.bySeason.get(season) ?? 0) +
+          (simplifiedFixedBonusBySeason.get(season) ?? 0),
+      ),
       guaranteedBase: moneyAmount(guaranteedBySeason.get(season) ?? 0),
     })),
   };

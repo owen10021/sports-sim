@@ -385,6 +385,39 @@ describe('contract representability audit', () => {
     },
   );
 
+  it.each(['workout_bonus', 'per_game_bonus'] as const)(
+    'documents a Madden-style fixed-bonus conversion for %s instead of requiring a new contract mechanic',
+    (kind) => {
+      const contract = baseContract({
+        auditDetails: {
+          ...baseContract().auditDetails,
+          structuralTerms: [
+            {
+              kind,
+              season: 2027,
+              amount: 2_500,
+              sourceIds: ['contract-source'],
+            },
+          ],
+        },
+      });
+
+      const result = auditContractRepresentability(contract, rules());
+      expect(result.status).toBe('documented_transform');
+      expect(result.reasons).toEqual([]);
+      expect(result.transforms).toContainEqual(
+        expect.objectContaining({
+          code: 'fixed_noncore_bonus_to_roster_bonus',
+          sourceIds: ['contract-source'],
+        }),
+      );
+      expect(
+        result.simTerms?.years.find((year) => year.season === 2027)
+          ?.rosterBonus,
+      ).toBe(12_500);
+    },
+  );
+
   it('blocks a sourced veteran salary-benefit cap treatment until the cap formula is modeled', () => {
     const contract = baseContract({
       auditDetails: {
