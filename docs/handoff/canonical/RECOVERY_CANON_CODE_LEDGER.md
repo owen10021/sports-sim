@@ -409,3 +409,10 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Wired the existing 21-day practice-window clock into the authoritative `roster_designation_transition_v1` activation path. Reserve/PUP and Reserve/NFI activation now requires a practice window actually opened by the matching authoritative begin-practice proposal; four completed games alone is insufficient.
 - An already-open practice window cannot be reopened/reset, and activation after the 21-day deadline rejects before mutation. The current membership's authoritative source proposal proves the window start, so no inferred or mutable shadow state was added.
 - TDD evidence: focused transition suite first failed exactly two new activation cases (no window and expired window); a third RED covered attempted window reset. Final focused PUP/NFI transition/clock/eligibility verification = 3 files / 31 tests green; sim-core TypeScript, targeted Prettier and `git diff --check` green.
+
+
+### 2026-10-25 - Reserve/Injured four-game return boundary
+- Added a pure 2026 Reserve/Injured minimum-stay boundary keyed to the authoritative reserve placement date. Only finalized games involving that player's club after placement count; games before placement and other clubs' games do not advance eligibility.
+- The helper intentionally does not conflate minimum stay with designated-to-return limits or the 21-day practice window. Those remain separate authoritative mechanics for the next slice.
+- Authority rechecked against current 2026 NFL guidance: regular-season Reserve/Injured placement may be designated for return subject to applicable procedures, and a player on IR must miss at least four games before return.
+- TDD evidence: after correcting an invalid test-file generation artifact, the valid focused suite was genuine 2/2 RED because `reserveInjuredReturnEligigibility` did not exist. Fresh post-format verification: IR + PUP/NFI clock suites = 3 files / 8 tests green; sim-core TypeScript and `git diff --check` green.

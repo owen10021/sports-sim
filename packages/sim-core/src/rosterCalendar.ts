@@ -280,3 +280,31 @@ export const reserveDesignationPracticeWindow = (
       asOf <= practiceDeadline,
   };
 };
+
+export type ReserveInjuredReturnEligibility = {
+  readonly gamesElapsedSincePlacement: number;
+  readonly canReturn: boolean;
+};
+
+/**
+ * 2026 Reserve/Injured minimum-stay boundary. Only completed games involving the
+ * player's club after the authoritative reserve placement date count toward return.
+ * Designation limits and the practice window remain separate authority concerns.
+ */
+export const reserveInjuredReturnEligibility = (
+  world: Pick<FootballWorld, 'football'>,
+  organizationId: EntityId,
+  placedOn: string,
+): ReserveInjuredReturnEligibility => {
+  const gamesElapsedSincePlacement = world.football.fixtures.filter(
+    (fixture) =>
+      fixture.status === 'final' &&
+      fixture.fixtureDate > placedOn &&
+      (fixture.homeOrganizationId === organizationId ||
+        fixture.awayOrganizationId === organizationId),
+  ).length;
+  return {
+    gamesElapsedSincePlacement,
+    canReturn: gamesElapsedSincePlacement >= 4,
+  };
+};
