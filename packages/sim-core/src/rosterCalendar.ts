@@ -235,3 +235,43 @@ export const reserveDesignationReturnEligibility = (
     canActivate: gamesCompleted >= 4,
   };
 };
+
+export type ReserveDesignationPracticeWindow =
+  ReserveDesignationReturnEligibility & {
+    readonly practiceDeadline: string | null;
+    readonly windowExpired: boolean;
+  };
+
+const addCalendarDays = (date: string, days: number): string => {
+  const value = new Date(`${date}T00:00:00.000Z`);
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+};
+
+/**
+ * Pure 2026 PUP/NFI practice-window boundary. The start day counts as day one, so the
+ * 21-day deadline is 20 calendar days later. Persisting/opening the window remains an
+ * authoritative roster transition concern; this helper only defines its deterministic clock.
+ */
+export const reserveDesignationPracticeWindow = (
+  world: Pick<FootballWorld, 'football'>,
+  organizationId: EntityId,
+  designation: Extract<RosterDesignation, 'pup' | 'nfi'>,
+  practiceStartedOn: string | null,
+  asOf: string = practiceStartedOn ?? '0000-00-00',
+): ReserveDesignationPracticeWindow => {
+  const eligibility = reserveDesignationReturnEligibility(
+    world,
+    organizationId,
+    designation,
+  );
+  const practiceDeadline =
+    practiceStartedOn === null || !eligibility.canBeginPractice
+      ? null
+      : addCalendarDays(practiceStartedOn, 20);
+  return {
+    ...eligibility,
+    practiceDeadline,
+    windowExpired: practiceDeadline !== null && asOf > practiceDeadline,
+  };
+};
