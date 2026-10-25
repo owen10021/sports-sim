@@ -422,6 +422,11 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 ### 2026-10-25 - R2A simplified fixed-bonus contract transform
 - Tightened R2A to the approved Madden-clear contract scope: sourced fixed workout/per-game bonus amounts no longer require bespoke NFL accounting mechanics. They deterministically compile into that season's roster bonus while preserving the sourced cash/cap amount and cut/trade-visible contract consequence in the supported model.
 - The transform is fail-closed: it applies only to non-negative finite sourced amounts attached to an actual contract season. Missing/ambiguous amounts, option/void/incentive semantics, guaranteed roster bonuses and other unsupported structures remain blockers rather than being guessed.
-- Genuine RED: 2 focused tests failed because fixed workout/per-game bonuses were still 
+- Genuine RED: 2 focused tests failed because fixed workout/per-game bonuses were still
 ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targeted Prettier; git diff check all green.
 - Next R2A frontier: measure the V42 blocker set against the simplified transform policy and remove capability blockers that are presentation/accounting trivia without weakening true source-conflict fail-closed behavior.
+
+### 2026-10-25 - R2A contract acquisition V43: simplified fixed-bonus policy
+- Applied the accepted Madden-clear contract conversion policy to the V42 acquisition population. workout_bonus_present and per_game_roster_bonus_present no longer block acquisition when their sourced fixed amounts can be deterministically folded into the supported season roster-bonus bucket; this does not erase any other blocker on the same contract.
+- V43 = 2,927 total / 1,975 ready / 336 source-blocked / 616 capability-blocked. Exactly 341 capability-only rows advance to ready. Genuine source conflicts and consequential unsupported structures remain fail-closed: legacy proration 326, future guarantees 371, void-year economics 184, option bonuses 128, other bonuses 58, plus all source-blocker reasons unchanged. Production seed remains fail-closed.
+- V43 SHA-256: `60e85ce04f48be54fe7e147636f348214ebbb79cb1d767606be58216ab29acf0`. TDD RED was the absent V43 receipt artifact; focused GREEN after generation = 2 files / 29 tests including the underlying representability policy. Final package regression/typecheck/format/diff gates follow this ledger append before commit.
