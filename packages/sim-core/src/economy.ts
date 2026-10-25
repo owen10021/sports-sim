@@ -64,11 +64,20 @@ export type RosterLimitWindow = RosterLimits & {
   readonly internationalExemptCountsAgainstActive?: boolean;
 };
 
+export const NFL_2026_FINAL_ROSTER_REDUCTION_DATE = '2026-08-30' as const;
+
+export type Nfl2026PreseasonRosterDesignationPolicy = {
+  readonly version: 'nfl_2026_preseason_designations_v1';
+  readonly finalReductionDate: typeof NFL_2026_FINAL_ROSTER_REDUCTION_DATE;
+};
+
 export type TransactionSeasonRules = RosterLimits & {
   readonly season: number;
   readonly salaryCap: MoneyAmount;
   /** Optional date-specific overrides. Gaps fall back to the season-wide limits above. */
   readonly rosterLimitWindows?: readonly RosterLimitWindow[];
+  /** Optional production list-transition timing. Omission preserves legacy behavior. */
+  readonly rosterDesignationPolicy?: Nfl2026PreseasonRosterDesignationPolicy;
   /** Timezone-free logical dates `YYYY-MM-DD`. */
   readonly freeAgencyOpen: string;
   readonly freeAgencyClose: string;
@@ -284,6 +293,38 @@ const parseRosterLimitWindow = (
   };
 };
 
+const parseRosterDesignationPolicy = (
+  value: unknown,
+  path: string,
+  season: number,
+): Nfl2026PreseasonRosterDesignationPolicy => {
+  if (season !== 2026) {
+    fail(
+      path,
+      'nfl_2026_preseason_designations_v1 is valid only for season 2026',
+    );
+  }
+  const row = asRecord(value, path);
+  requireExactKeys(row, ['version', 'finalReductionDate'], [], path);
+  if (row.version !== 'nfl_2026_preseason_designations_v1') {
+    fail(`${path}.version`, 'unsupported roster-designation policy');
+  }
+  const finalReductionDate = asDate(
+    row.finalReductionDate,
+    `${path}.finalReductionDate`,
+  );
+  if (finalReductionDate !== NFL_2026_FINAL_ROSTER_REDUCTION_DATE) {
+    fail(
+      `${path}.finalReductionDate`,
+      `must be ${NFL_2026_FINAL_ROSTER_REDUCTION_DATE} for the 2026 policy`,
+    );
+  }
+  return {
+    version: 'nfl_2026_preseason_designations_v1',
+    finalReductionDate: NFL_2026_FINAL_ROSTER_REDUCTION_DATE,
+  };
+};
+
 const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
   const r = asRecord(v, path);
   requireExactKeys(
@@ -299,7 +340,7 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
       'tradeDeadline',
       'draftDate',
     ],
-    ['rosterLimitWindows'],
+    ['rosterLimitWindows', 'rosterDesignationPolicy'],
     path,
   );
   const season = asSafeInt(r.season, `${path}.season`, 1900, 3000);
@@ -324,6 +365,15 @@ const parseSeason = (v: unknown, path: string): TransactionSeasonRules => {
       0,
       1000,
     ),
+    ...(r.rosterDesignationPolicy === undefined
+      ? {}
+      : {
+          rosterDesignationPolicy: parseRosterDesignationPolicy(
+            r.rosterDesignationPolicy,
+            `${path}.rosterDesignationPolicy`,
+            season,
+          ),
+        }),
     freeAgencyOpen: asDate(r.freeAgencyOpen, `${path}.freeAgencyOpen`),
     freeAgencyClose: asDate(r.freeAgencyClose, `${path}.freeAgencyClose`),
     tradeDeadline: asDate(r.tradeDeadline, `${path}.tradeDeadline`),
@@ -866,6 +916,12 @@ export const transactionSeasonRules = (
 };
 
 /** Effective roster limits for one simulation date. Optional windows are inclusive. */
+export const rosterDesignationPolicyForDate = (
+  tx: TransactionRulesV1,
+  date: string,
+): Nfl2026PreseasonRosterDesignationPolicy | undefined =>
+  transactionSeasonRules(tx, SimDate.parse(date).year).rosterDesignationPolicy;
+
 export const rosterLimitsForDate = (
   tx: TransactionRulesV1,
   date: string,
