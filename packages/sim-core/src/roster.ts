@@ -76,6 +76,7 @@ export type RosterStatus = (typeof ROSTER_STATUSES)[number];
 export const ROSTER_DESIGNATIONS = [
   'pup',
   'nfi',
+  'injured',
   'international_exempt',
 ] as const;
 export type RosterDesignation = (typeof ROSTER_DESIGNATIONS)[number];
