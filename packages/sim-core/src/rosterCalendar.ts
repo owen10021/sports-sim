@@ -240,6 +240,7 @@ export type ReserveDesignationPracticeWindow =
   ReserveDesignationReturnEligibility & {
     readonly practiceDeadline: string | null;
     readonly windowExpired: boolean;
+    readonly canActivateWithinWindow: boolean;
   };
 
 const addCalendarDays = (date: string, days: number): string => {
@@ -273,5 +274,9 @@ export const reserveDesignationPracticeWindow = (
     ...eligibility,
     practiceDeadline,
     windowExpired: practiceDeadline !== null && asOf > practiceDeadline,
+    canActivateWithinWindow:
+      eligibility.canActivate &&
+      practiceDeadline !== null &&
+      asOf <= practiceDeadline,
   };
 };

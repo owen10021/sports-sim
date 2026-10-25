@@ -63,6 +63,7 @@ describe('2026 Reserve/PUP and Reserve/NFI practice window', () => {
       canActivate: true,
       practiceDeadline: '2026-10-10',
       windowExpired: true,
+      canActivateWithinWindow: false,
     });
   });
 });
