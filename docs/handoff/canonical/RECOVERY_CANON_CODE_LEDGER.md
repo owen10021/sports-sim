@@ -425,4 +425,3 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Genuine RED: 2 focused tests failed because fixed workout/per-game bonuses were still 
 ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targeted Prettier; git diff check all green.
 - Next R2A frontier: measure the V42 blocker set against the simplified transform policy and remove capability blockers that are presentation/accounting trivia without weakening true source-conflict fail-closed behavior.
-
