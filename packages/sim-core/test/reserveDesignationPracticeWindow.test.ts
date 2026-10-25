@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { entityId } from '../src/ids';
+import { entityId, recordId } from '../src/ids';
 import { reserveDesignationPracticeWindow } from '../src/rosterCalendar';
 import type { FootballWorld } from '../src/world';
 
@@ -9,10 +9,13 @@ const other = entityId('organization-other');
 const worldWithFinals = (games: number): Pick<FootballWorld, 'football'> => ({
   football: {
     fixtures: Array.from({ length: games }, (_, i) => ({
-      id: `fixture-${i}`,
+      id: recordId(`fixture-${i}`),
+      fixtureDate: `2026-09-${String(10 + i).padStart(2, '0')}`,
       homeOrganizationId: org,
       awayOrganizationId: other,
+      rulesProfileKey: 'nfl-2026',
       status: 'final',
+      finalGameId: recordId(`game-${i}`),
     })) as FootballWorld['football']['fixtures'],
   } as FootballWorld['football'],
 });
