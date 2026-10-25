@@ -27,7 +27,10 @@ import {
   type RosterMembership,
   type RosterStatus,
 } from './roster';
-import { reserveDesignationReturnEligibility } from './rosterCalendar';
+import {
+  reserveDesignationPracticeWindow,
+  reserveDesignationReturnEligibility,
+} from './rosterCalendar';
 import { commitAuthorizedDomainChange } from './transactionCommit';
 
 export const ROSTER_COMMAND_TYPES = [
@@ -420,14 +423,44 @@ const routeCommitDesignationTransition = (
       transition.designation,
     );
     const beginningPractice = terms.action.endsWith('_begin_practice');
+    const sourceProposal = latestProposal(
+      world.decisions,
+      membership.sourceRecordId,
+    );
+    const practiceAction = `${transition.designation}_reserve_begin_practice`;
+    const practiceAlreadyOpened =
+      sourceProposal?.termsType === ROSTER_DESIGNATION_TERMS_TYPE &&
+      isPlainObject(sourceProposal.terms) &&
+      sourceProposal.terms.action === practiceAction;
     if (beginningPractice && !eligibility.canBeginPractice)
       return bad(
         `${terms.action} requires two completed club games; only ${eligibility.gamesCompleted} are final`,
+      );
+    if (beginningPractice && practiceAlreadyOpened)
+      return bad(
+        `${transition.designation.toUpperCase()} practice window is already open`,
       );
     if (!beginningPractice && !eligibility.canActivate)
       return bad(
         `${terms.action} requires four completed club games; only ${eligibility.gamesCompleted} are final`,
       );
+    if (!beginningPractice && !practiceAlreadyOpened)
+      return bad(
+        `${terms.action} requires an opened ${transition.designation.toUpperCase()} practice window`,
+      );
+    if (!beginningPractice) {
+      const window = reserveDesignationPracticeWindow(
+        world,
+        organizationId,
+        transition.designation,
+        membership.effectiveFrom,
+        today,
+      );
+      if (window.windowExpired)
+        return bad(
+          `${transition.designation.toUpperCase()} practice window expired after ${window.practiceDeadline}`,
+        );
+    }
   }
   if (!holdsContractRight(world.roster, terms.playerId, organizationId, today))
     return bad(

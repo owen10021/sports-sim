@@ -302,6 +302,12 @@ describe('CommitRosterDesignationTransitionProposal', () => {
         'reserve',
         4,
       );
+      const beginPractice =
+        designation === 'pup'
+          ? 'pup_reserve_begin_practice'
+          : 'nfi_reserve_begin_practice';
+      okResult(commitTransition(r, beginPractice));
+      okResult(r.run({ type: 'AdvanceDays', days: 1 }));
       const rightsBefore = r.kernel.world.roster.rights;
       const medicalBefore = r.kernel.world.medical;
 
@@ -372,6 +378,64 @@ describe('CommitRosterDesignationTransitionProposal', () => {
 
     expect(codeOf(result)).toBe('INVALID_PAYLOAD');
     expect(messageOf(result)).toContain('four completed');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('rejects Reserve/PUP activation when no practice window has been opened', () => {
+    const r = designationRunner(
+      'pup',
+      '2026-10-10',
+      undefined,
+      true,
+      'reserve',
+      4,
+    );
+    submitTransition(r, 'pup_reserve_to_active');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('practice window');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('rejects reopening an already-open Reserve/PUP practice window', () => {
+    const r = designationRunner(
+      'pup',
+      '2026-10-01',
+      undefined,
+      true,
+      'reserve',
+      4,
+    );
+    okResult(commitTransition(r, 'pup_reserve_begin_practice'));
+    okResult(r.run({ type: 'AdvanceDays', days: 1 }));
+    submitTransition(r, 'pup_reserve_begin_practice');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('already open');
+    expect(snapshotOf(r.kernel)).toEqual(before);
+  });
+
+  it('rejects Reserve/PUP activation after its opened 21-day practice window expires', () => {
+    const r = designationRunner(
+      'pup',
+      '2026-10-01',
+      undefined,
+      true,
+      'reserve',
+      4,
+    );
+    okResult(commitTransition(r, 'pup_reserve_begin_practice'));
+    okResult(r.run({ type: 'AdvanceDays', days: 21 }));
+    submitTransition(r, 'pup_reserve_to_active');
+    const before = snapshotOf(r.kernel);
+    const result = executeLatestTransition(r);
+
+    expect(codeOf(result)).toBe('INVALID_PAYLOAD');
+    expect(messageOf(result)).toContain('expired');
     expect(snapshotOf(r.kernel)).toEqual(before);
   });
 

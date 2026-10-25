@@ -404,3 +404,8 @@ The canonical vision was not missing. The codebase has a substantial trustworthy
 - Authority rechecked against the NFL's 2026 Competition Committee proposal (practice may begin the day after game two; activation no earlier than the day after game four) and the NFL 2026 important-dates/list guidance.
 - TDD evidence: pure eligibility began 3/3 RED because the helper was absent; command integration then reached a genuine 3-test RED on the two new unknown actions and the early-activation assertion after invalid harness setup was corrected.
 - Fresh verification after implementation/formatting: focused preseason designation/list/cutdown suites green; sim-core typecheck green; Package A-F golden checks and `git diff --check` green.
+
+### 2026-10-25 - Reserve/PUP and Reserve/NFI practice-window activation enforcement
+- Wired the existing 21-day practice-window clock into the authoritative `roster_designation_transition_v1` activation path. Reserve/PUP and Reserve/NFI activation now requires a practice window actually opened by the matching authoritative begin-practice proposal; four completed games alone is insufficient.
+- An already-open practice window cannot be reopened/reset, and activation after the 21-day deadline rejects before mutation. The current membership's authoritative source proposal proves the window start, so no inferred or mutable shadow state was added.
+- TDD evidence: focused transition suite first failed exactly two new activation cases (no window and expired window); a third RED covered attempted window reset. Final focused PUP/NFI transition/clock/eligibility verification = 3 files / 31 tests green; sim-core TypeScript, targeted Prettier and `git diff --check` green.
