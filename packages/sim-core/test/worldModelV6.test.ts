@@ -75,6 +75,14 @@ describe('current world model (v6)', () => {
     );
   });
 
+  it('accepts optional sourced contract cap adjustments in current worlds', () => {
+    const world = clone(build());
+    world.contracts.capAdjustments = [];
+
+    expect(worldModelProblems(world)).toEqual([]);
+    expect(() => requireCurrentWorld(world)).not.toThrow();
+  });
+
   it('recognizes model 5 only as legacy Package E and migrates by adding empty live-game state', () => {
     const legacy = asModel5(build());
     expect(isLegacyPackageEWorld(legacy)).toBe(true);

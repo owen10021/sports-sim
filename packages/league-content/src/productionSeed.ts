@@ -5,12 +5,15 @@ import {
   type ReferenceSnapshotV1,
 } from '@sport-sim/reference-data';
 import {
+  WorldKernel,
   createWorld,
   hashCanonical,
   requireTransactionRules,
   rulesetRefOf,
   sealSeed,
+  sealSnapshot,
   validateForWorldCreation,
+  type CareerSnapshot,
   type FootballWorld,
   type LeagueRulesetManifest,
   type RosterDesignation,
@@ -387,4 +390,34 @@ export const compileAndBootProductionLeague = (
     newWorldId: () => worldId(productionWorldId),
   });
   return { seed, world };
+};
+
+export type ProductionLeaguePersistenceBoot = ProductionLeagueBoot & {
+  readonly snapshot: CareerSnapshot;
+};
+
+/** Boot production content through the authoritative world path, then derive the
+ * persistence genesis snapshot from the real kernel rather than hand-authored metadata. */
+export const compileBootAndSealProductionLeague = (
+  snapshot: ReferenceSnapshotV1,
+  auditableContracts: readonly AuditableReferenceContractV1[],
+  identity: FictionalIdentityCompileResult,
+  config: ProductionSeedCompileConfig,
+  productionWorldId: string,
+): ProductionLeaguePersistenceBoot => {
+  const boot = compileAndBootProductionLeague(
+    snapshot,
+    auditableContracts,
+    identity,
+    config,
+    productionWorldId,
+  );
+  const kernel = WorldKernel.fromGenesis(boot.world, config.ruleset);
+  const sealed = sealSnapshot({
+    world: kernel.world,
+    chainHead: kernel.chainHead,
+    eventCount: kernel.eventCount,
+    knownCommandIds: kernel.knownCommandIds,
+  });
+  return { ...boot, snapshot: sealed };
 };

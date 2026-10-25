@@ -128,6 +128,10 @@ export const DOMAIN_STATE_KEYS = {
 
 type DomainKeys = Readonly<Record<string, readonly string[]>>;
 
+const CURRENT_OPTIONAL_DOMAIN_STATE_KEYS: DomainKeys = {
+  contracts: ['capAdjustments'],
+};
+
 const DOMAIN_NAMES = Object.keys(DOMAIN_STATE_KEYS) as readonly string[];
 const PACKAGE_B_DOMAIN_NAMES = Object.keys(
   PACKAGE_B_DOMAIN_STATE_KEYS,
@@ -350,13 +354,15 @@ const keyProblems = (
   value: Record<string, unknown>,
   expected: readonly string[],
   what: string,
+  optional: readonly string[] = [],
 ): string[] => {
   const out: string[] = [];
   for (const k of expected)
     if (!(k in value) || value[k] === undefined)
       out.push(`${what}: missing "${k}"`);
   for (const k of Object.keys(value))
-    if (!expected.includes(k)) out.push(`${what}: unexpected "${k}"`);
+    if (!expected.includes(k) && !optional.includes(k))
+      out.push(`${what}: unexpected "${k}"`);
   return out;
 };
 
@@ -395,6 +401,7 @@ const shapeProblems = (
   version: number,
   topKeys: readonly string[],
   domainKeys: DomainKeys,
+  optionalDomainKeys: DomainKeys = {},
 ): readonly string[] => {
   const problems: string[] = [];
   if (value.worldModelVersion !== version)
@@ -415,8 +422,11 @@ const shapeProblems = (
       problems.push(`${domain}: state missing`);
       continue;
     }
-    problems.push(...keyProblems(state, collections, domain));
-    for (const c of collections)
+    const optionalCollections = optionalDomainKeys[domain] ?? [];
+    problems.push(
+      ...keyProblems(state, collections, domain, optionalCollections),
+    );
+    for (const c of [...collections, ...optionalCollections])
       if (c in state && !Array.isArray(state[c]))
         problems.push(`${domain}.${c} must be an array`);
   }
@@ -474,6 +484,7 @@ export const worldModelProblems = (value: unknown): readonly string[] => {
     WORLD_MODEL_VERSION,
     CURRENT_KEYS,
     DOMAIN_STATE_KEYS,
+    CURRENT_OPTIONAL_DOMAIN_STATE_KEYS,
   );
 };
 

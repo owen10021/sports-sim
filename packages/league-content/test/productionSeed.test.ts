@@ -13,6 +13,7 @@ import {
   compileFictionalIdentityWithReview,
   compileProductionLeagueSeed,
   compileAndBootProductionLeague,
+  compileBootAndSealProductionLeague,
   type FictionalIdentityConfig,
 } from '../src/index';
 
@@ -149,6 +150,30 @@ describe('production preseason world seed adapter', () => {
     expect(first.world.roster.memberships).toHaveLength(32);
     expect(first.world.contracts.agreements).toHaveLength(32);
     expect(first.world.roster.rights).toHaveLength(32);
+  });
+
+  it('seals the booted production universe as a persistence-ready genesis snapshot', () => {
+    const source = snapshot();
+    const identity = compileFictionalIdentityWithReview(source, CONFIG);
+    const result = compileBootAndSealProductionLeague(
+      source,
+      auditableContracts(source),
+      identity,
+      {
+        seedId: 'production-preseason-v1',
+        seedVersion: 1,
+        rngSeed32: 0x12345678,
+        ruleset: SYNTHETIC_PACKAGE_C_RULESET,
+        compiledAt: '2026-10-24T12:00:00Z',
+      },
+      'world-production-persistence',
+    );
+
+    expect(result.snapshot.world).toEqual(result.world);
+    expect(result.snapshot.worldId).toBe('world-production-persistence');
+    expect(result.snapshot.revision).toBe(0);
+    expect(result.snapshot.eventCount).toBe(0);
+    expect(result.snapshot.knownCommandIds).toEqual([]);
   });
   it('builds a deterministic 32-club seed accepted by the existing world validator without reference ids or names', () => {
     const source = snapshot();
