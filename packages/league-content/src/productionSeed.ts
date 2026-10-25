@@ -22,6 +22,7 @@ import {
   worldId,
 } from '@sport-sim/sim-core';
 import { PRODUCTION_CLUB_IDENTITIES } from './clubs';
+import { productionFrontOfficeSubstrate } from './frontOffice';
 import type { FictionalIdentityCompileResult } from './types';
 
 export type ProductionSeedCompileConfig = {
@@ -162,6 +163,10 @@ export const compileProductionLeagueSeed = (
         name: authoredClubById.get(clubId)!.displayName,
       };
     });
+  const frontOffice = productionFrontOfficeSubstrate(
+    initialOrganizations.map((organization) => organization.id),
+    startDate,
+  );
   const initialPeople = [...snapshot.players]
     .sort((a, b) => compareText(a.referencePlayerId, b.referencePlayerId))
     .map((player) => {
@@ -338,7 +343,12 @@ export const compileProductionLeagueSeed = (
         note: `rights-safe league content ${identity.content.contentHash}`,
       },
     ],
-    initialEntities: [...initialOrganizations, ...initialPeople],
+    initialEntities: [
+      ...initialOrganizations,
+      ...initialPeople,
+      ...frontOffice.initialEntities,
+    ].sort((a, b) => compareText(a.id, b.id)),
+    organizationSubstrate: frontOffice.organizationSubstrate,
     packageCSubstrate: {
       players,
       rights: [...rights].sort((a, b) => compareText(a.id, b.id)),

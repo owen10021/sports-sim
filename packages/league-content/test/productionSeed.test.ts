@@ -8,14 +8,20 @@ import {
 import {
   MemoryCareerStore,
   SYNTHETIC_PACKAGE_C_RULESET,
+  buildPackageFPlayerProfile,
+  buildPackageFRosterView,
+  entityId,
   validateForWorldCreation,
   verifyCareerReplay,
 } from '@sport-sim/sim-core';
 import {
+  PRODUCTION_CLUB_IDENTITIES,
   compileFictionalIdentityWithReview,
   compileProductionLeagueSeed,
   compileAndBootProductionLeague,
   compileBootAndSealProductionLeague,
+  productionGmPersonId,
+  productionOwnerPersonId,
   type FictionalIdentityConfig,
 } from '../src/index';
 
@@ -154,6 +160,71 @@ describe('production preseason world seed adapter', () => {
     expect(first.world.roster.rights).toHaveLength(32);
   });
 
+  it('boots one legitimate owner and GM seat per club and serves Package F front-office reads', () => {
+    const source = snapshot();
+    const identity = compileFictionalIdentityWithReview(source, CONFIG);
+    const result = compileAndBootProductionLeague(
+      source,
+      auditableContracts(source),
+      identity,
+      {
+        seedId: 'production-preseason-v1',
+        seedVersion: 1,
+        rngSeed32: 0x12345678,
+        ruleset: SYNTHETIC_PACKAGE_C_RULESET,
+        compiledAt: '2026-10-24T12:00:00Z',
+      },
+      'world-production-front-office',
+    );
+
+    const ownerIds = new Set(
+      PRODUCTION_CLUB_IDENTITIES.map((club) =>
+        productionOwnerPersonId(club.clubId),
+      ),
+    );
+    const gmIds = new Set(
+      PRODUCTION_CLUB_IDENTITIES.map((club) =>
+        productionGmPersonId(club.clubId),
+      ),
+    );
+    expect(
+      result.world.people.roleEpisodes.filter(
+        (episode) => episode.role === 'owner' && ownerIds.has(episode.personId),
+      ),
+    ).toHaveLength(32);
+    expect(
+      result.world.people.roleEpisodes.filter(
+        (episode) =>
+          episode.role === 'general_manager' && gmIds.has(episode.personId),
+      ),
+    ).toHaveLength(32);
+
+    for (const club of PRODUCTION_CLUB_IDENTITIES) {
+      const viewer = {
+        organizationId: entityId(club.clubId),
+        actorPersonId: entityId(productionGmPersonId(club.clubId)),
+      };
+      const roster = buildPackageFRosterView(
+        result.world,
+        viewer,
+        SYNTHETIC_PACKAGE_C_RULESET,
+      );
+      expect(roster.rows).toHaveLength(1);
+      expect(roster.actions.every((action) => action.enabled)).toBe(true);
+      const profile = buildPackageFPlayerProfile(
+        result.world,
+        viewer,
+        roster.rows[0]!.playerId,
+        { entry: 'roster' },
+        SYNTHETIC_PACKAGE_C_RULESET,
+      );
+      const serialized = JSON.stringify(profile);
+      expect(serialized).not.toContain('"rating"');
+      expect(serialized).not.toContain('"potential"');
+      expect(serialized).not.toContain('"xp"');
+    }
+  });
+
   it('seals the booted production universe as a persistence-ready genesis snapshot', () => {
     const source = snapshot();
     const identity = compileFictionalIdentityWithReview(source, CONFIG);
@@ -234,7 +305,8 @@ describe('production preseason world seed adapter', () => {
     ).toHaveLength(32);
     expect(
       first.initialEntities.filter((entity) => entity.kind === 'person'),
-    ).toHaveLength(32);
+    ).toHaveLength(96); // 32 players + one owner seat and one GM seat per club.
+    expect(first.organizationSubstrate?.roleEpisodes).toHaveLength(64);
     expect(first.packageCSubstrate?.players).toHaveLength(32);
     expect(first.packageCSubstrate?.memberships).toHaveLength(32);
     expect(first.packageCSubstrate?.contracts).toHaveLength(32);

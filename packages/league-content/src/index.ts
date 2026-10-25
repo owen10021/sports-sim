@@ -7,3 +7,5 @@ export * from './visualIdentity';
 export * from './clubs';
 
 export * from './productionSeed';
+
+export * from './frontOffice';
