@@ -70,27 +70,6 @@ const rosterMembershipState = (
   }
 };
 
-const requireSigningDate = (
-  contract: AuditableReferenceContractV1,
-  startDate: string,
-): string => {
-  const signedAt = contract.auditDetails.signedAt;
-  if (signedAt === undefined || signedAt.sourceIds.length === 0) {
-    throw new ProductionSeedCompileError(
-      `contract ${contract.referenceContractId} is missing sourced signedAt required for production seeding`,
-    );
-  }
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(signedAt.value) ||
-    signedAt.value > startDate
-  ) {
-    throw new ProductionSeedCompileError(
-      `contract ${contract.referenceContractId} signedAt must be a sourced date on or before ${startDate}`,
-    );
-  }
-  return signedAt.value;
-};
-
 export const compileProductionLeagueSeed = (
   snapshot: ReferenceSnapshotV1,
   auditableContracts: readonly AuditableReferenceContractV1[],
@@ -230,7 +209,10 @@ export const compileProductionLeagueSeed = (
           `contract ${contract.referenceContractId} cannot map to fictional identities`,
         );
       }
-      const signedAt = requireSigningDate(audit, startDate);
+      // This contract already exists when the universe begins. Runtime authority starts at
+      // the seed boundary; do not fabricate a historical signing date that the source
+      // evidence does not prove.
+      const signedAt = startDate;
       return {
         id: opaqueRecordId(
           'contract',

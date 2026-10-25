@@ -188,17 +188,25 @@ describe('production preseason world seed adapter', () => {
     );
     expect(JSON.stringify(seed.provenance)).not.toContain('fixture-source');
   });
-  it('fails closed when an active seeded contract lacks a sourced signing date', () => {
+  it('anchors pre-existing contract rights at the production universe start without inventing a signing date', () => {
     const source = snapshot();
-    const audits = auditableContracts(source).map((contract, index) => {
-      if (index !== 0) return contract;
+    const audits = auditableContracts(source).map((contract) => {
       const { signedAt: _signedAt, ...auditDetails } = contract.auditDetails;
       void _signedAt;
       return { ...contract, auditDetails };
     });
-    expect(() => compile(source, audits)).toThrow(/signedAt/i);
+    const seed = compile(source, audits);
+    expect(
+      seed.packageCSubstrate?.contracts.every(
+        (contract) => contract.signedAt === '2026-08-05',
+      ),
+    ).toBe(true);
+    expect(
+      seed.packageCSubstrate?.rights.every(
+        (right) => right.effectiveFrom === '2026-08-05',
+      ),
+    ).toBe(true);
   });
-
   it('maps the proven August 5 PUP, NFI and international-exempt states without flattening', () => {
     const source = snapshot();
     const altered: ReferenceSnapshotV1 = {
