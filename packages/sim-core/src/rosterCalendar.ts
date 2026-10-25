@@ -5,7 +5,11 @@ import type {
 } from './acquisitionView';
 import type { TransactionRulesV1 } from './economy';
 import type { EntityId } from './ids';
-import { rosterCapacity, type RosterStatus } from './roster';
+import {
+  rosterCapacity,
+  type RosterDesignation,
+  type RosterStatus,
+} from './roster';
 import type { FootballWorld } from './world';
 
 export type RosterComplianceStatus = {
@@ -56,6 +60,89 @@ export const rosterComplianceAt = (
     practice_squad: practiceSquad,
     compliant: active.compliant && reserve.compliant && practiceSquad.compliant,
   };
+};
+
+export type PreseasonFinalReductionProblem =
+  | {
+      readonly code: 'roster_limit_exceeded';
+      readonly organizationId: EntityId;
+      readonly status: RosterStatus;
+      readonly count: number;
+      readonly limit: number;
+      readonly excess: number;
+    }
+  | {
+      readonly code: 'unresolved_preseason_designation';
+      readonly organizationId: EntityId;
+      readonly playerId: EntityId;
+      readonly status: RosterStatus;
+      readonly designation: RosterDesignation;
+    };
+
+const membershipActiveOn = (
+  membership: FootballWorld['roster']['memberships'][number],
+  date: string,
+): boolean =>
+  membership.effectiveFrom <= date &&
+  (membership.effectiveUntil === null || date <= membership.effectiveUntil);
+
+const problemKey = (problem: PreseasonFinalReductionProblem): string =>
+  problem.code === 'roster_limit_exceeded'
+    ? `${problem.organizationId}|0|${problem.status}`
+    : `${problem.organizationId}|1|${problem.playerId}|${problem.designation}`;
+
+/**
+ * Neutral, deterministic final-reduction legality report. It chooses no roster moves; it only
+ * identifies state that cannot legally survive the preseason deadline.
+ */
+export const preseasonFinalReductionProblems = (
+  world: Pick<FootballWorld, 'entities' | 'roster'>,
+  tx: TransactionRulesV1,
+  date: string,
+): readonly PreseasonFinalReductionProblem[] => {
+  const problems: PreseasonFinalReductionProblem[] = [];
+  const organizationIds = world.entities
+    .filter((entity) => entity.kind === 'organization')
+    .map((entity) => entity.id)
+    .sort(byText);
+
+  for (const organizationId of organizationIds) {
+    const compliance = rosterComplianceAt(world, tx, organizationId, date);
+    for (const status of ['active', 'reserve', 'practice_squad'] as const) {
+      const row = compliance[status];
+      if (!row.compliant) {
+        problems.push({
+          code: 'roster_limit_exceeded',
+          organizationId,
+          status,
+          count: row.count,
+          limit: row.limit,
+          excess: row.excess,
+        });
+      }
+    }
+  }
+
+  for (const membership of [...world.roster.memberships]
+    .filter((row) => membershipActiveOn(row, date))
+    .sort((a, b) => byText(a.id, b.id))) {
+    const designation = membership.designation;
+    if (designation === undefined) continue;
+    const unresolved =
+      designation === 'international_exempt' ||
+      ((designation === 'pup' || designation === 'nfi') &&
+        membership.status === 'active');
+    if (!unresolved) continue;
+    problems.push({
+      code: 'unresolved_preseason_designation',
+      organizationId: membership.organizationId,
+      playerId: membership.playerId,
+      status: membership.status,
+      designation,
+    });
+  }
+
+  return problems.sort((a, b) => byText(problemKey(a), problemKey(b)));
 };
 
 export type RosterCutdownCandidate = Pick<

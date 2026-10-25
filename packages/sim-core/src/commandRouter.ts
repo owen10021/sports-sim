@@ -55,6 +55,7 @@ import {
 import type { LeagueRulesetManifest } from './ruleset';
 import { DeterministicRng } from './rng';
 import { SimDate } from './simDate';
+import { preseasonFinalReductionProblems } from './rosterCalendar';
 import type { FootballWorld } from './world';
 
 /** One event a command wants recorded. The kernel assigns id, revision, date and hash. */
@@ -286,12 +287,38 @@ const routeAdvanceDays = (
   }
 
   const world = ctx.world;
+  const targetDate = SimDate.parse(world.simDate).addDays(days).toISO();
+  const tx = ctx.ruleset.rules.transactions;
+  const currentSeason = tx?.seasonRules.find(
+    (season) => season.season === SimDate.parse(world.simDate).year,
+  );
+  const finalReductionDate =
+    currentSeason?.rosterDesignationPolicy?.finalReductionDate;
+  if (
+    tx !== undefined &&
+    finalReductionDate !== undefined &&
+    targetDate > finalReductionDate
+  ) {
+    const checkDate =
+      world.simDate > finalReductionDate ? world.simDate : finalReductionDate;
+    const problems = preseasonFinalReductionProblems(world, tx, checkDate);
+    if (problems.length > 0) {
+      const first = problems[0]!;
+      const detail =
+        first.code === 'roster_limit_exceeded'
+          ? `${first.organizationId} ${first.status} ${first.count}/${first.limit}`
+          : `${first.organizationId} ${first.playerId} unresolved ${first.status}/${first.designation}`;
+      return {
+        ok: false,
+        stage: 'validation',
+        code: 'INVALID_PAYLOAD',
+        message: `final roster reduction on ${finalReductionDate} must be resolved before time advances past it: ${detail}`,
+      };
+    }
+  }
   // Time may stop at, but never pass, an unresolved scheduled game. Checked before any RNG
   // is created so a refused advance consumes nothing and legacy worlds are unaffected.
-  const blocking = nextBlockingFootballFixture(
-    world,
-    SimDate.parse(world.simDate).addDays(days).toISO(),
-  );
+  const blocking = nextBlockingFootballFixture(world, targetDate);
   if (blocking !== null)
     return {
       ok: false,
@@ -327,7 +354,7 @@ const routeAdvanceDays = (
       };
     throw e;
   }
-  const toDate = start.addDays(days).toISO();
+  const toDate = targetDate;
   return {
     ok: true,
     authorizationDetail: `${ctx.actor.kind} may advance the calendar`,
