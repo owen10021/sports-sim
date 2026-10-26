@@ -238,7 +238,7 @@ describe('2026 preseason production readiness', () => {
     ).toContain('veteran_salary_benefit_unsupported');
   });
 
-  it('keeps future-guarantee present-value semantics as a production blocker', () => {
+  it('accepts sourced future guarantees under the nominal Madden-style policy', () => {
     const future = structuredClone(contract()) as any;
     future.endSeason = fact(2027);
     future.baseSalaryBySeason = fact([
@@ -259,7 +259,7 @@ describe('2026 preseason production readiness', () => {
       [future],
       productionRules(),
     );
-    expect(codes(report)).toContain(
+    expect(codes(report)).not.toContain(
       'future_guarantee_acceleration_timing_unsupported',
     );
   });
