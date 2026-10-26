@@ -8,6 +8,7 @@ import {
 import {
   MemoryCareerStore,
   SYNTHETIC_PACKAGE_C_RULESET,
+  buildPackageFContractWorkspace,
   buildPackageFPlayerProfile,
   buildPackageFRosterView,
   entityId,
@@ -222,6 +223,16 @@ describe('production preseason world seed adapter', () => {
       expect(serialized).not.toContain('"rating"');
       expect(serialized).not.toContain('"potential"');
       expect(serialized).not.toContain('"xp"');
+
+      const contract = buildPackageFContractWorkspace(
+        result.world,
+        viewer,
+        roster.rows[0]!.playerId,
+        SYNTHETIC_PACKAGE_C_RULESET,
+      );
+      expect(contract.contract).not.toBeNull();
+      expect(contract.releaseConsequences).not.toBeNull();
+      expect(contract.releaseConsequencesUnavailableReason).toBeUndefined();
     }
   });
 
