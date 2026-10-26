@@ -495,3 +495,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - The five rows are Jaren Kump, Henry Lutovsky, Javin Wright, Aamaris Brown and Anthony Lucas. Their prior blocker was allocation-only; all other source/economics conflicts remain unchanged.
 - V47 = 2,927 total / 2,655 ready / 272 source-blocked / 0 capability-blocked. Genuine RED: focused receipt failed because `contract-acquisition-audit-v47.json` did not exist. GREEN after deterministic V46 projection = 1/1. Full reference-data verification = 103 files / 338 tests green; reference-data TypeScript, targeted Prettier and diff checks green.
 - Next frontier: the remaining 272 evidence cases, led by missing 2026 economics and historical-source gaps. Acquire or recover authentic economics; do not invent values merely to zero the audit.
+
+### 2026-10-26 - R2A V48 production-boundary historical-source policy
+- V48 retires `historical_contract_source_missing` when it is the contract's only remaining blocker. These 69 rows already have defensible gameplay economics and August 5 membership; the previously accepted production-seed policy anchors an in-force contract at the universe boundary without fabricating a historical signing date.
+- No missing 2026 salary, bonus, guarantee, cap or club economics are inferred. Any row with `current_season_economics_missing` remains blocked, including all overlaps with club mismatch or post-cutoff rewind state.
+- V48 = 2,927 total / 2,724 ready / 203 source-blocked / 0 capability-blocked. Genuine RED: focused receipt failed because `contract-acquisition-audit-v48.json` did not exist. GREEN after deterministic V47 projection = 1/1.
+- Next frontier: all 203 remaining rows are missing current-season economics. Recover authentic 2026 economics or a defensible deterministic supported-model representation; do not invent values merely to zero the audit.
