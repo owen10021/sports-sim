@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "broncos_2026_veteran_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "OverTheCap",
+      "sourceLocator": "https://overthecap.com/player/brandon-jones/8810",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Brandon Jones' active Denver contract and exact 2026 economics are frozen from Over The Cap: three years / $20.0M, $11.0M fully guaranteed, $5.5M signing bonus, $6.99M 2026 base salary, $9.243334M cap charge and $7.5M cash payout.",
+    "The source's per-game roster bonus is input evidence only. The supported Madden-style representation flattens the fixed $510k 2026 amount into roster bonus while retaining the sourced cap burden and transaction-visible signing-bonus proration; no per-game-bonus subsystem is added."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0036221",
+      "displayName": "Brandon Jones",
+      "clubId": "DEN",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 3,
+      "totalValue": 20000000,
+      "totalGuaranteed": 11000000,
+      "signingBonus": 5500000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 6990000,
+          "proratedSigningBonus": 1833334,
+          "rosterBonus": 510000,
+          "guaranteedSalary": 0,
+          "capCharge": 9243334,
+          "cash": 7500000
+        }
+      ]
+    }
+  ]
+}

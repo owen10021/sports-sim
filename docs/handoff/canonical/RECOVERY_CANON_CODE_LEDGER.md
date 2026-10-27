@@ -514,3 +514,10 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Exactly one pure `current_season_economics_missing` V49 row advances. V50 = 2,927 total / 2,726 ready / 201 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 202 -> 201.
 - Genuine RED: focused receipt failed because `contract-acquisition-audit-v50.json` did not exist. Focused GREEN after evidence freeze and deterministic V49 projection = 1 file / 2 tests.
 - Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
+
+### 2026-10-27 - R2A V51 Denver veteran economics recovery
+- Recovered Brandon Jones' August 5 Denver contract from frozen Over The Cap evidence: three years / $20.0M, $11.0M fully guaranteed, $5.5M signing bonus, $6.99M 2026 base salary, $9.243334M cap charge and $7.5M cash payout.
+- The source's fixed per-game bookkeeping is treated as input evidence and flattened into the supported Madden-style roster-bonus bucket; no per-game-bonus or CBA accounting subsystem is added.
+- Exactly one pure `current_season_economics_missing` V50 row advances. V51 = 2,927 total / 2,727 ready / 200 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 201 -> 200.
+- Genuine RED: the focused V51 receipt was introduced before its required V51/recovery artifacts existed. GREEN after evidence freeze and deterministic V50 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
