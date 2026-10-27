@@ -14,6 +14,11 @@ import type {
   ResolvedPlayFact,
 } from './football';
 import { resolveFootballInjuryOccurrence } from './footballInjuries';
+import {
+  detectGameIntervention,
+  materiallyChangedFromPriorIntervention,
+} from './gameInterventions';
+import { assessFootballMedicalEpisodeAtGameTime } from './gameTimeMedical';
 import { requireFootballRules, type FootballRulesV1 } from './footballRules';
 import { footballForGameSession, gameSessionProblems } from './gameSession';
 import { type ResolvedPlayDraft, resolvePlay } from './playResolver';
@@ -393,11 +398,93 @@ export const resolveGameSegmentChange = (
       rngDraws: rng.snapshot().draws,
       updatedAt: world.simDate,
     };
+
+    // A committed football-created injury is a legal post-play boundary. Assess it
+    // without consuming RNG, then stop before another football draw only when the
+    // organization actually has a material decision to make.
+    for (const episodeId of playMedicalIds) {
+      const episode = workingWorld.medical.episodes.find(
+        (row) => row.id === episodeId,
+      );
+      const participant = resolved.resolved.participation.find(
+        (row) => row.playerId === episode?.playerId,
+      );
+      if (episode === undefined || participant === undefined) continue;
+      const assessment = assessFootballMedicalEpisodeAtGameTime(
+        workingWorld,
+        ruleset,
+        {
+          sessionId: session.id,
+          fixtureId: session.fixtureId,
+          playId,
+          playerId: participant.playerId,
+          organizationId: participant.organizationId,
+          episodeId,
+        },
+      );
+      const draft = detectGameIntervention(workingWorld, ruleset, session, {
+        kind: 'medical_workload',
+        organizationId: participant.organizationId,
+        playerId: participant.playerId,
+        sourcePlayId: playId,
+        sourceEpisodeId: episodeId,
+        assessment: assessment.organizationFacts.assessment,
+        effectiveMaxLoadUnits:
+          assessment.organizationFacts.effectiveMaxLoadUnits,
+      });
+      if (draft === null) continue;
+      const prior = workingWorld.football.gameInterventions
+        .filter(
+          (row) =>
+            row.sessionId === session.id && row.category === draft.category,
+        )
+        .sort((a, b) =>
+          a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0,
+        )[0];
+      if (
+        prior !== undefined &&
+        !materiallyChangedFromPriorIntervention(prior, draft)
+      )
+        continue;
+      const interventionMint = mintRecordId(workingWorld);
+      const intervention = {
+        ...draft,
+        id: interventionMint.id,
+        status: 'pending' as const,
+        resolutionReceiptId: null,
+        resolvedActionKey: null,
+        directive: null,
+        resolvedAt: null,
+      };
+      session = {
+        ...session,
+        status: 'awaiting_intervention',
+        pendingInterventionId: intervention.id,
+      };
+      workingWorld = {
+        ...workingWorld,
+        nextIds: { ...workingWorld.nextIds, record: interventionMint.next },
+        football: {
+          ...workingWorld.football,
+          gameInterventions: [
+            ...workingWorld.football.gameInterventions,
+            intervention,
+          ],
+        },
+      };
+      break;
+    }
+    if (session.status === 'awaiting_intervention') break;
   }
 
   session = {
     ...session,
-    status: session.gameState.status === 'final' ? 'finalizing' : 'in_progress',
+    status:
+      session.status === 'awaiting_intervention'
+        ? 'awaiting_intervention'
+        : session.gameState.status === 'final'
+          ? 'finalizing'
+          : 'in_progress',
     segmentCount: session.segmentCount + 1,
     rngDraws: rng.snapshot().draws,
     updatedAt: world.simDate,

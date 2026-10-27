@@ -112,6 +112,7 @@ export * from './playResolver';
 export * from './gameState';
 export * from './gameSession';
 export * from './gameTimeMedical';
+export * from './gameInterventions';
 export * from './gameSegmentResolver';
 export * from './gameResolver';
 export * from './footballInjuries';

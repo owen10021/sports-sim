@@ -579,3 +579,11 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Existing legal medical clearance remains a hard upper bound: out and load caps cannot be weakened by the same-day assessment.
 - Genuine RED preceded implementation because the planned seam/export did not exist. Fresh focused verification after implementation: game-time medical + medical authority + medical knowledge boundary + medical reassessment = 4 files / 15 tests green; sim-core source+test TypeScript green; targeted Prettier and git diff --check clean.
 - Next frontier: Package G Task 5, rare legitimate intervention detection/material-change boundaries and the deterministic segment stop hook.
+
+### 2026-10-27 - Package G Task 5 rare live-game intervention boundaries
+- Reconciled Package G at `00bd0daf4be5b9c10cfc66b13e9ab2e6ab191b4d` with only the two protected unrelated untracked files before work.
+- Genuine RED preceded implementation: focused intervention tests referenced the planned detector/material-change exports before they existed.
+- Added deterministic intervention drafts for medical/workload, emergency-personnel, and exceptional organizational-directive families; ordinary boundaries return no intervention. Drafts contain legitimate source/context refs and legal action vocabulary, never hidden optimum, win probability, latent medical margins, or private RNG data.
+- Added material-change suppression so an unchanged condition cannot nag every segment; a changed workload ceiling is material. The segment resolver now evaluates newly committed football-created injuries at the legal post-play boundary, persists a pending intervention atomically, and stops before any further football draw.
+- Fresh verification: intervention + rarity + segment + game-time-medical = 4 focused files green; sim-core TypeScript and `git diff --check` green after targeted Prettier.
+- Next frontier: Package G Task 6, authoritative Start/Advance/Resolve commands through WorldKernel, including stale/duplicate/authorization/calendar guards and the A-F integration checkpoint.
