@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "seahawks_2026_future_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "Seattle Seahawks",
+      "sourceLocator": "https://www.seahawks.com/news/seahawks-sign-de-jalan-gaines",
+      "publishedAt": "2026-02-13",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Spotrac contract evidence",
+      "sourceLocator": "Jalan Gaines NFL Contracts & Salaries",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Seattle's dated transaction evidence establishes Jalan Gaines' February 13 future-contract signing and the frozen preseason roster evidence establishes his Seahawks membership at the August 5 universe boundary.",
+    "Contract evidence pins the 2026 reserve/future deal at one year / $885,000. The supported Madden-style representation carries $885,000 salary/cap/cash with zero unsupported bonus or guarantee rather than adding reserve/future accounting mechanics."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040055",
+      "displayName": "Jalan Gaines",
+      "clubId": "SEA",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 1,
+      "totalValue": 885000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        }
+      ]
+    }
+  ]
+}
