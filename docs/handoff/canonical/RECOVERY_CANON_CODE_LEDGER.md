@@ -501,3 +501,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - No missing 2026 salary, bonus, guarantee, cap or club economics are inferred. Any row with `current_season_economics_missing` remains blocked, including all overlaps with club mismatch or post-cutoff rewind state.
 - V48 = 2,927 total / 2,724 ready / 203 source-blocked / 0 capability-blocked. Genuine RED: focused receipt failed because `contract-acquisition-audit-v48.json` did not exist. GREEN after deterministic V47 projection = 1/1.
 - Next frontier: all 203 remaining rows are missing current-season economics. Recover authentic 2026 economics or a defensible deterministic supported-model representation; do not invent values merely to zero the audit.
+
+### 2026-10-26 - R2A V49 veteran economics recovery
+- Froze exact Zach Allen 2026 Denver economics from Over The Cap and normalized the source's option/per-game bookkeeping into the supported Madden-style vocabulary rather than adding bespoke NFL accounting mechanics. The recovery pins the $102.0M extension, $44.25M guarantees, $24.0M signing bonus, 2026 base/guaranteed salary, $20.865M cap charge and $17.25M cash payout.
+- Exactly one pure `current_season_economics_missing` V48 row advances. V49 = 2,927 total / 2,725 ready / 202 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 203 -> 202.
+- Genuine RED: the focused receipt failed because `contract-acquisition-audit-v49.json` did not exist. Focused GREEN after evidence freeze and deterministic V48 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition, prioritizing the remaining pure missing-economics rows; do not expand contract-accounting mechanics or invent values.

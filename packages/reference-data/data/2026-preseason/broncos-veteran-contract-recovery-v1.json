@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "broncos_2026_veteran_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "OverTheCap",
+      "sourceLocator": "https://overthecap.com/player/zach-allen/7856",
+      "retrievedAt": "2026-10-26",
+      "sourceSha256": "f1487b86551ba69e0cd119e459bd4ffccd87e131297d3f6f8ed90905a733e007"
+    }
+  ],
+  "notes": [
+    "Zach Allen's active Denver extension and exact 2026 economics are frozen from Over The Cap. The source's option/per-game bookkeeping is input evidence, not a new gameplay mechanic.",
+    "For the supported Madden-style representation, 2026 option proration and per-game roster bonus are flattened into the season roster-bonus bucket while sourced base salary, guaranteed salary, cap charge, cash payout, aggregate contract value and guarantees remain pinned."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0035248",
+      "displayName": "Zach Allen",
+      "clubId": "DEN",
+      "contractKind": "extension",
+      "contractYears": 4,
+      "totalValue": 102000000,
+      "totalGuaranteed": 44250000,
+      "signingBonus": 24000000,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 6785000,
+          "proratedSigningBonus": 11375000,
+          "rosterBonus": 2705000,
+          "guaranteedSalary": 7550000,
+          "capCharge": 20865000,
+          "cash": 17250000
+        }
+      ]
+    }
+  ]
+}
