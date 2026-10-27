@@ -521,3 +521,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Exactly one pure `current_season_economics_missing` V50 row advances. V51 = 2,927 total / 2,727 ready / 200 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 201 -> 200.
 - Genuine RED: the focused V51 receipt was introduced before its required V51/recovery artifacts existed. GREEN after evidence freeze and deterministic V50 projection = 1 file / 2 tests.
 - Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
+
+### 2026-10-27 - R2A V52 Tampa Bay veteran economics recovery
+- Recovered B.T. Potter's August 5 Tampa Bay contract from the Buccaneers' dated June 8 one-year signing record plus 2026 payroll evidence: $885,000 base salary and $885,000 cap charge, with no listed bonus or guarantee.
+- The supported Madden-style representation records one contract year, salary/cap/cash and zero bonus/guarantee rather than inventing unsupported accounting. Exactly one pure `current_season_economics_missing` V51 row advances.
+- V52 = 2,927 total / 2,728 ready / 199 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 200 -> 199. Genuine RED: focused receipt failed because V52 did not exist. Focused GREEN after evidence freeze and deterministic V51 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
