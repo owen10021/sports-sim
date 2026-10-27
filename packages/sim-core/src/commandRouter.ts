@@ -57,6 +57,10 @@ import { DeterministicRng } from './rng';
 import { SimDate } from './simDate';
 import { preseasonFinalReductionProblems } from './rosterCalendar';
 import type { FootballWorld } from './world';
+import {
+  routeGameSessionCommand,
+  type GameSessionCommandType,
+} from './gameSessionCommands';
 
 /** One event a command wants recorded. The kernel assigns id, revision, date and hash. */
 export interface EventSpec {
@@ -172,7 +176,12 @@ interface FootballRoutedCommand extends CommandPayloadBase {
   readonly type: FootballCommandType;
 }
 
+interface GameSessionRoutedCommand extends CommandPayloadBase {
+  readonly type: GameSessionCommandType;
+}
+
 type RoutableCommand =
+  | GameSessionRoutedCommand
   | FootballRoutedCommand
   | MedicalRoutedCommand
   | DevelopmentRoutedCommand
@@ -195,6 +204,9 @@ const ROUTABLE_TYPES: Readonly<Record<RoutableCommand['type'], true>> = {
   CommitGameDayActivationProposal: true,
   CommitGamePlanProposal: true,
   ResolveScheduledGame: true,
+  StartGameSession: true,
+  AdvanceGameSession: true,
+  ResolveGameIntervention: true,
   CreateMedicalEpisode: true,
   ReassessMedicalEpisode: true,
   RecordParticipationPreference: true,
@@ -381,6 +393,10 @@ const routeAdvanceDays = (
 export const routeCommand = (ctx: RouteContext): RouteOutcome => {
   const command = ctx.command as RoutableCommand;
   switch (command.type) {
+    case 'StartGameSession':
+    case 'AdvanceGameSession':
+    case 'ResolveGameIntervention':
+      return routeGameSessionCommand(ctx, command);
     case 'CommitGameDayActivationProposal':
     case 'CommitGamePlanProposal':
     case 'ResolveScheduledGame':

@@ -111,6 +111,7 @@ export { PACKAGE_D_EXPECTED } from './packageDGoldenExpected';
 export * from './playResolver';
 export * from './gameState';
 export * from './gameSession';
+export * from './gameSessionCommands';
 export * from './gameTimeMedical';
 export * from './gameInterventions';
 export * from './gameSegmentResolver';
