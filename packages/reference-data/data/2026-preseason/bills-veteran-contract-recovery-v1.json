@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "bills_2026_veteran_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "Buffalo Bills",
+      "sourceLocator": "https://www.buffalobills.com/news/bills-sign-wr-mac-dalena-and-release-cb-daryl-porter-jr",
+      "publishedAt": "2026-06-01",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Over The Cap",
+      "sourceLocator": "Mac Dalena Contract Details",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Buffalo's dated transaction record establishes Mac Dalena's June 1 signing and the frozen preseason roster evidence establishes his Bills membership at the August 5 universe boundary.",
+    "Over The Cap pins the Buffalo SFA deal at one year / $885,000 with zero guarantees. The supported Madden-style representation carries $885,000 salary/cap/cash and zero bonus/guarantee; SFA bookkeeping is source context only."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040086",
+      "displayName": "Mac Dalena",
+      "clubId": "BUF",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 1,
+      "totalValue": 885000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        }
+      ]
+    }
+  ]
+}

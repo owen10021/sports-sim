@@ -545,3 +545,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Exactly one pure `current_season_economics_missing` V54 row advances. V55 = 2,927 total / 2,731 ready / 196 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 197 -> 196.
 - Genuine RED: focused receipt failed because V55 did not exist. During GREEN, a mechanical test-copy error briefly produced duplicate imports/stale V54 assertions; systematic debugging corrected the test before acceptance. Focused GREEN = 1 file / 2 tests. Full reference-data verification = 111 files / 353 tests green; reference-data TypeScript, targeted Prettier and `git diff --check` green.
 - Next frontier: continue exact-player 2026 economics acquisition through the remaining 65 pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
+
+### 2026-10-27 - R2A V56 Buffalo veteran economics recovery
+- Recovered Mac Dalena's August 5 Buffalo contract from the Bills' dated June 1 signing record plus Over The Cap contract history: one year / $885,000 with zero guarantees. The supported Madden-style representation carries $885,000 salary/cap/cash with zero signing bonus or guarantee; SFA bookkeeping remains source context only.
+- Exactly one pure `current_season_economics_missing` V55 row advances. V56 = 2,927 total / 2,732 ready / 195 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 196 -> 195.
+- Genuine RED: focused receipt failed because V56 did not exist. Focused GREEN after evidence freeze and deterministic V55 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
