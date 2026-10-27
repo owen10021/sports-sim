@@ -572,3 +572,10 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Added segment failure atomicity coverage: a broken participant prerequisite throws without mutating the input world or persisting partial play truth.
 - Fresh focused verification: segment/delegation/atomicity/usage/medical/RNG = 6 files / 17 tests green; `fastSimEquivalence.test.ts` = 1/1 green; sim-core TypeScript and diff checks green. A broad all-sim-core run was attempted but was stopped after remaining silent under heavy concurrent worker load; no failure was observed before termination.
 - Next frontier: finish Task 3 parity/fault evidence if any canonical Package E regression remains, then commit/freeze Task 3 and proceed to Task 4 game-time medical assessment rather than returning to the R2A data tail.
+
+### 2026-10-27 - Package G Task 4 same-day game-time medical seam
+- Reconciled Package G at 0eaf84cebc20b5e332a23161488c661c8f0b8c96 with only the two protected unrelated untracked files present before work.
+- Added Package-D-owned assessFootballMedicalEpisodeAtGameTime: only an open same-day football episode referenced by a play in the matching active session/player/organization is eligible. The seam consumes zero RNG and returns categorical organization-facing assessment/recommendation facts without exposing latent severity, healing responsiveness, risk basis points, or raw rolls.
+- Existing legal medical clearance remains a hard upper bound: out and load caps cannot be weakened by the same-day assessment.
+- Genuine RED preceded implementation because the planned seam/export did not exist. Fresh focused verification after implementation: game-time medical + medical authority + medical knowledge boundary + medical reassessment = 4 files / 15 tests green; sim-core source+test TypeScript green; targeted Prettier and git diff --check clean.
+- Next frontier: Package G Task 5, rare legitimate intervention detection/material-change boundaries and the deterministic segment stop hook.
