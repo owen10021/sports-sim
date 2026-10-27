@@ -4,10 +4,14 @@ import {
   commandId,
   entityId,
   fingerprintWorld,
+  createInitialGameSession,
+  recordId,
   worldRevision,
   type CommandEnvelope,
+  type GameIntervention,
 } from '../src/index';
-import { E_FIXTURE_1 } from './support/packageEHarness';
+import { NF } from './support/orgHarness';
+import { E_FIXTURE_1, NF_COACH } from './support/packageEHarness';
 import { RULESET, selectionWorld } from './support/footballSelectionHarness';
 
 const envelope = (
@@ -110,5 +114,96 @@ describe('authoritative live game commands', () => {
       kernel.execute({ ...advance, expectedRevision: worldRevision(2) }).ok,
     ).toBe(false);
     expect(state(kernel)).toEqual(before);
+  });
+
+  it('revalidates intervention authority and rejects stale or repeated resolution atomically', () => {
+    const base = selectionWorld();
+    const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+    const interventionId = recordId('intervention-command-test');
+    const intervention: GameIntervention = {
+      id: interventionId,
+      sessionId: initial.session.id,
+      fixtureId: initial.session.fixtureId,
+      sourcePlayId: null,
+      organizationId: NF.org,
+      category: 'organizational_directive',
+      triggerKind: 'organizational_directive',
+      situationFacts: { contingencyKey: 'protect_lead' },
+      sourceRecordIds: [],
+      requiredRights: ['execute'],
+      legalActionKeys: ['keep_current_emphasis'],
+      defaultPolicyRef: null,
+      status: 'pending',
+      resolutionReceiptId: null,
+      resolvedActionKey: null,
+      directive: null,
+      createdAt: base.simDate,
+      resolvedAt: null,
+    };
+    const world = {
+      ...base,
+      nextIds: { ...base.nextIds, record: initial.nextRecord },
+      football: {
+        ...base.football,
+        gameSessions: [
+          {
+            ...initial.session,
+            status: 'awaiting_intervention' as const,
+            pendingInterventionId: interventionId,
+          },
+        ],
+        gameInterventions: [intervention],
+      },
+    };
+    const kernel = WorldKernel.fromGenesis(world, RULESET);
+
+    const unauthorized = envelope('resolve-gm', 0, {
+      type: 'ResolveGameIntervention',
+      interventionId,
+      expectedInterventionRevision: 0,
+      actingPersonId: NF.gm,
+      action: 'keep_current_emphasis',
+    });
+    const beforeUnauthorized = state(kernel);
+    expect(kernel.execute(unauthorized).ok).toBe(false);
+    expect(state(kernel)).toEqual(beforeUnauthorized);
+
+    const stale = envelope('resolve-stale-intervention', 0, {
+      type: 'ResolveGameIntervention',
+      interventionId,
+      expectedInterventionRevision: 1,
+      actingPersonId: NF_COACH,
+      action: 'keep_current_emphasis',
+    });
+    const beforeStale = state(kernel);
+    expect(kernel.execute(stale).ok).toBe(false);
+    expect(state(kernel)).toEqual(beforeStale);
+
+    const resolve = envelope('resolve-intervention', 0, {
+      type: 'ResolveGameIntervention',
+      interventionId,
+      expectedInterventionRevision: 0,
+      actingPersonId: NF_COACH,
+      action: 'keep_current_emphasis',
+    });
+    expect(kernel.execute(resolve).ok).toBe(true);
+    const resolved = kernel.world.football.gameInterventions[0]!;
+    expect(resolved.status).toBe('resolved');
+    expect(resolved.resolvedActionKey).toBe('keep_current_emphasis');
+    expect(resolved.resolutionReceiptId).not.toBeNull();
+    expect(kernel.world.football.gameSessions[0]!.status).toBe('in_progress');
+    expect(
+      kernel.world.football.gameSessions[0]!.pendingInterventionId,
+    ).toBeNull();
+
+    const beforeRepeat = state(kernel);
+    expect(
+      kernel.execute({
+        ...resolve,
+        commandId: commandId('resolve-again'),
+        expectedRevision: worldRevision(1),
+      }).ok,
+    ).toBe(false);
+    expect(state(kernel)).toEqual(beforeRepeat);
   });
 });

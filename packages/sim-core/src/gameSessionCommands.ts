@@ -1,6 +1,11 @@
 import type { CommandPayloadBase } from './audit';
+import {
+  effectiveRightsAt,
+  isProtectedAt,
+  type DecisionCategory,
+} from './authority';
 import type { RouteContext, RouteOutcome } from './commandRouter';
-import { bad, type Cmd } from './commandSupport';
+import { bad, mintRecordIds, type Cmd } from './commandSupport';
 import { createInitialGameSession, GameSessionError } from './gameSession';
 import {
   resolveGameSegmentChange,
@@ -119,6 +124,152 @@ const routeAdvance = (ctx: RouteContext, c: Cmd): RouteOutcome => {
   }
 };
 
+const categoryForIntervention = (category: string): DecisionCategory | null => {
+  switch (category) {
+    case 'medical_workload':
+      return 'workload_usage';
+    case 'emergency_personnel':
+      return 'game_day_activation';
+    case 'organizational_directive':
+      return 'scheme';
+    default:
+      return null;
+  }
+};
+
+const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
+  if (
+    Object.keys(c).sort().join(',') !==
+      'actingPersonId,action,expectedInterventionRevision,interventionId,type' ||
+    !isValidId(c.interventionId) ||
+    !isValidId(c.actingPersonId) ||
+    typeof c.action !== 'string' ||
+    !Number.isSafeInteger(c.expectedInterventionRevision) ||
+    (c.expectedInterventionRevision as number) < 0
+  )
+    return bad(
+      'ResolveGameIntervention needs exactly { interventionId, expectedInterventionRevision, actingPersonId, action }',
+    );
+
+  const intervention = ctx.world.football.gameInterventions.find(
+    (row) => row.id === c.interventionId,
+  );
+  if (intervention === undefined)
+    return bad('interventionId does not name a game intervention');
+  if (intervention.status !== 'pending')
+    return bad('game intervention is already resolved');
+  // A pending intervention is immutable revision zero; its only mutation is the
+  // terminal resolution transition. This keeps stale/re-resolve semantics explicit
+  // without introducing a second mutable revision counter into the record model.
+  if (c.expectedInterventionRevision !== 0)
+    return bad('stale game intervention revision');
+
+  const session = ctx.world.football.gameSessions.find(
+    (row) => row.id === intervention.sessionId,
+  );
+  if (
+    session === undefined ||
+    session.status !== 'awaiting_intervention' ||
+    session.pendingInterventionId !== intervention.id
+  )
+    return bad('game intervention is not the current pending session decision');
+  if (!intervention.legalActionKeys.includes(c.action as string))
+    return bad('action is not legal for this game intervention');
+
+  const category = categoryForIntervention(intervention.category);
+  if (category === null) return bad('unsupported game intervention category');
+  const rights = effectiveRightsAt(
+    ctx.world,
+    intervention.organizationId,
+    c.actingPersonId as never,
+    category,
+    ctx.world.simDate,
+  ).rights;
+  if (
+    intervention.requiredRights.some(
+      (right) => !rights.includes(right as never),
+    )
+  )
+    return {
+      ok: false,
+      stage: 'authorization',
+      code: 'UNAUTHORIZED_ACTOR',
+      message: 'acting person no longer holds the required live-game authority',
+    };
+
+  const protectedConstraints = isProtectedAt(
+    ctx.world,
+    intervention.organizationId,
+    { kind: 'game_intervention', id: intervention.id },
+    { action: c.action as string },
+    ctx.world.simDate,
+  );
+  if (protectedConstraints.length > 0)
+    return bad(
+      'the selected live-game action is blocked by a protected constraint',
+    );
+
+  // Task 6 installs routing/receipt semantics without inventing the family-specific
+  // prospective effects owned by Tasks 7-8. The no-change scheme action is the one
+  // action whose legal prospective effect is intentionally empty.
+  if (c.action !== 'keep_current_emphasis')
+    return bad(
+      'prospective semantics for this intervention action are not installed',
+    );
+
+  const minted = mintRecordIds(ctx.world, 1);
+  const receiptId = minted.ids[0]!;
+  const resolved = {
+    ...intervention,
+    status: 'resolved' as const,
+    resolutionReceiptId: receiptId,
+    resolvedActionKey: c.action as string,
+    resolvedAt: ctx.world.simDate,
+  };
+  const nextWorld = {
+    ...ctx.world,
+    nextIds: { ...ctx.world.nextIds, record: minted.next },
+    football: {
+      ...ctx.world.football,
+      gameInterventions: ctx.world.football.gameInterventions.map((row) =>
+        row.id === intervention.id ? resolved : row,
+      ),
+      gameSessions: ctx.world.football.gameSessions.map((row) =>
+        row.id === session.id
+          ? {
+              ...row,
+              status: 'in_progress' as const,
+              pendingInterventionId: null,
+              updatedAt: ctx.world.simDate,
+            }
+          : row,
+      ),
+    },
+  };
+  return {
+    ok: true,
+    authorizationDetail: `${String(c.actingPersonId)} currently holds ${intervention.requiredRights.join(',')}`,
+    resolution: {
+      nextWorld,
+      eventSpecs: [
+        {
+          type: 'GameInterventionResolved',
+          payload: {
+            interventionId: intervention.id,
+            receiptId,
+            actingPersonId: c.actingPersonId as string,
+            organizationId: intervention.organizationId,
+            category,
+            action: c.action as string,
+            requiredRights: [...intervention.requiredRights],
+          },
+        },
+      ],
+      detail: `resolved game intervention ${intervention.id}`,
+    },
+  };
+};
+
 export const routeGameSessionCommand = (
   ctx: RouteContext,
   command: CommandPayloadBase & { readonly type: GameSessionCommandType },
@@ -129,8 +280,6 @@ export const routeGameSessionCommand = (
     case 'AdvanceGameSession':
       return routeAdvance(ctx, command as Cmd);
     case 'ResolveGameIntervention':
-      return bad(
-        'ResolveGameIntervention is not available until intervention directive semantics are installed',
-      );
+      return routeResolve(ctx, command as Cmd);
   }
 };
