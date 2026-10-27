@@ -19,7 +19,7 @@ const envelope = (
   commandId: commandId(id),
   expectedRevision: worldRevision(revision),
   actor: { kind, id: entityId(kind) },
-  command: command as CommandEnvelope['command'],
+  command: command as unknown as CommandEnvelope['command'],
 });
 
 const state = (kernel: WorldKernel) => ({

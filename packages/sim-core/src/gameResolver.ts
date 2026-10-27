@@ -16,6 +16,7 @@ import type { LeagueRulesetManifest } from './ruleset';
 import { createInitialGameSession } from './gameSession';
 import {
   resolveGameSegmentChange,
+  GameSegmentResolutionError,
   type GameSegmentPlayDraft,
 } from './gameSegmentResolver';
 import type { FootballWorld } from './world';
@@ -95,12 +96,18 @@ export const resolveScheduledGameChange = (
       gameSessions: [...world.football.gameSessions, initial.session],
     },
   };
-  const segment = resolveGameSegmentChange(
-    sessionWorld,
-    ruleset,
-    initial.session.id,
-    { kind: 'until_final' },
-  );
+  let segment: ReturnType<typeof resolveGameSegmentChange>;
+  try {
+    segment = resolveGameSegmentChange(
+      sessionWorld,
+      ruleset,
+      initial.session.id,
+      { kind: 'until_final' },
+    );
+  } catch (error) {
+    if (error instanceof GameSegmentResolutionError) fail(error.message);
+    throw error;
+  }
   const finalSession =
     segment.nextWorld.football.gameSessions.find(
       (row) => row.id === initial.session.id,

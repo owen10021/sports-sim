@@ -30,7 +30,7 @@ const fixture = (): {
           gameId: initial.gameId,
           fixtureId: E_FIXTURE_1,
           sequence: 1,
-          snap: initial.session.gameState.snap,
+          snap: {} as never,
           result: { kind: 'run', yards: 0 },
           participation: [
             {
@@ -47,7 +47,7 @@ const fixture = (): {
           medicalEpisodeIds: [episodeId],
           rngDrawStart: base.rng.draws,
           rngDrawCount: 0,
-        } as FootballWorld['football']['plays'][number],
+        } as unknown as FootballWorld['football']['plays'][number],
       ],
     },
     medical: {
@@ -72,7 +72,7 @@ const fixture = (): {
     world,
     input: {
       sessionId: initial.session.id,
-      fixtureId: E_FIXTURE_1,
+      fixtureId: recordId(E_FIXTURE_1),
       playId,
       playerId,
       organizationId: initial.session.homeOrganizationId,
