@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "buccaneers_2026_sfa_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "Tampa Bay Buccaneers",
+      "sourceLocator": "https://www.buccaneers.com/news/bucs-sign-14-players-futures-contracts-2026-season",
+      "publishedAt": "2026-01-08",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Over The Cap",
+      "sourceLocator": "https://overthecap.com/player/marshall-foerner/13013",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Tampa Bay's dated transaction evidence establishes Marshall Foerner's reserve/futures signing and the frozen preseason roster evidence establishes his Buccaneers membership at the August 5 universe boundary.",
+    "Over The Cap pins the active Tampa Bay SFA contract at two years / $1,935,000 with $0 fully guaranteed: $885,000 salary/cap/cash in 2026 and $1,050,000 in 2027. The game carries those end-result economics directly in the supported Madden-style model without adding reserve/futures or CBA accounting mechanics."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0040349",
+      "displayName": "Marshall Foerner",
+      "clubId": "TB",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 2,
+      "totalValue": 1935000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        },
+        {
+          "season": 2027,
+          "baseSalary": 1050000,
+          "guaranteedSalary": 0,
+          "capCharge": 1050000,
+          "cash": 1050000
+        }
+      ]
+    }
+  ]
+}

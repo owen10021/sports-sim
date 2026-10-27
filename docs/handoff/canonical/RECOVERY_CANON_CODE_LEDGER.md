@@ -533,3 +533,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Exactly one pure `current_season_economics_missing` V52 row advances. V53 = 2,927 total / 2,729 ready / 198 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 199 -> 198.
 - Genuine RED: focused receipt failed because V53 did not exist. Focused GREEN after evidence freeze and deterministic V52 projection = 1 file / 2 tests.
 - Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
+### 2026-10-27 - R2A V54 Tampa Bay SFA economics recovery
+- Recovered Marshall Foerner's August 5 Tampa Bay contract from the Buccaneers' dated January 8 reserve/futures signing evidence plus Over The Cap contract history: two years / $1.935M, zero fully guaranteed, with $885,000 salary/cap/cash in 2026 and $1.05M in 2027.
+- Reserve/futures/SFA bookkeeping remains source input only. The supported Madden-style representation carries contract years and end-result yearly salary/cap/cash with zero signing bonus/guarantee; no bespoke CBA mechanism is added.
+- Exactly one pure `current_season_economics_missing` V53 row advances. V54 = 2,927 total / 2,730 ready / 197 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 198 -> 197.
+- Genuine RED: focused receipt failed because V54 did not exist. Focused GREEN after evidence freeze and deterministic V53 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
