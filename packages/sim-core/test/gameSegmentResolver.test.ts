@@ -42,6 +42,35 @@ describe('resolveGameSegmentChange', () => {
     expect(change.nextWorld.rng.draws).toBeGreaterThan(world.rng.draws);
   });
 
+  it('returns no partial truth when a later participant ingress prerequisite fails', () => {
+    const world = liveWorld();
+    const session = world.football.gameSessions[0]!;
+    const probe = resolveGameSegmentChange(world, RULESET, session.id, {
+      kind: 'maxPlays',
+      maxPlays: 1,
+    });
+    const participantId = probe.plays[0]!.participation[0]!.playerId;
+    const broken: FootballWorld = {
+      ...world,
+      development: {
+        ...world.development,
+        readiness: world.development.readiness.filter(
+          (row) => row.playerId !== participantId,
+        ),
+      },
+    };
+    const before = JSON.stringify(broken);
+
+    expect(() =>
+      resolveGameSegmentChange(broken, RULESET, session.id, {
+        kind: 'maxPlays',
+        maxPlays: 1,
+      }),
+    ).toThrow();
+    expect(JSON.stringify(broken)).toBe(before);
+    expect(broken.football.plays).toHaveLength(0);
+  });
+
   it('produces identical football truth when two plays are resolved continuously or split', () => {
     const world = liveWorld();
     const session = world.football.gameSessions[0]!;
