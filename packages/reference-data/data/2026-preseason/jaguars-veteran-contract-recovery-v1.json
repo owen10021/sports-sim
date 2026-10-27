@@ -1,0 +1,49 @@
+﻿{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "jaguars_2026_veteran_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "NBC Sports / ProFootballTalk",
+      "sourceLocator": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/jaguars-sign-cb-corey-ballentine-place-cb-dane-jackson-on-reserve-retired-list",
+      "publishedAt": "2026-07-28",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Deep Field Sports contract mirror (Over The Cap attributed)",
+      "sourceLocator": "https://deepfieldsports.com/player/jax-corey-ballentine",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Salary Sport Jacksonville 2026 payroll",
+      "sourceLocator": "https://salarysport.com/american-football/nfl/jacksonville-jaguars",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Jacksonville signed Corey Ballentine on July 28, 2026, before the production cutoff. Current contract evidence pins a one-year $1.3M deal, $1.3M base salary and $1.075M cap charge with no listed signing bonus or dead-cap commitment.",
+    "The lower cap charge is preserved as sourced gameplay economics. The game does not model the NFL veteran-salary-benefit accounting mechanism; it only exposes the resulting salary, cap hit and transaction consequences in Madden-style terms.",
+    "With no sourced guaranteed money, signing bonus or dead-cap commitment, the normalized contract records those supported fields as zero rather than inventing hidden accounting structure."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0035633",
+      "displayName": "Corey Ballentine",
+      "clubId": "JAX",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 1,
+      "totalValue": 1300000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 1300000,
+          "guaranteedSalary": 0,
+          "capCharge": 1075000,
+          "cash": 1300000
+        }
+      ]
+    }
+  ]
+}

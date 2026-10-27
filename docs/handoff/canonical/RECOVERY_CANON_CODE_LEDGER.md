@@ -507,3 +507,10 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Exactly one pure `current_season_economics_missing` V48 row advances. V49 = 2,927 total / 2,725 ready / 202 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 203 -> 202.
 - Genuine RED: the focused receipt failed because `contract-acquisition-audit-v49.json` did not exist. Focused GREEN after evidence freeze and deterministic V48 projection = 1 file / 2 tests.
 - Next frontier: continue exact-player 2026 economics acquisition, prioritizing the remaining pure missing-economics rows; do not expand contract-accounting mechanics or invent values.
+
+### 2026-10-27 - R2A V50 Jacksonville veteran economics recovery
+- Recovered Corey Ballentine's August 5 Jacksonville contract from dated July 28 signing evidence plus 2026 contract/cap evidence: one year / $1.3M, $1.3M base salary, $1.075M cap charge, with no listed signing bonus or dead-cap commitment. The lower veteran cap charge is preserved as sourced gameplay economics; no veteran-salary-benefit/CBA accounting subsystem is added.
+- The supported Madden-style representation records contract years, salary, guarantee/bonus fields, yearly cap hit and transaction consequences only. With no sourced guarantee, signing bonus or dead-cap commitment, those supported fields are zero rather than invented.
+- Exactly one pure `current_season_economics_missing` V49 row advances. V50 = 2,927 total / 2,726 ready / 201 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 202 -> 201.
+- Genuine RED: focused receipt failed because `contract-acquisition-audit-v50.json` did not exist. Focused GREEN after evidence freeze and deterministic V49 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
