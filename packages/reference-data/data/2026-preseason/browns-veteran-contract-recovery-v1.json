@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "cutoff": "2026-08-05T23:59:59-04:00",
+  "method": "browns_2026_veteran_madden_style_contract_recovery",
+  "sources": [
+    {
+      "sourceName": "Cleveland Browns",
+      "sourceLocator": "https://www.clevelandbrowns.com/news/browns-sign-two-to-reserve-futures-contracts",
+      "publishedAt": "2026-01-09",
+      "retrievedAt": "2026-10-27"
+    },
+    {
+      "sourceName": "Over The Cap",
+      "sourceLocator": "https://overthecap.com/player/nik-constantinou/12141",
+      "retrievedAt": "2026-10-27"
+    }
+  ],
+  "notes": [
+    "Cleveland's transaction record establishes that Nik Constantinou signed a reserve/futures contract on January 9, 2026 and the frozen preseason roster evidence establishes his Cleveland membership at the August 5 universe boundary.",
+    "Over The Cap contract history pins the Browns contract at one year / $885,000 with zero guarantees. The supported Madden-style representation therefore carries $885,000 salary/cap/cash with zero signing bonus, guarantee and dead-money commitment rather than inventing unsupported accounting."
+  ],
+  "results": [
+    {
+      "referencePlayerId": "gsis:00-0039567",
+      "displayName": "Nik Constantinou",
+      "clubId": "CLE",
+      "contractKind": "veteran_free_agent",
+      "contractYears": 1,
+      "totalValue": 885000,
+      "totalGuaranteed": 0,
+      "signingBonus": 0,
+      "seasonEconomics": [
+        {
+          "season": 2026,
+          "baseSalary": 885000,
+          "guaranteedSalary": 0,
+          "capCharge": 885000,
+          "cash": 885000
+        }
+      ]
+    }
+  ]
+}

@@ -527,3 +527,9 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - The supported Madden-style representation records one contract year, salary/cap/cash and zero bonus/guarantee rather than inventing unsupported accounting. Exactly one pure `current_season_economics_missing` V51 row advances.
 - V52 = 2,927 total / 2,728 ready / 199 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 200 -> 199. Genuine RED: focused receipt failed because V52 did not exist. Focused GREEN after evidence freeze and deterministic V51 projection = 1 file / 2 tests.
 - Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
+
+### 2026-10-27 - R2A V53 Cleveland specialist economics recovery
+- Recovered Nik Constantinou's August 5 Cleveland contract from the Browns' dated January 9 reserve/futures signing record plus Over The Cap contract history: one year / $885,000 with zero guarantees. The supported Madden-style representation carries $885,000 salary/cap/cash with zero signing bonus, guarantee and dead-money commitment; no unsupported accounting is invented.
+- Exactly one pure `current_season_economics_missing` V52 row advances. V53 = 2,927 total / 2,729 ready / 198 source-blocked / 0 capability-blocked; `current_season_economics_missing` falls 199 -> 198.
+- Genuine RED: focused receipt failed because V53 did not exist. Focused GREEN after evidence freeze and deterministic V52 projection = 1 file / 2 tests.
+- Next frontier: continue exact-player 2026 economics acquisition through the remaining pure missing-economics rows before the 08:00 cutoff; do not expand contract-accounting mechanics or invent values.
