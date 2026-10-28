@@ -79,6 +79,39 @@ describe('game intervention resolution policy', () => {
     ).toMatchObject({ kind: 'blocked_no_policy' });
   });
 
+  it('fails closed when every otherwise-legal action is protected', () => {
+    const { world, intervention } = pendingDirective();
+    const protectedWorld: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        protectedConstraints: [
+          ...world.authority.protectedConstraints,
+          {
+            id: recordId('rec-policy-protected-action'),
+            organizationId: intervention.organizationId,
+            subject: { kind: 'game_intervention', id: intervention.id },
+            prohibitedChange: { action: 'keep_current_emphasis' },
+            originRecordId: null,
+            effectiveFrom: world.simDate,
+            effectiveUntil: null,
+            amendableByPersonIds: [],
+            revision: 1,
+            active: true,
+          },
+        ],
+      },
+    };
+    expect(
+      deriveGameInterventionResolutionPolicy(
+        protectedWorld,
+        RULESET,
+        intervention,
+        intervention.organizationId,
+      ),
+    ).toMatchObject({ kind: 'blocked_no_policy' });
+  });
+
   it('identifies a current direct executor as a human-owned decision without inventing a fallback', () => {
     const { world, intervention } = pendingDirective();
     const policy = deriveGameInterventionResolutionPolicy(

@@ -1,5 +1,6 @@
 import {
   effectiveRightsAt,
+  isProtectedAt,
   validateMandateAt,
   type DecisionCategory,
 } from './authority';
@@ -87,11 +88,23 @@ export const deriveGameInterventionResolutionPolicy = (
         category,
         world.simDate,
       ).rights;
-      return (
-        rights.includes('execute') &&
-        legalGameInterventionActions(world, ruleset, intervention, personId)
-          .length > 0
+      const legalActions = legalGameInterventionActions(
+        world,
+        ruleset,
+        intervention,
+        personId,
       );
+      const executableActions = legalActions.filter(
+        (action) =>
+          isProtectedAt(
+            world,
+            organizationId,
+            { kind: 'game_intervention', id: intervention.id },
+            { action },
+            world.simDate,
+          ).length === 0,
+      );
+      return rights.includes('execute') && executableActions.length > 0;
     })
     .sort();
 

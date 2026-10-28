@@ -655,3 +655,10 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Policy results now identify the active direct grants and validated active mandates that actually contribute `execute` authority for the current legal executor set. Expired grants and invalid/revoked mandates are excluded; no authority is manufactured.
 - Fresh verification after formatting: policy + session-command tests = 2 files / 6 tests green; strict sim-core test TypeScript green; `git diff --check` green.
 - Task 9 remains incomplete. Next frontier: delegated/fallback selection from validated mandate policy references, revocation between creation/resolution, CPU-human symmetry, and missing-fallback fail-closed coverage.
+
+### 2026-10-28 - Package G Task 9 protected-action policy checkpoint
+- Reconciled the actual isolated `package-g-task9` worktree at `dd9767ad033665b9b84a8b19be116f65a47cbc7e`; the shared `package-g` checkout remains at Task 8 and was not mutated. No concurrent writer was present in the Task 9 worktree.
+- Genuine RED preserved in `task9-protected-red.txt`: 1/3 policy tests failed because policy derivation advertised `human_action_required` even when the only otherwise-legal intervention action was forbidden by an active protected constraint.
+- Policy derivation now intersects current execute authority + current legal intervention actions + active protected constraints before exposing an executor. If every action is protected, it fails closed as `blocked_no_policy`; it does not advertise a decision that the authoritative command path must reject.
+- Fresh verification: `gameSessionPolicy` + `gameSessionCommands` = 2 files / 7 tests green; strict sim-core test TypeScript green; Prettier and `git diff --check` green.
+- Task 9 remains incomplete. Next frontier: explicit delegated/fallback policy selection, revocation-between-creation-and-resolution coverage, CPU-human symmetry, and missing-fallback fail-closed acceptance.
