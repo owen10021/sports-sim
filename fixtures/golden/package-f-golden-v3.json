@@ -1,0 +1,62 @@
+{
+  "scenario": "package-f-golden-v2",
+  "authoritative": {
+    "worldId": "world-package-e-golden-v1",
+    "finalSimDate": "2027-09-12",
+    "revision": 17,
+    "eventCount": 344,
+    "rngDraws": 5452,
+    "fingerprint": "ec3a812e63df706277bda2fc9b0da7ebe40f086e471a985792a5b0879d4a8c2d",
+    "eventChainHead": "cc8080ade9703b31690621660de5d3fc14d4fdd1c2049f1df0c474469811e8a4",
+    "game": {
+      "id": "rec-000696",
+      "fixtureId": "fixture-2027-w01-southport-at-northfield",
+      "homeScore": 7,
+      "awayScore": 33,
+      "playCount": 150,
+      "ledgerHash": "64231a8c2c76ee06d29acc5788c2c1e6ea14fb40d3abf40b76ef2b9dc41becb9"
+    }
+  },
+  "readModelHash": "95a63fe910a17a673106883a75b84175d69c8b6345dac1ca5e552f0daa4868d1",
+  "readModelHashes": {
+    "commandCenter": "217c2da083dd9b74c11a428391ffb8a788bee4a0e7b3e6a56dfc5754a7eaff8e",
+    "roster": "ee99711674d98ad122147ba3855ceac97689257567ef6329f55337062860366c",
+    "playerProfile": "941bdc93f7b01d5fcf9a52c5c951fc3030ecffd3799c98e1a98e00acfc787648",
+    "tradeWorkspace": "424f8510c721405adce27c0ffd95512c3f573fd24bc1cabd0d112013a8dbd13a",
+    "freeAgencyBoard": "a27566f97063250345ab8c4e363113b5f16b58e089cdc17ec76d4c1375a0beaf",
+    "scouting": "c7694da9baa6b2f33f592d90cc939d64bcce7a152ba58a1682887faeba76a4a6",
+    "warRoom": "79a4b8a548d5ec63e241d63c87103f566c6fa0dda7598dd8fc7b0d34dfbbef27",
+    "gameDay": "5fa7b03838c46697cd628de0b87cf6665a4d8723c548f3c1905d8a45a8d124b0",
+    "postgame": "cfc33fc52388057555832e25e96d05ca1940ec3561a8588a3883b88ec71a79dd"
+  },
+  "presentation": {
+    "gameId": "rec-000696",
+    "fast": {
+      "homeScore": 7,
+      "awayScore": 33,
+      "playCount": 150
+    },
+    "full": {
+      "playCount": 150,
+      "playIdsHash": "a1c710f2dbeb1a0714d4434149ee33d9d8a79c3e162d1ff129a08ec0481a7d67"
+    },
+    "condensed": {
+      "playCount": 22,
+      "playIdsHash": "f6b4553fe798021970dbcbc86ba9d324846bf465954bf12284511743232ed4c2",
+      "orderedSubsetOfFull": true
+    }
+  },
+  "evidence": {
+    "commandCenterRead": true,
+    "rosterRead": true,
+    "playerProfileRead": true,
+    "frontOfficeRead": true,
+    "warRoomRead": true,
+    "gameDayRead": true,
+    "postgameRead": true,
+    "selectedPlayerId": "player-nf-e27",
+    "gameDayCanResolve": true,
+    "pregameReadsPreservedFingerprint": true,
+    "postgameReadsPreservedFingerprint": true
+  }
+}

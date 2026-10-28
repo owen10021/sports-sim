@@ -20,7 +20,7 @@ describe('Package F deterministic product scenario', () => {
           '..',
           'fixtures',
           'golden',
-          'package-f-golden-v2.json',
+          'package-f-golden-v3.json',
         ),
         'utf8',
       ),

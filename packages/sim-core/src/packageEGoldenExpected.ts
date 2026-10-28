@@ -21,9 +21,9 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
     draws: 5452,
   },
   fingerprint:
-    'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
+    'ec3a812e63df706277bda2fc9b0da7ebe40f086e471a985792a5b0879d4a8c2d',
   eventChainHead:
-    'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
+    'cc8080ade9703b31690621660de5d3fc14d4fdd1c2049f1df0c474469811e8a4',
   game: {
     id: 'rec-000696',
     fixtureId: 'fixture-2027-w01-southport-at-northfield',
@@ -31,7 +31,7 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
     awayScore: 33,
     playCount: 150,
     ledgerHash:
-      '960e6688b497790c2ddb6cd5f77fa95d5eac74b3865c71e0d89e322accb2b152',
+      '64231a8c2c76ee06d29acc5788c2c1e6ea14fb40d3abf40b76ef2b9dc41becb9',
   },
   auditErrorFindings: {
     football: 0,
@@ -72,9 +72,9 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
     },
     footballUsageCheckpointCount: 150,
     capabilitiesUnchangedByGameResolution: true,
-    footballInjuryEpisodeIds: ['rec-002194', 'rec-002714'],
+    footballInjuryEpisodeIds: ['rec-002195', 'rec-002715'],
     postInjuryParticipationCount: 66,
-    footballObservationClaimIds: ['rec-009183', 'rec-009184'],
+    footballObservationClaimIds: ['rec-009184', 'rec-009185'],
     sundayProofLinkCount: 300,
     presentationEquivalent: true,
     noTeamStrengthOrControlOracle: true,
@@ -306,9 +306,9 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 17,
       rngDraws: 5452,
       fingerprint:
-        'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
+        'ec3a812e63df706277bda2fc9b0da7ebe40f086e471a985792a5b0879d4a8c2d',
       chainHead:
-        'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
+        'cc8080ade9703b31690621660de5d3fc14d4fdd1c2049f1df0c474469811e8a4',
       stateUnchanged: false,
       rngUnchanged: false,
     },
@@ -318,9 +318,9 @@ export const PACKAGE_E_EXPECTED: PackageEResult = {
       revision: 17,
       rngDraws: 5452,
       fingerprint:
-        'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
+        'ec3a812e63df706277bda2fc9b0da7ebe40f086e471a985792a5b0879d4a8c2d',
       chainHead:
-        'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
+        'cc8080ade9703b31690621660de5d3fc14d4fdd1c2049f1df0c474469811e8a4',
       stateUnchanged: true,
       rngUnchanged: true,
     },

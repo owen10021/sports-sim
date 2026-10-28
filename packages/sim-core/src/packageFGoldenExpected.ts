@@ -14,9 +14,9 @@ export const PACKAGE_F_EXPECTED: PackageFScenarioResult = {
     eventCount: 344,
     rngDraws: 5452,
     fingerprint:
-      'e4ae3e36358d372c4aa75f6ffac254ced348b290d4488c440790ba18bf52f038',
+      'ec3a812e63df706277bda2fc9b0da7ebe40f086e471a985792a5b0879d4a8c2d',
     eventChainHead:
-      'b4cdd56de7f67017051ddda965948d9b40a99baf2665f2e69ebca8735de6e2d7',
+      'cc8080ade9703b31690621660de5d3fc14d4fdd1c2049f1df0c474469811e8a4',
     game: {
       id: 'rec-000696',
       fixtureId: 'fixture-2027-w01-southport-at-northfield',
@@ -24,11 +24,11 @@ export const PACKAGE_F_EXPECTED: PackageFScenarioResult = {
       awayScore: 33,
       playCount: 150,
       ledgerHash:
-        '960e6688b497790c2ddb6cd5f77fa95d5eac74b3865c71e0d89e322accb2b152',
+        '64231a8c2c76ee06d29acc5788c2c1e6ea14fb40d3abf40b76ef2b9dc41becb9',
     },
   },
   readModelHash:
-    '2618b0374451e081d8275738b022c58b1008973cf1791ea4513fb6477d92ca39',
+    '95a63fe910a17a673106883a75b84175d69c8b6345dac1ca5e552f0daa4868d1',
   readModelHashes: {
     commandCenter:
       '217c2da083dd9b74c11a428391ffb8a788bee4a0e7b3e6a56dfc5754a7eaff8e',
@@ -44,7 +44,7 @@ export const PACKAGE_F_EXPECTED: PackageFScenarioResult = {
     warRoom: '79a4b8a548d5ec63e241d63c87103f566c6fa0dda7598dd8fc7b0d34dfbbef27',
     gameDay: '5fa7b03838c46697cd628de0b87cf6665a4d8723c548f3c1905d8a45a8d124b0',
     postgame:
-      '089a890b6ce6e2b3a25b68af48c3b82b31c3c413e3099855a269510b9e4c5fec',
+      'cfc33fc52388057555832e25e96d05ca1940ec3561a8588a3883b88ec71a79dd',
   },
   presentation: {
     gameId: 'rec-000696',
@@ -56,12 +56,12 @@ export const PACKAGE_F_EXPECTED: PackageFScenarioResult = {
     full: {
       playCount: 150,
       playIdsHash:
-        '7c9d0d023d59d421908c63fbd0f3e00736a7356628c0c0663ce0961f90af282c',
+        'a1c710f2dbeb1a0714d4434149ee33d9d8a79c3e162d1ff129a08ec0481a7d67',
     },
     condensed: {
       playCount: 22,
       playIdsHash:
-        '17fe214312e4cfbed27cafbdf3bac10fbaacac3e3cefd8b01fa957a96f368980',
+        'f6b4553fe798021970dbcbc86ba9d324846bf465954bf12284511743232ed4c2',
       orderedSubsetOfFull: true,
     },
   },
