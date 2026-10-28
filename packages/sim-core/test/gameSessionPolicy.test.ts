@@ -6,7 +6,7 @@ import {
   type GameIntervention,
 } from '../src/index';
 import { recordId } from '../src/ids';
-import { E_FIXTURE_1, NF_COACH } from './support/packageEHarness';
+import { E_FIXTURE_1, NF_COACH, SP, SP_COACH } from './support/packageEHarness';
 import { RULESET, selectionWorld } from './support/footballSelectionHarness';
 
 const pendingDirective = (): {
@@ -255,5 +255,93 @@ describe('game intervention resolution policy', () => {
     });
     if (policy.kind === 'deterministic_fallback')
       expect(policy.policyRecordIds).toContain(mandateId);
+  });
+
+  it('revalidates authority at resolution time instead of preserving a revoked executor', () => {
+    const { world, intervention } = pendingDirective();
+    const revoked: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        grants: world.authority.grants.map((grant) =>
+          grant.personId === NF_COACH &&
+          grant.organizationId === intervention.organizationId &&
+          grant.category === 'scheme'
+            ? { ...grant, rights: ['advise'] }
+            : grant,
+        ),
+      },
+    };
+    const policy = deriveGameInterventionResolutionPolicy(
+      revoked,
+      RULESET,
+      intervention,
+      intervention.organizationId,
+    );
+    if (policy.kind === 'human_action_required')
+      expect(policy.actorPersonIds).not.toContain(NF_COACH);
+    else if (
+      policy.kind === 'delegated_action' ||
+      policy.kind === 'deterministic_fallback'
+    )
+      expect(policy.actorPersonId).not.toBe(NF_COACH);
+    else expect(policy.kind).toBe('blocked_no_policy');
+  });
+
+  it('fails closed when no current executor or recorded fallback can resolve the intervention', () => {
+    const { world, intervention } = pendingDirective();
+    const noExecution: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        grants: world.authority.grants.map((grant) =>
+          grant.organizationId === intervention.organizationId &&
+          grant.category === 'scheme'
+            ? { ...grant, rights: ['advise'] }
+            : grant,
+        ),
+      },
+    };
+    expect(
+      deriveGameInterventionResolutionPolicy(
+        noExecution,
+        RULESET,
+        intervention,
+        intervention.organizationId,
+      ),
+    ).toEqual({
+      kind: 'blocked_no_policy',
+      actorPersonIds: [],
+      policyRecordIds: [],
+    });
+  });
+
+  it('uses the same organization-visible legality path for the CPU-side organization', () => {
+    const { world, intervention } = pendingDirective();
+    const cpuIntervention: GameIntervention = {
+      ...intervention,
+      id: recordId('rec-policy-cpu-intervention'),
+      organizationId: SP.org,
+    };
+    const cpuWorld: FootballWorld = {
+      ...world,
+      football: {
+        ...world.football,
+        gameSessions: world.football.gameSessions.map((session) =>
+          session.id === cpuIntervention.sessionId
+            ? { ...session, pendingInterventionId: cpuIntervention.id }
+            : session,
+        ),
+      },
+    };
+    const cpuPolicy = deriveGameInterventionResolutionPolicy(
+      cpuWorld,
+      RULESET,
+      cpuIntervention,
+      SP.org,
+    );
+    expect(cpuPolicy.kind).toBe('human_action_required');
+    if (cpuPolicy.kind === 'human_action_required')
+      expect(cpuPolicy.actorPersonIds).toContain(SP_COACH);
   });
 });
