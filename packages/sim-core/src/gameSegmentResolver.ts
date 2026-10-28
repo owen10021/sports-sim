@@ -15,6 +15,7 @@ import type {
 } from './football';
 import { resolveFootballInjuryOccurrence } from './footballInjuries';
 import {
+  deriveEmergencyPersonnelTrigger,
   detectGameIntervention,
   materiallyChangedFromPriorIntervention,
 } from './gameInterventions';
@@ -268,7 +269,58 @@ export const resolveGameSegmentChange = (
       );
     const preState = session.gameState;
     const prePlayWorld = workingWorld;
+    const projectedFootball = footballForGameSession(workingWorld, session);
     const football = footballForAvailablePlayers(workingWorld, session, rules);
+    const sourcePlay = [...workingWorld.football.plays]
+      .filter((row) => row.gameId === session.gameId)
+      .sort((a, b) => b.sequence - a.sequence)[0];
+    const emergencyTrigger =
+      sourcePlay === undefined
+        ? null
+        : deriveEmergencyPersonnelTrigger(
+            projectedFootball,
+            football,
+            ruleset,
+            session,
+            sourcePlay.id,
+          );
+    if (emergencyTrigger !== null) {
+      const draft = detectGameIntervention(
+        workingWorld,
+        ruleset,
+        session,
+        emergencyTrigger,
+      );
+      if (draft !== null) {
+        const interventionMint = mintRecordId(workingWorld);
+        const intervention = {
+          ...draft,
+          id: interventionMint.id,
+          status: 'pending' as const,
+          resolutionReceiptId: null,
+          resolvedActionKey: null,
+          directive: null,
+          resolvedAt: null,
+        };
+        session = {
+          ...session,
+          status: 'awaiting_intervention',
+          pendingInterventionId: intervention.id,
+        };
+        workingWorld = {
+          ...workingWorld,
+          nextIds: { ...workingWorld.nextIds, record: interventionMint.next },
+          football: {
+            ...workingWorld.football,
+            gameInterventions: [
+              ...workingWorld.football.gameInterventions,
+              intervention,
+            ],
+          },
+        };
+        break;
+      }
+    }
     let resolved;
     try {
       resolved = resolvePlay(

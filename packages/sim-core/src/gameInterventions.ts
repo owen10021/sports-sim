@@ -1,6 +1,7 @@
 import type { CanonicalValue } from './audit';
 import { effectiveRightsAt } from './authority';
-import type { GameIntervention, GameSession } from './football';
+import type { FootballState, GameIntervention, GameSession } from './football';
+import { requireFootballRules } from './footballRules';
 import { assessFootballMedicalEpisodeAtGameTime } from './gameTimeMedical';
 import { footballForGameSession } from './gameSession';
 import type { EntityId, RecordId } from './ids';
@@ -51,6 +52,103 @@ const organizationInSession = (
 ): boolean =>
   organizationId === session.homeOrganizationId ||
   organizationId === session.awayOrganizationId;
+
+export const deriveEmergencyPersonnelTrigger = (
+  projected: FootballState,
+  available: FootballState,
+  ruleset: LeagueRulesetManifest,
+  session: GameSession,
+  sourcePlayId: RecordId,
+): Extract<
+  GameInterventionTrigger,
+  { readonly kind: 'emergency_personnel' }
+> | null => {
+  const rules = requireFootballRules(ruleset);
+  const availableIds = new Set(
+    available.designations
+      .filter(
+        (row) => row.fixtureId === session.fixtureId && row.status === 'active',
+      )
+      .map((row) => row.playerId),
+  );
+  const plans = projected.gamePlans.filter(
+    (row) => row.fixtureId === session.fixtureId,
+  );
+  const requiredRole = (
+    unitKey: string,
+    roleKey: string,
+    organizationId: EntityId,
+  ): boolean => {
+    const plan = plans.find((row) => row.organizationId === organizationId);
+    if (plan === undefined) return false;
+    return rules.concepts.some((concept) => {
+      if (
+        concept.side !== unitKey ||
+        !plan.conceptKeys.includes(concept.conceptKey)
+      )
+        return false;
+      return concept.formationKeys.some((formationKey) => {
+        const formation = rules.formations.find(
+          (row) => row.formationKey === formationKey && row.side === unitKey,
+        );
+        return (
+          formation?.slots.some((slot) =>
+            slot.eligibleRoles.includes(roleKey),
+          ) ?? false
+        );
+      });
+    });
+  };
+
+  const missing = projected.designations
+    .filter(
+      (row) =>
+        row.fixtureId === session.fixtureId &&
+        row.status === 'active' &&
+        row.unitKey !== null &&
+        row.roleKey !== null &&
+        !availableIds.has(row.playerId) &&
+        requiredRole(row.unitKey, row.roleKey, row.organizationId),
+    )
+    .sort(
+      (a, b) =>
+        (a.depthOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.depthOrder ?? Number.MAX_SAFE_INTEGER) ||
+        (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0),
+    );
+
+  for (const source of missing) {
+    const replacements = available.designations
+      .filter(
+        (row) =>
+          row.fixtureId === session.fixtureId &&
+          row.organizationId === source.organizationId &&
+          row.status === 'active' &&
+          row.playerId !== source.playerId &&
+          row.unitKey === source.unitKey &&
+          row.roleKey === source.roleKey &&
+          row.depthOrder !== null,
+      )
+      .sort(
+        (a, b) =>
+          (a.depthOrder ?? Number.MAX_SAFE_INTEGER) -
+            (b.depthOrder ?? Number.MAX_SAFE_INTEGER) ||
+          (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0),
+      )
+      .map((row) => row.playerId);
+    if (replacements.length === 0) continue;
+    return {
+      kind: 'emergency_personnel',
+      organizationId: source.organizationId,
+      playerId: source.playerId,
+      sourcePlayId,
+      unitKey: source.unitKey!,
+      roleKey: source.roleKey!,
+      eligibleReplacementPlayerIds: replacements,
+    };
+  }
+  return null;
+};
 
 export const detectGameIntervention = (
   _world: FootballWorld,
