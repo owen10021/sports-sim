@@ -11,6 +11,10 @@ import {
   resolveGameSegmentChange,
   GameSegmentResolutionError,
 } from './gameSegmentResolver';
+import {
+  legalGameInterventionActions,
+  medicalGameSessionDirective,
+} from './gameInterventions';
 import { isValidId } from './ids';
 
 export const GAME_SESSION_COMMAND_TYPES = [
@@ -173,7 +177,13 @@ const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     session.pendingInterventionId !== intervention.id
   )
     return bad('game intervention is not the current pending session decision');
-  if (!intervention.legalActionKeys.includes(c.action as string))
+  const currentLegalActions = legalGameInterventionActions(
+    ctx.world,
+    ctx.ruleset,
+    intervention,
+    c.actingPersonId as never,
+  );
+  if (!currentLegalActions.includes(c.action as string))
     return bad('action is not legal for this game intervention');
 
   const category = categoryForIntervention(intervention.category);
@@ -209,21 +219,34 @@ const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
       'the selected live-game action is blocked by a protected constraint',
     );
 
-  // Task 6 installs routing/receipt semantics without inventing the family-specific
-  // prospective effects owned by Tasks 7-8. The no-change scheme action is the one
-  // action whose legal prospective effect is intentionally empty.
-  if (c.action !== 'keep_current_emphasis')
+  const isMedical = intervention.category === 'medical_workload';
+  if (!isMedical && c.action !== 'keep_current_emphasis')
     return bad(
       'prospective semantics for this intervention action are not installed',
     );
 
-  const minted = mintRecordIds(ctx.world, 1);
+  const minted = mintRecordIds(ctx.world, isMedical ? 2 : 1);
   const receiptId = minted.ids[0]!;
+  const directive = isMedical
+    ? medicalGameSessionDirective(
+        ctx.world,
+        ctx.ruleset,
+        intervention,
+        c.actingPersonId as never,
+        c.action as string,
+        minted.ids[1]!,
+      )
+    : null;
+  if (isMedical && directive === null)
+    return bad(
+      'medical intervention no longer has a legal prospective directive',
+    );
   const resolved = {
     ...intervention,
     status: 'resolved' as const,
     resolutionReceiptId: receiptId,
     resolvedActionKey: c.action as string,
+    directive,
     resolvedAt: ctx.world.simDate,
   };
   const nextWorld = {
@@ -240,6 +263,10 @@ const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
               ...row,
               status: 'in_progress' as const,
               pendingInterventionId: null,
+              directiveIds:
+                directive === null
+                  ? row.directiveIds
+                  : [...row.directiveIds, directive.id],
               updatedAt: ctx.world.simDate,
             }
           : row,

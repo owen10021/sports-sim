@@ -1,5 +1,7 @@
 import type { CanonicalValue } from './audit';
+import { effectiveRightsAt } from './authority';
 import type { GameIntervention, GameSession } from './football';
+import { assessFootballMedicalEpisodeAtGameTime } from './gameTimeMedical';
 import type { EntityId, RecordId } from './ids';
 import type { LeagueRulesetManifest } from './ruleset';
 import type { FootballWorld } from './world';
@@ -127,6 +129,11 @@ export const detectGameIntervention = (
 
 const stable = (value: CanonicalValue): string => JSON.stringify(value);
 
+const canonicalObject = (
+  value: CanonicalValue,
+): value is { readonly [key: string]: CanonicalValue } =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
 export const materiallyChangedFromPriorIntervention = (
   prior: GameIntervention,
   draft: GameInterventionDraft,
@@ -141,3 +148,172 @@ export const materiallyChangedFromPriorIntervention = (
   JSON.stringify(prior.legalActionKeys) !==
     JSON.stringify(draft.legalActionKeys) ||
   prior.defaultPolicyRef !== draft.defaultPolicyRef;
+
+export const legalGameInterventionActions = (
+  world: FootballWorld,
+  ruleset: LeagueRulesetManifest,
+  intervention: GameIntervention,
+  actorPersonId: EntityId,
+): readonly string[] => {
+  if (intervention.status !== 'pending') return [];
+  const session = world.football.gameSessions.find(
+    (row) => row.id === intervention.sessionId,
+  );
+  if (
+    session === undefined ||
+    session.status !== 'awaiting_intervention' ||
+    session.pendingInterventionId !== intervention.id
+  )
+    return [];
+  const category =
+    intervention.category === 'medical_workload'
+      ? 'workload_usage'
+      : intervention.category === 'emergency_personnel'
+        ? 'game_day_activation'
+        : intervention.category === 'organizational_directive'
+          ? 'scheme'
+          : null;
+  if (category === null) return [];
+  const rights = effectiveRightsAt(
+    world,
+    intervention.organizationId,
+    actorPersonId,
+    category,
+    world.simDate,
+  ).rights;
+  if (
+    intervention.requiredRights.some(
+      (right) => !rights.includes(right as never),
+    )
+  )
+    return [];
+  if (intervention.category !== 'medical_workload')
+    return [...intervention.legalActionKeys];
+  if (
+    intervention.sourcePlayId === null ||
+    intervention.sourceRecordIds.length !== 1
+  )
+    return [];
+  const playerId =
+    canonicalObject(intervention.situationFacts) &&
+    typeof intervention.situationFacts.playerId === 'string'
+      ? (intervention.situationFacts.playerId as EntityId)
+      : null;
+  if (playerId === null) return [];
+  try {
+    const assessmentWorld: FootballWorld = {
+      ...world,
+      football: {
+        ...world.football,
+        gameSessions: world.football.gameSessions.map((row) =>
+          row.id === session.id
+            ? { ...row, status: 'in_progress' as const }
+            : row,
+        ),
+      },
+    };
+    const assessment = assessFootballMedicalEpisodeAtGameTime(
+      assessmentWorld,
+      ruleset,
+      {
+        sessionId: session.id,
+        fixtureId: session.fixtureId,
+        playId: intervention.sourcePlayId,
+        playerId,
+        organizationId: intervention.organizationId,
+        episodeId: intervention.sourceRecordIds[0]!,
+      },
+    ).organizationFacts;
+    return assessment.assessment === 'remove_from_game'
+      ? ['protect_remove', 'acknowledge_removal']
+      : assessment.assessment === 'restrict_workload'
+        ? ['protect_remove', 'reduce_usage', 'continue_within_clearance']
+        : [];
+  } catch {
+    return [];
+  }
+};
+
+export const medicalGameSessionDirective = (
+  world: FootballWorld,
+  ruleset: LeagueRulesetManifest,
+  intervention: GameIntervention,
+  actorPersonId: EntityId,
+  action: string,
+  directiveId: RecordId,
+): GameIntervention['directive'] => {
+  if (
+    !legalGameInterventionActions(
+      world,
+      ruleset,
+      intervention,
+      actorPersonId,
+    ).includes(action)
+  )
+    return null;
+  if (
+    intervention.category !== 'medical_workload' ||
+    intervention.sourcePlayId === null
+  )
+    return null;
+  const session = world.football.gameSessions.find(
+    (row) => row.id === intervention.sessionId,
+  );
+  const facts = intervention.situationFacts;
+  const playerId =
+    canonicalObject(facts) && typeof facts.playerId === 'string'
+      ? (facts.playerId as EntityId)
+      : null;
+  if (
+    session === undefined ||
+    playerId === null ||
+    intervention.sourceRecordIds.length !== 1
+  )
+    return null;
+  const assessmentWorld: FootballWorld = {
+    ...world,
+    football: {
+      ...world.football,
+      gameSessions: world.football.gameSessions.map((row) =>
+        row.id === session.id
+          ? { ...row, status: 'in_progress' as const }
+          : row,
+      ),
+    },
+  };
+  const assessment = assessFootballMedicalEpisodeAtGameTime(
+    assessmentWorld,
+    ruleset,
+    {
+      sessionId: session.id,
+      fixtureId: session.fixtureId,
+      playId: intervention.sourcePlayId,
+      playerId,
+      organizationId: intervention.organizationId,
+      episodeId: intervention.sourceRecordIds[0]!,
+    },
+  ).organizationFacts;
+  const currentLoad =
+    session.gameState.workloadByPlayer.find((row) => row.playerId === playerId)
+      ?.workloadUnits ?? 0;
+  let effect: NonNullable<GameIntervention['directive']>['effect'];
+  if (action === 'protect_remove' || action === 'acknowledge_removal') {
+    effect = { kind: 'remove_player', playerId };
+  } else {
+    const clearanceCap = assessment.effectiveMaxLoadUnits;
+    if (clearanceCap === null) return null;
+    const maxLoadUnits =
+      action === 'reduce_usage'
+        ? Math.max(currentLoad, Math.floor((currentLoad + clearanceCap) / 2))
+        : clearanceCap;
+    effect = { kind: 'workload_cap', playerId, maxLoadUnits };
+  }
+  return {
+    id: directiveId,
+    sessionId: session.id,
+    sourceInterventionId: intervention.id,
+    organizationId: intervention.organizationId,
+    effectiveFromPlaySequence: session.gameState.playsResolved + 1,
+    effect,
+  };
+};
