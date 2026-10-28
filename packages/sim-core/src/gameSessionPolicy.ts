@@ -10,6 +10,11 @@ import type { EntityId } from './ids';
 import type { LeagueRulesetManifest } from './ruleset';
 import type { FootballWorld } from './world';
 
+const canonicalObject = (
+  value: unknown,
+): value is { readonly [key: string]: unknown } =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
 export type GameInterventionPolicyResult =
   | {
       readonly kind: 'human_action_required';
@@ -135,6 +140,53 @@ export const deriveGameInterventionResolutionPolicy = (
       })
       .map((mandate) => mandate.id),
   ].sort();
+
+  if (intervention.defaultPolicyRef !== null) {
+    const mandate = world.authority.mandates.find(
+      (row) => row.id === intervention.defaultPolicyRef,
+    );
+    if (
+      mandate !== undefined &&
+      mandate.organizationId === organizationId &&
+      mandate.category === category
+    ) {
+      const verdict = validateMandateAt(world, mandate.id, world.simDate);
+      const fallback = canonicalObject(mandate.fallback)
+        ? mandate.fallback
+        : null;
+      const action =
+        fallback !== null && typeof fallback.gameInterventionAction === 'string'
+          ? fallback.gameInterventionAction
+          : null;
+      const legalActions = legalGameInterventionActions(
+        world,
+        ruleset,
+        intervention,
+        mandate.delegatePersonId,
+      );
+      if (
+        verdict.ok &&
+        verdict.rights.includes('execute') &&
+        action !== null &&
+        legalActions.includes(action) &&
+        isProtectedAt(
+          world,
+          organizationId,
+          { kind: 'game_intervention', id: intervention.id },
+          { action },
+          world.simDate,
+        ).length === 0
+      )
+        return {
+          kind: 'deterministic_fallback',
+          actorPersonId: mandate.delegatePersonId,
+          action,
+          policyRecordIds: [
+            ...new Set([...policyRecordIds, mandate.id]),
+          ].sort(),
+        };
+    }
+  }
 
   return executors.length > 0
     ? {

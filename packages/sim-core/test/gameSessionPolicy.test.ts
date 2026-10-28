@@ -134,4 +134,65 @@ describe('game intervention resolution policy', () => {
       expect(policy.policyRecordIds).toContain(coachGrant!.id);
     }
   });
+
+  it('uses an explicit active mandate fallback instead of pausing for a delegated decision', () => {
+    const { world, intervention } = pendingDirective();
+    const ownerGrant = world.authority.grants.find(
+      (grant) =>
+        grant.organizationId === intervention.organizationId &&
+        grant.category === 'scheme' &&
+        grant.personId !== NF_COACH &&
+        grant.rights.includes('execute'),
+    );
+    expect(ownerGrant).toBeDefined();
+    const mandateId = recordId('rec-policy-fallback-mandate');
+    const delegatedWorld: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        grants: world.authority.grants.map((grant) =>
+          grant.id === ownerGrant!.id
+            ? { ...grant, transferable: true }
+            : grant,
+        ),
+        mandates: [
+          ...world.authority.mandates,
+          {
+            id: mandateId,
+            organizationId: intervention.organizationId,
+            delegatorPersonId: ownerGrant!.personId,
+            delegatePersonId: NF_COACH,
+            category: 'scheme',
+            scope: { scopeKeys: ['live_game'] },
+            hardConstraints: {},
+            preferences: {},
+            allowedRights: ['execute'],
+            fallback: { gameInterventionAction: 'keep_current_emphasis' },
+            escalationRules: {},
+            effectiveFrom: world.simDate,
+            effectiveUntil: null,
+            revision: 1,
+            active: true,
+          },
+        ],
+      },
+    };
+    const delegatedIntervention: GameIntervention = {
+      ...intervention,
+      defaultPolicyRef: mandateId,
+    };
+    const policy = deriveGameInterventionResolutionPolicy(
+      delegatedWorld,
+      RULESET,
+      delegatedIntervention,
+      delegatedIntervention.organizationId,
+    );
+    expect(policy).toMatchObject({
+      kind: 'deterministic_fallback',
+      actorPersonId: NF_COACH,
+      action: 'keep_current_emphasis',
+    });
+    if (policy.kind === 'deterministic_fallback')
+      expect(policy.policyRecordIds).toContain(mandateId);
+  });
 });
