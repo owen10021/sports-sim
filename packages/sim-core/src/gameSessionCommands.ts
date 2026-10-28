@@ -12,8 +12,10 @@ import {
   GameSegmentResolutionError,
 } from './gameSegmentResolver';
 import {
+  contingencyGameSessionDirective,
   legalGameInterventionActions,
   medicalGameSessionDirective,
+  personnelGameSessionDirective,
 } from './gameInterventions';
 import { isValidId } from './ids';
 
@@ -220,12 +222,22 @@ const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
     );
 
   const isMedical = intervention.category === 'medical_workload';
-  if (!isMedical && c.action !== 'keep_current_emphasis')
+  const needsDirective =
+    isMedical ||
+    (intervention.category === 'emergency_personnel' &&
+      c.action === 'use_next_eligible') ||
+    (intervention.category === 'organizational_directive' &&
+      c.action === 'apply_existing_contingency');
+  if (
+    !needsDirective &&
+    c.action !== 'keep_current_emphasis' &&
+    c.action !== 'shift_existing_contingency'
+  )
     return bad(
       'prospective semantics for this intervention action are not installed',
     );
 
-  const minted = mintRecordIds(ctx.world, isMedical ? 2 : 1);
+  const minted = mintRecordIds(ctx.world, needsDirective ? 2 : 1);
   const receiptId = minted.ids[0]!;
   const directive = isMedical
     ? medicalGameSessionDirective(
@@ -236,11 +248,25 @@ const routeResolve = (ctx: RouteContext, c: Cmd): RouteOutcome => {
         c.action as string,
         minted.ids[1]!,
       )
-    : null;
-  if (isMedical && directive === null)
-    return bad(
-      'medical intervention no longer has a legal prospective directive',
-    );
+    : intervention.category === 'emergency_personnel' &&
+        c.action === 'use_next_eligible'
+      ? personnelGameSessionDirective(
+          ctx.world,
+          intervention,
+          c.action as string,
+          minted.ids[1]!,
+        )
+      : intervention.category === 'organizational_directive' &&
+          c.action === 'apply_existing_contingency'
+        ? contingencyGameSessionDirective(
+            ctx.world,
+            intervention,
+            c.action as string,
+            minted.ids[1]!,
+          )
+        : null;
+  if (needsDirective && directive === null)
+    return bad('intervention no longer has a legal prospective directive');
   const resolved = {
     ...intervention,
     status: 'resolved' as const,

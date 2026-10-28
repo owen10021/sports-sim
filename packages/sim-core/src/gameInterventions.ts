@@ -2,6 +2,7 @@ import type { CanonicalValue } from './audit';
 import { effectiveRightsAt } from './authority';
 import type { GameIntervention, GameSession } from './football';
 import { assessFootballMedicalEpisodeAtGameTime } from './gameTimeMedical';
+import { footballForGameSession } from './gameSession';
 import type { EntityId, RecordId } from './ids';
 import type { LeagueRulesetManifest } from './ruleset';
 import type { FootballWorld } from './world';
@@ -187,8 +188,31 @@ export const legalGameInterventionActions = (
     )
   )
     return [];
-  if (intervention.category !== 'medical_workload')
-    return [...intervention.legalActionKeys];
+  if (intervention.category === 'emergency_personnel') {
+    const replacements = legalEmergencyReplacementPlayerIds(
+      world,
+      session,
+      intervention,
+    );
+    return replacements.length > 0
+      ? ['use_next_eligible', 'shift_existing_contingency']
+      : [];
+  }
+  if (intervention.category === 'organizational_directive') {
+    const facts = intervention.situationFacts;
+    const key =
+      canonicalObject(facts) && typeof facts.contingencyKey === 'string'
+        ? facts.contingencyKey
+        : null;
+    const plan = world.football.gamePlans.find(
+      (row) =>
+        row.fixtureId === session.fixtureId &&
+        row.organizationId === intervention.organizationId,
+    );
+    return key !== null && plan?.personnelPreferenceKeys.includes(key)
+      ? ['apply_existing_contingency', 'keep_current_emphasis']
+      : ['keep_current_emphasis'];
+  }
   if (
     intervention.sourcePlayId === null ||
     intervention.sourceRecordIds.length !== 1
@@ -232,6 +256,123 @@ export const legalGameInterventionActions = (
   } catch {
     return [];
   }
+};
+
+export const legalEmergencyReplacementPlayerIds = (
+  world: FootballWorld,
+  session: GameSession,
+  intervention: GameIntervention,
+): readonly EntityId[] => {
+  if (intervention.category !== 'emergency_personnel') return [];
+  const facts = intervention.situationFacts;
+  if (!canonicalObject(facts)) return [];
+  const sourcePlayerId =
+    typeof facts.playerId === 'string' ? facts.playerId : null;
+  const unitKey = typeof facts.unitKey === 'string' ? facts.unitKey : null;
+  const roleKey = typeof facts.roleKey === 'string' ? facts.roleKey : null;
+  if (sourcePlayerId === null || unitKey === null || roleKey === null)
+    return [];
+  const projected = footballForGameSession(world, session);
+  return projected.designations
+    .filter(
+      (row) =>
+        row.fixtureId === session.fixtureId &&
+        row.organizationId === intervention.organizationId &&
+        row.status === 'active' &&
+        row.playerId !== sourcePlayerId &&
+        row.unitKey === unitKey &&
+        row.roleKey === roleKey &&
+        row.depthOrder !== null,
+    )
+    .sort(
+      (a, b) =>
+        (a.depthOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.depthOrder ?? Number.MAX_SAFE_INTEGER) ||
+        (a.playerId < b.playerId ? -1 : a.playerId > b.playerId ? 1 : 0),
+    )
+    .map((row) => row.playerId);
+};
+
+export const personnelGameSessionDirective = (
+  world: FootballWorld,
+  intervention: GameIntervention,
+  action: string,
+  directiveId: RecordId,
+  preferredPlayerId?: EntityId,
+): GameIntervention['directive'] => {
+  if (
+    intervention.category !== 'emergency_personnel' ||
+    action !== 'use_next_eligible'
+  )
+    return null;
+  const session = world.football.gameSessions.find(
+    (row) => row.id === intervention.sessionId,
+  );
+  if (session === undefined) return null;
+  const facts = intervention.situationFacts;
+  if (
+    !canonicalObject(facts) ||
+    typeof facts.unitKey !== 'string' ||
+    typeof facts.roleKey !== 'string'
+  )
+    return null;
+  const eligible = legalEmergencyReplacementPlayerIds(
+    world,
+    session,
+    intervention,
+  );
+  const preferred = preferredPlayerId ?? eligible[0];
+  if (preferred === undefined || !eligible.includes(preferred)) return null;
+  return {
+    id: directiveId,
+    sessionId: session.id,
+    sourceInterventionId: intervention.id,
+    organizationId: intervention.organizationId,
+    effectiveFromPlaySequence: session.gameState.playsResolved + 1,
+    effect: {
+      kind: 'replacement_role',
+      unitKey: facts.unitKey,
+      roleKey: facts.roleKey,
+      preferredPlayerId: preferred,
+    },
+  };
+};
+
+export const contingencyGameSessionDirective = (
+  world: FootballWorld,
+  intervention: GameIntervention,
+  action: string,
+  directiveId: RecordId,
+): GameIntervention['directive'] => {
+  if (
+    intervention.category !== 'organizational_directive' ||
+    action !== 'apply_existing_contingency'
+  )
+    return null;
+  const session = world.football.gameSessions.find(
+    (row) => row.id === intervention.sessionId,
+  );
+  const facts = intervention.situationFacts;
+  const key =
+    canonicalObject(facts) && typeof facts.contingencyKey === 'string'
+      ? facts.contingencyKey
+      : null;
+  if (session === undefined || key === null) return null;
+  const plan = world.football.gamePlans.find(
+    (row) =>
+      row.fixtureId === session.fixtureId &&
+      row.organizationId === intervention.organizationId,
+  );
+  if (plan === undefined || !plan.personnelPreferenceKeys.includes(key))
+    return null;
+  return {
+    id: directiveId,
+    sessionId: session.id,
+    sourceInterventionId: intervention.id,
+    organizationId: intervention.organizationId,
+    effectiveFromPlaySequence: session.gameState.playsResolved + 1,
+    effect: { kind: 'contingency_emphasis', personnelPreferenceKey: key },
+  };
 };
 
 export const medicalGameSessionDirective = (
