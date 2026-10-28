@@ -88,7 +88,17 @@ describe('game intervention resolution policy', () => {
       intervention.organizationId,
     );
     expect(policy.kind).toBe('human_action_required');
-    if (policy.kind === 'human_action_required')
+    if (policy.kind === 'human_action_required') {
       expect(policy.actorPersonIds).toContain(NF_COACH);
+      const coachGrant = world.authority.grants.find(
+        (grant) =>
+          grant.personId === NF_COACH &&
+          grant.organizationId === intervention.organizationId &&
+          grant.category === 'scheme' &&
+          grant.rights.includes('execute'),
+      );
+      expect(coachGrant).toBeDefined();
+      expect(policy.policyRecordIds).toContain(coachGrant!.id);
+    }
   });
 });
