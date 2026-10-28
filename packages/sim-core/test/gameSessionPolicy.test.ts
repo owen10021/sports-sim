@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+import {
+  createInitialGameSession,
+  deriveGameInterventionResolutionPolicy,
+  type FootballWorld,
+  type GameIntervention,
+} from '../src/index';
+import { recordId } from '../src/ids';
+import { E_FIXTURE_1, NF_COACH } from './support/packageEHarness';
+import { RULESET, selectionWorld } from './support/footballSelectionHarness';
+
+const pendingDirective = (): {
+  world: FootballWorld;
+  intervention: GameIntervention;
+} => {
+  const base = selectionWorld();
+  const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+  const intervention: GameIntervention = {
+    id: recordId('rec-policy-intervention'),
+    sessionId: initial.session.id,
+    fixtureId: initial.session.fixtureId,
+    sourcePlayId: null,
+    organizationId: initial.session.homeOrganizationId,
+    category: 'organizational_directive',
+    triggerKind: 'organizational_directive',
+    situationFacts: { contingencyKey: 'none' },
+    sourceRecordIds: [],
+    requiredRights: ['execute'],
+    legalActionKeys: ['keep_current_emphasis'],
+    defaultPolicyRef: null,
+    status: 'pending',
+    resolutionReceiptId: null,
+    resolvedActionKey: null,
+    directive: null,
+    createdAt: base.simDate,
+    resolvedAt: null,
+  };
+  return {
+    intervention,
+    world: {
+      ...base,
+      football: {
+        ...base.football,
+        gameSessions: [
+          {
+            ...initial.session,
+            status: 'awaiting_intervention',
+            pendingInterventionId: intervention.id,
+          },
+        ],
+        gameInterventions: [intervention],
+      },
+    },
+  };
+};
+
+describe('game intervention resolution policy', () => {
+  it('requires a real executor instead of treating advise-only authority as execution', () => {
+    const { world, intervention } = pendingDirective();
+    const adviseOnly: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        grants: world.authority.grants.map((g) =>
+          g.organizationId === intervention.organizationId &&
+          g.category === 'scheme'
+            ? { ...g, rights: ['advise'] }
+            : g,
+        ),
+      },
+    };
+    expect(
+      deriveGameInterventionResolutionPolicy(
+        adviseOnly,
+        RULESET,
+        intervention,
+        intervention.organizationId,
+      ),
+    ).toMatchObject({ kind: 'blocked_no_policy' });
+  });
+
+  it('identifies a current direct executor as a human-owned decision without inventing a fallback', () => {
+    const { world, intervention } = pendingDirective();
+    const policy = deriveGameInterventionResolutionPolicy(
+      world,
+      RULESET,
+      intervention,
+      intervention.organizationId,
+    );
+    expect(policy.kind).toBe('human_action_required');
+    if (policy.kind === 'human_action_required')
+      expect(policy.actorPersonIds).toContain(NF_COACH);
+  });
+});

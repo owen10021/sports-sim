@@ -114,6 +114,7 @@ export * from './gameSession';
 export * from './gameSessionCommands';
 export * from './gameTimeMedical';
 export * from './gameInterventions';
+export * from './gameSessionPolicy';
 export * from './gameSegmentResolver';
 export * from './gameResolver';
 export * from './footballInjuries';

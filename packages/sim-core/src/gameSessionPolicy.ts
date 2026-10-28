@@ -1,0 +1,101 @@
+import { effectiveRightsAt, type DecisionCategory } from './authority';
+import type { GameIntervention } from './football';
+import { legalGameInterventionActions } from './gameInterventions';
+import type { EntityId } from './ids';
+import type { LeagueRulesetManifest } from './ruleset';
+import type { FootballWorld } from './world';
+
+export type GameInterventionPolicyResult =
+  | {
+      readonly kind: 'human_action_required';
+      readonly actorPersonIds: readonly EntityId[];
+      readonly policyRecordIds: readonly string[];
+    }
+  | {
+      readonly kind: 'delegated_action';
+      readonly actorPersonId: EntityId;
+      readonly action: string;
+      readonly policyRecordIds: readonly string[];
+    }
+  | {
+      readonly kind: 'deterministic_fallback';
+      readonly actorPersonId: EntityId;
+      readonly action: string;
+      readonly policyRecordIds: readonly string[];
+    }
+  | {
+      readonly kind: 'blocked_no_policy';
+      readonly actorPersonIds: readonly EntityId[];
+      readonly policyRecordIds: readonly string[];
+    };
+
+const categoryFor = (
+  intervention: GameIntervention,
+): DecisionCategory | null =>
+  intervention.category === 'medical_workload'
+    ? 'workload_usage'
+    : intervention.category === 'emergency_personnel'
+      ? 'game_day_activation'
+      : intervention.category === 'organizational_directive'
+        ? 'scheme'
+        : null;
+
+export const deriveGameInterventionResolutionPolicy = (
+  world: FootballWorld,
+  ruleset: LeagueRulesetManifest,
+  intervention: GameIntervention,
+  organizationId: EntityId,
+): GameInterventionPolicyResult => {
+  if (
+    intervention.organizationId !== organizationId ||
+    intervention.status !== 'pending'
+  )
+    return {
+      kind: 'blocked_no_policy',
+      actorPersonIds: [],
+      policyRecordIds: [],
+    };
+  const category = categoryFor(intervention);
+  if (category === null)
+    return {
+      kind: 'blocked_no_policy',
+      actorPersonIds: [],
+      policyRecordIds: [],
+    };
+
+  const candidates = new Set<EntityId>();
+  for (const grant of world.authority.grants)
+    if (grant.organizationId === organizationId && grant.category === category)
+      candidates.add(grant.personId);
+  for (const mandate of world.authority.mandates)
+    if (
+      mandate.organizationId === organizationId &&
+      mandate.category === category
+    )
+      candidates.add(mandate.delegatePersonId);
+
+  const executors = [...candidates]
+    .filter((personId) => {
+      const rights = effectiveRightsAt(
+        world,
+        organizationId,
+        personId,
+        category,
+        world.simDate,
+      ).rights;
+      return (
+        rights.includes('execute') &&
+        legalGameInterventionActions(world, ruleset, intervention, personId)
+          .length > 0
+      );
+    })
+    .sort();
+
+  return executors.length > 0
+    ? {
+        kind: 'human_action_required',
+        actorPersonIds: executors,
+        policyRecordIds: [],
+      }
+    : { kind: 'blocked_no_policy', actorPersonIds: [], policyRecordIds: [] };
+};
