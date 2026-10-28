@@ -269,7 +269,13 @@ export const resolveGameSegmentChange = (
       );
     const preState = session.gameState;
     const prePlayWorld = workingWorld;
-    const projectedFootball = footballForGameSession(workingWorld, session);
+    // Keep the committed designation baseline separate from the directive-projected
+    // next-snap view. A remove_player directive intentionally disappears from the
+    // projected view, but that loss is exactly what the emergency boundary must see.
+    const committedFootball = footballForGameSession(workingWorld, {
+      ...session,
+      directiveIds: [],
+    });
     const football = footballForAvailablePlayers(workingWorld, session, rules);
     const sourcePlay = [...workingWorld.football.plays]
       .filter((row) => row.gameId === session.gameId)
@@ -278,7 +284,7 @@ export const resolveGameSegmentChange = (
       sourcePlay === undefined
         ? null
         : deriveEmergencyPersonnelTrigger(
-            projectedFootball,
+            committedFootball,
             football,
             ruleset,
             session,
