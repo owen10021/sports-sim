@@ -670,3 +670,11 @@ ot_representable. GREEN: contract audit 28/28; reference-data typecheck; targete
 - Strict TypeScript initially exposed CanonicalValue object/array ambiguity in mandate fallback parsing; fixed with a narrow object type guard rather than weakening types.
 - Fresh verification after formatting: policy + session-command tests = 2 files / 8 tests green; strict sim-core test TypeScript exits 0; targeted Prettier and `git diff --check` green.
 - Task 9 remains incomplete. Next frontier: revocation-between-creation-and-resolution RED, CPU-human symmetry through identical legality derivation, and explicit missing-fallback auto-progression fail-closed coverage before Task 9 acceptance/integration.
+
+
+### 2026-10-28 - Package G Task 9 delegated-action policy slice
+- Isolated `package-g-task9` advanced from `410ebc63e6c719dda157cc1528ba4047db8557db`; shared `package-g` remained untouched.
+- Genuine RED preserved in `task9-delegated-red.txt`: a validated active mandate with an explicit organization-visible `gameInterventionAction` preference still returned `human_action_required` instead of `delegated_action`.
+- Policy derivation now distinguishes explicit delegated preference from deterministic fallback. Both revalidate mandate authority, current execute rights, current legal actions, and protected constraints; neither consults hidden football or medical truth.
+- Fresh verification: policy + session-command tests = 2 files / 9 tests green; strict sim-core test TypeScript exits 0; targeted Prettier and `git diff --check` green.
+- Next frontier: revocation between intervention creation/resolution, CPU-human symmetry, and missing-fallback fail-closed coverage before Task 9 acceptance.

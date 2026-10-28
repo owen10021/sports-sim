@@ -135,6 +135,67 @@ describe('game intervention resolution policy', () => {
     }
   });
 
+  it('uses an explicit active mandate decision preference as a delegated action', () => {
+    const { world, intervention } = pendingDirective();
+    const ownerGrant = world.authority.grants.find(
+      (grant) =>
+        grant.organizationId === intervention.organizationId &&
+        grant.category === 'scheme' &&
+        grant.personId !== NF_COACH &&
+        grant.rights.includes('execute'),
+    );
+    expect(ownerGrant).toBeDefined();
+    const mandateId = recordId('rec-policy-delegated-mandate');
+    const delegatedWorld: FootballWorld = {
+      ...world,
+      authority: {
+        ...world.authority,
+        grants: world.authority.grants.map((grant) =>
+          grant.id === ownerGrant!.id
+            ? { ...grant, transferable: true }
+            : grant,
+        ),
+        mandates: [
+          ...world.authority.mandates,
+          {
+            id: mandateId,
+            organizationId: intervention.organizationId,
+            delegatorPersonId: ownerGrant!.personId,
+            delegatePersonId: NF_COACH,
+            category: 'scheme',
+            scope: { scopeKeys: ['live_game'] },
+            hardConstraints: {},
+            preferences: { gameInterventionAction: 'keep_current_emphasis' },
+            allowedRights: ['execute'],
+            fallback: {},
+            escalationRules: {},
+            effectiveFrom: world.simDate,
+            effectiveUntil: null,
+            revision: 1,
+            active: true,
+          },
+        ],
+      },
+    };
+    const delegatedIntervention: GameIntervention = {
+      ...intervention,
+      defaultPolicyRef: mandateId,
+    };
+    expect(
+      deriveGameInterventionResolutionPolicy(
+        delegatedWorld,
+        RULESET,
+        delegatedIntervention,
+        delegatedIntervention.organizationId,
+      ),
+    ).toMatchObject({
+      kind: 'delegated_action',
+      actorPersonId: NF_COACH,
+      action: 'keep_current_emphasis',
+      policyRecordIds: expect.arrayContaining([mandateId]),
+    });
+  });
+
   it('uses an explicit active mandate fallback instead of pausing for a delegated decision', () => {
     const { world, intervention } = pendingDirective();
     const ownerGrant = world.authority.grants.find(

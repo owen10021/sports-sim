@@ -151,10 +151,18 @@ export const deriveGameInterventionResolutionPolicy = (
       mandate.category === category
     ) {
       const verdict = validateMandateAt(world, mandate.id, world.simDate);
+      const preferences = canonicalObject(mandate.preferences)
+        ? mandate.preferences
+        : null;
+      const preferredAction =
+        preferences !== null &&
+        typeof preferences.gameInterventionAction === 'string'
+          ? preferences.gameInterventionAction
+          : null;
       const fallback = canonicalObject(mandate.fallback)
         ? mandate.fallback
         : null;
-      const action =
+      const fallbackAction =
         fallback !== null && typeof fallback.gameInterventionAction === 'string'
           ? fallback.gameInterventionAction
           : null;
@@ -164,7 +172,7 @@ export const deriveGameInterventionResolutionPolicy = (
         intervention,
         mandate.delegatePersonId,
       );
-      if (
+      const canExecute = (action: string | null): action is string =>
         verdict.ok &&
         verdict.rights.includes('execute') &&
         action !== null &&
@@ -175,12 +183,21 @@ export const deriveGameInterventionResolutionPolicy = (
           { kind: 'game_intervention', id: intervention.id },
           { action },
           world.simDate,
-        ).length === 0
-      )
+        ).length === 0;
+      if (canExecute(preferredAction))
+        return {
+          kind: 'delegated_action',
+          actorPersonId: mandate.delegatePersonId,
+          action: preferredAction,
+          policyRecordIds: [
+            ...new Set([...policyRecordIds, mandate.id]),
+          ].sort(),
+        };
+      if (canExecute(fallbackAction))
         return {
           kind: 'deterministic_fallback',
           actorPersonId: mandate.delegatePersonId,
-          action,
+          action: fallbackAction,
           policyRecordIds: [
             ...new Set([...policyRecordIds, mandate.id]),
           ].sort(),
