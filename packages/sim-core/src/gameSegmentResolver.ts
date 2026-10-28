@@ -31,7 +31,10 @@ import type { RecordId } from './ids';
 import type { FootballWorld } from './world';
 
 export type GameSegmentBoundaryPolicy =
-  | { readonly kind: 'until_final' }
+  | {
+      readonly kind: 'until_final';
+      readonly liveInterventions?: 'pause' | 'compatibility_ignore';
+    }
   | { readonly kind: 'maxPlays'; readonly maxPlays: number };
 
 export interface GameSegmentPlayDraft extends ResolvedPlayDraft {
@@ -401,8 +404,13 @@ export const resolveGameSegmentChange = (
 
     // A committed football-created injury is a legal post-play boundary. Assess it
     // without consuming RNG, then stop before another football draw only when the
-    // organization actually has a material decision to make.
-    for (const episodeId of playMedicalIds) {
+    // organization actually has a material decision to make. The legacy complete-game
+    // compatibility path deliberately preserves Package E/F football truth by not
+    // introducing the newer live-session pause into its ephemeral session.
+    const detectLiveInterventions =
+      boundaryPolicy.kind !== 'until_final' ||
+      boundaryPolicy.liveInterventions !== 'compatibility_ignore';
+    for (const episodeId of detectLiveInterventions ? playMedicalIds : []) {
       const episode = workingWorld.medical.episodes.find(
         (row) => row.id === episodeId,
       );

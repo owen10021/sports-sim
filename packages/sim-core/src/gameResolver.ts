@@ -102,7 +102,7 @@ export const resolveScheduledGameChange = (
       sessionWorld,
       ruleset,
       initial.session.id,
-      { kind: 'until_final' },
+      { kind: 'until_final', liveInterventions: 'compatibility_ignore' },
     );
   } catch (error) {
     if (error instanceof GameSegmentResolutionError) fail(error.message);
