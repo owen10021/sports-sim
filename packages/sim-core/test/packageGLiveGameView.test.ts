@@ -139,4 +139,61 @@ describe('Package G live game read model', () => {
       canExecute: false,
     });
   });
+
+  it('does not project unrecognized private or debug intervention facts', () => {
+    const base = selectionWorld();
+    const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+    const intervention = {
+      id: recordId('rec-live-view-private-facts'),
+      sessionId: initial.session.id,
+      fixtureId: initial.session.fixtureId,
+      sourcePlayId: null,
+      organizationId: initial.session.homeOrganizationId,
+      category: 'organizational_directive' as const,
+      triggerKind: 'organizational_directive' as const,
+      situationFacts: {
+        contingencyKey: 'protect_lead',
+        latentDevelopment: 97,
+        opponentPrivateGrade: 99,
+        rngDraw: 0.12345,
+        debugTruth: 'hidden-optimum',
+      },
+      sourceRecordIds: [],
+      requiredRights: ['execute'],
+      legalActionKeys: ['keep_current_emphasis'],
+      defaultPolicyRef: null,
+      status: 'pending' as const,
+      resolutionReceiptId: null,
+      resolvedActionKey: null,
+      directive: null,
+      createdAt: base.simDate,
+      resolvedAt: null,
+    };
+    const world = {
+      ...base,
+      football: {
+        ...base.football,
+        gameSessions: [
+          {
+            ...initial.session,
+            status: 'awaiting_intervention' as const,
+            pendingInterventionId: intervention.id,
+          },
+        ],
+        gameInterventions: [intervention],
+      },
+    };
+    const view = buildPackageGLiveGameView(
+      world,
+      { organizationId: NF.org, actorPersonId: NF.gm },
+      recordId(E_FIXTURE_1),
+      RULESET,
+    );
+    const serialized = JSON.stringify(view);
+    expect(serialized).toContain('protect_lead');
+    expect(serialized).not.toContain('latentDevelopment');
+    expect(serialized).not.toContain('opponentPrivateGrade');
+    expect(serialized).not.toContain('rngDraw');
+    expect(serialized).not.toContain('hidden-optimum');
+  });
 });

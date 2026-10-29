@@ -56,6 +56,43 @@ export interface PackageGLiveGameView {
   readonly decision: PackageGLiveGameDecision | null;
 }
 
+const safeSituationFacts = (
+  category: string,
+  facts: unknown,
+): Readonly<Record<string, unknown>> => {
+  if (typeof facts !== 'object' || facts === null || Array.isArray(facts))
+    return {};
+  const row = facts as Readonly<Record<string, unknown>>;
+  if (category === 'organizational_directive')
+    return typeof row.contingencyKey === 'string'
+      ? { contingencyKey: row.contingencyKey }
+      : {};
+  if (category === 'medical_workload')
+    return {
+      ...(typeof row.playerId === 'string' ? { playerId: row.playerId } : {}),
+      ...(typeof row.assessment === 'string'
+        ? { assessment: row.assessment }
+        : {}),
+      ...(typeof row.effectiveMaxLoadUnits === 'number'
+        ? { effectiveMaxLoadUnits: row.effectiveMaxLoadUnits }
+        : {}),
+    };
+  if (category === 'emergency_personnel')
+    return {
+      ...(typeof row.playerId === 'string' ? { playerId: row.playerId } : {}),
+      ...(typeof row.unitKey === 'string' ? { unitKey: row.unitKey } : {}),
+      ...(typeof row.roleKey === 'string' ? { roleKey: row.roleKey } : {}),
+      ...(Array.isArray(row.eligibleReplacementPlayerIds)
+        ? {
+            eligibleReplacementPlayerIds:
+              row.eligibleReplacementPlayerIds.filter(
+                (value): value is string => typeof value === 'string',
+              ),
+          }
+        : {}),
+    };
+  return {};
+};
 const categoryFor = (category: string) =>
   category === 'medical_workload'
     ? 'workload_usage'
@@ -179,7 +216,10 @@ export const buildPackageGLiveGameView = (
       organizationId: intervention.organizationId,
       sourcePlayId: intervention.sourcePlayId,
       sourceRecordIds: [...intervention.sourceRecordIds],
-      situationFacts: intervention.situationFacts,
+      situationFacts: safeSituationFacts(
+        intervention.category,
+        intervention.situationFacts,
+      ),
       requiredRights: [...intervention.requiredRights],
       viewerRights: [...viewerRights],
       legalActions: [...legalActions],
