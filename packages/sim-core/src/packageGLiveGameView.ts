@@ -31,10 +31,17 @@ export interface PackageGLiveGameDecision {
   readonly viewerRights: readonly DecisionRight[];
   readonly legalActions: readonly string[];
   readonly policyKind: GameInterventionPolicyResult['kind'];
+  readonly policyAction: string | null;
   readonly decisionOwnerPersonIds: readonly EntityId[];
   readonly canExecute: boolean;
   readonly disabledReason:
-    'different_organization' | 'missing_right' | 'no_legal_action' | null;
+    | 'different_organization'
+    | 'missing_right'
+    | 'no_legal_action'
+    | 'delegated_resolution'
+    | 'automatic_fallback'
+    | 'blocked_no_policy'
+    | null;
 }
 
 export interface PackageGLiveGameView {
@@ -209,7 +216,15 @@ export const buildPackageGLiveGameView = (
       policy.kind === 'blocked_no_policy'
         ? policy.actorPersonIds
         : [policy.actorPersonId];
-    const canExecute = hasRequired && legalActions.length > 0;
+    const policyAction =
+      policy.kind === 'delegated_action' ||
+      policy.kind === 'deterministic_fallback'
+        ? policy.action
+        : null;
+    const canExecute =
+      policy.kind === 'human_action_required' &&
+      hasRequired &&
+      legalActions.length > 0;
     decision = {
       interventionId: intervention.id,
       category: intervention.category,
@@ -224,16 +239,23 @@ export const buildPackageGLiveGameView = (
       viewerRights: [...viewerRights],
       legalActions: [...legalActions],
       policyKind: policy.kind,
+      policyAction,
       decisionOwnerPersonIds,
       canExecute,
       disabledReason:
         intervention.organizationId !== viewer.organizationId
           ? 'different_organization'
-          : !hasRequired
-            ? 'missing_right'
-            : legalActions.length === 0
-              ? 'no_legal_action'
-              : null,
+          : policy.kind === 'delegated_action'
+            ? 'delegated_resolution'
+            : policy.kind === 'deterministic_fallback'
+              ? 'automatic_fallback'
+              : policy.kind === 'blocked_no_policy'
+                ? 'blocked_no_policy'
+                : !hasRequired
+                  ? 'missing_right'
+                  : legalActions.length === 0
+                    ? 'no_legal_action'
+                    : null,
     };
   }
 

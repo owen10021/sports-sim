@@ -768,3 +768,9 @@ o concept in the game plan can be fielded by the designated players / designated
 - Live-game decision projection now composes the accepted deriveGameInterventionResolutionPolicy result, exposing only policy kind and decision-owner person ids alongside viewer-specific legal actions/rights. It does not grant execution to the viewer or expose raw authority/session internals.
 - Fresh verification after Prettier: Package G live-view + authoritative session-command tests = 2 files / 7 tests green; strict sim-core test TypeScript exits 0; git diff --check green.
 - Next frontier: add RED coverage for delegated/fallback/blocked presentation and explicit hidden medical/opponent/private-data leak assertions; then close Task 12 acceptance before ProductSession/mobile controllers. No push/merge.
+### 2026-10-29 - Package G Task 12 delegated-resolution presentation slice
+- Reconciled canonical Task 12 at `b75ff86c3c062e25df844f23f25ca3b722702021`; prior Task 12 verification evidence remained intentionally untracked and protected.
+- Genuine RED preserved in `task12-red5.txt`: a recorded delegated mandate resolved correctly in authoritative policy, but the live read model omitted the delegated action and mislabeled the viewer as merely missing authority.
+- The decision projection now exposes the already-recorded policy action for delegated/fallback policy and marks delegated resolution as read-only; direct execution remains available only for `human_action_required` policy with current rights and a legal action.
+- Fresh verification: Package G live-view + authoritative session-command tests = 2 files / 9 tests green; strict sim-core test TypeScript exits 0; `git diff --check` green.
+- Next frontier: RED deterministic-fallback and blocked-no-policy presentation, then Sunday Proof causal-source disclosure gate. Close Task 12 only after those acceptance surfaces are green; then move to Task 13 ProductSession/mobile controllers. No push/merge.
