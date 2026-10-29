@@ -295,7 +295,22 @@ export class ProductSession {
   /** Knowledge-safe live GameCast projection for one viewer fixture. Read-only. */
   liveGame(fixtureId: string): PackageGLiveGameView {
     return this.project((world, viewer) =>
-      buildPackageGLiveGameView(world, viewer, recordId(fixtureId), this.#config.ruleset),
+      buildPackageGLiveGameView(
+        world,
+        viewer,
+        recordId(fixtureId),
+        this.#config.ruleset,
+      ),
+    );
+  }
+
+  /** Start the authoritative live session for a due fixture. Kernel validation owns game-day readiness. */
+  startLiveGame(fixtureId: string): Promise<ProductCommandResult> {
+    return this.#serial(() =>
+      this.#submitNow({
+        type: 'StartGameSession',
+        fixtureId: recordId(fixtureId),
+      }),
     );
   }
 

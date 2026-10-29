@@ -619,7 +619,9 @@ describe('ProductSession live game boundary', () => {
     const before = session.getSnapshot().view!;
     const fixtureId = session.project((world) => {
       const fixture = world.football.fixtures.find(
-        (row) => row.homeOrganizationId === NORTHFIELD.organizationId || row.awayOrganizationId === NORTHFIELD.organizationId,
+        (row) =>
+          row.homeOrganizationId === NORTHFIELD.organizationId ||
+          row.awayOrganizationId === NORTHFIELD.organizationId,
       );
       if (fixture === undefined) throw new Error('expected seeded fixture');
       return fixture.id;
@@ -629,5 +631,24 @@ describe('ProductSession live game boundary', () => {
     expect(live.fixtureId).toBe(fixtureId);
     expect(session.getSnapshot().view?.revision).toBe(before.revision);
     expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+  });
+});
+describe('ProductSession live game controls', () => {
+  it('refuses a premature live-game start without mutating the career', async () => {
+    const { session } = await readySession(NORTHFIELD);
+    const fixtureId = session.project(
+      (world) =>
+        world.football.fixtures.find(
+          (row) =>
+            row.homeOrganizationId === NORTHFIELD.organizationId ||
+            row.awayOrganizationId === NORTHFIELD.organizationId,
+        )!.id,
+    );
+    const before = session.getSnapshot().view!;
+    const error = await caught(() => session.startLiveGame(fixtureId));
+    expect(error).toBeInstanceOf(ProductCommandError);
+    expect(session.getSnapshot().view?.revision).toBe(before.revision);
+    expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+    expect(session.liveGame(fixtureId).status).toBe('pregame');
   });
 });
