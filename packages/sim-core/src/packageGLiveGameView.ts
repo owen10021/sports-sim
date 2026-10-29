@@ -32,6 +32,7 @@ export interface PackageGLiveGameDecision {
   readonly legalActions: readonly string[];
   readonly policyKind: GameInterventionPolicyResult['kind'];
   readonly policyAction: string | null;
+  readonly policyRecordIds: readonly string[];
   readonly decisionOwnerPersonIds: readonly EntityId[];
   readonly canExecute: boolean;
   readonly disabledReason:
@@ -240,6 +241,7 @@ export const buildPackageGLiveGameView = (
       legalActions: [...legalActions],
       policyKind: policy.kind,
       policyAction,
+      policyRecordIds: [...policy.policyRecordIds],
       decisionOwnerPersonIds,
       canExecute,
       disabledReason:

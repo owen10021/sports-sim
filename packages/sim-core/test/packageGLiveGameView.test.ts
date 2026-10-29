@@ -287,4 +287,125 @@ describe('Package G live game read model', () => {
     expect(serialized).not.toContain('rngDraw');
     expect(serialized).not.toContain('hidden-optimum');
   });
+
+  it('projects deterministic fallback provenance and blocked policy fail-closed', () => {
+    const base = selectionWorld();
+    const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+    const ownerGrant = base.authority.grants.find(
+      (grant) =>
+        grant.organizationId === NF.org &&
+        grant.category === 'scheme' &&
+        grant.personId !== NF_COACH &&
+        grant.rights.includes('execute'),
+    );
+    expect(ownerGrant).toBeDefined();
+    const mandateId = recordId('rec-live-view-fallback-mandate');
+    const interventionId = recordId('rec-live-view-fallback');
+    const intervention = {
+      id: interventionId,
+      sessionId: initial.session.id,
+      fixtureId: initial.session.fixtureId,
+      sourcePlayId: null,
+      organizationId: NF.org,
+      category: 'organizational_directive' as const,
+      triggerKind: 'organizational_directive' as const,
+      situationFacts: { contingencyKey: 'protect_lead' },
+      sourceRecordIds: [],
+      requiredRights: ['execute'],
+      legalActionKeys: ['keep_current_emphasis'],
+      defaultPolicyRef: mandateId,
+      status: 'pending' as const,
+      resolutionReceiptId: null,
+      resolvedActionKey: null,
+      directive: null,
+      createdAt: base.simDate,
+      resolvedAt: null,
+    };
+    const fallbackWorld = {
+      ...base,
+      authority: {
+        ...base.authority,
+        grants: base.authority.grants.map((grant) =>
+          grant.id === ownerGrant!.id
+            ? { ...grant, transferable: true }
+            : grant,
+        ),
+        mandates: [
+          ...base.authority.mandates,
+          {
+            id: mandateId,
+            organizationId: NF.org,
+            delegatorPersonId: ownerGrant!.personId,
+            delegatePersonId: NF_COACH,
+            category: 'scheme' as const,
+            scope: { scopeKeys: ['live_game'] },
+            hardConstraints: {},
+            preferences: {},
+            allowedRights: ['execute' as const],
+            fallback: { gameInterventionAction: 'keep_current_emphasis' },
+            escalationRules: {},
+            effectiveFrom: base.simDate,
+            effectiveUntil: null,
+            revision: 1,
+            active: true,
+          },
+        ],
+      },
+      football: {
+        ...base.football,
+        gameSessions: [
+          {
+            ...initial.session,
+            status: 'awaiting_intervention' as const,
+            pendingInterventionId: interventionId,
+          },
+        ],
+        gameInterventions: [intervention],
+      },
+    };
+    const fallbackView = buildPackageGLiveGameView(
+      fallbackWorld,
+      { organizationId: NF.org, actorPersonId: NF.gm },
+      recordId(E_FIXTURE_1),
+      RULESET,
+    );
+    expect(fallbackView.decision).toMatchObject({
+      policyKind: 'deterministic_fallback',
+      policyAction: 'keep_current_emphasis',
+      policyRecordIds: expect.arrayContaining([mandateId]),
+      canExecute: false,
+      disabledReason: 'automatic_fallback',
+    });
+
+    const blockedWorld = {
+      ...fallbackWorld,
+      authority: {
+        ...fallbackWorld.authority,
+        grants: fallbackWorld.authority.grants.map((grant) =>
+          grant.organizationId === NF.org && grant.category === 'scheme'
+            ? { ...grant, rights: ['advise' as const] }
+            : grant,
+        ),
+        mandates: [],
+      },
+      football: {
+        ...fallbackWorld.football,
+        gameInterventions: [{ ...intervention, defaultPolicyRef: null }],
+      },
+    };
+    const blockedView = buildPackageGLiveGameView(
+      blockedWorld,
+      { organizationId: NF.org, actorPersonId: NF.gm },
+      recordId(E_FIXTURE_1),
+      RULESET,
+    );
+    expect(blockedView.decision).toMatchObject({
+      policyKind: 'blocked_no_policy',
+      policyAction: null,
+      policyRecordIds: [],
+      decisionOwnerPersonIds: [],
+      canExecute: false,
+      disabledReason: 'blocked_no_policy',
+    });
+  });
 });

@@ -774,3 +774,10 @@ o concept in the game plan can be fielded by the designated players / designated
 - The decision projection now exposes the already-recorded policy action for delegated/fallback policy and marks delegated resolution as read-only; direct execution remains available only for `human_action_required` policy with current rights and a legal action.
 - Fresh verification: Package G live-view + authoritative session-command tests = 2 files / 9 tests green; strict sim-core test TypeScript exits 0; `git diff --check` green.
 - Next frontier: RED deterministic-fallback and blocked-no-policy presentation, then Sunday Proof causal-source disclosure gate. Close Task 12 only after those acceptance surfaces are green; then move to Task 13 ProductSession/mobile controllers. No push/merge.
+
+### 2026-10-29 - Package G Task 12 fallback/blocked presentation acceptance
+- Reconciled canonical Task 12 at `82b038202bdc3a2ddd679903f9a5b113a55a27bc`; existing Task 12 verification evidence remained preserved and unrelated canonical files were untouched.
+- Genuine RED preserved in `task12-red7.txt`: deterministic fallback presentation lacked the authoritative policy-record provenance needed to explain why an automatic action owns the pending decision.
+- Live decision projection now carries the already-derived `policyRecordIds` for human/delegated/fallback/blocked policy states. Deterministic fallback remains read-only with `automatic_fallback`; blocked-no-policy exposes no action/owner and remains fail-closed.
+- Fresh consolidated Task 12 verification: live-view + session-command + Sunday Proof disclosure = 3 files / 13 tests green; full sim-core production+test TypeScript exits 0; targeted Prettier and `git diff --check` green.
+- Task 12 acceptance surface is complete. Next frontier: Task 13 ProductSession/mobile live-game controllers under RED-first tests; do not expose raw `FootballWorld` or `GameSession` to routes. No push/merge.
