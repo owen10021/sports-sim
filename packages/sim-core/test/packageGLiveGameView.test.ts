@@ -4,11 +4,14 @@ import {
   commandId,
   entityId,
   fingerprintWorld,
+  buildPackageGLiveGameView,
+  recordId,
+  type PackageFViewer,
   gameCastFramesForSession,
   worldRevision,
   type CommandEnvelope,
 } from '../src/index';
-import { E_FIXTURE_1 } from './support/packageEHarness';
+import { E_FIXTURE_1, NF } from './support/packageEHarness';
 import { RULESET, selectionWorld } from './support/footballSelectionHarness';
 
 const envelope = (
@@ -23,6 +26,25 @@ const envelope = (
 });
 
 describe('Package G live game read model', () => {
+  it('builds a knowledge-safe pregame view without raw session internals', () => {
+    const world = selectionWorld();
+    const viewer: PackageFViewer = {
+      organizationId: NF.org,
+      actorPersonId: NF.gm,
+    };
+    const before = fingerprintWorld(world);
+    const view = buildPackageGLiveGameView(
+      world,
+      viewer,
+      recordId(E_FIXTURE_1),
+      RULESET,
+    );
+    expect(view.status).toBe('pregame');
+    expect(JSON.stringify(view)).not.toContain('rngDraw');
+    expect(JSON.stringify(view)).not.toContain('continuation');
+    expect(fingerprintWorld(world)).toBe(before);
+  });
+
   it('projects committed unfinished-session plays in stable order without mutating world or RNG', () => {
     const kernel = WorldKernel.fromGenesis(selectionWorld(), RULESET);
     expect(

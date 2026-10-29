@@ -142,3 +142,5 @@ export * from './packageFPostgameView';
 export * from './packageFScenario';
 export * from './packageFScenarioRun';
 export * from './packageFGoldenExpected';
+
+export * from './packageGLiveGameView';
