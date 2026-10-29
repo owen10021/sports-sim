@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import {
+  WorldKernel,
+  commandId,
+  entityId,
+  fingerprintWorld,
+  gameCastFramesForSession,
+  worldRevision,
+  type CommandEnvelope,
+} from '../src/index';
+import { E_FIXTURE_1 } from './support/packageEHarness';
+import { RULESET, selectionWorld } from './support/footballSelectionHarness';
+
+const envelope = (
+  id: string,
+  revision: number,
+  command: Record<string, unknown>,
+): CommandEnvelope => ({
+  commandId: commandId(id),
+  expectedRevision: worldRevision(revision),
+  actor: { kind: 'test_harness', id: entityId('test_harness') },
+  command: command as unknown as CommandEnvelope['command'],
+});
+
+describe('Package G live game read model', () => {
+  it('projects committed unfinished-session plays in stable order without mutating world or RNG', () => {
+    const kernel = WorldKernel.fromGenesis(selectionWorld(), RULESET);
+    expect(
+      kernel.execute(
+        envelope('start-live-view', 0, {
+          type: 'StartGameSession',
+          fixtureId: E_FIXTURE_1,
+        }),
+      ).ok,
+    ).toBe(true);
+    const sessionId = kernel.world.football.gameSessions[0]!.id;
+    expect(
+      kernel.execute(
+        envelope('advance-live-view', 1, {
+          type: 'AdvanceGameSession',
+          sessionId,
+        }),
+      ).ok,
+    ).toBe(true);
+    const session = kernel.world.football.gameSessions[0]!;
+    expect(session.status).not.toBe('finalizing');
+    expect(
+      kernel.world.football.games.some((game) => game.id === session.gameId),
+    ).toBe(false);
+
+    const beforeFingerprint = fingerprintWorld(kernel.world);
+    const beforeRng = { ...kernel.world.rng };
+    const frames = gameCastFramesForSession(kernel.world, sessionId);
+
+    expect(frames.length).toBeGreaterThan(0);
+    expect(frames.map((frame) => frame.sequence)).toEqual(
+      [...frames].map((frame) => frame.sequence).sort((a, b) => a - b),
+    );
+    expect(frames.every((frame) => frame.gameId === session.gameId)).toBe(true);
+    expect(frames.at(-1)!.terminal).toBe(false);
+    expect(fingerprintWorld(kernel.world)).toBe(beforeFingerprint);
+    expect(kernel.world.rng).toEqual(beforeRng);
+  });
+});

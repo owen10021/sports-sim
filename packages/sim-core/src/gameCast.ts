@@ -208,3 +208,58 @@ export const gameCastFrames = (
     })),
   }));
 };
+
+/**
+ * Pure projection over plays already committed by a live GameSession. Unlike the
+ * final-game projection, this does not require a FootballGameRecord to exist and
+ * never exposes continuation/RNG/session internals.
+ */
+export const gameCastFramesForSession = (
+  world: FootballWorld,
+  sessionId: RecordId,
+): readonly GameCastFrame[] => {
+  const session = world.football.gameSessions.find(
+    (candidate) => candidate.id === sessionId,
+  );
+  if (session === undefined)
+    return fail(`game session ${sessionId} does not exist`);
+  const plays = world.football.plays
+    .filter((play) => play.gameId === session.gameId)
+    .slice()
+    .sort((a, b) => a.sequence - b.sequence || a.id.localeCompare(b.id));
+  plays.forEach((play, index) => {
+    if (play.sequence !== index + 1)
+      fail(
+        `game session ${session.id} play ${play.id} has sequence ${play.sequence}, expected ${index + 1}`,
+      );
+  });
+  return plays.map((play) => ({
+    gameId: session.gameId,
+    playId: play.id,
+    sequence: play.sequence,
+    period: play.post.period,
+    clockSecondsRemaining: play.post.clockSecondsRemaining,
+    down: play.post.down,
+    yardsToGo: play.post.yardsToGo,
+    yardLine: play.post.yardLine,
+    homeScore: play.post.homeScore,
+    awayScore: play.post.awayScore,
+    terminal: false,
+    offenseOrganizationId: play.offenseOrganizationId,
+    defenseOrganizationId: play.defenseOrganizationId,
+    offense: copyCall(play.offense),
+    defense: copyCall(play.defense),
+    playCategory: play.playCategory,
+    resultKind: play.resultKind,
+    yardsGained: play.yardsGained,
+    turnover: play.turnover,
+    touchdown: play.touchdown,
+    safety: play.safety,
+    kick: copyKick(play.kick),
+    penalty: copyPenalty(play.penalty),
+    penaltyAccepted: play.penaltyAccepted,
+    playStands: play.playStands,
+    principals: copyPrincipals(play.principals),
+    sundayProofLinks: [],
+  }));
+};
