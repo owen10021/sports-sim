@@ -251,6 +251,24 @@ const causalInputUsed = (
         (receipt) => receipt.id === ref.id && relevant.has(receipt.proposalId),
       );
     }
+    case 'game_intervention':
+      return world.football.gameInterventions.some(
+        (intervention) =>
+          intervention.id === ref.id &&
+          intervention.organizationId === organizationId &&
+          intervention.status === 'resolved' &&
+          intervention.directive !== null &&
+          intervention.directive.effectiveFromPlaySequence <= play.sequence,
+      );
+    case 'game_intervention_resolution':
+      return world.football.gameInterventions.some(
+        (intervention) =>
+          intervention.organizationId === organizationId &&
+          intervention.status === 'resolved' &&
+          intervention.resolutionReceiptId === ref.id &&
+          intervention.directive !== null &&
+          intervention.directive.effectiveFromPlaySequence <= play.sequence,
+      );
   }
 };
 

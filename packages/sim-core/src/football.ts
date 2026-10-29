@@ -337,7 +337,9 @@ export type FootballCausalRecordKind =
   | 'game_day_designation'
   | 'game_plan_snapshot'
   | 'medical_episode'
-  | 'medical_clearance';
+  | 'medical_clearance'
+  | 'game_intervention'
+  | 'game_intervention_resolution';
 
 export type FootballCausalInputRef =
   | {

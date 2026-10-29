@@ -92,4 +92,42 @@ describe('Sunday Proof organization disclosure', () => {
       ),
     ).toThrow();
   });
+  it('does not credit an intervention or its resolution receipt without retained authoritative source records', () => {
+    const resolved = resolveScheduledGameChange(
+      selectionWorld(),
+      SYNTHETIC_PACKAGE_E_RULESET,
+      E_FIXTURE_1,
+    ).nextWorld;
+    const game = resolved.football.games[0]!;
+    const own = resolved.football.causalLinks.find(
+      (link) => link.gameId === game.id && link.organizationId === NF.org,
+    )!;
+    const interventionId = recordId('rec-missing-intervention-source');
+    const resolutionReceiptId = recordId('rec-missing-intervention-receipt');
+    const forged = {
+      ...own,
+      id: recordId('rec-forged-intervention-proof'),
+      inputRefs: [
+        ...own.inputRefs,
+        { kind: 'record', recordKind: 'game_intervention', id: interventionId },
+        {
+          kind: 'record',
+          recordKind: 'game_intervention_resolution',
+          id: resolutionReceiptId,
+        },
+      ],
+    } as unknown as FootballCausalLink;
+    const world = {
+      ...resolved,
+      football: {
+        ...resolved.football,
+        causalLinks: [...resolved.football.causalLinks, forged],
+      },
+    };
+    const encoded = JSON.stringify(
+      sundayProofForOrganization(world, NF.org, game.id),
+    );
+    expect(encoded).not.toContain(interventionId);
+    expect(encoded).not.toContain(resolutionReceiptId);
+  });
 });

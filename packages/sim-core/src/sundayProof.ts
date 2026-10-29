@@ -161,6 +161,32 @@ const causalInputsForOrganization = (
     if (sourceProposalIds.has(receipt.proposalId))
       refs.push(recordRef('decision_receipt', receipt.id));
 
+  const session = sourceWorld.football.gameSessions.find(
+    (candidate) =>
+      candidate.gameId === play.gameId &&
+      candidate.fixtureId === play.fixtureId,
+  );
+  if (session !== undefined)
+    for (const intervention of sourceWorld.football.gameInterventions) {
+      const directive = intervention.directive;
+      if (
+        intervention.sessionId !== session.id ||
+        intervention.organizationId !== organizationId ||
+        intervention.status !== 'resolved' ||
+        intervention.resolutionReceiptId === null ||
+        directive === null ||
+        directive.effectiveFromPlaySequence > play.sequence
+      )
+        continue;
+      refs.push(recordRef('game_intervention', intervention.id));
+      refs.push(
+        recordRef(
+          'game_intervention_resolution',
+          intervention.resolutionReceiptId,
+        ),
+      );
+    }
+
   return {
     participantPlayerIds: [
       ...new Set(participants.map((p) => p.playerId)),
@@ -269,10 +295,35 @@ const knownMedicalEpisodesFor = (
   ]);
 
 const discloseRef = (
+  world: FootballWorld,
+  link: FootballCausalLink,
   ref: FootballCausalInputRef,
   knownMedicalEpisodeIds: ReadonlySet<RecordId>,
 ): FootballCausalInputRef | null => {
   if (ref.kind === 'role_knowledge') return null;
+  if (ref.kind === 'record' && ref.recordKind === 'game_intervention') {
+    const intervention = world.football.gameInterventions.find(
+      (row) =>
+        row.id === ref.id &&
+        row.fixtureId === link.fixtureId &&
+        row.organizationId === link.organizationId,
+    );
+    if (intervention === undefined || intervention.status !== 'resolved')
+      return null;
+  }
+  if (
+    ref.kind === 'record' &&
+    ref.recordKind === 'game_intervention_resolution'
+  ) {
+    const retained = world.football.gameInterventions.some(
+      (row) =>
+        row.fixtureId === link.fixtureId &&
+        row.organizationId === link.organizationId &&
+        row.status === 'resolved' &&
+        row.resolutionReceiptId === ref.id,
+    );
+    if (!retained) return null;
+  }
   if (
     ref.kind === 'record' &&
     ref.recordKind === 'medical_episode' &&
@@ -288,6 +339,7 @@ const discloseRef = (
 };
 
 const safeLink = (
+  world: FootballWorld,
   link: FootballCausalLink,
   knownMedicalEpisodeIds: ReadonlySet<RecordId>,
 ): OrganizationSundayProofLink => ({
@@ -298,7 +350,7 @@ const safeLink = (
   organizationId: link.organizationId,
   participantPlayerIds: [...link.participantPlayerIds],
   inputRefs: link.inputRefs
-    .map((ref) => discloseRef(ref, knownMedicalEpisodeIds))
+    .map((ref) => discloseRef(world, link, ref, knownMedicalEpisodeIds))
     .filter((ref): ref is FootballCausalInputRef => ref !== null),
   consequenceRef: {
     kind: 'play_fact',
@@ -339,6 +391,6 @@ export const sundayProofForOrganization = (
         0;
       return playA - playB || byText(a.id, b.id);
     })
-    .map((link) => safeLink(link, knownMedical));
+    .map((link) => safeLink(world, link, knownMedical));
   return { organizationId, gameId, links };
 };
