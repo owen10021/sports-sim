@@ -762,3 +762,9 @@ o concept in the game plan can be fielded by the designated players / designated
 - Purity coverage proves the projection leaves world fingerprint and RNG unchanged; the final live frame is non-terminal while the session remains unfinished.
 - Fresh verification after targeted Prettier: Package G live-view + authoritative session-command tests = 2 files / 5 tests green; strict sim-core test TypeScript exits 0; `git diff --check` green.
 - Task 12 remains in progress. Next frontier: RED knowledge-leak and authority-affordance tests for `buildPackageGLiveGameView`, then compose the live/decision read model from existing viewer knowledge, intervention policy, medical attribution, and the committed GameCast projection without exposing raw `GameSession` internals.
+### 2026-10-29 - Package G Task 12 decision-owner projection slice
+- Reconciled canonical Task 12 worktree at 6b2c6bc51f892159a69b153d0bbaf28f74e1cf48. An in-progress RED test was already present and preserved; shared root/Task 9 and protected files were untouched.
+- Genuine RED preserved in task12-red3.txt: advise-only GM view lacked policyKind and decisionOwnerPersonIds even though the authoritative policy identified the head coach as the human executor.
+- Live-game decision projection now composes the accepted deriveGameInterventionResolutionPolicy result, exposing only policy kind and decision-owner person ids alongside viewer-specific legal actions/rights. It does not grant execution to the viewer or expose raw authority/session internals.
+- Fresh verification after Prettier: Package G live-view + authoritative session-command tests = 2 files / 7 tests green; strict sim-core test TypeScript exits 0; git diff --check green.
+- Next frontier: add RED coverage for delegated/fallback/blocked presentation and explicit hidden medical/opponent/private-data leak assertions; then close Task 12 acceptance before ProductSession/mobile controllers. No push/merge.

@@ -5,6 +5,10 @@ import {
   type GameCastFrame,
 } from './gameCast';
 import { legalGameInterventionActions } from './gameInterventions';
+import {
+  deriveGameInterventionResolutionPolicy,
+  type GameInterventionPolicyResult,
+} from './gameSessionPolicy';
 import type { EntityId, RecordId } from './ids';
 import type { LeagueRulesetManifest } from './ruleset';
 import {
@@ -26,6 +30,8 @@ export interface PackageGLiveGameDecision {
   readonly requiredRights: readonly string[];
   readonly viewerRights: readonly DecisionRight[];
   readonly legalActions: readonly string[];
+  readonly policyKind: GameInterventionPolicyResult['kind'];
+  readonly decisionOwnerPersonIds: readonly EntityId[];
   readonly canExecute: boolean;
   readonly disabledReason:
     'different_organization' | 'missing_right' | 'no_legal_action' | null;
@@ -155,6 +161,17 @@ export const buildPackageGLiveGameView = (
     const hasRequired = intervention.requiredRights.every((right) =>
       viewerRights.includes(right as DecisionRight),
     );
+    const policy = deriveGameInterventionResolutionPolicy(
+      world,
+      ruleset,
+      intervention,
+      intervention.organizationId,
+    );
+    const decisionOwnerPersonIds =
+      policy.kind === 'human_action_required' ||
+      policy.kind === 'blocked_no_policy'
+        ? policy.actorPersonIds
+        : [policy.actorPersonId];
     const canExecute = hasRequired && legalActions.length > 0;
     decision = {
       interventionId: intervention.id,
@@ -166,6 +183,8 @@ export const buildPackageGLiveGameView = (
       requiredRights: [...intervention.requiredRights],
       viewerRights: [...viewerRights],
       legalActions: [...legalActions],
+      policyKind: policy.kind,
+      decisionOwnerPersonIds,
       canExecute,
       disabledReason:
         intervention.organizationId !== viewer.organizationId

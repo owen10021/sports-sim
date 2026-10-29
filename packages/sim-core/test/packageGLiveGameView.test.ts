@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   WorldKernel,
   commandId,
+  createInitialGameSession,
   entityId,
   fingerprintWorld,
   buildPackageGLiveGameView,
@@ -11,7 +12,7 @@ import {
   worldRevision,
   type CommandEnvelope,
 } from '../src/index';
-import { E_FIXTURE_1, NF } from './support/packageEHarness';
+import { E_FIXTURE_1, NF, NF_COACH } from './support/packageEHarness';
 import { RULESET, selectionWorld } from './support/footballSelectionHarness';
 
 const envelope = (
@@ -82,5 +83,60 @@ describe('Package G live game read model', () => {
     expect(frames.at(-1)!.terminal).toBe(false);
     expect(fingerprintWorld(kernel.world)).toBe(beforeFingerprint);
     expect(kernel.world.rng).toEqual(beforeRng);
+  });
+
+  it('distinguishes the real decision owner from an advise-only viewer', () => {
+    const base = selectionWorld();
+    const initial = createInitialGameSession(base, RULESET, E_FIXTURE_1);
+    const intervention = {
+      id: recordId('rec-live-view-policy'),
+      sessionId: initial.session.id,
+      fixtureId: initial.session.fixtureId,
+      sourcePlayId: null,
+      organizationId: initial.session.homeOrganizationId,
+      category: 'organizational_directive' as const,
+      triggerKind: 'organizational_directive' as const,
+      situationFacts: { contingencyKey: 'none' },
+      sourceRecordIds: [],
+      requiredRights: ['execute'],
+      legalActionKeys: ['keep_current_emphasis'],
+      defaultPolicyRef: null,
+      status: 'pending' as const,
+      resolutionReceiptId: null,
+      resolvedActionKey: null,
+      directive: null,
+      createdAt: base.simDate,
+      resolvedAt: null,
+    };
+    const world = {
+      ...base,
+      football: {
+        ...base.football,
+        gameSessions: [
+          {
+            ...initial.session,
+            status: 'awaiting_intervention' as const,
+            pendingInterventionId: intervention.id,
+          },
+        ],
+        gameInterventions: [intervention],
+      },
+    };
+    const viewer: PackageFViewer = {
+      organizationId: NF.org,
+      actorPersonId: NF.gm,
+    };
+    const view = buildPackageGLiveGameView(
+      world,
+      viewer,
+      recordId(E_FIXTURE_1),
+      RULESET,
+    );
+    expect(view.status).toBe('decision');
+    expect(view.decision).toMatchObject({
+      policyKind: 'human_action_required',
+      decisionOwnerPersonIds: expect.arrayContaining([NF_COACH]),
+      canExecute: false,
+    });
   });
 });
