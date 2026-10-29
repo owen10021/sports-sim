@@ -22,6 +22,7 @@ import {
   buildPackageFRivalryHistory,
   buildPackageFGameDayView,
   buildPackageFPostgameView,
+  buildPackageGLiveGameView,
   comparePackageFPlayers,
   contractOfferProposalTerms,
   createPackageFPlayerContext,
@@ -63,6 +64,7 @@ import {
   type PackageFRivalryHistoryView,
   type PackageFGameDayView,
   type PackageFPostgameView,
+  type PackageGLiveGameView,
   type ContractTermsV1,
   type RoleCommitment,
   type RosterStatus,
@@ -287,6 +289,13 @@ export class ProductSession {
     if (this.#snapshot.setup.phase !== 'ready') return null;
     return this.project((world, viewer) =>
       buildCommandCenterView(world, viewer, this.#config.ruleset),
+    );
+  }
+
+  /** Knowledge-safe live GameCast projection for one viewer fixture. Read-only. */
+  liveGame(fixtureId: string): PackageGLiveGameView {
+    return this.project((world, viewer) =>
+      buildPackageGLiveGameView(world, viewer, recordId(fixtureId), this.#config.ruleset),
     );
   }
 

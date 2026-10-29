@@ -612,3 +612,22 @@ describe('ProductSession game-day path', () => {
     );
   }, 60_000);
 });
+
+describe('ProductSession live game boundary', () => {
+  it('projects a due fixture through the safe Package G live-game view without mutating the career', async () => {
+    const { session } = await readySession(NORTHFIELD);
+    const before = session.getSnapshot().view!;
+    const fixtureId = session.project((world) => {
+      const fixture = world.football.fixtures.find(
+        (row) => row.homeOrganizationId === NORTHFIELD.organizationId || row.awayOrganizationId === NORTHFIELD.organizationId,
+      );
+      if (fixture === undefined) throw new Error('expected seeded fixture');
+      return fixture.id;
+    });
+    const live = session.liveGame(fixtureId);
+    expect(['pregame', 'live', 'decision', 'final']).toContain(live.status);
+    expect(live.fixtureId).toBe(fixtureId);
+    expect(session.getSnapshot().view?.revision).toBe(before.revision);
+    expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+  });
+});
