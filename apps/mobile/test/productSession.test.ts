@@ -661,3 +661,47 @@ describe('ProductSession live game controls', () => {
     expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
   });
 });
+
+
+describe('ProductSession live-game persistence guards', () => {
+  it('preserves a rejected start across a durable reload', async () => {
+    const { db, session } = await readySession(NORTHFIELD);
+    const fixtureId = session.project((world) =>
+      world.football.fixtures.find((row) =>
+        row.homeOrganizationId === NORTHFIELD.organizationId ||
+        row.awayOrganizationId === NORTHFIELD.organizationId,
+      )!.id,
+    );
+    const before = session.getSnapshot().view!;
+    expect(await caught(() => session.startLiveGame(fixtureId)))
+      .toBeInstanceOf(ProductCommandError);
+    const reopened = sessionOn(db);
+    await reopened.open();
+    expect(reopened.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+    expect(reopened.getSnapshot().view?.revision).toBe(before.revision);
+    expect(reopened.liveGame(fixtureId).status).toBe('pregame');
+    expect((await historyOf(db)).commands).toHaveLength(0);
+  });
+
+  it('does not create a game when concurrent advance requests arrive before kickoff', async () => {
+    const { db, session } = await readySession(NORTHFIELD);
+    const fixtureId = session.project((world) =>
+      world.football.fixtures.find((row) =>
+        row.homeOrganizationId === NORTHFIELD.organizationId ||
+        row.awayOrganizationId === NORTHFIELD.organizationId,
+      )!.id,
+    );
+    const before = session.getSnapshot().view!;
+    const errors = await Promise.all([
+      caught(() => session.advanceLiveGame(fixtureId)),
+      caught(() => session.advanceLiveGame(fixtureId)),
+    ]);
+    for (const error of errors) {
+      expect(error).toBeInstanceOf(ProductCommandError);
+      expect((error as ProductCommandError).code).toBe('LIVE_GAME_NOT_STARTED');
+    }
+    expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+    expect(session.getSnapshot().view?.revision).toBe(before.revision);
+    expect((await historyOf(db)).commands).toHaveLength(0);
+  });
+});
