@@ -314,6 +314,32 @@ export class ProductSession {
     );
   }
 
+  /** Advance one authoritative live-game segment for a fixture that already has an active session. */
+  advanceLiveGame(fixtureId: string): Promise<ProductCommandResult> {
+    return this.#serial(() => {
+      const setup = this.#snapshot.setup;
+      if (setup.phase !== 'ready')
+        throw setupError(`advanceLiveGame while setup phase is ${setup.phase}`);
+      const kernel = this.#lifecycle.kernel;
+      if (kernel === null)
+        throw setupError('advanceLiveGame without a loaded kernel');
+      const session = kernel.world.football.gameSessions.find(
+        (row) => row.fixtureId === fixtureId && row.status === 'in_progress',
+      );
+      if (session === undefined)
+        throw new ProductCommandError({
+          category: 'not_ready',
+          code: 'LIVE_GAME_NOT_STARTED',
+          message: 'This game has not started yet.',
+          diagnostic: `fixture ${fixtureId} has no active game session`,
+        });
+      return this.#submitNow({
+        type: 'AdvanceGameSession',
+        sessionId: session.id,
+      });
+    });
+  }
+
   /** Where the save stands, for a returning player. No time passes. */
   returningBriefing(): PackageFReturningBriefing | null {
     if (this.#snapshot.setup.phase !== 'ready') return null;

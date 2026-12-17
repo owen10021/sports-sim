@@ -651,4 +651,13 @@ describe('ProductSession live game controls', () => {
     expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
     expect(session.liveGame(fixtureId).status).toBe('pregame');
   });
+  it('refuses to advance before a live session exists without mutating the career', async () => {
+    const { session } = await readySession(NORTHFIELD);
+    const fixtureId = session.project((world) => world.football.fixtures.find((row) => row.homeOrganizationId === NORTHFIELD.organizationId || row.awayOrganizationId === NORTHFIELD.organizationId)!.id);
+    const before = session.getSnapshot().view!;
+    const error = await caught(() => session.advanceLiveGame(fixtureId));
+    expect(error).toBeInstanceOf(ProductCommandError);
+    expect(session.getSnapshot().view?.revision).toBe(before.revision);
+    expect(session.getSnapshot().view?.fingerprint).toBe(before.fingerprint);
+  });
 });
